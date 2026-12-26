@@ -288,6 +288,15 @@ func calledDeferredOnOneWay() {
 	Log(req.Id) // 288: value
 }
 
+// only one of the two types checks the text, and a library function fills
+// another object
+func byInterfaceThenLibrary(p parser, r *Req) {
+	p.parse(r.Id)
+	var id uuid.UUID
+	_ = id.UnmarshalText([]byte("6ba7b810-9dad-11d1-80b4-00c04fd430c8"))
+	Log(r.Id) // 297: text
+}
+
 func main() {
 	for _, f := range []func(){direct, getter, converted, convertedTwice, twoCalls, ownMust, ownSwitch, calledSometimes,
 		calledRecovers, recoversInside, calledChanged, calledDeferred, inGoroutine, calledChangedByDefer, calledErrOrPanic,
@@ -296,4 +305,10 @@ func main() {
 	}
 	byInterface(strict{})
 	byInterface(loose{})
+	var p parser = strict{}
+	req := GetRequest()
+	if req.Kind == "" {
+		p = loose{}
+	}
+	byInterfaceThenLibrary(p, req)
 }

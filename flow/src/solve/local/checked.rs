@@ -2042,12 +2042,16 @@ impl<'a, W: Weight> Ways<'a, W> {
 
     /// The moments when the items of the places change.
     fn find_changes(&mut self, library: &LibraryWrites, objects: impl Fn() -> Objects<'a>) {
+        // without a place, no change matters
+        if self.places.is_empty() {
+            return;
+        }
         let flow = &self.func.flow;
         // what the library functions can write that each call runs
         let mut by_library: BTreeMap<u32, _> = BTreeMap::new();
         let mut known = None;
         for (w, si) in self.writes.can_write.iter().zip(0..) {
-            if let (Writes::Library(below, direct), false) = (w, self.places.is_empty()) {
+            if let Writes::Library(below, direct) = w {
                 let objects = known.get_or_insert_with(&objects);
                 by_library.insert(si, library.of_call(objects, si, below, *direct));
             }
