@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package shop.orders.v1;
+
+option go_package = "example.com/shop/api/orders/v1;ordersv1";
+
+service OrdersService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrder(GetOrderRequest) returns (Order);
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse);
+}
+
+message Item {
+  string sku = 1;
+  int32 quantity = 2;
+  int64 price_cents = 3;
+}
+
+message Address {
+  string street = 1;
+  string city = 2;
+  string zip = 3;
+  string country = 4;
+}
+
+message CourierDelivery {
+  string instructions = 1;
+}
+
+message PickupDelivery {
+  string point_id = 1;
+}
+
+message CreateOrderRequest {
+  string customer_email = 1;
+  string note = 2;
+  repeated Item items = 3;
+  Address address = 4;
+  oneof delivery {
+    CourierDelivery courier = 5;
+    PickupDelivery pickup = 6;
+  }
+}
+
+message CreateOrderResponse {
+  string order_id = 1;
+  string receipt = 2;
+}
+
+message GetOrderRequest {
+  string id = 1;
+}
+
+message Order {
+  string id = 1;
+  string status = 2;
+  int64 total_cents = 3;
+  string receipt = 4;
+}
+
+message Page {
+  int32 number = 1;
+  int32 size = 2;
+  string sort_by = 3;
+}
+
+message ListOrdersRequest {
+  string status = 1;
+  Page page = 2;
+}
+
+message ListOrdersResponse {
+  repeated Order orders = 1;
+}
