@@ -44,7 +44,7 @@ enum Provenance {
 message TaintFlow {
   SlotRef in_slot   = 1;
   SlotRef out_slot  = 2;
-  uint64  label_set = 3; // MVP: bit 0 = tainted
+  uint64  label_set = 3; // bit 0 = tainted
 }
 
 message Sanitized {

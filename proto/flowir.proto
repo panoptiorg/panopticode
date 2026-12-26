@@ -1,0 +1,581 @@
+// Flow IR: the open value-flow graph of each function, written by a frontend
+// next to the CGF package file. The engine owns all flow rules; a frontend
+// states only what the code does.
+//
+// One FlowPackage per CGF package file. A function is matched to its CGF
+// Function by iid. A call site is matched to its CGF CallSite by index.
+syntax = "proto3";
+
+package panopti.flowir.v1;
+
+message FlowPackage {
+  Manifest manifest = 1;
+  string package = 2;                 // same key as the CGF package file
+  repeated string types = 3;          // type strings, referenced by index; index 0 = ""
+  repeated FieldDef fields = 4;       // field identities, referenced by index
+  repeated string consts = 5;         // constant texts, referenced by index; index 0 = ""
+  repeated FlowFunction functions = 6;
+  repeated string strings = 7;        // names, file paths, endpoint kinds, referenced by index; index 0 = ""
+  repeated Callee callees = 8;        // callee candidates, referenced by index from Site.targets; index 0 = no callee
+  repeated Implements implements = 9; // which interfaces declared out of scope a concrete type satisfies
+  repeated uint32 text_free_types = 10; // indices into types whose values can hold no text; sorted
+  repeated UnusedArgs unused_args = 11; // functions of this package that never read some arguments; sorted by symbol
+  repeated IfaceMethods iface_methods = 13; // the method set of each interface type in `types`; sorted by type
+
+  reserved 12;
+}
+
+// The method set of one interface type of FlowPackage.types. Written for every
+// interface type in `types` that has at least one method, declared in scope or
+// out of scope, embedded interfaces flattened. Each method is one string:
+// its name and its signature with full package paths, the form of
+// go/types.TypeString(method type, full-path qualifier) after the name, e.g.
+// "ToSql() (string, []any, error)", in the identity form: aliases resolved,
+// parameter names dropped, the empty interface spelled any. Methods sorted by
+// that string.
+// The engine uses it to know which types of an interface can print themselves.
+message IfaceMethods {
+  uint32 type = 1;                    // index into FlowPackage.types (an interface type)
+  repeated uint32 methods = 2;        // indexes into FlowPackage.strings, sorted by text
+}
+
+// One function that a call can reach.
+message Callee {
+  string iid = 1;                     // iid of its FlowFunction (it can be in another package); "" when no package has a record of it
+  uint32 symbol = 2;                  // full name, index into FlowPackage.strings; always set
+  uint32 receiver_type = 3;           // for a method: the concrete receiver type, index into FlowPackage.types; 0 for a plain function
+}
+
+// "The concrete type `type` satisfies the interface `iface`." Written only
+// for interfaces declared outside the analysed scope, so that a catalog row
+// on an interface method reaches the method of the concrete type.
+// Arguments a function of this package never reads (a dependency function
+// with no body in the Flow IR). For tools that make rules; the engine
+// accepts the fact and does not use the table.
+message UnusedArgs {
+  uint32 symbol = 1;                  // full name, index into strings; the same text as Callee.symbol at call sites
+  repeated uint32 args = 2;           // catalog argument positions (method: 0 = receiver, parameters from 1; function: first parameter = 0); sorted
+}
+
+message Implements {
+  uint32 type = 1;                    // index into FlowPackage.types
+  uint32 iface = 2;                   // full name of the interface, index into FlowPackage.strings
+}
+
+// The engine refuses a package whose manifest lacks a fact kind it needs.
+// A fact kind that is absent means "not analysed", never "no flow".
+message Manifest {
+  uint32 schema_version = 1;
+  string frontend = 2;                // "go", "ts", "jvm"
+  string frontend_version = 3;
+  repeated FactKind facts = 4;
+}
+
+enum FactKind {
+  FACT_UNSPECIFIED = 0;
+  FACT_TYPES = 1;                     // type class on each node
+  FACT_RESULT_COMPONENTS = 2;         // one result node per result component
+  FACT_STORE_LOAD = 3;                // Load and Store steps with content
+  FACT_SAME = 4;                      // same-object relation
+  FACT_CLEARS = 5;                    // overwrite of a content (strong update)
+  FACT_GUARDS = 6;                    // guard records on copy steps
+  FACT_CONSTS = 7;                    // constant nodes with their text
+  FACT_FUNC_REFS = 8;                 // function-value nodes and captures
+  FACT_MAP_KEYS = 9;                  // MapValueAt for constant keys
+  FACT_GLOBALS = 10;                  // global-variable nodes
+  FACT_FUNCTIONS = 11;                // symbol, file and line on each function
+  FACT_CALL_TARGETS = 12;             // callee name and callee candidates on each site
+  FACT_ENDPOINTS = 13;                // entry points with the parameters that carry outside data
+  FACT_STRUCT_POINTERS = 14;          // a pointer to a struct has its own type class
+  FACT_IMPLEMENTS = 15;               // the implements relation for interfaces declared out of scope
+  FACT_DECL_TYPES = 16;               // decl_types on Load and Store steps with a field content
+  FACT_ACCESS_POSITIONS = 17;         // line and col on Load and Store steps
+  FACT_CONCAT_POSITIONS = 18;         // part, prefix and prefix_exact on Derive CONCAT steps
+  FACT_CONST_TESTS = 19;              // ConstTest records and Guard.test; absent = tests not stated, not "no test"
+  FACT_ORIGIN_TESTS = 20;             // ConstTest.kind ORIGIN_IN / SAME_ORIGIN and ConstTest.subject
+  FACT_TEXT_FREE_TYPES = 21;          // text_free_types is stated (absent: no type is text-free)
+  FACT_UNUSED_ARGS = 22;              // unused_args is stated (absent: no argument is known unused)
+  FACT_FORMAT_VERBS = 23;             // DERIVE_TYPE_NAME / DERIVE_ADDRESS are stated where they apply (absent: not stated, not "none")
+
+  reserved 24;
+  FACT_CLOSED_SOURCES = 25;           // Endpoint.closed is stated (absent: not stated, not "none")
+  FACT_CLOSED_DISPATCH = 26;          // Site.closed is stated (absent: no site is closed)
+  FACT_IFACE_METHODS = 27;            // iface_methods is stated (absent: method sets not stated, not "no methods")
+  FACT_REMOTE_SITES = 29;             // Site.remote is stated (absent: not stated, not "no remote call")
+  FACT_ORDER = 30;                    // FlowFunction.blocks and Site.step are stated (absent: the order of steps and calls is not known)
+  FACT_CHECKS = 31;                   // Block.checks and Block.endings are stated (absent: it is not known what a branch tells)
+}
+
+// Interned (owner type, field name). `wire` is set when the field has a wire
+// identity (protobuf field number, JSON key), so that languages agree at a
+// service boundary. `json:` without a key: JSON leaves the field out.
+message FieldDef {
+  uint32 owner_type = 1;              // index into FlowPackage.types
+  string name = 2;
+  string wire = 3;
+  // index into FlowPackage.types, 0 = not stated. A package states the fields and their types of
+  // each message that its gRPC methods, and its calls of other services, take or give.
+  uint32 type = 4;
+}
+
+message FlowFunction {
+  string iid = 1;                     // iid of the CGF Function
+  BodyState body = 2;
+  repeated Node nodes = 3;            // node id = index
+  repeated Step steps = 4;
+  repeated Same same = 5;
+  repeated Site sites = 6;
+  uint32 symbol = 7;                  // full name (package path, receiver type if any, name), index into FlowPackage.strings
+  uint32 file = 8;                    // source file, relative to the repository root, index into FlowPackage.strings
+  uint32 line = 9;
+  repeated Endpoint endpoints = 10;   // set when outside callers enter here
+  repeated ConstTest tests = 11;      // the constant tests that guards refer to (Guard.test)
+  // When the steps and the calls run (FACT_ORDER): the basic blocks, in the order of `steps` and
+  // `sites`. A block comes after the blocks that dominate it, and the first one is the entry.
+  // Empty = all steps and sites are in one block. The steps after the last block run where blocks
+  // meet; their place is not stated.
+  repeated Block blocks = 12;
+  // Each call of the function in this repository goes to a copy of it for some callers, and no
+  // library calls it. This record is for all other callers: it counts only when a function that
+  // counts, for example of another repository, calls it or holds it as a value.
+  bool only_copies_called = 13;
+}
+
+// A run of steps and calls without a branch.
+message Block {
+  uint32 steps = 1;                   // how many steps it has
+  uint32 sites = 2;                   // how many sites it has
+  // The blocks that can run next, indexes into FlowFunction.blocks. The block that runs after a
+  // recovered panic is the last one, two times: it can run after each step of this block.
+  repeated uint32 succs = 3;
+  // What a way out of this block tells: the branch at its end tests how a call ended, or tests a
+  // value against a constant (FACT_CHECKS).
+  repeated Check checks = 4;
+  // How the function can end after this block: each outcome that a result of type bool or error can
+  // have there (FACT_CHECKS). The list is complete for such a result: an outcome that has no entry
+  // cannot come from this block.
+  repeated Ending endings = 5;
+  // The block ends with a panic: the function does not return from here (FACT_CHECKS).
+  bool panics = 6;
+  // The values of type bool and error that the block joins where ways meet at its start: each outcome
+  // that such a value can have (FACT_CHECKS).
+  repeated Joined joined = 7;
+}
+
+// Something that is true at one moment: a call had this outcome, or a value is a constant.
+message Check {
+  uint32 way = 1;                     // in Block.checks: an index into Block.succs; it is true on this way
+  uint32 site = 2;                    // the call, and the result that the branch tests
+  uint32 result = 3;
+  Outcome outcome = 4;                // UNSPECIFIED: no call, but a value
+  uint32 value = 5;                   // the node whose value is one of some constants, a key of a map whose keys are made from constants, or nil
+  bool joined = 6;                    // the outcome is that of the node `value`, which a block joins (Block.joined)
+}
+
+// One outcome that a value can have which a block joins where ways meet.
+message Joined {
+  uint32 value = 1;                   // the node
+  Outcome outcome = 2;
+  repeated Check only_when = 3;       // it has this outcome only when all of these are true
+  uint32 from = 4;                    // the function came from this block (its index plus one)
+}
+
+// One outcome that a result of the function can have.
+message Ending {
+  uint32 result = 1;                  // the number of the result
+  Outcome outcome = 2;
+  repeated Check only_when = 3;       // the result has this outcome only when all of these are true
+  uint32 from = 4;                    // not 0: only when the function came from this block (its index plus one)
+}
+
+// "Outside data enters this function through these parameters." Which part
+// of a parameter is a source, and of which kind, is a rule of the catalog on
+// the endpoint kind; the frontend states only the entry.
+message Endpoint {
+  uint32 kind = 1;                    // transport ("grpc", "http", "kafka", "graphql", ...), index into FlowPackage.strings
+  // The contract, index into FlowPackage.strings; 0 when there is none. For a gRPC method it is the
+  // full name of the method on the wire ("/acme.billing.v1.Billing/Charge"), when the generated code
+  // says it. Else it is the contract key of the CGF.
+  uint32 contract = 2;
+  repeated uint32 params = 3;         // parameter indexes (the numbering of NODE_PARAM)
+  // Parts of the entered parameters that can only hold one of a set of
+  // constants. The basis is the framework source model: for gqlgen, the input
+  // is decoded by the generated unmarshalers, and each such part by a decoder
+  // that rejects every value outside the constants of its type. The set is
+  // the type's constants or the zero value ("" or nil): neither holds request
+  // text. Leaf paths only: a parent that also holds other parts is not listed.
+  repeated ClosedPath closed = 4;
+  // The parameters that are not the request but hold it. All other parameters are the request.
+  repeated MessagePart requests = 5;
+  // The parameter that gets the answer. Absent: the first result is the answer.
+  MessagePart answer = 6;
+}
+
+// The part of a parameter that holds messages: a gRPC stream has those that come in under one
+// path, and those that go out under another one.
+message MessagePart {
+  uint32 param = 1;                   // numbered as Endpoint.params
+  repeated Content path = 2;          // from the parameter to a message, as in ClosedPath
+  uint32 type = 3;                    // the type of the messages, index into FlowPackage.types
+}
+
+// A part of an endpoint parameter, by path from the parameter value.
+message ClosedPath {
+  uint32 param = 1;                   // as in Endpoint.params
+  repeated Content path = 2;          // field and element steps; a pointer to a struct is followed implicitly and a pointer to another value by deref, as in steps
+}
+
+enum BodyState {
+  BODY_UNSPECIFIED = 0;
+  BODY_ANALYSED = 1;
+  BODY_NONE = 2;                      // the frontend could not analyse this function
+}
+
+enum NodeKind {
+  NODE_LOCAL = 0;
+  NODE_PARAM = 1;                     // index = parameter index; captured variables follow the declared parameters
+  NODE_RECEIVER = 2;
+  NODE_RETURN = 3;                    // index = result component
+  NODE_ARG = 4;                       // site + index = argument position (receiver of a method call = its own flag on Site)
+  NODE_RESULT = 5;                    // site + index = result component
+  NODE_CONST = 6;                     // const_text set
+  NODE_FUNC_REF = 7;                  // func set: "this value is function func"
+  NODE_GLOBAL = 8;                    // symbol set: a package-level variable
+}
+
+enum TypeClass {
+  TYPE_OPAQUE = 0;                    // the frontend has no type for this node
+  TYPE_STRING = 1;
+  TYPE_BYTES = 2;
+  TYPE_NUMBER = 3;
+  TYPE_BOOL = 4;
+  TYPE_ERROR = 5;
+  TYPE_CONTEXT = 6;                   // exactly the context type of the language, not a type that embeds it
+  TYPE_STRUCT = 7;                    // a struct value (with FACT_STRUCT_POINTERS; without it also a pointer to a struct)
+  TYPE_COLLECTION = 8;                // slice, array, channel
+  TYPE_MAP = 9;
+  TYPE_FUNCTION = 10;
+  TYPE_INTERFACE = 11;
+  TYPE_POINTER = 12;                  // a pointer to a non-struct value
+  TYPE_STRUCT_POINTER = 13;           // a pointer to a struct: field contents are read and written through it
+}
+
+message Node {
+  NodeKind kind = 1;
+  uint32 index = 2;
+  uint32 site = 3;                    // index into FlowFunction.sites, for ARG and RESULT
+  TypeClass type_class = 4;
+  uint32 type = 5;                    // index into FlowPackage.types
+  uint32 line = 6;
+  uint32 col = 7;
+  uint32 const_text = 8;              // index into FlowPackage.consts
+  string func = 9;                    // iid of the function, for FUNC_REF
+  string symbol = 10;                 // for GLOBAL
+}
+
+enum Op {
+  OP_COPY = 0;                        // the value is the same: assignment, value copy of a struct, phi
+  OP_LOAD = 1;                        // to = from.content
+  OP_STORE = 2;                       // to.content = from; `to` is the object after the write
+  OP_DERIVE = 3;                      // to is computed from from
+}
+
+enum DeriveHow {
+  DERIVE_OTHER = 0;
+  DERIVE_CONCAT = 1;
+  DERIVE_CONVERT = 2;                 // conversion that keeps the content: string <-> bytes, named type
+  DERIVE_ARITH = 3;
+  DERIVE_COMPARE = 4;                 // result is a bool
+  DERIVE_LEN = 5;                     // len, cap: result is a number
+  DERIVE_SLICE = 6;                   // s[a:b]
+  DERIVE_TYPE_NAME = 7;               // the result is the type name of the source value (fmt %T): it holds none of the value's content
+  DERIVE_ADDRESS = 8;                 // the result is the address of the source value (fmt %p): it holds none of the value's content
+  // The result is a path without "..", from the root on, and the program only puts it behind another
+  // path: filepath.Join(folder, filepath.Clean("/"+name)). So it does not lead out of the folder.
+  DERIVE_LOCAL_PATH = 9;
+}
+
+message Content {
+  oneof c {
+    uint32 field = 1;                 // index into FlowPackage.fields
+    bool element = 2;                 // slice, array, channel element
+    bool map_value = 3;               // map value, key not constant: matches each map_value_at
+    uint32 map_value_at = 4;          // map value under a constant key: index into FlowPackage.consts
+    bool map_key = 5;
+    bool deref = 6;                   // the value behind a pointer to a non-struct value
+    bool unknown = 7;                 // computed key: reads and writes as "any content at this level"
+    uint32 capture = 8;               // captured variable k of a function value
+  }
+}
+
+enum Outcome {
+  OUTCOME_UNSPECIFIED = 0;
+  OUTCOME_TRUE = 1;
+  OUTCOME_FALSE = 2;
+  OUTCOME_NIL = 3;
+  OUTCOME_NOT_NIL = 4;
+}
+
+// "This copy exists only where result `result` of call `site` had this outcome."
+message Guard {
+  uint32 site = 1;
+  uint32 result = 2;
+  Outcome outcome = 3;
+  uint32 arg = 4;                     // the argument of that call that the copied value is
+  // Not 0 when the guard is a constant test, not a call: a 1-based index into FlowFunction.tests.
+  // Then site, result and arg are not used, and outcome TRUE or FALSE is the outcome of the test's
+  // result. The emitter puts a guarded COPY only on reads inside the region that the outcome edge
+  // dominates; a read at or after the join gets no guard, and a write to the tested variable ends
+  // the region.
+  uint32 test = 5;
+}
+
+// A test of a value against constants: the bool node `result` is true exactly when the node `value`
+// (as read before the test) holds one of `consts`; when `negated`, exactly when it holds none of them.
+message ConstTest {
+  uint32 result = 1;                  // the bool node of the test
+  uint32 value = 2;                   // the tested node, as read before the test
+  repeated uint32 consts = 3;         // CONST nodes; never empty, except for SAME_ORIGIN and MAP_KEYS
+  bool negated = 4;                   // `!==`, `!=`, or a negated membership test
+  // What the test checks. EQUALS: `value` holds one of `consts` (above). ORIGIN_IN: `value` is the
+  // origin, host or hostname of a URL built from `subject` (new URL(subject, base)), and the test
+  // passes when it equals one of `consts` (host or origin texts), or, for a const that starts with
+  // ".", when it ends with that const (the leading dot is required; a suffix without it is no test).
+  // SAME_ORIGIN: `value` is the origin of a URL built from `subject`, compared with the page's own
+  // origin; `consts` is empty. For ORIGIN_IN and SAME_ORIGIN the guarded COPY steps are the reads
+  // of `subject` (not of `value`) in the region that the passing outcome dominates; on them the
+  // start of the URL is fixed, which ends only the open_redirect class of the value.
+  // MAP_KEYS: `result` is the ok of a map read `m[value]`, and every key that the map can ever
+  // hold is made from constants only (literals, conversions, arithmetic, concatenation, pure
+  // standard formatting calls), but not every key is written as one constant, so `consts` is
+  // empty. It passes, and guards, like EQUALS: under the passing outcome the value is one of
+  // those keys.
+  ConstTestKind kind = 5;
+  uint32 subject = 6;                 // ORIGIN_IN, SAME_ORIGIN: the node the URL was built from
+}
+
+enum ConstTestKind {
+  CONST_TEST_EQUALS = 0;
+  CONST_TEST_ORIGIN_IN = 1;
+  CONST_TEST_SAME_ORIGIN = 2;
+  CONST_TEST_MAP_KEYS = 3;
+}
+
+message Step {
+  uint32 from = 1;
+  uint32 to = 2;
+  Op op = 3;
+  Content content = 4;                // for LOAD and STORE
+  DeriveHow how = 5;                  // for DERIVE
+  Guard guard = 6;                    // optional, on COPY
+  Content clear = 7;                  // optional, on COPY: the old data under this content does not pass
+  // The types that declare the property at this access (the checker's property symbol, not the
+  // type of the variable); only on op LOAD and STORE with a field content. Indexes into
+  // FlowPackage.types. One entry per declaration: a union or intersection gives one per member.
+  // Empty = not known (untyped program, computed key, structural object literal). The field
+  // identity (the content) does not depend on it.
+  repeated uint32 decl_types = 8;
+  // Source position of the access on op LOAD and STORE: 1-based line, 1-based column of the
+  // property name. 0 = not known.
+  uint32 line = 9;
+  uint32 col = 10;
+  // String-build position of this part; only on op DERIVE with how DERIVE_CONCAT.
+  // `part` counts the non-constant parts of one string build (template literal, a `+` chain
+  // flattened left to right, String.prototype.concat with the receiver first), 1-based in source
+  // order; constant texts get no part number. 0 = no position fact (the value keeps its labels).
+  uint32 part = 11;
+  // All constant text before this part in the same build, joined in order: index into
+  // FlowPackage.consts (0 = "", no constant text before it).
+  uint32 prefix = 12;
+  // True when no non-constant part stands before this one, so `prefix` is the exact start of
+  // the result string.
+  bool prefix_exact = 13;
+  // Not 0: the step runs only when the function comes from this block (its index plus one). It gives
+  // a value that a block joins where ways meet; all such steps of a block run at once (FACT_CHECKS).
+  uint32 from_block = 14;
+  // On op COPY: `to` can be another value than `from`, so what a check says of one of them is not
+  // true of the other one. A list that got more elements; the zero value, when a value has another
+  // type than the one that the code asks for (FACT_CHECKS).
+  bool other_value = 15;
+}
+
+// a and b are the same object (pointer copy, address-of). A relation, not a step.
+message Same {
+  uint32 a = 1;
+  uint32 b = 2;
+}
+
+enum Dispatch {
+  DISPATCH_STATIC = 0;
+  DISPATCH_INTERFACE = 1;
+  DISPATCH_FUNC_VALUE = 2;
+}
+
+enum SiteKind {
+  SITE_CALL = 0;
+  SITE_GO = 1;
+  SITE_DEFER = 2;
+}
+
+message Site {
+  uint32 cgf_site = 1;                // index of the CallSite in the CGF Function (callee ids, contract links)
+  SiteKind kind = 2;
+  Dispatch dispatch = 3;
+  uint32 func_value = 4;              // node that holds the called value, for DISPATCH_FUNC_VALUE
+  bool has_receiver = 5;              // argument 0 is the receiver
+  repeated uint32 args = 6;           // node ids, in argument order
+  repeated uint32 results = 7;        // node ids, one per result component
+  uint32 line = 8;
+  uint32 col = 9;
+  uint32 callee = 10;                 // full name of the callee as written at the call (the function, or the interface method for DISPATCH_INTERFACE), index into FlowPackage.strings; 0 for a function value
+  repeated uint32 targets = 11;       // the functions this call can reach, indexes into FlowPackage.callees; empty = not known, unless closed
+  // closed: the targets are every function that this call can reach, so an
+  // empty list means the call reaches no function. Written only on
+  // DISPATCH_INTERFACE sites, and only when:
+  //   1. the program is whole: it is the import closure of every main
+  //      package of the repository's own modules (from the module root
+  //      down, nested modules included); the main packages of the main
+  //      module that are not in scope are loaded with it for this check
+  //      only. A nested module that is not loaded is another program, and
+  //      its main packages are left out, when its go.mod files are of go
+  //      1.17 or later (they list every module that the build reaches),
+  //      name none of the repository's modules, replace no module by a
+  //      local directory, none of its Go files (any build tag) imports
+  //      a package of the repository's modules, no go.work is under it,
+  //      and the go.work that the go command finds from it is none or the
+  //      load's (a go.work joins modules with no require line); otherwise
+  //      a main package in it closes no site. An import path belongs to
+  //      the module with the longest path that it starts with, as the go
+  //      command resolves it. No other module of the same version-control tree (up to the
+  //      directory with .git; nested modules included) names one of the
+  //      repository's modules in its go.mod. A go.work in effect is taken
+  //      to be the build's too, as the go command does in its directory; it
+  //      closes no site when it is not at a module root of the repository,
+  //      uses a module outside its directory, or uses a module that the
+  //      load does not have whose go.mod or Go files name one of the
+  //      repository's modules. Every package of the program (the standard
+  //      library, runtime and every dependency included) is type-checked
+  //      from source; a repository with no main package (in scope, or
+  //      loaded for this check from outside the scope) writes no closed
+  //      site, and a site in a package that no main imports is never
+  //      closed;
+  //   2. there is no dynamic code: the program does not import "plugin"
+  //      (a type that reflect.StructOf makes has the methods of its embedded
+  //      field, whose type is then among those of 3);
+  //   3. every concrete type of that program whose method set implements the
+  //      interface (named types, function-local types, generic instances,
+  //      unnamed struct types with promoted methods, and pointer forms) has
+  //      its method among the targets, declared on the type itself; a type
+  //      with type parameters, a method got through an embedded field or an
+  //      embedded interface keeps the site open;
+  //   4. the call is not in a generic body, and neither its method nor its
+  //      receiver type is built from a type parameter;
+  //   5. the program is type-safe: unsafe code and reflection never make an
+  //      interface value whose dynamic type does not implement the
+  //      interface. Forms that are looked for keep the interface's sites
+  //      open: a conversion between unsafe.Pointer (or a type with that
+  //      underlying type) and a type that holds the interface (through
+  //      pointers, arrays, slices, struct fields, maps, channels and
+  //      function signatures), either way, also in the type arguments of a
+  //      generic function or type that converts a type parameter from or to
+  //      unsafe.Pointer (a type argument built from the type parameter of
+  //      another generic function or type makes that one such a function or
+  //      type too, up to the type arguments that the program spells out),
+  //      and in the type that a dependency's reflect.NewAt names with
+  //      reflect.TypeOf or reflect.TypeFor; reflect.NewAt in the
+  //      repository's own code closes no site. Other forms (raw memory words written
+  //      through pointers of other types, a dependency's reflect.NewAt over a
+  //      type it is given) are not looked for;
+  //   6. the build configuration of the load (GOOS and GOARCH as the go
+  //      command gives them, compiler) is the binaries' one, and the
+  //      binaries are built with a Go release not older than the load's.
+  //      The binaries are those of the production build: a race, cover or
+  //      test build is another binary. These tags are off: race, msan,
+  //      asan, purego, boringcrypto; the tags that the operator names off;
+  //      and a custom tag that no non-test Go file of the repository's own
+  //      modules (outside testdata, vendor, node_modules and .git) uses,
+  //      unless the operator names it as a tag the binaries can be built
+  //      with. A feature level of another architecture (amd64.v3 on arm64,
+  //      as the go command names the levels of GOAMD64, GOARM, GOARM64,
+  //      GO386, GOMIPS, GOMIPS64, GOPPC64, GORISCV64 and GOWASM) is off;
+  //      another dotted tag is a custom tag. In the standard library the load's tags decide. A
+  //      non-standard package of the program with a file that a build with
+  //      other tags (cgo, a feature level of the load's architecture, a
+  //      newer Go release, the other custom tags) would add (with a method
+  //      or a type)
+  //      or drop is variant: every type that is or embeds one of its types
+  //      keeps open the interfaces that its own method names and the names
+  //      its package can have in such a build cover (those of the package's
+  //      types, and those that the added files declare, embed or alias);
+  //      a call through an interface of a variant package, through one
+  //      that embeds such an interface at any depth, or through one whose
+  //      method signatures name a type of a variant package, is not closed;
+  //      a type whose method signatures name such a type keeps its names
+  //      open. An array length taken from a constant that a tag changes is
+  //      not looked for.
+  //      Such an added file, or one in a main package of the repository,
+  //      closes no site when it imports a package that the program does not
+  //      have, names or embeds a type that is not resolved, or does not
+  //      parse;
+  //   7. the interface-method stand-in is left out of the targets.
+  // Closed is relative to the binaries of this repository (its main
+  // packages). A package of this repository that another repository's main
+  // imports can be given another implementation there; that flow belongs to
+  // the other binary and is found when that repository is analysed.
+  bool closed = 12;
+  // remote: this call goes to another service through a generated gRPC client stub and runs no
+  // other code of this program, so its results come from the remote server. Set when both hold:
+  //   1. the CGF CallSite of the site has kind INVOKES_REMOTE and stream_op STREAM_OP_NONE: a
+  //      call on a <Svc>Client interface of a protobuf package, on a local interface that such a
+  //      client implements (the same contract string), or a client call that opens a stream (its
+  //      result is the stream, not data). Send and Recv on a stream (stream_op SEND or RECV) never
+  //      get it: a catalog source row on a receive port stays a source;
+  //   2. the call is an interface call whose every possible method is known, under the
+  //      conditions of `closed` (whole program, no dynamic code, type-safe, build tags), and each
+  //      of them is a generated client stub: declared in a file whose "Code generated by" header
+  //      names exactly protoc-gen-go-grpc, protoc-gen-go or a gogo plugin, and calling only the
+  //      gRPC library (google.golang.org/grpc and its packages): its static callees are there,
+  //      and every possible method of its interface calls (the client connection's Invoke and
+  //      NewStream) is there, under the same conditions. A hand-written type of the program that
+  //      implements the client interface (a wrapper, a cache) or the connection interface (an
+  //      in-process channel) keeps the site not remote.
+  // A generated stream object embeds the library's ClientStream, so the method set of a call on
+  // it is not known under those conditions: a stream open whose stub sends through that object
+  // (a generated server-stream open) and every stream Recv stay not remote.
+  // Not looked for: client interceptors, dial options and codecs of the program, which the gRPC
+  // library runs inside the call; and a server of this program that the connection reaches (an
+  // in-process listener): its results are then those of the contract's server, as for any
+  // other remote call.
+  // Stated only with FACT_REMOTE_SITES. That fact is in every file of an in-scope package written
+  // with it, also one with no remote site, so there an absent field means "not remote"; a file of
+  // dependency bodies does not state it (its sites are not classified).
+  bool remote = 13;
+  uint32 step = 14;                   // how many steps of its block run before the call (FACT_ORDER)
+  // The arguments that are a list which the function made (FACT_CHECKS). An argument that has no
+  // entry can be such a list too.
+  repeated ListArg lists = 15;
+  // The gRPC method of another service that gets data at this call: its full name, as
+  // Endpoint.contract has it, index into FlowPackage.strings; 0 = not known. Stated on the call of
+  // a method of a generated client, also through an interface of the program that only this client
+  // has, and on each Send or SendMsg into the stream of such a method.
+  uint32 rpc = 16;
+  // The steps of the function say everything that this call does: a method of a gRPC stream reads or
+  // writes the messages of the stream, and runs no code of the program. The site has no targets, and
+  // its callee is not an unknown function.
+  bool stated = 17;
+  // Only with `rpc`, when the method answers through a stream: the type of its messages, index into
+  // FlowPackage.types. They are in the first result, which is the stream, or with `sends` in the
+  // receiver.
+  uint32 answer = 18;
+  // Only with `rpc`: the call puts a message, its first argument after the receiver, into a stream
+  // that is open.
+  bool sends = 19;
+}
+
+// A list between the arguments of a call. When the call starts, it begins with these values, in this
+// order.
+message ListArg {
+  uint32 arg = 1;                     // index into Site.args
+  repeated uint32 values = 2;         // node ids
+  bool more = 3;                      // other values can follow; false = these are all
+}

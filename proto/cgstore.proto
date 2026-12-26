@@ -16,7 +16,7 @@ message Meta {
   uint32 schema_version = 1;
   string repo           = 2;  // module path, e.g. "gitlab.example.com/acme/ledger-svc"
   string commit_sha     = 3;
-  string parent_sha     = 4;  // first-parent of commit_sha (Ph2 base-graph lookup)
+  string parent_sha     = 4;  // first-parent of commit_sha (for a base-graph lookup)
   string scope          = 5;  // resolved scope string (post-expansion)
   string pcfe_version   = 6;  // hex sha256 of the running pc-fe binary
   string go_toolchain   = 7;  // runtime.Version() of that binary
@@ -89,10 +89,11 @@ message SiteEdge {
   float  confidence    = 4;       // = 1/len(callee_iids); persisted as cross-check
 }
 
-// Method-set fingerprint of a named type (spec §5 / synchronous-floyd design):
+// Method-set fingerprint of a named type:
 // sha256 over the pointer method set sorted by types.Func.Id(), each entry
-// Id + canonical signature + an "also in value set" bit. No Ph1 consumer —
-// persisted now so Ph2's satisfaction delta has a base table to diff against.
+// Id + canonical signature + an "also in value set" bit. Nothing reads it yet.
+// It is stored so that a later change of interface satisfaction has a base
+// table to diff against.
 message TypeFingerprint {
   string type_key = 1; // types.TypeString with full-path qualifier
   bytes  msfp     = 2;
