@@ -1,0 +1,439 @@
+# Values that a statement binds (class `database`): what the program stores, or looks for. Off by default.
+# Such a value cannot change the statement. Use this file for the question "which data goes into the database".
+# It makes many more routes. Switch it on with `--rules rules/optional/database-values.toml`.
+
+# ---- database/sql ----
+
+[[sink]]
+callee = "(*database/sql.Conn).ExecContext"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.Conn).QueryContext"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.Conn).QueryRowContext"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.DB).Exec"
+arg = 2
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.DB).ExecContext"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.DB).Query"
+arg = 2
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.DB).QueryContext"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.DB).QueryRow"
+arg = 2
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.DB).QueryRowContext"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.Tx).Exec"
+arg = 2
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.Tx).ExecContext"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.Tx).Query"
+arg = 2
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.Tx).QueryContext"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.Tx).QueryRow"
+arg = 2
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*database/sql.Tx).QueryRowContext"
+arg = 3
+path = "[]"
+class = "database"
+
+# ---- github.com/ClickHouse/clickhouse-go/v2/lib/driver ----
+
+[[sink]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).Exec"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).Query"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).QueryRow"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).Select"
+arg = 4
+path = "[]"
+class = "database"
+
+# ---- github.com/Masterminds/squirrel ----
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.ExecContextWith"
+arg = 2
+path = '{"sql_args"}'
+class = "database"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.ExecWith"
+arg = 1
+path = '{"sql_args"}'
+class = "database"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.QueryContextWith"
+arg = 2
+path = '{"sql_args"}'
+class = "database"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.QueryRowContextWith"
+arg = 2
+path = '{"sql_args"}'
+class = "database"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.QueryRowWith"
+arg = 1
+path = '{"sql_args"}'
+class = "database"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.QueryWith"
+arg = 1
+path = '{"sql_args"}'
+class = "database"
+
+# ---- github.com/apache/cassandra-gocql-driver/v2 ----
+
+[[sink]]
+callee = "(*github.com/apache/cassandra-gocql-driver/v2.Batch).Query"
+arg = 2
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*github.com/apache/cassandra-gocql-driver/v2.Session).Query"
+arg = 2
+path = "[]"
+class = "database"
+
+# ---- github.com/georgysavva/scany/pgxscan ----
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).Get"
+arg = 5
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).Select"
+arg = 5
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/pgxscan.Get"
+arg = 4
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/pgxscan.Select"
+arg = 4
+path = "[]"
+class = "database"
+
+# ---- github.com/georgysavva/scany/sqlscan ----
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).Get"
+arg = 5
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).Select"
+arg = 5
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/sqlscan.Get"
+arg = 4
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/sqlscan.Select"
+arg = 4
+path = "[]"
+class = "database"
+
+# ---- github.com/georgysavva/scany/v2/pgxscan ----
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).Get"
+arg = 5
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).Select"
+arg = 5
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.Querier).Query"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.Get"
+arg = 4
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.Select"
+arg = 4
+path = "[]"
+class = "database"
+
+# ---- github.com/georgysavva/scany/v2/sqlscan ----
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).Get"
+arg = 5
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).Select"
+arg = 5
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.Get"
+arg = 4
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.Select"
+arg = 4
+path = "[]"
+class = "database"
+
+# ---- github.com/jackc/pgx/v5 ----
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5.Batch).Queue"
+arg = 2
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5.Conn).Exec"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5.Conn).Query"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5.Conn).QueryRow"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5.Tx).Exec"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5.Tx).Query"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5.Tx).QueryRow"
+arg = 3
+path = "[]"
+class = "database"
+
+# ---- github.com/jackc/pgx/v5/pgxpool ----
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Conn).Exec"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Conn).Query"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Conn).QueryRow"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Pool).Exec"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Pool).Query"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Pool).QueryRow"
+arg = 3
+path = "[]"
+class = "database"
+
+# ---- github.com/jmoiron/sqlx ----
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).Get"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).GetContext"
+arg = 4
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).Select"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).SelectContext"
+arg = 4
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).Get"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).GetContext"
+arg = 4
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).Select"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).SelectContext"
+arg = 4
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.Get"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.GetContext"
+arg = 4
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.Select"
+arg = 3
+path = "[]"
+class = "database"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.SelectContext"
+arg = 4
+path = "[]"
+class = "database"

@@ -1,0 +1,981 @@
+# What a check tells about a value.
+# [[guard]]: after a call of `callee` that ended with `outcome`, the argument `arg` has the label. `field_args` are the arguments
+# with the rules for single fields, made by calls of `field_ctor`. `rule_args` are the arguments with the rules for the argument
+# itself. `each`: the label is for each value in the list or the map.
+# [[shape_rule]]: a rule of a validation library, and the label of a value that passes it.
+# [[never]]: a call of `callee` never ends with this outcome, so a branch after it proves nothing.
+# A check marks a route. It does not delete the route.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- errors ----
+
+[[never]]
+callee = "errors.New"
+outcome = "nil"
+
+[[guard]]
+callee = "errors.Join"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+each = true
+
+# ---- fmt ----
+
+[[never]]
+callee = "fmt.Errorf"
+outcome = "nil"
+
+# ---- mime/multipart ----
+
+# The library takes the last part of the path that the client sends.
+[[field_label]]
+field = "mime/multipart.FileHeader#Filename"
+label = "file_name"
+
+# ---- path/filepath ----
+
+[[guard]]
+callee = "path/filepath.IsLocal"
+arg = 0
+outcome = "true"
+label = "local_path"
+
+# ---- slices ----
+
+[[guard]]
+callee = "slices.Contains"
+arg = 1
+outcome = "true"
+constants = [0]
+label = "closed_set"
+
+# ---- strconv ----
+
+[[guard]]
+callee = "strconv.Atoi"
+arg = 0
+outcome = "nil"
+label = "number"
+
+[[guard]]
+callee = "strconv.ParseInt"
+arg = 0
+outcome = "nil"
+label = "number"
+
+[[guard]]
+callee = "strconv.ParseUint"
+arg = 0
+outcome = "nil"
+label = "number"
+
+[[guard]]
+callee = "strconv.ParseFloat"
+arg = 0
+outcome = "nil"
+label = "number"
+
+[[guard]]
+callee = "strconv.ParseBool"
+arg = 0
+outcome = "nil"
+label = "bool"
+
+# ---- time ----
+
+[[guard]]
+callee = "time.Parse"
+arg = 1
+outcome = "nil"
+constants = [0]
+label = "time.Time"
+
+[[guard]]
+callee = "time.ParseInLocation"
+arg = 1
+outcome = "nil"
+constants = [0]
+label = "time.Time"
+
+[[guard]]
+callee = "time.ParseDuration"
+arg = 0
+outcome = "nil"
+label = "number"
+
+# ---- emperror.dev/errors ----
+
+[[never]]
+callee = "emperror.dev/errors.New"
+outcome = "nil"
+
+[[never]]
+callee = "emperror.dev/errors.NewPlain"
+outcome = "nil"
+
+[[never]]
+callee = "emperror.dev/errors.NewWithDetails"
+outcome = "nil"
+
+[[never]]
+callee = "emperror.dev/errors.Errorf"
+outcome = "nil"
+
+[[guard]]
+callee = "emperror.dev/errors.WithStack"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "emperror.dev/errors.WithMessage"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "emperror.dev/errors.WithMessagef"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "emperror.dev/errors.Wrap"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "emperror.dev/errors.Wrapf"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "emperror.dev/errors.WrapIf"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "emperror.dev/errors.WrapIff"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+# ---- github.com/cockroachdb/errors ----
+
+[[never]]
+callee = "github.com/cockroachdb/errors.New"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/cockroachdb/errors.Newf"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/cockroachdb/errors.Errorf"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/cockroachdb/errors.AssertionFailedf"
+outcome = "nil"
+
+[[guard]]
+callee = "github.com/cockroachdb/errors.WithStack"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/cockroachdb/errors.WithMessage"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/cockroachdb/errors.WithMessagef"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/cockroachdb/errors.Wrap"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/cockroachdb/errors.Wrapf"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+# ---- github.com/friendsofgo/errors ----
+
+[[never]]
+callee = "github.com/friendsofgo/errors.New"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/friendsofgo/errors.Errorf"
+outcome = "nil"
+
+[[guard]]
+callee = "github.com/friendsofgo/errors.WithStack"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/friendsofgo/errors.WithMessage"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/friendsofgo/errors.WithMessagef"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/friendsofgo/errors.Wrap"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/friendsofgo/errors.Wrapf"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+# ---- github.com/go-errors/errors ----
+
+[[never]]
+callee = "github.com/go-errors/errors.New"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/go-errors/errors.Errorf"
+outcome = "nil"
+
+# ---- github.com/go-faster/errors ----
+
+[[never]]
+callee = "github.com/go-faster/errors.New"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/go-faster/errors.Errorf"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/go-faster/errors.Wrap"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/go-faster/errors.Wrapf"
+outcome = "nil"
+
+# ---- github.com/go-ozzo/ozzo-validation ----
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation.ValidateStruct"
+arg = 0
+outcome = "nil"
+field_args = [1]
+field_ctor = "github.com/go-ozzo/ozzo-validation.Field"
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation.ValidateStructWithContext"
+arg = 1
+outcome = "nil"
+field_args = [2]
+field_ctor = "github.com/go-ozzo/ozzo-validation.Field"
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation.Validate"
+arg = 0
+outcome = "nil"
+rule_args = [1]
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation.ValidateWithContext"
+arg = 1
+outcome = "nil"
+rule_args = [2]
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation.In"
+call = true
+constants = true
+label = "closed_set"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation.Each"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation.StringRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation.EachRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation.InRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation.Skip"
+ends = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation.skipRule).When"
+call = true
+ends = true
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation.Date"
+call = true
+constants = true
+label = "time.Time"
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation.DateRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation.DateRule).ErrorObject"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation.DateRule).RangeError"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation.DateRule).RangeErrorObject"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation.DateRule).Min"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation.DateRule).Max"
+call = true
+through = true
+
+# ---- github.com/go-ozzo/ozzo-validation/is ----
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/is.UUID"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/is.UUIDv3"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/is.UUIDv4"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/is.UUIDv5"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/is.Int"
+label = "number"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/is.Digit"
+label = "number"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/is.Float"
+label = "number"
+
+# ---- github.com/go-ozzo/ozzo-validation/v3 ----
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.ValidateStruct"
+arg = 0
+outcome = "nil"
+field_args = [1]
+field_ctor = "github.com/go-ozzo/ozzo-validation/v3.Field"
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.ValidateStructWithContext"
+arg = 1
+outcome = "nil"
+field_args = [2]
+field_ctor = "github.com/go-ozzo/ozzo-validation/v3.Field"
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.Validate"
+arg = 0
+outcome = "nil"
+rule_args = [1]
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.ValidateWithContext"
+arg = 1
+outcome = "nil"
+rule_args = [2]
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3.In"
+call = true
+constants = true
+label = "closed_set"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3.Each"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v3.StringRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v3.EachRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v3.InRule).Error"
+call = true
+through = true
+
+[[guard]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.Errors).Filter"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+each = true
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3.Skip"
+ends = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v3.skipRule).When"
+call = true
+ends = true
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3.Date"
+call = true
+constants = true
+label = "time.Time"
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v3.DateRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v3.DateRule).ErrorObject"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v3.DateRule).RangeError"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v3.DateRule).RangeErrorObject"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v3.DateRule).Min"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v3.DateRule).Max"
+call = true
+through = true
+
+# ---- github.com/go-ozzo/ozzo-validation/v3/is ----
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3/is.UUID"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3/is.UUIDv3"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3/is.UUIDv4"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3/is.UUIDv5"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3/is.Int"
+label = "number"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3/is.Digit"
+label = "number"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v3/is.Float"
+label = "number"
+
+# ---- github.com/go-ozzo/ozzo-validation/v4 ----
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.ValidateStruct"
+arg = 0
+outcome = "nil"
+field_args = [1]
+field_ctor = "github.com/go-ozzo/ozzo-validation/v4.Field"
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.ValidateStructWithContext"
+arg = 1
+outcome = "nil"
+field_args = [2]
+field_ctor = "github.com/go-ozzo/ozzo-validation/v4.Field"
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Validate"
+arg = 0
+outcome = "nil"
+rule_args = [1]
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.ValidateWithContext"
+arg = 1
+outcome = "nil"
+rule_args = [2]
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4.In"
+call = true
+constants = true
+label = "closed_set"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4.Each"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.StringRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.EachRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.InRule).Error"
+call = true
+through = true
+
+[[guard]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.Errors).Filter"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+each = true
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4.Skip"
+ends = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.skipRule).When"
+call = true
+ends = true
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4.Date"
+call = true
+constants = true
+label = "time.Time"
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).ErrorObject"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).RangeError"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).RangeErrorObject"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).Min"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).Max"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).Location"
+call = true
+through = true
+
+# ---- github.com/go-ozzo/ozzo-validation/v4/is ----
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4/is.UUID"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4/is.UUIDv3"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4/is.UUIDv4"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4/is.UUIDv5"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4/is.Int"
+label = "number"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4/is.Digit"
+label = "number"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4/is.Float"
+label = "number"
+
+# ---- github.com/gofrs/uuid ----
+
+[[guard]]
+callee = "github.com/gofrs/uuid.FromString"
+arg = 0
+outcome = "nil"
+label = "github.com/google/uuid.UUID"
+
+[[guard]]
+callee = "github.com/gofrs/uuid.Must"
+arg = 1
+outcome = "returned"
+label = "closed_set"
+
+# ---- github.com/gofrs/uuid/v5 ----
+
+[[guard]]
+callee = "github.com/gofrs/uuid/v5.FromString"
+arg = 0
+outcome = "nil"
+label = "github.com/google/uuid.UUID"
+
+[[guard]]
+callee = "github.com/gofrs/uuid/v5.Must"
+arg = 1
+outcome = "returned"
+label = "closed_set"
+
+# ---- github.com/google/uuid ----
+
+[[guard]]
+callee = "github.com/google/uuid.Parse"
+arg = 0
+outcome = "nil"
+label = "github.com/google/uuid.UUID"
+
+[[guard]]
+callee = "github.com/google/uuid.ParseBytes"
+arg = 0
+outcome = "nil"
+label = "github.com/google/uuid.UUID"
+
+[[guard]]
+callee = "github.com/google/uuid.Validate"
+arg = 0
+outcome = "nil"
+label = "github.com/google/uuid.UUID"
+
+[[guard]]
+callee = "github.com/google/uuid.MustParse"
+arg = 0
+outcome = "returned"
+label = "github.com/google/uuid.UUID"
+
+[[guard]]
+callee = "github.com/google/uuid.Must"
+arg = 1
+outcome = "returned"
+label = "closed_set"
+
+# ---- github.com/juju/errors ----
+
+[[never]]
+callee = "github.com/juju/errors.New"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/juju/errors.Errorf"
+outcome = "nil"
+
+[[guard]]
+callee = "github.com/juju/errors.Trace"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/juju/errors.Annotate"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/juju/errors.Annotatef"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/juju/errors.Mask"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/juju/errors.Maskf"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+# ---- github.com/pkg/errors ----
+
+[[never]]
+callee = "github.com/pkg/errors.New"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/pkg/errors.Errorf"
+outcome = "nil"
+
+[[guard]]
+callee = "github.com/pkg/errors.Wrap"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/pkg/errors.Wrapf"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/pkg/errors.WithMessage"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/pkg/errors.WithMessagef"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/pkg/errors.WithStack"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+# ---- github.com/rotisserie/eris ----
+
+[[never]]
+callee = "github.com/rotisserie/eris.New"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/rotisserie/eris.Errorf"
+outcome = "nil"
+
+[[guard]]
+callee = "github.com/rotisserie/eris.Wrap"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "github.com/rotisserie/eris.Wrapf"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+# ---- github.com/samber/lo ----
+
+[[guard]]
+callee = "github.com/samber/lo.Contains"
+arg = 1
+outcome = "true"
+constants = [0]
+label = "closed_set"
+
+# ---- github.com/satori/go.uuid ----
+
+[[guard]]
+callee = "github.com/satori/go.uuid.FromString"
+arg = 0
+outcome = "nil"
+label = "github.com/google/uuid.UUID"
+
+[[guard]]
+callee = "github.com/satori/go.uuid.Must"
+arg = 1
+outcome = "returned"
+label = "closed_set"
+
+# ---- github.com/shopspring/decimal ----
+
+[[guard]]
+callee = "github.com/shopspring/decimal.NewFromString"
+arg = 0
+outcome = "nil"
+label = "number"
+
+[[guard]]
+callee = "github.com/shopspring/decimal.RequireFromString"
+arg = 0
+outcome = "returned"
+label = "number"
+
+# ---- github.com/ztrue/tracerr ----
+
+[[never]]
+callee = "github.com/ztrue/tracerr.New"
+outcome = "nil"
+
+[[never]]
+callee = "github.com/ztrue/tracerr.Errorf"
+outcome = "nil"
+
+[[guard]]
+callee = "github.com/ztrue/tracerr.Wrap"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[never]]
+callee = "github.com/ztrue/tracerr.CustomError"
+outcome = "nil"
+
+# ---- go.uber.org/multierr ----
+
+[[guard]]
+callee = "go.uber.org/multierr.Combine"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+each = true
+
+[[guard]]
+callee = "go.uber.org/multierr.Append"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "go.uber.org/multierr.Append"
+arg = 1
+outcome = "nil"
+label = "closed_set"
+
+# ---- golang.org/x/xerrors ----
+
+[[never]]
+callee = "golang.org/x/xerrors.New"
+outcome = "nil"
+
+[[never]]
+callee = "golang.org/x/xerrors.Errorf"
+outcome = "nil"
+
+# ---- google.golang.org/grpc/status ----
+
+[[never]]
+callee = "google.golang.org/grpc/status.Error"
+arg = 0
+outcome = "nil"
+unless = ["0"]
+
+[[never]]
+callee = "google.golang.org/grpc/status.Errorf"
+arg = 0
+outcome = "nil"
+unless = ["0"]
+
+# ---- names and texts that a library puts between quotes for SQL ----
+
+[[summary]]
+callee = "(github.com/jackc/pgx/v5.Identifier).Sanitize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "sql_quoted"
+
+[[summary]]
+callee = "(github.com/jackc/pgx/v4.Identifier).Sanitize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "sql_quoted"
+
+[[summary]]
+callee = "github.com/lib/pq.QuoteIdentifier"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "sql_quoted"
+
+[[summary]]
+callee = "github.com/lib/pq.QuoteLiteral"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "sql_quoted"

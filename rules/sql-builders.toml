@@ -1,0 +1,4046 @@
+# Query builders and database clients: which part of a statement a value goes into.
+# A builder has two places: `{"sql_text"}` for the text of the statement and `{"sql_args"}` for the bound values.
+# The answer of the database does not hold the text of the question.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- database/sql ----
+# Scan puts what the database gave into the destinations.
+
+[[neutral]]
+callee = "(*database/sql.DB).Exec"
+
+[[neutral]]
+callee = "(*database/sql.DB).ExecContext"
+
+[[neutral]]
+callee = "(*database/sql.DB).Query"
+
+[[neutral]]
+callee = "(*database/sql.DB).QueryContext"
+
+[[neutral]]
+callee = "(*database/sql.DB).QueryRow"
+
+[[neutral]]
+callee = "(*database/sql.DB).QueryRowContext"
+
+[[neutral]]
+callee = "(*database/sql.Tx).Exec"
+
+[[neutral]]
+callee = "(*database/sql.Tx).ExecContext"
+
+[[neutral]]
+callee = "(*database/sql.Tx).Query"
+
+[[neutral]]
+callee = "(*database/sql.Tx).QueryContext"
+
+[[neutral]]
+callee = "(*database/sql.Tx).QueryRow"
+
+[[neutral]]
+callee = "(*database/sql.Tx).QueryRowContext"
+
+[[neutral]]
+callee = "(*database/sql.Conn).ExecContext"
+
+[[neutral]]
+callee = "(*database/sql.Conn).QueryContext"
+
+[[neutral]]
+callee = "(*database/sql.Conn).QueryRowContext"
+
+[[summary]]
+callee = "(*database/sql.Rows).Scan"
+from = "Arg(0)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "(*database/sql.Row).Scan"
+from = "Arg(0)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+# ---- database/sql/driver ----
+
+[[neutral]]
+callee = "(database/sql/driver.Execer).Exec"
+
+[[neutral]]
+callee = "(database/sql/driver.ExecerContext).ExecContext"
+
+[[neutral]]
+callee = "(database/sql/driver.Queryer).Query"
+
+[[neutral]]
+callee = "(database/sql/driver.QueryerContext).QueryContext"
+
+# ---- entgo.io/ent/dialect ----
+
+[[neutral]]
+callee = "(entgo.io/ent/dialect.ExecQuerier).Exec"
+
+[[neutral]]
+callee = "(entgo.io/ent/dialect.ExecQuerier).Query"
+
+[[neutral]]
+callee = "(entgo.io/ent/dialect.Driver).Exec"
+
+[[neutral]]
+callee = "(entgo.io/ent/dialect.Driver).Query"
+
+[[neutral]]
+callee = "(entgo.io/ent/dialect.Tx).Exec"
+
+[[neutral]]
+callee = "(entgo.io/ent/dialect.Tx).Query"
+
+# ---- entgo.io/ent/dialect/sql ----
+
+[[neutral]]
+callee = "(entgo.io/ent/dialect/sql.Conn).Exec"
+
+[[neutral]]
+callee = "(entgo.io/ent/dialect/sql.Conn).Query"
+
+# ---- github.com/ClickHouse/clickhouse-go/v2/lib/driver ----
+
+[[neutral]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).Query"
+
+[[neutral]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).QueryRow"
+
+[[neutral]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).Exec"
+
+[[neutral]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).Select"
+
+# ---- github.com/Masterminds/squirrel ----
+# Each function gives a new builder that holds the arguments. The keys of an Eq map are text, its values are bound.
+# The place in the comment above a row is the file and the line in version 1.5.4.
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Where"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Where"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Where"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Where"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).ToSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).ToSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Columns"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Columns"
+from = "Arg(1).[]"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).From"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).From"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Join"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Join"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Join"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).GroupBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).GroupBy"
+from = "Arg(1).[]"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).OrderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).OrderBy"
+from = "Arg(1).[]"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Limit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Limit"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Offset"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Offset"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Suffix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Suffix"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Suffix"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Prefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Prefix"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Prefix"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Options"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Options"
+from = "Arg(1).[]"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).PlaceholderFormat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Set"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Set"
+from = "Arg(2)"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).SetMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).SetMap"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).SetMap"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Where"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Where"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Where"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Where"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).ToSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).ToSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).From"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).From"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Limit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Limit"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Offset"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Offset"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).OrderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).OrderBy"
+from = "Arg(1).[]"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Suffix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Suffix"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Suffix"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Prefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Prefix"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Prefix"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).PlaceholderFormat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Values"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Values"
+from = "Arg(1).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Columns"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Columns"
+from = "Arg(1).[]"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Into"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Into"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).SetMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).SetMap"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).SetMap"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Options"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Options"
+from = "Arg(1).[]"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Suffix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Suffix"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Suffix"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Prefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Prefix"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Prefix"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).PlaceholderFormat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).ToSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).ToSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).From"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).From"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Where"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Where"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Where"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Where"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).ToSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).ToSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Limit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Limit"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Offset"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Offset"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).OrderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).OrderBy"
+from = "Arg(1).[]"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Suffix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Suffix"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Suffix"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Prefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Prefix"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Prefix"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).PlaceholderFormat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).RunWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Distinct"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).RemoveColumns"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).RemoveLimit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).RemoveOffset"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).MustSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).MustSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).PrefixExpr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).PrefixExpr"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).PrefixExpr"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Column"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Column"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Column"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).FromSelect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).FromSelect"
+from = 'Arg(1).{"sql_text"}'
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).FromSelect"
+from = "Arg(2)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).JoinClause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).JoinClause"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).JoinClause"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).JoinClause"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).LeftJoin"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).LeftJoin"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).LeftJoin"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).RightJoin"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).RightJoin"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).RightJoin"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).InnerJoin"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).InnerJoin"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).InnerJoin"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).CrossJoin"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).CrossJoin"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).CrossJoin"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Having"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Having"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Having"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Having"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).OrderByClause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).OrderByClause"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).OrderByClause"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).OrderByClause"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).SuffixExpr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).SuffixExpr"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).SuffixExpr"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).RunWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).MustSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).MustSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).PrefixExpr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).PrefixExpr"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).PrefixExpr"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Table"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Table"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).FromSelect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).FromSelect"
+from = 'Arg(1).{"sql_text"}'
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).FromSelect"
+from = "Arg(2)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).SuffixExpr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).SuffixExpr"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).SuffixExpr"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).RunWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).MustSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).MustSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).PrefixExpr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).PrefixExpr"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).PrefixExpr"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).SuffixExpr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).SuffixExpr"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).SuffixExpr"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).RunWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).MustSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).MustSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).PrefixExpr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).PrefixExpr"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).PrefixExpr"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).SuffixExpr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).SuffixExpr"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).SuffixExpr"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Select"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Select"
+from = 'Arg(1).{"sql_text"}'
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Select"
+from = 'Arg(1).{"sql_args"}'
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Insert"
+from = "Arg(0)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Update"
+from = "Arg(0)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Delete"
+from = "Arg(0)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Where"
+from = "Arg(1).[].{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Where"
+from = "Arg(1).[].{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Where"
+from = "Arg(1).[].{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Where"
+from = "Arg(1).[].{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Where"
+from = "Arg(1).[].{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Where"
+from = "Arg(1).[].{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Expr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.CaseBuilder).Else"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.CaseBuilder).Else"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.CaseBuilder).Else"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.CaseBuilder).When"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.CaseBuilder).When"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.CaseBuilder).When"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.CaseBuilder).When"
+from = "Arg(2).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.CaseBuilder).When"
+from = "Arg(2).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).FromSelect"
+from = 'Arg(1).{"sql_args"}'
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Delete"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Delete"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Insert"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Insert"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).PlaceholderFormat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Replace"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).RunWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Select"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Select"
+from = "Arg(1).[]"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Update"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Update"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Where"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Where"
+from = "Arg(1).{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Where"
+from = "Arg(1).{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.StatementBuilderType).Where"
+from = "Arg(2).[]"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).FromSelect"
+from = 'Arg(1).{"sql_args"}'
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Alias"
+from = 'Arg(0).{"sql_text"}'
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Alias"
+from = 'Arg(0).{"sql_args"}'
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Alias"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Case"
+from = "Arg(0).[].{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Case"
+from = "Arg(0).[].{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.ConcatExpr"
+from = "Arg(0).[].{key}"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.ConcatExpr"
+from = "Arg(0).[].{}"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.DebugSqlizer"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Replace"
+from = "Arg(0)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/Masterminds/squirrel.Select"
+from = "Arg(0).[]"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[neutral]]
+callee = "github.com/Masterminds/squirrel.ExecContextWith"
+
+[[neutral]]
+callee = "github.com/Masterminds/squirrel.ExecWith"
+
+[[neutral]]
+callee = "github.com/Masterminds/squirrel.QueryContextWith"
+
+[[neutral]]
+callee = "github.com/Masterminds/squirrel.QueryRowContextWith"
+
+[[neutral]]
+callee = "github.com/Masterminds/squirrel.QueryRowWith"
+
+[[neutral]]
+callee = "github.com/Masterminds/squirrel.QueryWith"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Exec"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Query"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).QueryRow"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).ExecContext"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).QueryContext"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).QueryRowContext"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Exec"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Query"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).QueryRow"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).ExecContext"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).QueryContext"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).QueryRowContext"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Exec"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Query"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).QueryRow"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).ExecContext"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).QueryContext"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).QueryRowContext"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Exec"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Query"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).ExecContext"
+
+[[neutral]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).QueryContext"
+
+# ---- github.com/astaxie/beego/orm ----
+
+[[neutral]]
+callee = "(github.com/astaxie/beego/orm.DB).Exec"
+
+[[neutral]]
+callee = "(github.com/astaxie/beego/orm.DB).ExecContext"
+
+[[neutral]]
+callee = "(github.com/astaxie/beego/orm.DB).Prepare"
+
+[[neutral]]
+callee = "(github.com/astaxie/beego/orm.DB).PrepareContext"
+
+[[neutral]]
+callee = "(github.com/astaxie/beego/orm.DB).Query"
+
+[[neutral]]
+callee = "(github.com/astaxie/beego/orm.DB).QueryContext"
+
+[[neutral]]
+callee = "(github.com/astaxie/beego/orm.DB).QueryRow"
+
+[[neutral]]
+callee = "(github.com/astaxie/beego/orm.DB).QueryRowContext"
+
+# ---- github.com/beego/beego/client/orm ----
+
+[[neutral]]
+callee = "(github.com/beego/beego/client/orm.DB).Exec"
+
+[[neutral]]
+callee = "(github.com/beego/beego/client/orm.DB).ExecContext"
+
+[[neutral]]
+callee = "(github.com/beego/beego/client/orm.DB).Prepare"
+
+[[neutral]]
+callee = "(github.com/beego/beego/client/orm.DB).PrepareContext"
+
+[[neutral]]
+callee = "(github.com/beego/beego/client/orm.DB).Query"
+
+[[neutral]]
+callee = "(github.com/beego/beego/client/orm.DB).QueryContext"
+
+[[neutral]]
+callee = "(github.com/beego/beego/client/orm.DB).QueryRow"
+
+[[neutral]]
+callee = "(github.com/beego/beego/client/orm.DB).QueryRowContext"
+
+# ---- github.com/beego/beego/orm ----
+
+[[neutral]]
+callee = "(github.com/beego/beego/orm.DB).Exec"
+
+[[neutral]]
+callee = "(github.com/beego/beego/orm.DB).ExecContext"
+
+[[neutral]]
+callee = "(github.com/beego/beego/orm.DB).Prepare"
+
+[[neutral]]
+callee = "(github.com/beego/beego/orm.DB).PrepareContext"
+
+[[neutral]]
+callee = "(github.com/beego/beego/orm.DB).Query"
+
+[[neutral]]
+callee = "(github.com/beego/beego/orm.DB).QueryContext"
+
+[[neutral]]
+callee = "(github.com/beego/beego/orm.DB).QueryRow"
+
+[[neutral]]
+callee = "(github.com/beego/beego/orm.DB).QueryRowContext"
+
+# ---- github.com/doug-martin/goqu/v9 ----
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).Exec"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).Query"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).QueryRow"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).Prepare"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ExecContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).QueryContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).QueryRowContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).PrepareContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanStruct"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanVal"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanStructContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanValContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).Exec"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).Query"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).QueryRow"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).Prepare"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ExecContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).QueryContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).QueryRowContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).PrepareContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanStruct"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanVal"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanStructContext"
+
+[[neutral]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanValContext"
+
+# ---- github.com/georgysavva/scany/dbscan ----
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/dbscan.ScanAll"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/dbscan.ScanAll"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/dbscan.ScanOne"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/dbscan.ScanOne"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/dbscan.ScanRow"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/dbscan.ScanRow"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/dbscan.API).ScanAll"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/dbscan.API).ScanAll"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/dbscan.API).ScanOne"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/dbscan.API).ScanOne"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/dbscan.API).ScanRow"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/dbscan.API).ScanRow"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+# ---- github.com/georgysavva/scany/pgxscan ----
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/pgxscan.Get"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/pgxscan.Select"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).Get"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).Select"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/pgxscan.ScanAll"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/pgxscan.ScanAll"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/pgxscan.ScanOne"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/pgxscan.ScanOne"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/pgxscan.ScanRow"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/pgxscan.ScanRow"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).ScanAll"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).ScanAll"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).ScanOne"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).ScanOne"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).ScanRow"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).ScanRow"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+# ---- github.com/georgysavva/scany/sqlscan ----
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/sqlscan.Get"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/sqlscan.Select"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).Get"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).Select"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/sqlscan.ScanAll"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/sqlscan.ScanAll"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/sqlscan.ScanOne"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/sqlscan.ScanOne"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/sqlscan.ScanRow"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/sqlscan.ScanRow"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).ScanAll"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).ScanAll"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).ScanOne"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).ScanOne"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).ScanRow"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).ScanRow"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+# ---- github.com/georgysavva/scany/v2/dbscan ----
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/dbscan.ScanAll"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/dbscan.ScanAll"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/dbscan.ScanOne"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/dbscan.ScanOne"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/dbscan.ScanAllSets"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/dbscan.ScanAllSets"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/dbscan.ScanRow"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/dbscan.ScanRow"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/dbscan.API).ScanAll"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/dbscan.API).ScanAll"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/dbscan.API).ScanOne"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/dbscan.API).ScanOne"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/dbscan.API).ScanAllSets"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/dbscan.API).ScanAllSets"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/dbscan.API).ScanRow"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/dbscan.API).ScanRow"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+# ---- github.com/georgysavva/scany/v2/pgxscan ----
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.Get"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.Select"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).Get"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).Select"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.ScanAll"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.ScanAll"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.ScanOne"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.ScanOne"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.ScanRow"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.ScanRow"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).ScanAll"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).ScanAll"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).ScanOne"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).ScanOne"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).ScanRow"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).ScanRow"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.Querier).Query"
+
+# ---- github.com/georgysavva/scany/v2/sqlscan ----
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.Get"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.Select"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).Get"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).Select"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.ScanAll"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.ScanAll"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.ScanOne"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.ScanOne"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.ScanAllSets"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.ScanAllSets"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.ScanRow"
+
+[[summary]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.ScanRow"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).ScanAll"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).ScanAll"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).ScanOne"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).ScanOne"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).ScanAllSets"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).ScanAllSets"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).ScanRow"
+
+[[summary]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).ScanRow"
+from = "Arg(2)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+# ---- github.com/go-jet/jet/v2/postgres ----
+# A literal (String, Int64, ...) is a bound value. Raw and RawStatement put their text into the statement.
+
+# The literal constructors make bound parameters.
+[[summary]]
+callee = "github.com/go-jet/jet/v2/postgres.String"
+from = "Arg(0)"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-jet/jet/v2/postgres.Int64"
+from = "Arg(0)"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-jet/jet/v2/postgres.Float"
+from = "Arg(0)"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-jet/jet/v2/postgres.Bool"
+from = "Arg(0)"
+to = 'Return(0).{"sql_args"}'
+flow = "value"
+
+# Raw and RawStatement inject the text into the query (postgres
+# expressions.go:98-100, var Raw = jet.Raw).
+[[summary]]
+callee = "github.com/go-jet/jet/v2/postgres.Raw"
+from = "Arg(0)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-jet/jet/v2/postgres.RawStatement"
+from = "Arg(1)"
+to = 'Return(0).{"sql_text"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.Statement).Sql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.Statement).Sql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.Statement).ToSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.Statement).ToSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.Statement).DebugSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.Statement).DebugSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.SelectStatement).Sql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.SelectStatement).Sql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.SelectStatement).ToSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.SelectStatement).ToSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.SelectStatement).DebugSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.SelectStatement).DebugSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.InsertStatement).Sql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.InsertStatement).Sql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.InsertStatement).ToSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.InsertStatement).ToSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.InsertStatement).DebugSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.InsertStatement).DebugSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.UpdateStatement).Sql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.UpdateStatement).Sql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.UpdateStatement).ToSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.UpdateStatement).ToSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.UpdateStatement).DebugSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.UpdateStatement).DebugSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.DeleteStatement).Sql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.DeleteStatement).Sql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.DeleteStatement).ToSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.DeleteStatement).ToSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.DeleteStatement).DebugSql"
+from = 'Arg(0).{"sql_text"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-jet/jet/v2/postgres.DeleteStatement).DebugSql"
+from = 'Arg(0).{"sql_args"}'
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/go-pg/pg/v10 ----
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).Exec"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).ExecContext"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).ExecOne"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).ExecOneContext"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).Query"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).QueryContext"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).QueryOne"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).QueryOneContext"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).Prepare"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.Tx).Exec"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.Tx).ExecContext"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.Tx).ExecOne"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.Tx).ExecOneContext"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.Tx).Query"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.Tx).QueryContext"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.Tx).QueryOne"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.Tx).QueryOneContext"
+
+[[neutral]]
+callee = "(*github.com/go-pg/pg/v10.Tx).Prepare"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10.DBI).Exec"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10.DBI).ExecContext"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10.DBI).ExecOne"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10.DBI).ExecOneContext"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10.DBI).Query"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10.DBI).QueryContext"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10.DBI).QueryOne"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10.DBI).QueryOneContext"
+
+# ---- github.com/go-pg/pg/v10/orm ----
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).Exec"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).ExecContext"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).ExecOne"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).ExecOneContext"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).Query"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).QueryContext"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).QueryOne"
+
+[[neutral]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).QueryOneContext"
+
+# ---- github.com/go-xorm/xorm ----
+
+[[neutral]]
+callee = "(github.com/go-xorm/xorm.Engine).Sum"
+
+[[neutral]]
+callee = "(github.com/go-xorm/xorm.Engine).SumInt"
+
+[[neutral]]
+callee = "(github.com/go-xorm/xorm.Engine).Sums"
+
+[[neutral]]
+callee = "(github.com/go-xorm/xorm.Engine).SumsInt"
+
+[[neutral]]
+callee = "(github.com/go-xorm/xorm.Session).Sum"
+
+[[neutral]]
+callee = "(github.com/go-xorm/xorm.Session).SumInt"
+
+[[neutral]]
+callee = "(github.com/go-xorm/xorm.Session).Sums"
+
+[[neutral]]
+callee = "(github.com/go-xorm/xorm.Session).SumsInt"
+
+# ---- github.com/gogf/gf/database/gdb ----
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoExec"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoExec"
+from = "Arg(4).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoGetAll"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoGetAll"
+from = "Arg(4).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoPrepare"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoQuery"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoQuery"
+from = "Arg(4).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).Exec"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).Exec"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetAll"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetAll"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetArray"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetArray"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetCount"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetCount"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetOne"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetOne"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetValue"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetValue"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).Prepare"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).Query"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Core).Query"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoExec"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoExec"
+from = "Arg(4).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoGetAll"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoGetAll"
+from = "Arg(4).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoPrepare"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoQuery"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoQuery"
+from = "Arg(4).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).Exec"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).Exec"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetAll"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetAll"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetArray"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetArray"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetCount"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetCount"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetOne"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetOne"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetValue"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetValue"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).Prepare"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).Query"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.DB).Query"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+# ---- github.com/gogf/gf/v2/database/gdb ----
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).DoExec"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).DoExec"
+from = "Arg(4).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).DoPrepare"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).DoQuery"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).DoQuery"
+from = "Arg(4).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).Exec"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).Exec"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetAll"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetAll"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetArray"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetArray"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetCount"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetCount"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetOne"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetOne"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetValue"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetValue"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).Prepare"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).Query"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).Query"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).DoExec"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).DoExec"
+from = "Arg(4).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).DoPrepare"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).DoQuery"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).DoQuery"
+from = "Arg(4).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).Exec"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).Exec"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetAll"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetAll"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetArray"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetArray"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetCount"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetCount"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetOne"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetOne"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetValue"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetValue"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).Prepare"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).Query"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).Query"
+from = "Arg(3).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).Exec"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).Exec"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetAll"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetAll"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetCount"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetCount"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetOne"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetOne"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetValue"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetValue"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).Prepare"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).Query"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).Query"
+from = "Arg(2).[]"
+to = "Return(1)"
+flow = "taint"
+
+# ---- github.com/huandu/go-sqlbuilder ----
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).SQL"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.InsertBuilder).SQL"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.UpdateBuilder).SQL"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.DeleteBuilder).SQL"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).OrderByDesc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.UpdateBuilder).OrderByDesc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.DeleteBuilder).OrderByDesc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).Where"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.UpdateBuilder).Where"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.DeleteBuilder).Where"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).Having"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).OrderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.UpdateBuilder).OrderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.DeleteBuilder).OrderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).GroupBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.Cond).Equal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/huandu/go-sqlbuilder.UpdateBuilder).Assign"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "(github.com/huandu/go-sqlbuilder.Cond).Var"
+
+[[neutral]]
+callee = "(github.com/huandu/go-sqlbuilder.InsertBuilder).Var"
+
+# ---- github.com/jackc/pgconn ----
+
+[[neutral]]
+callee = "(github.com/jackc/pgconn.PgConn).Prepare"
+
+[[neutral]]
+callee = "(github.com/jackc/pgconn.PgConn).CopyFrom"
+
+[[neutral]]
+callee = "(github.com/jackc/pgconn.PgConn).CopyTo"
+
+# ---- github.com/jackc/pgx/v4 ----
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4.Conn).Exec"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4.Conn).Query"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4.Conn).QueryRow"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4.Conn).Prepare"
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v4.Tx).Exec"
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v4.Tx).Query"
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v4.Tx).QueryRow"
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v4.Tx).Prepare"
+
+# ---- github.com/jackc/pgx/v4/pgxpool ----
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Pool).Exec"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Pool).Query"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Pool).QueryRow"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Conn).Exec"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Conn).Query"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Conn).QueryRow"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Tx).Exec"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Tx).Query"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Tx).QueryRow"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Tx).Prepare"
+
+# ---- github.com/jackc/pgx/v5 ----
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v5.Tx).Exec"
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v5.Tx).Query"
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v5.Tx).QueryRow"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5.Conn).Exec"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5.Conn).Query"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5.Conn).QueryRow"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5.Batch).Queue"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5.Conn).Prepare"
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v5.Tx).Prepare"
+
+# ---- github.com/jackc/pgx/v5/pgconn ----
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v5/pgconn.PgConn).Prepare"
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v5/pgconn.PgConn).CopyFrom"
+
+[[neutral]]
+callee = "(github.com/jackc/pgx/v5/pgconn.PgConn).CopyTo"
+
+# ---- github.com/jackc/pgx/v5/pgxpool ----
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Pool).Exec"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Pool).Query"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Pool).QueryRow"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Conn).Exec"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Conn).Query"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Conn).QueryRow"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Tx).Exec"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Tx).Query"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Tx).QueryRow"
+
+[[neutral]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Tx).Prepare"
+
+# ---- github.com/jmoiron/sqlx ----
+# Rebind, BindNamed and In give the text on. The Scan functions put the rows of the database into the destination.
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.DB).Select"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.DB).Get"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.DB).SelectContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.DB).GetContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.DB).NamedExec"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.DB).NamedQuery"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.DB).NamedExecContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.DB).NamedQueryContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Tx).Select"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Tx).Get"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Tx).SelectContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Tx).GetContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Tx).NamedExec"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Tx).NamedQuery"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Tx).NamedExecContext"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.Select"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.Get"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.SelectContext"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.GetContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Stmt).Select"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Stmt).Select"
+from = "Arg(0)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Stmt).Get"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Stmt).Get"
+from = "Arg(0)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Stmt).SelectContext"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Stmt).SelectContext"
+from = "Arg(0)"
+to = "ArgOut(2).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Stmt).GetContext"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Stmt).GetContext"
+from = "Arg(0)"
+to = "ArgOut(2).[]"
+flow = "value"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.NamedStmt).Exec"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.NamedStmt).Query"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.NamedStmt).QueryRow"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.NamedStmt).MustExec"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.NamedStmt).Queryx"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.NamedStmt).QueryRowx"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.NamedStmt).Select"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.NamedStmt).Get"
+
+[[summary]]
+callee = "(*github.com/jmoiron/sqlx.NamedStmt).Select"
+from = "Arg(0)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/jmoiron/sqlx.NamedStmt).Get"
+from = "Arg(0)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/jmoiron/sqlx.Rows).StructScan"
+from = "Arg(0)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/jmoiron/sqlx.Rows).MapScan"
+from = "Arg(0)"
+to = "ArgOut(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/jmoiron/sqlx.Rows).SliceScan"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.DB).Rebind"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.DB).BindNamed"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.DB).BindNamed"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Tx).Rebind"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Tx).BindNamed"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Tx).BindNamed"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Conn).Rebind"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# In expands the slice arguments into the text placeholders and returns
+# the flat argument list (bind.go In:142).
+[[summary]]
+callee = "github.com/jmoiron/sqlx.In"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/jmoiron/sqlx.In"
+from = "Arg(1).[]"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/jmoiron/sqlx.Named"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/jmoiron/sqlx.Named"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/jmoiron/sqlx.BindNamed"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/jmoiron/sqlx.BindNamed"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/jmoiron/sqlx.Rebind"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.DB).Queryx"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.DB).QueryxContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.DB).QueryRowx"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.DB).QueryRowxContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.DB).MustExec"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.DB).MustExecContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.DB).Preparex"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.DB).PreparexContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.DB).PrepareNamed"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.DB).PrepareNamedContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Tx).Queryx"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Tx).QueryxContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Tx).QueryRowx"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Tx).QueryRowxContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Tx).MustExec"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Tx).MustExecContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Tx).Preparex"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Tx).PreparexContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Tx).PrepareNamed"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Tx).PrepareNamedContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Conn).QueryxContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Conn).QueryRowxContext"
+
+[[neutral]]
+callee = "(*github.com/jmoiron/sqlx.Conn).PreparexContext"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.MustExec"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.MustExecContext"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.NamedExec"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.NamedExecContext"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.NamedQuery"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.NamedQueryContext"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.Preparex"
+
+[[neutral]]
+callee = "github.com/jmoiron/sqlx.PreparexContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Queryer).Query"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Queryer).Queryx"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Queryer).QueryRowx"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.QueryerContext).QueryContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.QueryerContext).QueryxContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.QueryerContext).QueryRowxContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Execer).Exec"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.ExecerContext).ExecContext"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.Preparer).Prepare"
+
+[[neutral]]
+callee = "(github.com/jmoiron/sqlx.PreparerContext).PrepareContext"
+
+# ---- github.com/lann/builder ----
+# The store below the builders of squirrel: each part lies under its own name.
+
+[[summary]]
+callee = "github.com/lann/builder.Append"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/lann/builder.Append"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/lann/builder.Delete"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/lann/builder.Extend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/lann/builder.Extend"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/lann/builder.Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/lann/builder.GetMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/lann/builder.Set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/lann/builder.Set"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/rqlite/gorqlite ----
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).Query"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryOne"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryOneContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryOneParameterized"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryOneParameterizedContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryParameterized"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryParameterizedContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).Queue"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueOne"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueOneContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueOneParameterized"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueOneParameterizedContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueParameterized"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueParameterizedContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).Write"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteOne"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteOneContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteOneParameterized"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteOneParameterizedContext"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteParameterized"
+
+[[neutral]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteParameterizedContext"
+
+# ---- github.com/uptrace/bun ----
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.Conn).ExecContext"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.Conn).QueryContext"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.Conn).QueryRowContext"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.DB).Exec"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.DB).ExecContext"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.DB).Prepare"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.DB).PrepareContext"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.DB).Query"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.DB).QueryContext"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.DB).QueryRow"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.DB).QueryRowContext"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.Tx).Exec"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.Tx).Query"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.Tx).QueryRow"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.Tx).ExecContext"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.Tx).QueryContext"
+
+[[neutral]]
+callee = "(github.com/uptrace/bun.Tx).QueryRowContext"
+
+# ---- github.com/zeromicro/go-zero/core/stores/sqlc ----
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).ExecNoCache"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).ExecNoCacheCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowNoCache"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowPartialNoCache"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowsNoCache"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowsPartialNoCache"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowNoCacheCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowPartialNoCacheCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowsNoCacheCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowsPartialNoCacheCtx"
+
+# ---- github.com/zeromicro/go-zero/core/stores/sqlx ----
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).Exec"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).Prepare"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).Exec"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).Prepare"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).ExecCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).PrepareCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRow"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowPartial"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRows"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowsPartial"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).ExecCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).PrepareCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRow"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowPartial"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRows"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowsPartial"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowPartialCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowsCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowsPartialCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowPartialCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowsCtx"
+
+[[neutral]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowsPartialCtx"
+
+# ---- gorm.io/gorm ----
+
+# The statement is an end of its own (sinks-sql.toml), the values are bound.
+[[summary]]
+callee = "gorm.io/gorm.Expr"
+from = "Arg(1)"
+to = "Return(0).<gorm.io/gorm/clause.Expr#Vars>"
+flow = "value"
+
+# ---- xorm.io/builder ----
+
+# The statement is an end of its own (sinks-sql.toml), the values are bound.
+[[neutral]]
+callee = "xorm.io/builder.Expr"
+
+# The name of the column is text, the values are bound.
+[[summary]]
+callee = "xorm.io/builder.In"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "xorm.io/builder.NotIn"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# A condition holds the conditions that it joins.
+[[summary]]
+callee = "(xorm.io/builder.Cond).And"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(xorm.io/builder.Cond).And"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(xorm.io/builder.Cond).Or"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(xorm.io/builder.Cond).Or"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "xorm.io/builder.And"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "xorm.io/builder.Or"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+# ---- xorm.io/xorm ----
+
+[[neutral]]
+callee = "(xorm.io/xorm.Engine).Sum"
+
+[[neutral]]
+callee = "(xorm.io/xorm.Engine).SumInt"
+
+[[neutral]]
+callee = "(xorm.io/xorm.Engine).Sums"
+
+[[neutral]]
+callee = "(xorm.io/xorm.Engine).SumsInt"
+
+[[neutral]]
+callee = "(xorm.io/xorm.Session).Sum"
+
+[[neutral]]
+callee = "(xorm.io/xorm.Session).SumInt"
+
+[[neutral]]
+callee = "(xorm.io/xorm.Session).Sums"
+
+[[neutral]]
+callee = "(xorm.io/xorm.Session).SumsInt"

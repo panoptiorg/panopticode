@@ -1,0 +1,6886 @@
+# Errors, texts and numbers: what the text of an error or a number holds.
+# The standard library and public libraries for errors, validation, gRPC status and dates.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- bytes ----
+
+[[neutral]]
+callee = "bytes.HasPrefix"
+
+[[neutral]]
+callee = "bytes.HasSuffix"
+
+[[neutral]]
+callee = "bytes.Contains"
+
+[[neutral]]
+callee = "bytes.ContainsAny"
+
+[[neutral]]
+callee = "bytes.ContainsRune"
+
+[[neutral]]
+callee = "bytes.Index"
+
+[[neutral]]
+callee = "bytes.IndexAny"
+
+[[neutral]]
+callee = "bytes.IndexByte"
+
+[[neutral]]
+callee = "bytes.IndexRune"
+
+[[neutral]]
+callee = "bytes.LastIndex"
+
+[[neutral]]
+callee = "bytes.LastIndexAny"
+
+[[neutral]]
+callee = "bytes.LastIndexByte"
+
+[[neutral]]
+callee = "bytes.Count"
+
+[[neutral]]
+callee = "bytes.Compare"
+
+[[neutral]]
+callee = "bytes.EqualFold"
+
+[[neutral]]
+callee = "bytes.Equal"
+
+[[neutral]]
+callee = "(bytes.Buffer).Grow"
+
+[[neutral]]
+callee = "(bytes.Buffer).Reset"
+
+[[neutral]]
+callee = "(bytes.Buffer).Len"
+
+[[neutral]]
+callee = "(bytes.Buffer).Cap"
+
+[[neutral]]
+callee = "(bytes.Buffer).Truncate"
+
+[[neutral]]
+callee = "(bytes.Buffer).AvailableBuffer"
+
+# ---- cmp ----
+
+[[summary]]
+callee = "cmp.Or"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "cmp.Compare"
+
+# ---- context ----
+
+[[neutral]]
+callee = "(context.Context).Err"
+
+[[neutral]]
+callee = "(context.Context).Done"
+
+[[neutral]]
+callee = "(context.Context).Deadline"
+
+[[summary]]
+callee = "context.WithoutCancel"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "context.WithCancelCause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "context.WithTimeoutCause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "context.WithDeadlineCause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- encoding/json ----
+
+[[neutral]]
+callee = "encoding/json.Valid"
+
+# ---- errors ----
+
+[[summary]]
+callee = "errors.Join"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "errors.Is"
+
+# ---- fmt ----
+
+[[summary]]
+callee = "fmt.Fprintf"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Fprintf"
+from = "Arg(2).[]"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Fprint"
+from = "Arg(1).[]"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Fprintln"
+from = "Arg(1).[]"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Sscan"
+from = "Arg(0)"
+to = "ArgOut(1).[].^"
+flow = "value"
+
+[[summary]]
+callee = "fmt.Sscan"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Sscanln"
+from = "Arg(0)"
+to = "ArgOut(1).[].^"
+flow = "value"
+
+[[summary]]
+callee = "fmt.Sscanln"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Sscanf"
+from = "Arg(0)"
+to = "ArgOut(2).[].^"
+flow = "value"
+
+[[summary]]
+callee = "fmt.Sscanf"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Fscan"
+from = "Arg(0)"
+to = "ArgOut(1).[].^"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Fscanln"
+from = "Arg(0)"
+to = "ArgOut(1).[].^"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Fscanf"
+from = "Arg(0)"
+to = "ArgOut(2).[].^"
+flow = "taint"
+
+# ---- html/template ----
+
+[[summary]]
+callee = "html/template.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "html/template.Must"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(html/template.Template).Funcs"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(html/template.Template).Option"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(html/template.Template).Lookup"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(html/template.Template).Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(html/template.Template).Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# ---- io ----
+
+[[summary]]
+callee = "io.MultiReader"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+# ---- io/fs ----
+
+[[summary]]
+callee = "(io/fs.FS).Open"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "io/fs.ReadDir"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "io/fs.ReadFile"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "io/fs.Stat"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "io/fs.Sub"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(io/fs.FileInfo).Name"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+label = "file_name"
+
+# ---- io/ioutil ----
+
+[[summary]]
+callee = "io/ioutil.ReadDir"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "io/ioutil.ReadFile"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "io/ioutil.WriteFile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "io/ioutil.TempFile"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "io/ioutil.TempFile"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "io/ioutil.TempFile"
+from = "Arg(0)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "io/ioutil.TempFile"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "io/ioutil.TempDir"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "io/ioutil.TempDir"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "io/ioutil.TempDir"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "io/ioutil.TempDir"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- maps ----
+
+[[summary]]
+callee = "maps.Clone"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "maps.Clone"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "maps.Copy"
+from = "Arg(1).{}"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "maps.Copy"
+from = "Arg(1).{key}"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+# ---- net ----
+
+[[summary]]
+callee = "net.ParseIP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(net.IP).To4"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(net.IP).To16"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Dial"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.Dial"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+# The connection has its address, but the data that comes out of it does not hold it. So the address in it is a guess.
+[[summary]]
+callee = "net.Dial"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.DialTimeout"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialTimeout"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialTimeout"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.Listen"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.Listen"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.Listen"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.ListenPacket"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenPacket"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenPacket"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.DialIP"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialIP"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialIP"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialIP"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.DialIP"
+from = "Arg(2)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.DialTCP"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialTCP"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialTCP"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialTCP"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.DialTCP"
+from = "Arg(2)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.DialUDP"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialUDP"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialUDP"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialUDP"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.DialUDP"
+from = "Arg(2)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.DialUnix"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialUnix"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialUnix"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.DialUnix"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.DialUnix"
+from = "Arg(2)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.ListenIP"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenIP"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenIP"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.ListenTCP"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenTCP"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenTCP"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.ListenUDP"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenUDP"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenUDP"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.ListenUnix"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenUnix"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenUnix"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.ListenUnixgram"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenUnixgram"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenUnixgram"
+from = "Arg(1)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.ListenMulticastUDP"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenMulticastUDP"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ListenMulticastUDP"
+from = "Arg(2)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(net.Dialer).Dial"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Dialer).Dial"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Dialer).Dial"
+from = "Arg(2)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(net.Dialer).DialContext"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Dialer).DialContext"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Dialer).DialContext"
+from = "Arg(3)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(net.ListenConfig).Listen"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.ListenConfig).Listen"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.ListenConfig).Listen"
+from = "Arg(3)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(net.ListenConfig).ListenPacket"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.ListenConfig).ListenPacket"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.ListenConfig).ListenPacket"
+from = "Arg(3)"
+to = 'Return(0).{"address"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "net.LookupAddr"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "net.LookupAddr"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupCNAME"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupCNAME"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupHost"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "net.LookupHost"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupMX"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "net.LookupMX"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupNS"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "net.LookupNS"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupTXT"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "net.LookupTXT"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupIP"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "net.LookupIP"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupPort"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupPort"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupPort"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.LookupSRV"
+from = "Arg(0)"
+to = "Return(2)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupSRV"
+from = "Arg(1)"
+to = "Return(2)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupSRV"
+from = "Arg(2)"
+to = "Return(2)"
+flow = "taint"
+
+[[summary]]
+callee = "net.LookupSRV"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "net.LookupSRV"
+from = "Arg(2)"
+to = "Return(1).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupAddr"
+from = "Arg(2)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupAddr"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupCNAME"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupCNAME"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupHost"
+from = "Arg(2)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupHost"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupMX"
+from = "Arg(2)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupMX"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupNS"
+from = "Arg(2)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupNS"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupTXT"
+from = "Arg(2)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupTXT"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupIPAddr"
+from = "Arg(2)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupIPAddr"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupPort"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupPort"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupPort"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(net.Resolver).LookupSRV"
+from = "Arg(2)"
+to = "Return(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupSRV"
+from = "Arg(3)"
+to = "Return(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupSRV"
+from = "Arg(4)"
+to = "Return(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupSRV"
+from = "Arg(4)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupSRV"
+from = "Arg(4)"
+to = "Return(1).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupIP"
+from = "Arg(3)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupIP"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupIP"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupNetIP"
+from = "Arg(3)"
+to = "Return(0).[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(net.Resolver).LookupNetIP"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net.Resolver).LookupNetIP"
+from = "Arg(3)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ParseCIDR"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.ParseCIDR"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ParseCIDR"
+from = "Arg(0)"
+to = "Return(2)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ParseMAC"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.ParseMAC"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.SplitHostPort"
+from = "Arg(0)"
+to = "Return(2)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ResolveIPAddr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ResolveIPAddr"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ResolveIPAddr"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ResolveTCPAddr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ResolveTCPAddr"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ResolveTCPAddr"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ResolveUDPAddr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ResolveUDPAddr"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ResolveUDPAddr"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net.ResolveUnixAddr"
+from = "Arg(0)"
+to = "Return(0).<net.UnixAddr#Net>"
+flow = "value"
+
+[[summary]]
+callee = "net.ResolveUnixAddr"
+from = "Arg(1)"
+to = "Return(0).<net.UnixAddr#Name>"
+flow = "value"
+
+[[summary]]
+callee = "net.ResolveUnixAddr"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- net/http ----
+
+[[summary]]
+callee = "(net/http.Cookie).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.Get"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.Get"
+from = "Arg(0)"
+to = "Return(0).<net/http.Response#Request>.<net/http.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Client).Get"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Client).Get"
+from = "Arg(1)"
+to = "Return(0).<net/http.Response#Request>.<net/http.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.Head"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.Head"
+from = "Arg(0)"
+to = "Return(0).<net/http.Response#Request>.<net/http.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Client).Head"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Client).Head"
+from = "Arg(1)"
+to = "Return(0).<net/http.Response#Request>.<net/http.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.Post"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.Post"
+from = "Arg(0)"
+to = "Return(0).<net/http.Response#Request>.<net/http.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Client).Post"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Client).Post"
+from = "Arg(1)"
+to = "Return(0).<net/http.Response#Request>.<net/http.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.PostForm"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.PostForm"
+from = "Arg(0)"
+to = "Return(0).<net/http.Response#Request>.<net/http.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Client).PostForm"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Client).PostForm"
+from = "Arg(1)"
+to = "Return(0).<net/http.Response#Request>.<net/http.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Client).Do"
+from = "Arg(1).<net/http.Request#URL>"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Transport).RoundTrip"
+from = "Arg(1).<net/http.Request#URL>"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.NewRequest"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.NewRequest"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.NewRequestWithContext"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.NewRequestWithContext"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.ListenAndServe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.ListenAndServeTLS"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.ListenAndServeTLS"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net/http.ListenAndServeTLS"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Server).ListenAndServe"
+from = "Arg(0).<net/http.Server#Addr>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Server).ListenAndServeTLS"
+from = "Arg(0).<net/http.Server#Addr>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Server).ListenAndServeTLS"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Server).ListenAndServeTLS"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "net/http.DetectContentType"
+
+[[summary]]
+callee = "(net/http.Response).Cookies"
+from = "Arg(0).<net/http.Response#Header>"
+to = "Return(0).[]"
+flow = "taint"
+
+# ---- net/netip ----
+
+[[summary]]
+callee = "net/netip.ParseAddr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net/netip.ParseAddr"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/netip.ParseAddrPort"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net/netip.ParseAddrPort"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/netip.ParsePrefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net/netip.ParsePrefix"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- net/url ----
+
+[[summary]]
+callee = "net/url.JoinPath"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net/url.JoinPath"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net/url.JoinPath"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/url.URL).JoinPath"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(net/url.URL).JoinPath"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/url.Values).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(net/url.Values).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}.[]"
+flow = "value"
+
+[[summary]]
+callee = "(net/url.Values).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(net/url.Values).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}.[]"
+flow = "value"
+
+# The errors of ParseQuery, QueryUnescape and PathUnescape show at most three characters of the text, so they have no such row.
+[[summary]]
+callee = "net/url.Parse"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "net/url.ParseRequestURI"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/url.URL).Parse"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- os ----
+
+[[neutral]]
+callee = "os.Getenv"
+
+[[neutral]]
+callee = "os.LookupEnv"
+
+[[neutral]]
+callee = "os.Hostname"
+
+[[neutral]]
+callee = "os.Environ"
+
+[[neutral]]
+callee = "os.Getwd"
+
+[[summary]]
+callee = "os.Chdir"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Chmod"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Chown"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Chtimes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Lchown"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Mkdir"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.MkdirAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Remove"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.RemoveAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Truncate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.WriteFile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.CopyFS"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Link"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Link"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Rename"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Rename"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Symlink"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Symlink"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.ReadDir"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.ReadFile"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Readlink"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Stat"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Stat"
+from = "Arg(0)"
+to = 'Return(0).{"name"}'
+flow = "value"
+
+[[summary]]
+callee = "os.Lstat"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Lstat"
+from = "Arg(0)"
+to = 'Return(0).{"name"}'
+flow = "value"
+
+[[summary]]
+callee = "os.Open"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# The file has its name, but the data that comes out of the file does not hold it. So the name in the file is a guess.
+[[summary]]
+callee = "os.Open"
+from = "Arg(0)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "os.OpenFile"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.OpenFile"
+from = "Arg(0)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "os.Create"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.Create"
+from = "Arg(0)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "os.CreateTemp"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.CreateTemp"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.CreateTemp"
+from = "Arg(0)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "os.CreateTemp"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "os.OpenInRoot"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.OpenInRoot"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.OpenInRoot"
+from = "Arg(0)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "os.OpenInRoot"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "os.OpenRoot"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.OpenRoot"
+from = "Arg(0)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "os.MkdirTemp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.MkdirTemp"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os.MkdirTemp"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.MkdirTemp"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.StartProcess"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.StartProcess"
+from = "Arg(2).<os.ProcAttr#Dir>"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os.NewFile"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+
+# A write into the file (io.Copy) counts for the whole object, also for the name. So each way out of the name is a guess.
+[[summary]]
+callee = "(os.File).Name"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Chdir"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Chmod"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Chown"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Close"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).SetDeadline"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).SetReadDeadline"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).SetWriteDeadline"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Sync"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Truncate"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Read"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).ReadAt"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).ReadDir"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).ReadFrom"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Readdir"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Readdirnames"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Seek"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Stat"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).SyscallConn"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Write"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).WriteAt"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).WriteString"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).WriteTo"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os.File).Stat"
+from = 'Arg(0).{"name"}'
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(os.File).ReadFrom"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.File).WriteTo"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Name"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(os.Root).Chmod"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Chown"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Chtimes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Lchown"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Mkdir"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).MkdirAll"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Remove"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).RemoveAll"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).WriteFile"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Link"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Link"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Rename"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Rename"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Symlink"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Symlink"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).ReadFile"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Readlink"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Stat"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Stat"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+
+[[summary]]
+callee = "(os.Root).Lstat"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Lstat"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+
+[[summary]]
+callee = "(os.Root).Create"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Create"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(os.Root).Create"
+from = 'Arg(0).{"name"}'
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(os.Root).Open"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).Open"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(os.Root).Open"
+from = 'Arg(0).{"name"}'
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(os.Root).OpenFile"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).OpenFile"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(os.Root).OpenFile"
+from = 'Arg(0).{"name"}'
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(os.Root).OpenRoot"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os.Root).OpenRoot"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(os.Root).OpenRoot"
+from = 'Arg(0).{"name"}'
+to = 'Return(0).{"name"}'
+flow = "value"
+guessed = true
+
+# ---- os/exec ----
+
+[[summary]]
+callee = "os/exec.LookPath"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "os/exec.LookPath"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "os/exec.Command"
+from = "Arg(0)"
+to = 'Return(0).{"name"}'
+flow = "value"
+
+[[summary]]
+callee = "os/exec.Command"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "os/exec.Command"
+from = "Arg(1).[]"
+to = "Return(0).<os/exec.Cmd#Args>.[]"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "os/exec.CommandContext"
+from = "Arg(1)"
+to = 'Return(0).{"name"}'
+flow = "value"
+
+[[summary]]
+callee = "os/exec.CommandContext"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "os/exec.CommandContext"
+from = "Arg(2).[]"
+to = "Return(0).<os/exec.Cmd#Args>.[]"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(os/exec.Cmd).Run"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os/exec.Cmd).Run"
+from = "Arg(0).<os/exec.Cmd#Dir>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os/exec.Cmd).Start"
+from = 'Arg(0).{"name"}'
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os/exec.Cmd).Start"
+from = "Arg(0).<os/exec.Cmd#Dir>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(os/exec.Cmd).Output"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os/exec.Cmd).Output"
+from = "Arg(0).<os/exec.Cmd#Dir>"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os/exec.Cmd).Output"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(os/exec.Cmd).CombinedOutput"
+from = 'Arg(0).{"name"}'
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os/exec.Cmd).CombinedOutput"
+from = "Arg(0).<os/exec.Cmd#Dir>"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(os/exec.Cmd).CombinedOutput"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+# ---- os/signal ----
+
+[[summary]]
+callee = "os/signal.NotifyContext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- path ----
+
+[[summary]]
+callee = "path.Join"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "taint"
+
+# ---- path/filepath ----
+
+[[summary]]
+callee = "path/filepath.Join"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path/filepath.EvalSymlinks"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "path/filepath.Rel"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "path/filepath.Rel"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- regexp ----
+
+[[neutral]]
+callee = "regexp.MustCompile"
+
+[[neutral]]
+callee = "regexp.Compile"
+
+[[neutral]]
+callee = "regexp.MustCompilePOSIX"
+
+# ---- slices ----
+
+[[summary]]
+callee = "slices.Compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.Grow"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.Clip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.Replace"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "slices.Replace"
+from = "Arg(3).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "slices.Contains"
+
+[[neutral]]
+callee = "slices.Index"
+
+[[neutral]]
+callee = "slices.Equal"
+
+[[neutral]]
+callee = "slices.Compare"
+
+[[neutral]]
+callee = "slices.BinarySearch"
+
+[[neutral]]
+callee = "slices.IsSorted"
+
+[[summary]]
+callee = "slices.Sort"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "slices.Reverse"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "slices.Compact"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "slices.CompactFunc"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "slices.Delete"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "slices.DeleteFunc"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "slices.Insert"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "slices.Replace"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+# ---- heap ----
+
+[[summary]]
+callee = "container/heap.Pop"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "container/heap.Remove"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+# ---- sort ----
+
+[[summary]]
+callee = "sort.Strings"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "sort.Ints"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "sort.Float64s"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "sort.Sort"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "sort.Stable"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+# ---- strconv ----
+
+[[summary]]
+callee = "strconv.ParseInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "strconv.ParseInt"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "strconv.ParseUint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "strconv.ParseUint"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "strconv.ParseFloat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "strconv.ParseFloat"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "strconv.ParseBool"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "strconv.ParseBool"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "strconv.Atoi"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "strconv.Atoi"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- strings ----
+
+[[summary]]
+callee = "strings.NewReplacer"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "strings.HasPrefix"
+
+[[neutral]]
+callee = "strings.HasSuffix"
+
+[[neutral]]
+callee = "strings.Contains"
+
+[[neutral]]
+callee = "strings.ContainsAny"
+
+[[neutral]]
+callee = "strings.ContainsRune"
+
+[[neutral]]
+callee = "strings.Index"
+
+[[neutral]]
+callee = "strings.IndexAny"
+
+[[neutral]]
+callee = "strings.IndexByte"
+
+[[neutral]]
+callee = "strings.IndexRune"
+
+[[neutral]]
+callee = "strings.LastIndex"
+
+[[neutral]]
+callee = "strings.LastIndexAny"
+
+[[neutral]]
+callee = "strings.LastIndexByte"
+
+[[neutral]]
+callee = "strings.Count"
+
+[[neutral]]
+callee = "strings.Compare"
+
+[[neutral]]
+callee = "strings.EqualFold"
+
+[[neutral]]
+callee = "(strings.Builder).Grow"
+
+[[neutral]]
+callee = "(strings.Builder).Reset"
+
+[[neutral]]
+callee = "(strings.Builder).Len"
+
+[[neutral]]
+callee = "(strings.Builder).Cap"
+
+# ---- text/template ----
+
+[[summary]]
+callee = "text/template.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "text/template.Must"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(text/template.Template).Funcs"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(text/template.Template).Option"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(text/template.Template).Lookup"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(text/template.Template).Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(text/template.Template).Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(text/template.Template).Execute"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(text/template.Template).Execute"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(text/template.Template).ExecuteTemplate"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(text/template.Template).ExecuteTemplate"
+from = "Arg(3)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- time ----
+
+[[summary]]
+callee = "time.ParseInLocation"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.ParseInLocation"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "time.ParseDuration"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.ParseDuration"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "time.LoadLocation"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.LoadLocation"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(time.Time).MarshalJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).MarshalText"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).MarshalBinary"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).UnmarshalJSON"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).UnmarshalJSON"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(time.Time).UnmarshalText"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).UnmarshalText"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(time.Time).UnmarshalBinary"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).UnmarshalBinary"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "time.Since"
+
+[[neutral]]
+callee = "time.Until"
+
+[[neutral]]
+callee = "(time.Time).Sub"
+
+[[neutral]]
+callee = "(time.Time).Location"
+
+[[neutral]]
+callee = "(time.Time).Equal"
+
+[[neutral]]
+callee = "(time.Time).Before"
+
+[[neutral]]
+callee = "(time.Time).After"
+
+[[neutral]]
+callee = "(time.Time).Compare"
+
+[[neutral]]
+callee = "(time.Time).IsZero"
+
+# ---- emperror.dev/errors ----
+
+[[summary]]
+callee = "emperror.dev/errors.Append"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.Append"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1).^"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "emperror.dev/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "emperror.dev/errors.Cause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.Combine"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.GetDetails"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.GetErrors"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.NewPlain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.NewWithDetails"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.NewWithDetails"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "emperror.dev/errors.Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WithDetails"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WithDetails"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "emperror.dev/errors.WithMessage"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WithMessage"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.WithMessagef"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WithMessagef"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.WithMessagef"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.WithStack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WithStackDepth"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WithStackDepthIf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WithStackIf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.Wrap"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.WrapIf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WrapIf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.WrapIfWithDetails"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WrapIfWithDetails"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "emperror.dev/errors.WrapIfWithDetails"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "emperror.dev/errors.WrapIff"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WrapIff"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.WrapIff"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.WrapWithDetails"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.WrapWithDetails"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "emperror.dev/errors.WrapWithDetails"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "emperror.dev/errors.Wrapf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "emperror.dev/errors.Wrapf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "emperror.dev/errors.Wrapf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "emperror.dev/errors.Is"
+
+[[summary]]
+callee = "(emperror.dev/errors.Sentinel).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/cockroachdb/errors ----
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1).^"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.AssertionFailedWithDepthf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.AssertionFailedWithDepthf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.AssertionFailedf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.AssertionFailedf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Cause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.CombineErrors"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.CombineErrors"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.EnsureNotInDomain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.FlattenDetails"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.FlattenHints"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Formattable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.GetAllDetails"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.GetAllHints"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.HandleAsAssertionFailure"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.HandleAsAssertionFailureDepth"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Handled"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.HandledInDomain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.HandledInDomainWithMessage"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.HandledInDomainWithMessage"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.HandledWithMessage"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.HandledWithMessage"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Join"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.JoinWithDepth"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Mark"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.NewAssertionErrorWithWrappedErrf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.NewAssertionErrorWithWrappedErrf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.NewAssertionErrorWithWrappedErrf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.NewWithDepth"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.NewWithDepthf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.NewWithDepthf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Newf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Newf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Opaque"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.UnimplementedError"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.UnimplementedErrorf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.UnimplementedErrorf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.UnwrapAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.UnwrapOnce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithAssertionFailure"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithContextTags"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithDetail"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithDetail"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithDetailf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithDetailf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithDetailf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithDomain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithHint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithHint"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithHintf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithHintf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithHintf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithIssueLink"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithMessage"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithMessage"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithMessagef"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithMessagef"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithMessagef"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithSafeDetails"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithSafeDetails"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithSafeDetails"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithSecondaryError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithSecondaryError"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithStack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithStackDepth"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithTelemetry"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Wrap"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WrapWithDepth"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WrapWithDepth"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WrapWithDepthf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WrapWithDepthf"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WrapWithDepthf"
+from = "Arg(3).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Wrapf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Wrapf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Wrapf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/cockroachdb/errors.HasAssertionFailure"
+
+[[neutral]]
+callee = "github.com/cockroachdb/errors.HasInterface"
+
+[[neutral]]
+callee = "github.com/cockroachdb/errors.HasIssueLink"
+
+[[neutral]]
+callee = "github.com/cockroachdb/errors.HasUnimplementedError"
+
+[[neutral]]
+callee = "github.com/cockroachdb/errors.Is"
+
+[[neutral]]
+callee = "github.com/cockroachdb/errors.IsAny"
+
+[[neutral]]
+callee = "github.com/cockroachdb/errors.IsAssertionFailure"
+
+[[neutral]]
+callee = "github.com/cockroachdb/errors.IsIssueLink"
+
+[[neutral]]
+callee = "github.com/cockroachdb/errors.IsUnimplementedError"
+
+[[neutral]]
+callee = "github.com/cockroachdb/errors.NotInDomain"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithIssueLink"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.UnimplementedError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.UnimplementedErrorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithTelemetry"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.WithContextTags"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Redact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.Safe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.GetAllSafeDetails"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.GetSafeDetails"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.EncodeError"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.DecodeError"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.BuildSentryReport"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors.BuildSentryReport"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- github.com/cockroachdb/errors/extgrpc ----
+
+[[summary]]
+callee = "github.com/cockroachdb/errors/extgrpc.WrapWithGrpcCode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/cockroachdb/errors/exthttp ----
+
+[[summary]]
+callee = "github.com/cockroachdb/errors/exthttp.WrapWithHTTPCode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/cockroachdb/errors/grpc/status ----
+
+[[summary]]
+callee = "github.com/cockroachdb/errors/grpc/status.Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors/grpc/status.Errorf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors/grpc/status.Errorf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors/grpc/status.WrapErr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors/grpc/status.WrapErr"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors/grpc/status.WrapErrf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors/grpc/status.WrapErrf"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/cockroachdb/errors/grpc/status.WrapErrf"
+from = "Arg(3).[]"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/davecgh/go-spew/spew ----
+
+[[summary]]
+callee = "github.com/davecgh/go-spew/spew.Sdump"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/davecgh/go-spew/spew.Sprint"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/davecgh/go-spew/spew.Sprintln"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/davecgh/go-spew/spew.Sprintf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/davecgh/go-spew/spew.Sprintf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/davecgh/go-spew/spew.ConfigState).Sdump"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/davecgh/go-spew/spew.ConfigState).Sprint"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/davecgh/go-spew/spew.ConfigState).Sprintln"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/davecgh/go-spew/spew.ConfigState).Sprintf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/davecgh/go-spew/spew.ConfigState).Sprintf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/davecgh/go-spew/spew.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/davecgh/go-spew/spew.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/davecgh/go-spew/spew.ConfigState).Errorf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/davecgh/go-spew/spew.ConfigState).Errorf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/friendsofgo/errors ----
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1).^"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.Cause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.WithMessage"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.WithMessage"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.WithMessagef"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.WithMessagef"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.WithMessagef"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.WithStack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.Wrap"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.Wrapf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.Wrapf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/friendsofgo/errors.Wrapf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/friendsofgo/errors.Is"
+
+# ---- github.com/go-errors/errors ----
+
+[[summary]]
+callee = "github.com/go-errors/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1).^"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/go-errors/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(github.com/go-errors/errors.Error).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/go-errors/errors.Error).ErrorStack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/go-errors/errors.Error).Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-errors/errors.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-errors/errors.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-errors/errors.Join"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-errors/errors.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-errors/errors.ParsePanic"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-errors/errors.Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-errors/errors.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-errors/errors.WrapPrefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-errors/errors.WrapPrefix"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/go-errors/errors.Is"
+
+# ---- github.com/go-faster/errors ----
+
+[[summary]]
+callee = "github.com/go-faster/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1).^"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/go-faster/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/go-faster/errors.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Join"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Must"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-faster/errors.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Opaque"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Wrap"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Wrapf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Wrapf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Wrapf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/go-faster/errors.Is"
+
+[[summary]]
+callee = "github.com/go-faster/errors.Into"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+guessed = true
+
+# ---- github.com/go-ozzo/ozzo-validation ----
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation.Field"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation.ValidateStruct"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation.Validate"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation.Each"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/go-ozzo/ozzo-validation.In"
+
+[[neutral]]
+callee = "github.com/go-ozzo/ozzo-validation.NotIn"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation.When"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation.Min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation.Max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation.Date"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/go-ozzo/ozzo-validation.Match"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation.NewError"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.RequiredRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.RequiredRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.LengthRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.LengthRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.MatchRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.MatchRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.InRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.InRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.ThresholdRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.ThresholdRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.StringRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.StringRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.DateRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.DateRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.Errors).Filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.Errors).Error"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation.Errors).Error"
+from = "Arg(0).{key}"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/go-ozzo/ozzo-validation/v3 ----
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.Field"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.ValidateStruct"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.Validate"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.Each"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.In"
+
+[[neutral]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.NotIn"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.When"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.Min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.Max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.Date"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.Match"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.NewError"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.RequiredRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.RequiredRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.LengthRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.LengthRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.MatchRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.MatchRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.InRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.InRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.ThresholdRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.ThresholdRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.StringRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.StringRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.DateRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.DateRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.Errors).Filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.Errors).Error"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v3.Errors).Error"
+from = "Arg(0).{key}"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/go-ozzo/ozzo-validation/v4 ----
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Field"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.ValidateStruct"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Validate"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Each"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.In"
+
+[[neutral]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.NotIn"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.When"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Date"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Match"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.NewError"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.RequiredRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.RequiredRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.LengthRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.LengthRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.MatchRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.MatchRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.InRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.InRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.ThresholdRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.ThresholdRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.StringRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.StringRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.Errors).Filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.Errors).Error"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.Errors).Error"
+from = "Arg(0).{key}"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/google/uuid ----
+
+[[summary]]
+callee = "github.com/google/uuid.Must"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/google/uuid.UUID).MarshalText"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/google/uuid.UUID).MarshalBinary"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/google/uuid.UUID).Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/google/uuid.UUID).UnmarshalText"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/google/uuid.UUID).UnmarshalBinary"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/google/uuid.UUID).Scan"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/google/uuid.UUIDs).Strings"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# ---- github.com/hashicorp/errwrap ----
+
+[[summary]]
+callee = "github.com/hashicorp/errwrap.Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hashicorp/errwrap.GetAll"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hashicorp/errwrap.GetAllType"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hashicorp/errwrap.GetType"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hashicorp/errwrap.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hashicorp/errwrap.Wrap"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hashicorp/errwrap.Wrapf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/errwrap.Wrapf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/hashicorp/errwrap.Contains"
+
+[[neutral]]
+callee = "github.com/hashicorp/errwrap.ContainsType"
+
+# ---- github.com/hashicorp/go-multierror ----
+
+[[summary]]
+callee = "github.com/hashicorp/go-multierror.Append"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hashicorp/go-multierror.Append"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/joomcode/errorx ----
+
+[[summary]]
+callee = "github.com/joomcode/errorx.Cast"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.Decorate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.Decorate"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.Decorate"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.DecorateMany"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.DecorateMany"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.EnhanceStackTrace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.EnhanceStackTrace"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.EnhanceStackTrace"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.EnsureStackTrace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Error).Cause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Error).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Error).Message"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Error).Property"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Error).Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Error).WithProperty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Error).WithProperty"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Error).WithUnderlyingErrors"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Error).WithUnderlyingErrors"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.ErrorBuilder).Create"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.ErrorBuilder).EnhanceStackTrace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.ErrorBuilder).Transparent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.ErrorBuilder).WithCause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.ErrorBuilder).WithCause"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.ErrorBuilder).WithConditionallyFormattedMessage"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.ErrorBuilder).WithConditionallyFormattedMessage"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.ErrorBuilder).WithConditionallyFormattedMessage"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.ErrorFromPanic"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.ExtractPayload"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.ExtractProperty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.Ignore"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.IgnoreWithTrait"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.ReplicateError"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Type).New"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Type).New"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Type).Wrap"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Type).Wrap"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Type).Wrap"
+from = "Arg(3).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/joomcode/errorx.Type).WrapWithNoMessage"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.WithContext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.WithPayload"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.WithPayload"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.WrapMany"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/joomcode/errorx.WrapMany"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/joomcode/errorx.HasTrait"
+
+[[neutral]]
+callee = "github.com/joomcode/errorx.IsDuplicate"
+
+[[neutral]]
+callee = "github.com/joomcode/errorx.IsNotFound"
+
+[[neutral]]
+callee = "github.com/joomcode/errorx.IsOfType"
+
+[[neutral]]
+callee = "github.com/joomcode/errorx.IsTemporary"
+
+[[neutral]]
+callee = "github.com/joomcode/errorx.IsTimeout"
+
+# ---- github.com/juju/errors ----
+
+[[summary]]
+callee = "github.com/juju/errors.AlreadyExistsf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.AlreadyExistsf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Annotate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Annotate"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Annotatef"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Annotatef"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Annotatef"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1).^"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/juju/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/juju/errors.BadRequestf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.BadRequestf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Cause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.DeferredAnnotatef"
+from = "Arg(1)"
+to = "ArgOut(0).^"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.DeferredAnnotatef"
+from = "Arg(2).[]"
+to = "ArgOut(0).^"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Details"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/juju/errors.Err).Cause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/juju/errors.Err).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/juju/errors.Err).Message"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/juju/errors.Err).Underlying"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/juju/errors.Err).Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.ErrorStack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Forbiddenf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Forbiddenf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Hide"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Mask"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Maskf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Maskf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Maskf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.MethodNotAllowedf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.MethodNotAllowedf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewAlreadyExists"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewAlreadyExists"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewBadRequest"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewBadRequest"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewErr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewErr"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewErrWithCause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewErrWithCause"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewErrWithCause"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewForbidden"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewForbidden"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewMethodNotAllowed"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewMethodNotAllowed"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotAssigned"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotAssigned"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotFound"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotFound"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotImplemented"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotImplemented"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotProvisioned"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotProvisioned"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotSupported"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotSupported"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotValid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotValid"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotYetAvailable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewNotYetAvailable"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewQuotaLimitExceeded"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewQuotaLimitExceeded"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewTimeout"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewTimeout"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewUnauthorized"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewUnauthorized"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NewUserNotFound"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.NewUserNotFound"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotAssignedf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotAssignedf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotFoundf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotFoundf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotImplementedf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotImplementedf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotProvisionedf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotProvisionedf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotSupportedf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotSupportedf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotValidf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotValidf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotYetAvailablef"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.NotYetAvailablef"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.QuotaLimitExceededf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.QuotaLimitExceededf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.SetLocation"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Timeoutf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Timeoutf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Trace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Unauthorizedf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Unauthorizedf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.UserNotFoundf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.UserNotFoundf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.WithType"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Wrap"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Wrapf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Wrapf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/juju/errors.Wrapf"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.Wrapf"
+from = "Arg(3).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/juju/errors.Is"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsAlreadyExists"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsBadRequest"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsForbidden"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsMethodNotAllowed"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsNotAssigned"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsNotFound"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsNotImplemented"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsNotProvisioned"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsNotSupported"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsNotValid"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsNotYetAvailable"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsQuotaLimitExceeded"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsTimeout"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsUnauthorized"
+
+[[neutral]]
+callee = "github.com/juju/errors.IsUserNotFound"
+
+[[summary]]
+callee = "(github.com/juju/errors.Err).StackTrace"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/juju/errors.AsType"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "(github.com/juju/errors.ConstError).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/opentracing/opentracing-go ----
+
+[[neutral]]
+callee = "(github.com/opentracing/opentracing-go.Span).Context"
+
+[[neutral]]
+callee = "(github.com/opentracing/opentracing-go.Span).Tracer"
+
+[[neutral]]
+callee = "(github.com/opentracing/opentracing-go.noopSpan).Context"
+
+[[neutral]]
+callee = "(github.com/opentracing/opentracing-go.noopSpan).Tracer"
+
+[[neutral]]
+callee = "(github.com/opentracing/opentracing-go.noopSpan).SetTag"
+
+[[neutral]]
+callee = "(github.com/opentracing/opentracing-go.noopSpan).SetOperationName"
+
+[[neutral]]
+callee = "(github.com/opentracing/opentracing-go.noopSpan).SetBaggageItem"
+
+[[neutral]]
+callee = "github.com/opentracing/opentracing-go.FollowsFrom"
+
+[[neutral]]
+callee = "github.com/opentracing/opentracing-go.ChildOf"
+
+# ---- github.com/opentracing/opentracing-go/log ----
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Event"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Int"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Int32"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Int64"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Uint32"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Uint64"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Float32"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Float64"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/pkg/errors ----
+
+[[summary]]
+callee = "github.com/pkg/errors.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pkg/errors.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pkg/errors.WithStack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/pkg/errors.Cause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/pkg/errors.Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/pkg/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1).^"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/pkg/errors.As"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/pkg/errors.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pkg/errors.WithMessage"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/pkg/errors.WithMessage"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pkg/errors.WithMessagef"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/pkg/errors.WithMessagef"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pkg/errors.WithMessagef"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pkg/errors.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/pkg/errors.Wrap"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pkg/errors.Wrapf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/pkg/errors.Wrapf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pkg/errors.Wrapf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/pkg/errors.Is"
+
+# ---- github.com/rotisserie/eris ----
+
+[[summary]]
+callee = "github.com/rotisserie/eris.As"
+from = "Arg(0)"
+to = "ArgOut(1).^"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/rotisserie/eris.As"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/rotisserie/eris.Cause"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.ToCustomJSON"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.ToCustomString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.ToJSON"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.ToString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.Wrap"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.Wrapf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.Wrapf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.Wrapf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/rotisserie/eris.Is"
+
+[[summary]]
+callee = "github.com/rotisserie/eris.Unpack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/samber/lo ----
+
+[[summary]]
+callee = "github.com/samber/lo.If"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.ifElse).Else"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.ifElse).Else"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.ifElse).ElseIf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.ifElse).ElseIf"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/samber/oops ----
+
+[[summary]]
+callee = "github.com/samber/oops.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.Wrapf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.Wrapf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/oops.Wrapf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/oops.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/oops.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/oops.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.In"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.Code"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.Hint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.Public"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.Owner"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.Trace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.Span"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.With"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/oops.Tags"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).In"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).In"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Code"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Code"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Hint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Hint"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Public"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Public"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Owner"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Owner"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Trace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Trace"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Span"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Span"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Wrap"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).New"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).With"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).With"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Tags"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Tags"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Wrapf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Wrapf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Wrapf"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Wrapf"
+from = "Arg(3).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Errorf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/samber/oops.OopsErrorBuilder).Errorf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/shopspring/decimal ----
+
+[[summary]]
+callee = "github.com/shopspring/decimal.NewFromString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/shopspring/decimal.NewFromString"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/shopspring/decimal.RequireFromString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).StringFixed"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).StringFixedBank"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Round"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).RoundBank"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).RoundCeil"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).RoundFloor"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).RoundUp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).RoundDown"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Truncate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Copy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Add"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Add"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Sub"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Sub"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Mul"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Mul"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Div"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Div"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).DivRound"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).DivRound"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Mod"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Mod"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Shift"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Shift"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Neg"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Abs"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Ceil"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/shopspring/decimal.Decimal).Floor"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/ztrue/tracerr ----
+
+[[summary]]
+callee = "(github.com/ztrue/tracerr.Error).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ztrue/tracerr.Error).Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/ztrue/tracerr.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ztrue/tracerr.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ztrue/tracerr.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ztrue/tracerr.Sprint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ztrue/tracerr.SprintSource"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ztrue/tracerr.SprintSourceColor"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ztrue/tracerr.Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/ztrue/tracerr.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/ztrue/tracerr.CustomError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- go.uber.org/multierr ----
+
+[[summary]]
+callee = "go.uber.org/multierr.Append"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/multierr.Append"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/multierr.Combine"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/multierr.Errors"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+# ---- golang.org/x/xerrors ----
+
+[[summary]]
+callee = "golang.org/x/xerrors.As"
+from = "Arg(0)"
+to = "ArgOut(1).^"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "golang.org/x/xerrors.As"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "golang.org/x/xerrors.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "golang.org/x/xerrors.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "golang.org/x/xerrors.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "golang.org/x/xerrors.Opaque"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/xerrors.Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "golang.org/x/xerrors.Is"
+
+# ---- google.golang.org/grpc/internal/status ----
+
+[[summary]]
+callee = "(google.golang.org/grpc/internal/status.Status).Err"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(google.golang.org/grpc/internal/status.Status).Proto"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(google.golang.org/grpc/internal/status.Status).Message"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/grpc/internal/status.Status).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/grpc/internal/status.Status).Details"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "(google.golang.org/grpc/internal/status.Status).WithDetails"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(google.golang.org/grpc/internal/status.Status).WithDetails"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(google.golang.org/grpc/internal/status.Error).GRPCStatus"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- google.golang.org/grpc/metadata ----
+
+[[summary]]
+callee = "google.golang.org/grpc/metadata.Join"
+from = "Arg(0).[].{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/grpc/metadata.Join"
+from = "Arg(0).[].{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/grpc/metadata.New"
+from = "Arg(0).{}"
+to = "Return(0).{}.[]"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/grpc/metadata.New"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/grpc/metadata.Pairs"
+from = "Arg(0).[]"
+to = "Return(0).{}.[]"
+flow = "value"
+
+[[summary]]
+callee = "(google.golang.org/grpc/metadata.MD).Copy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- google.golang.org/grpc/status ----
+
+[[summary]]
+callee = "google.golang.org/grpc/status.FromError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/grpc/status.Convert"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/grpc/status.ErrorProto"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/grpc/status.FromProto"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/grpc/status.FromContextError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/grpc/status.New"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/grpc/status.Newf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/grpc/status.Newf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"

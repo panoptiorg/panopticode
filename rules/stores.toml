@@ -1,0 +1,6361 @@
+# What a read of a store gives back.
+# Redis, memcached, caches in memory, message formats, tokens, tables. A read gives what the store holds, and not the key.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- github.com/IBM/sarama ----
+
+[[neutral]]
+callee = "(github.com/IBM/sarama.SyncProducer).SendMessage"
+
+# ---- github.com/Shopify/sarama ----
+
+[[neutral]]
+callee = "(github.com/Shopify/sarama.SyncProducer).SendMessage"
+
+[[neutral]]
+callee = "(github.com/Shopify/sarama.SyncProducer).SendMessages"
+
+# ---- github.com/allegro/bigcache ----
+
+[[summary]]
+callee = "(github.com/allegro/bigcache.BigCache).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/allegro/bigcache.BigCache).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/allegro/bigcache.BigCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/allegro/bigcache/v2 ----
+
+[[summary]]
+callee = "(github.com/allegro/bigcache/v2.BigCache).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/allegro/bigcache/v2.BigCache).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/allegro/bigcache/v2.BigCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/allegro/bigcache/v3 ----
+
+[[summary]]
+callee = "(github.com/allegro/bigcache/v3.BigCache).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/allegro/bigcache/v3.BigCache).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/allegro/bigcache/v3.BigCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/aws/aws-sdk-go-v2/feature/s3/manager ----
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go-v2/feature/s3/manager.Uploader).Upload"
+from = "Arg(2).<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Key>"
+to = "Return(0).<github.com/aws/aws-sdk-go-v2/feature/s3/manager.UploadOutput#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go-v2/feature/s3/manager.Uploader).Upload"
+from = "Arg(2).<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Key>"
+to = "Return(0).<github.com/aws/aws-sdk-go-v2/feature/s3/manager.UploadOutput#Location>"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go-v2/feature/s3/manager.Uploader).Upload"
+from = "Arg(2).<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Bucket>"
+to = "Return(0).<github.com/aws/aws-sdk-go-v2/feature/s3/manager.UploadOutput#Location>"
+flow = "taint"
+
+# ---- github.com/aws/aws-sdk-go-v2/service/s3 ----
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).GetObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).HeadObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).DeleteObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).DeleteObjects"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).CopyObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).ListObjectsV2"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).PutObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).UploadPart"
+
+# ---- github.com/aws/aws-sdk-go/service/s3 ----
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).GetObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).GetObjectWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).HeadObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).HeadObjectWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObjectWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObjects"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObjectsWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).CopyObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).CopyObjectWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).ListObjectsV2"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).ListObjectsV2WithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObjectWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).UploadPart"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).UploadPartWithContext"
+
+# ---- github.com/aws/aws-sdk-go/service/s3/s3iface ----
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).GetObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).GetObjectWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).HeadObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).HeadObjectWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObjectWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObjects"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObjectsWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).CopyObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).CopyObjectWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).ListObjectsV2"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).ListObjectsV2WithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObject"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObjectWithContext"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).UploadPart"
+
+[[neutral]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).UploadPartWithContext"
+
+# ---- github.com/aws/aws-sdk-go/service/s3/s3manager ----
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).Upload"
+from = "Arg(1).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Key>"
+to = "Return(0).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadOutput#Location>"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).Upload"
+from = "Arg(1).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Bucket>"
+to = "Return(0).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadOutput#Location>"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).UploadWithContext"
+from = "Arg(2).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Key>"
+to = "Return(0).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadOutput#Location>"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).UploadWithContext"
+from = "Arg(2).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Bucket>"
+to = "Return(0).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadOutput#Location>"
+flow = "taint"
+
+# ---- github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface ----
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).Upload"
+from = "Arg(1).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Key>"
+to = "Return(0).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadOutput#Location>"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).Upload"
+from = "Arg(1).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Bucket>"
+to = "Return(0).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadOutput#Location>"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).UploadWithContext"
+from = "Arg(2).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Key>"
+to = "Return(0).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadOutput#Location>"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).UploadWithContext"
+from = "Arg(2).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Bucket>"
+to = "Return(0).<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadOutput#Location>"
+flow = "taint"
+
+# ---- github.com/bradfitz/gomemcache/memcache ----
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Get"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).GetMulti"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Add"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Set"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Replace"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).CompareAndSwap"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Delete"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Touch"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Increment"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Decrement"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Append"
+
+[[neutral]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Prepend"
+
+# ---- github.com/confluentinc/confluent-kafka-go/kafka ----
+
+[[neutral]]
+callee = "(github.com/confluentinc/confluent-kafka-go/kafka.Producer).Produce"
+
+# ---- github.com/confluentinc/confluent-kafka-go/v2/kafka ----
+
+[[neutral]]
+callee = "(github.com/confluentinc/confluent-kafka-go/v2/kafka.Producer).Produce"
+
+# ---- github.com/coocood/freecache ----
+
+[[summary]]
+callee = "(github.com/coocood/freecache.Cache).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/coocood/freecache.Cache).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/coocood/freecache.Cache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/dghubble/sling ----
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Base"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Path"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Head"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Post"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Put"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Patch"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Delete"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Options"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Trace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Add"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).Body"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).BodyForm"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).BodyJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/dghubble/sling.Sling).QueryStruct"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+# ---- github.com/dgraph-io/ristretto ----
+
+[[summary]]
+callee = "(github.com/dgraph-io/ristretto.Cache).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/dgraph-io/ristretto.Cache).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/dgraph-io/ristretto.Cache).SetWithTTL"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/dgraph-io/ristretto.Cache).SetWithTTL"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/dgraph-io/ristretto.Cache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/dgraph-io/ristretto.Cache).Del"
+
+[[neutral]]
+callee = "(github.com/dgraph-io/ristretto.Cache).Wait"
+
+[[neutral]]
+callee = "(github.com/dgraph-io/ristretto.Cache).Clear"
+
+[[neutral]]
+callee = "(github.com/dgraph-io/ristretto.Cache).Close"
+
+[[neutral]]
+callee = "(github.com/dgraph-io/ristretto.Cache).GetTTL"
+
+# ---- github.com/go-redis/redis/v8 ----
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Append"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).BLPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).BRPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Copy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Decr"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).DecrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Del"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Exists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Expire"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ExpireAt"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ExpireNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ExpireXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).GetBit"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).GetDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).GetEx"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).GetRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).GetSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HExists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HGetAll"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HIncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HIncrByFloat"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HKeys"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HMGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HMSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HSetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HVals"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Incr"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).IncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).IncrByFloat"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Keys"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LIndex"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LPush"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LTrim"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).MGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).MSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).MSetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).PExpire"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).PExpireAt"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).PTTL"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Persist"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Ping"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Publish"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).RPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).RPush"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Rename"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SCard"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SIsMember"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SMIsMember"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SMembers"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SMembersMap"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Scan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ScriptExists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ScriptLoad"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Set"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetBit"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetEX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetEx"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).StrLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).TTL"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Touch"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Type"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Unlink"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XAck"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XGroupCreate"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XGroupCreateMkStream"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XRead"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XReadGroup"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XTrimMaxLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAddArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAddNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAddXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZCard"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZCount"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZIncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZPopMax"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZPopMin"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRangeArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRank"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRemRangeByRank"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRemRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRevRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRevRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRevRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Append"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).BLPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).BRPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Copy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Decr"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).DecrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Del"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Exists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Expire"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ExpireAt"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ExpireNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ExpireXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Get"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).GetBit"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).GetDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).GetEx"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).GetRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).GetSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HExists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HGetAll"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HIncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HIncrByFloat"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HKeys"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HMGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HMSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HSetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HVals"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Incr"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).IncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).IncrByFloat"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Keys"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LIndex"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LPush"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LTrim"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).MGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).MSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).MSetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).PExpire"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).PExpireAt"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).PTTL"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Persist"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Ping"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Publish"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).RPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).RPush"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Rename"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SCard"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SIsMember"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SMIsMember"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SMembers"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SMembersMap"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Scan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ScriptExists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ScriptLoad"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Set"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetBit"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetEX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetEx"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).StrLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).TTL"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Touch"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Type"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Unlink"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XAck"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XGroupCreate"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XGroupCreateMkStream"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XRead"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XReadGroup"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XTrimMaxLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAddArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAddNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAddXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZCard"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZCount"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZIncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZPopMax"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZPopMin"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRangeArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRank"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRemRangeByRank"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRemRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRevRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRevRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRevRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Append"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).BLPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).BRPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Copy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Decr"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).DecrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Del"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Exists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Expire"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ExpireAt"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ExpireNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ExpireXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Get"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).GetBit"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).GetDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).GetEx"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).GetRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).GetSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HExists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HGetAll"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HIncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HIncrByFloat"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HKeys"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HMGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HMSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HSetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).HVals"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Incr"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).IncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).IncrByFloat"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Keys"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).LIndex"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).LLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).LPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).LPush"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).LRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).LRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).LSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).LTrim"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).MGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).MSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).MSetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).PExpire"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).PExpireAt"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).PTTL"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Persist"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Ping"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Publish"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).RPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).RPush"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Rename"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SCard"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SIsMember"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SMIsMember"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SMembers"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SMembersMap"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Scan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ScriptExists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ScriptLoad"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Set"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SetArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SetBit"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SetEX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SetEx"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SetRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).SetXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).StrLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).TTL"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Touch"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Type"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Unlink"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).XAck"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).XAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).XDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).XGroupCreate"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).XGroupCreateMkStream"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).XLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).XRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).XRead"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).XReadGroup"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).XTrimMaxLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZAddArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZAddNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZAddXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZCard"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZCount"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZIncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZPopMax"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZPopMin"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRangeArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRank"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRemRangeByRank"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRemRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRevRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRevRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZRevRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).ZScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Append"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).BLPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).BRPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Copy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Decr"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).DecrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Del"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Exists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Expire"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ExpireAt"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ExpireNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ExpireXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Get"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).GetBit"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).GetDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).GetEx"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).GetRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).GetSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HExists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HGetAll"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HIncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HIncrByFloat"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HKeys"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HMGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HMSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HSetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).HVals"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Incr"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).IncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).IncrByFloat"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Keys"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).LIndex"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).LLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).LPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).LPush"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).LRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).LRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).LSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).LTrim"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).MGet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).MSet"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).MSetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).PExpire"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).PExpireAt"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).PTTL"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Persist"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Ping"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Publish"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).RPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).RPush"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Rename"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SCard"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SIsMember"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SMIsMember"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SMembers"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SMembersMap"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SPop"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Scan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ScriptExists"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ScriptLoad"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Set"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SetArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SetBit"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SetEX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SetEx"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SetNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SetRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).SetXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).StrLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).TTL"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Touch"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Type"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Unlink"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).XAck"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).XAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).XDel"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).XGroupCreate"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).XGroupCreateMkStream"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).XLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).XRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).XRead"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).XReadGroup"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).XTrimMaxLen"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZAddArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZAddNX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZAddXX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZCard"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZCount"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZIncrBy"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZPopMax"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZPopMin"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRangeArgs"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRank"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRem"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRemRangeByRank"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRemRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRevRange"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRevRangeByScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZRevRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZScan"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).ZScore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LPushX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).RPushX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsert"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsertBefore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsertAfter"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).PFAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Eval"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).EvalSha"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LPushX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).RPushX"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsert"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsertBefore"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsertAfter"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).PFAdd"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Eval"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).EvalSha"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Client).Do"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.ClusterClient).Do"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Do"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Do"
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.Pipeline).Do"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.StringCmd).Result"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.StringCmd).Val"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.StringCmd).Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.StringCmd).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.StringSliceCmd).Result"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.StringSliceCmd).Val"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.StringSliceCmd).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.StringCmd).Scan"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.StringSliceCmd).ScanSlice"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/go-resty/resty/v2 ----
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Delete"
+from = "Arg(0)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Delete"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Delete"
+from = "Arg(1)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>.<github.com/go-resty/resty/v2.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Execute"
+from = "Arg(0)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Execute"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Execute"
+from = "Arg(2)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>.<github.com/go-resty/resty/v2.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Get"
+from = "Arg(0)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Get"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Get"
+from = "Arg(1)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>.<github.com/go-resty/resty/v2.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Head"
+from = "Arg(0)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Head"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Head"
+from = "Arg(1)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>.<github.com/go-resty/resty/v2.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Options"
+from = "Arg(0)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Options"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Options"
+from = "Arg(1)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>.<github.com/go-resty/resty/v2.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Patch"
+from = "Arg(0)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Patch"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Patch"
+from = "Arg(1)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>.<github.com/go-resty/resty/v2.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Post"
+from = "Arg(0)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Post"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Post"
+from = "Arg(1)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>.<github.com/go-resty/resty/v2.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Put"
+from = "Arg(0)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Put"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(*github.com/go-resty/resty/v2.Request).Put"
+from = "Arg(1)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>.<github.com/go-resty/resty/v2.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/go-resty/resty/v2.Request).Send"
+from = "Arg(0)"
+to = "Return(0).<github.com/go-resty/resty/v2.Response#Request>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-resty/resty/v2.Request).Send"
+from = "Arg(0).<github.com/go-resty/resty/v2.Request#URL>"
+to = "Return(1)"
+flow = "taint"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).Body"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).Cookies"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).Error"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).Header"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).IsError"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).IsSuccess"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).Proto"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).RawBody"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).ReceivedAt"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).Result"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).Size"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).Status"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).StatusCode"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).String"
+
+[[neutral]]
+callee = "(github.com/go-resty/resty/v2.Response).Time"
+
+# ---- github.com/golang-jwt/jwt ----
+
+[[summary]]
+callee = "github.com/golang-jwt/jwt.ParseWithClaims"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang-jwt/jwt.ParseWithClaims"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang-jwt/jwt.Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/golang-jwt/jwt/v4 ----
+
+[[summary]]
+callee = "github.com/golang-jwt/jwt/v4.ParseWithClaims"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang-jwt/jwt/v4.ParseWithClaims"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang-jwt/jwt/v4.Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/gorilla/websocket ----
+
+[[neutral]]
+callee = "(*github.com/gorilla/websocket.Dialer).Dial"
+
+[[neutral]]
+callee = "(*github.com/gorilla/websocket.Dialer).DialContext"
+
+# ---- github.com/hashicorp/go-retryablehttp ----
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.Get"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.Head"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.Post"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.PostForm"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Get"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Head"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Post"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).PostForm"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.NewRequest"
+from = "Arg(1)"
+to = "Return(0).<github.com/hashicorp/go-retryablehttp.Request#Request>.<net/http.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.NewRequest"
+from = "Arg(2)"
+to = "Return(0).<github.com/hashicorp/go-retryablehttp.Request#Request>.<net/http.Request#Body>"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.NewRequest"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.NewRequestWithContext"
+from = "Arg(2)"
+to = "Return(0).<github.com/hashicorp/go-retryablehttp.Request#Request>.<net/http.Request#URL>"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.NewRequestWithContext"
+from = "Arg(3)"
+to = "Return(0).<github.com/hashicorp/go-retryablehttp.Request#Request>.<net/http.Request#Body>"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.NewRequestWithContext"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/hashicorp/go-retryablehttp.FromRequest"
+from = "Arg(0)"
+to = "Return(0).<github.com/hashicorp/go-retryablehttp.Request#Request>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/go-retryablehttp.Request).SetBody"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/hashicorp/go-retryablehttp.Request#Request>.<net/http.Request#Body>"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/hashicorp/go-retryablehttp.Request).WithContext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Do"
+from = "Arg(1).<github.com/hashicorp/go-retryablehttp.Request#Request>"
+to = "Return(0).<net/http.Response#Request>"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).StandardClient"
+
+# ---- github.com/hashicorp/golang-lru ----
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.Cache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.Cache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.LRU).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.LRU).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.ARCCache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.ARCCache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.TwoQueueCache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.TwoQueueCache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.Cache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.Cache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.LRU).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.LRU).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.ARCCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.ARCCache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.TwoQueueCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru.TwoQueueCache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.Cache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.Cache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.Cache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.Cache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.Cache).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.LRU).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.LRU).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.LRU).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.LRU).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.LRU).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.ARCCache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.ARCCache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.ARCCache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.ARCCache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.ARCCache).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.TwoQueueCache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.TwoQueueCache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.TwoQueueCache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.TwoQueueCache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru.TwoQueueCache).Resize"
+
+# ---- github.com/hashicorp/golang-lru/simplelru ----
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.Cache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.Cache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.LRU).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.LRU).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.ARCCache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.ARCCache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.TwoQueueCache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.TwoQueueCache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.Cache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.Cache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.LRU).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.LRU).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.ARCCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.ARCCache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.TwoQueueCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.TwoQueueCache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.Cache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.Cache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.Cache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.Cache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.Cache).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.LRU).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.LRU).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.LRU).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.LRU).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.LRU).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.ARCCache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.ARCCache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.ARCCache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.ARCCache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.ARCCache).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.TwoQueueCache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.TwoQueueCache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.TwoQueueCache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.TwoQueueCache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/simplelru.TwoQueueCache).Resize"
+
+# ---- github.com/hashicorp/golang-lru/v2 ----
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.Cache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.Cache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.LRU).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.LRU).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.ARCCache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.ARCCache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.TwoQueueCache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.TwoQueueCache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.Cache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.Cache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.LRU).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.LRU).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.ARCCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.ARCCache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.TwoQueueCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2.TwoQueueCache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.Cache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.Cache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.Cache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.Cache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.Cache).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.LRU).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.LRU).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.LRU).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.LRU).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.LRU).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.ARCCache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.ARCCache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.ARCCache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.ARCCache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.ARCCache).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.TwoQueueCache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.TwoQueueCache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.TwoQueueCache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.TwoQueueCache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2.TwoQueueCache).Resize"
+
+# ---- github.com/hashicorp/golang-lru/v2/expirable ----
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.Cache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.Cache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.LRU).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.LRU).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.ARCCache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.ARCCache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.TwoQueueCache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.TwoQueueCache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.Cache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.Cache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.LRU).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.LRU).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.ARCCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.ARCCache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.TwoQueueCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.TwoQueueCache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.Cache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.Cache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.Cache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.Cache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.Cache).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.LRU).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.LRU).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.LRU).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.LRU).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.LRU).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.ARCCache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.ARCCache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.ARCCache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.ARCCache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.ARCCache).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.TwoQueueCache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.TwoQueueCache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.TwoQueueCache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.TwoQueueCache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/expirable.TwoQueueCache).Resize"
+
+# ---- github.com/hashicorp/golang-lru/v2/simplelru ----
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.Cache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.Cache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.LRU).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.LRU).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.ARCCache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.ARCCache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.TwoQueueCache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.TwoQueueCache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.Cache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.Cache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.LRU).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.LRU).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.ARCCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.ARCCache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.TwoQueueCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.TwoQueueCache).Peek"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.Cache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.Cache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.Cache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.Cache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.Cache).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.LRU).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.LRU).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.LRU).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.LRU).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.LRU).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.ARCCache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.ARCCache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.ARCCache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.ARCCache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.ARCCache).Resize"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.TwoQueueCache).Contains"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.TwoQueueCache).Remove"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.TwoQueueCache).Purge"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.TwoQueueCache).Len"
+
+[[neutral]]
+callee = "(github.com/hashicorp/golang-lru/v2/simplelru.TwoQueueCache).Resize"
+
+# ---- github.com/imroc/req/v3 ----
+
+[[summary]]
+callee = "github.com/imroc/req/v3.Get"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/imroc/req/v3.Head"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/imroc/req/v3.Post"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/imroc/req/v3.Put"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/imroc/req/v3.Patch"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/imroc/req/v3.Delete"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/imroc/req/v3.Options"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Client).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Client).Head"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Client).Post"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Client).Put"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Client).Patch"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Client).Delete"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Client).Options"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).Get"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).Head"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).Post"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).Put"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).Patch"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).Delete"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).Options"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).Query"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[neutral]]
+callee = "(github.com/imroc/req/v3.Request).MustGet"
+
+[[neutral]]
+callee = "(github.com/imroc/req/v3.Request).MustHead"
+
+[[neutral]]
+callee = "(github.com/imroc/req/v3.Request).MustPost"
+
+[[neutral]]
+callee = "(github.com/imroc/req/v3.Request).MustPut"
+
+[[neutral]]
+callee = "(github.com/imroc/req/v3.Request).MustPatch"
+
+[[neutral]]
+callee = "(github.com/imroc/req/v3.Request).MustDelete"
+
+[[neutral]]
+callee = "(github.com/imroc/req/v3.Request).MustOptions"
+
+[[neutral]]
+callee = "(github.com/imroc/req/v3.Request).MustQuery"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).Send"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetURL"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetBody"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyJsonBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyJsonMarshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyJsonString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyXmlBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyXmlMarshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyXmlString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetFormData"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetFormDataFromValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetHeaders"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetHeader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetPathParam"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetPathParams"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetQueryParam"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetQueryParams"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetQueryString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetContentType"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetCookies"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetErrorResult"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetSuccessResult"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/imroc/req/v3.Request).SetBearerAuthToken"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[neutral]]
+callee = "(github.com/imroc/req/v3.Request).Do"
+
+[[neutral]]
+callee = "github.com/imroc/req/v3.R"
+
+[[neutral]]
+callee = "github.com/imroc/req/v3.C"
+
+# ---- github.com/levigross/grequests ----
+
+[[summary]]
+callee = "github.com/levigross/grequests.Get"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/levigross/grequests.Head"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/levigross/grequests.Post"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/levigross/grequests.Put"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/levigross/grequests.Patch"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/levigross/grequests.Delete"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/levigross/grequests.Options"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/levigross/grequests.DoRegularRequest"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/levigross/grequests.Session).Get"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/levigross/grequests.Session).Head"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/levigross/grequests.Session).Post"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/levigross/grequests.Session).Put"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/levigross/grequests.Session).Patch"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/levigross/grequests.Session).Delete"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/levigross/grequests.Session).Options"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- github.com/maypok86/otter ----
+
+[[summary]]
+callee = "(github.com/maypok86/otter.baseCache).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/maypok86/otter.baseCache).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/maypok86/otter.baseCache).SetIfAbsent"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/maypok86/otter.baseCache).SetIfAbsent"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/maypok86/otter.Cache).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/maypok86/otter.Cache).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/maypok86/otter.Cache).SetIfAbsent"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/maypok86/otter.Cache).SetIfAbsent"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/maypok86/otter.baseCache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/maypok86/otter.Cache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.baseCache).Has"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.baseCache).Delete"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.baseCache).Size"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.baseCache).Capacity"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.baseCache).Clear"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.baseCache).Close"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.Cache).Has"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.Cache).Delete"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.Cache).Size"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.Cache).Capacity"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.Cache).Clear"
+
+[[neutral]]
+callee = "(github.com/maypok86/otter.Cache).Close"
+
+# ---- github.com/minio/minio-go/v7 ----
+
+[[summary]]
+callee = "(github.com/minio/minio-go/v7.Client).CopyObject"
+from = "Arg(2).<github.com/minio/minio-go/v7.CopyDestOptions#Bucket>"
+to = "Return(0).<github.com/minio/minio-go/v7.UploadInfo#Bucket>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/minio/minio-go/v7.Client).CopyObject"
+from = "Arg(2).<github.com/minio/minio-go/v7.CopyDestOptions#Object>"
+to = "Return(0).<github.com/minio/minio-go/v7.UploadInfo#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/minio/minio-go/v7.Client).FPutObject"
+from = "Arg(2)"
+to = "Return(0).<github.com/minio/minio-go/v7.UploadInfo#Bucket>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/minio/minio-go/v7.Client).FPutObject"
+from = "Arg(3)"
+to = "Return(0).<github.com/minio/minio-go/v7.UploadInfo#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/minio/minio-go/v7.Client).FPutObject"
+from = "Arg(4)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/minio/minio-go/v7.Client).PutObject"
+from = "Arg(2)"
+to = "Return(0).<github.com/minio/minio-go/v7.UploadInfo#Bucket>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/minio/minio-go/v7.Client).PutObject"
+from = "Arg(3)"
+to = "Return(0).<github.com/minio/minio-go/v7.UploadInfo#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObject"
+from = "Arg(2)"
+to = "Return(0).<github.com/minio/minio-go/v7.UploadInfo#Bucket>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObject"
+from = "Arg(3)"
+to = "Return(0).<github.com/minio/minio-go/v7.UploadInfo#Key>"
+flow = "value"
+
+# ---- github.com/nats-io/nats.go ----
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.Conn).Publish"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.Conn).PublishMsg"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.Conn).PublishRequest"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.Conn).Request"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.Conn).RequestWithContext"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.Conn).RequestMsg"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.Conn).RequestMsgWithContext"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).Publish"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).PublishRequest"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).Request"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).RequestWithContext"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.Msg).Respond"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.Msg).RespondMsg"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.JetStream).Publish"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.JetStreamContext).Publish"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.JetStream).PublishMsg"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.JetStreamContext).PublishMsg"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.JetStream).PublishAsync"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.JetStreamContext).PublishAsync"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.JetStream).PublishMsgAsync"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go.JetStreamContext).PublishMsgAsync"
+
+# ---- github.com/nats-io/nats.go/jetstream ----
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go/jetstream.Publisher).Publish"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go/jetstream.JetStream).Publish"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go/jetstream.Publisher).PublishMsg"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go/jetstream.JetStream).PublishMsg"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go/jetstream.Publisher).PublishAsync"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go/jetstream.JetStream).PublishAsync"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go/jetstream.Publisher).PublishMsgAsync"
+
+[[neutral]]
+callee = "(github.com/nats-io/nats.go/jetstream.JetStream).PublishMsgAsync"
+
+# ---- github.com/parnurzeal/gorequest ----
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Head"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Post"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Put"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Patch"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Delete"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Options"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).CustomMethod"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Param"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+# ---- github.com/patrickmn/go-cache ----
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.Cache).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.Cache).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.Cache).SetDefault"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.Cache).SetDefault"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.Cache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.Cache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.Cache).Replace"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.Cache).Replace"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.cache).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.cache).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.cache).SetDefault"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.cache).SetDefault"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.cache).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.cache).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.cache).Replace"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.cache).Replace"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.Cache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.Cache).GetWithExpiration"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.cache).Get"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/patrickmn/go-cache.cache).GetWithExpiration"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/patrickmn/go-cache.Cache).Delete"
+
+[[neutral]]
+callee = "(github.com/patrickmn/go-cache.Cache).Flush"
+
+[[neutral]]
+callee = "(github.com/patrickmn/go-cache.Cache).ItemCount"
+
+[[neutral]]
+callee = "(github.com/patrickmn/go-cache.cache).Delete"
+
+[[neutral]]
+callee = "(github.com/patrickmn/go-cache.cache).Flush"
+
+[[neutral]]
+callee = "(github.com/patrickmn/go-cache.cache).ItemCount"
+
+# ---- github.com/redis/go-redis/v9 ----
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Append"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).BLPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).BRPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Copy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Decr"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).DecrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Del"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Exists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Expire"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ExpireAt"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ExpireNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ExpireXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Get"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).GetBit"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).GetDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).GetEx"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).GetRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).GetSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HExists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HGetAll"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HIncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HIncrByFloat"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HKeys"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HMGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HMSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HSetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HVals"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Incr"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).IncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).IncrByFloat"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Keys"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LIndex"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LPush"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LTrim"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).MGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).MSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).MSetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).PExpire"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).PExpireAt"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).PTTL"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Persist"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Ping"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Publish"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).RPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).RPush"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Rename"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SCard"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SIsMember"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SMIsMember"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SMembers"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SMembersMap"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Scan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ScriptExists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ScriptLoad"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Set"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetBit"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetEX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetEx"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).StrLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).TTL"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Touch"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Type"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Unlink"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XAck"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XGroupCreate"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XGroupCreateMkStream"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XRead"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XReadGroup"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XTrimMaxLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAddArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAddNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAddXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZCard"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZCount"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZIncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZPopMax"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZPopMin"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRangeArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRank"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRemRangeByRank"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRemRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRevRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRevRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRevRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Append"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).BLPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).BRPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Copy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Decr"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).DecrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Del"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Exists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Expire"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ExpireAt"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ExpireNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ExpireXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Get"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).GetBit"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).GetDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).GetEx"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).GetRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).GetSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HExists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HGetAll"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HIncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HIncrByFloat"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HKeys"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HMGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HMSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HSetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HVals"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Incr"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).IncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).IncrByFloat"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Keys"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LIndex"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LPush"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LTrim"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).MGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).MSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).MSetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).PExpire"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).PExpireAt"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).PTTL"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Persist"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Ping"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Publish"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).RPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).RPush"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Rename"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SCard"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SIsMember"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SMIsMember"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SMembers"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SMembersMap"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Scan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ScriptExists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ScriptLoad"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Set"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetBit"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetEX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetEx"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).StrLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).TTL"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Touch"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Type"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Unlink"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XAck"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XGroupCreate"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XGroupCreateMkStream"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XRead"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XReadGroup"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XTrimMaxLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAddArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAddNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAddXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZCard"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZCount"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZIncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZPopMax"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZPopMin"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRangeArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRank"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRemRangeByRank"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRemRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRevRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRevRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRevRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Append"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).BLPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).BRPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Copy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Decr"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).DecrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Del"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Exists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Expire"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ExpireAt"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ExpireNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ExpireXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Get"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).GetBit"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).GetDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).GetEx"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).GetRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).GetSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HExists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HGetAll"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HIncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HIncrByFloat"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HKeys"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HMGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HMSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HSetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).HVals"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Incr"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).IncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).IncrByFloat"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Keys"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).LIndex"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).LLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).LPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).LPush"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).LRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).LRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).LSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).LTrim"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).MGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).MSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).MSetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).PExpire"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).PExpireAt"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).PTTL"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Persist"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Ping"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Publish"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).RPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).RPush"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Rename"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SCard"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SIsMember"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SMIsMember"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SMembers"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SMembersMap"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Scan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ScriptExists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ScriptLoad"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Set"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SetArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SetBit"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SetEX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SetEx"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SetRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).SetXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).StrLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).TTL"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Touch"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Type"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Unlink"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).XAck"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).XAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).XDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).XGroupCreate"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).XGroupCreateMkStream"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).XLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).XRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).XRead"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).XReadGroup"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).XTrimMaxLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZAddArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZAddNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZAddXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZCard"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZCount"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZIncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZPopMax"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZPopMin"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRangeArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRank"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRemRangeByRank"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRemRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRevRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRevRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZRevRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).ZScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Append"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).BLPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).BRPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Copy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Decr"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).DecrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Del"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Exists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Expire"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ExpireAt"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ExpireNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ExpireXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Get"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).GetBit"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).GetDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).GetEx"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).GetRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).GetSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HExists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HGetAll"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HIncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HIncrByFloat"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HKeys"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HMGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HMSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HSetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).HVals"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Incr"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).IncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).IncrByFloat"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Keys"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).LIndex"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).LLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).LPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).LPush"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).LRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).LRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).LSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).LTrim"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).MGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).MSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).MSetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).PExpire"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).PExpireAt"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).PTTL"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Persist"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Ping"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Publish"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).RPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).RPush"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Rename"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SCard"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SIsMember"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SMIsMember"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SMembers"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SMembersMap"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SPop"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Scan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ScriptExists"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ScriptLoad"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Set"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SetArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SetBit"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SetEX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SetEx"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SetRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).SetXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).StrLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).TTL"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Touch"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Type"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Unlink"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).XAck"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).XAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).XDel"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).XGroupCreate"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).XGroupCreateMkStream"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).XLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).XRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).XRead"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).XReadGroup"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).XTrimMaxLen"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZAddArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZAddNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZAddXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZCard"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZCount"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZIncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZPopMax"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZPopMin"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRangeArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRank"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRem"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRemRangeByRank"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRemRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRevRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRevRangeByScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZRevRangeWithScores"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZScan"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).ZScore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).Get"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.GenericCmdable).Del"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.GenericCmdable).Expire"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HGet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HGetAll"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).Set"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetEx"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).GetSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).Append"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).MSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).MSetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HMSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HSetNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HIncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LPush"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LPushX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LPushX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).RPush"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).RPushX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).RPushX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsert"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsert"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsertBefore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsertBefore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsertAfter"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsertAfter"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.SetCmdable).SAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.HyperLogLogCmdable).PFAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).PFAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAddNX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAddXX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAddArgs"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZIncrBy"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZRevRange"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZRemRangeByRank"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.StreamCmdable).XAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.PubSubCmdable).Publish"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.PubSubCmdable).SPublish"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SPublish"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.ScriptingFunctionsCmdable).Eval"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Eval"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.ScriptingFunctionsCmdable).EvalSha"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).EvalSha"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.JSONCmdable).JSONSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).JSONSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.JSONCmdable).JSONMSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).JSONMSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LPushX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).RPushX"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsert"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsertBefore"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsertAfter"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).PFAdd"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SPublish"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Eval"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).EvalSha"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).JSONSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).JSONMSet"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Do"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Do"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Do"
+
+[[neutral]]
+callee = "(github.com/redis/go-redis/v9.Pipeline).Do"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.StringCmd).Result"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.StringCmd).Val"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.StringCmd).Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.StringCmd).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.StringSliceCmd).Result"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.StringSliceCmd).Val"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.StringSliceCmd).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.StringCmd).Scan"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.StringSliceCmd).ScanSlice"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/segmentio/kafka-go ----
+
+[[neutral]]
+callee = "(github.com/segmentio/kafka-go.Conn).Write"
+
+[[neutral]]
+callee = "(github.com/segmentio/kafka-go.Conn).WriteMessages"
+
+[[neutral]]
+callee = "(github.com/segmentio/kafka-go.Conn).WriteCompressedMessages"
+
+[[neutral]]
+callee = "(github.com/segmentio/kafka-go.Conn).WriteCompressedMessagesAt"
+
+# ---- github.com/tinylib/msgp/msgp ----
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadBoolBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadBoolBytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadBytesBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadBytesBytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadFloat32Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadFloat32Bytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadFloat64Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadFloat64Bytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadIntBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadIntBytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadInt8Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadInt8Bytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadInt16Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadInt16Bytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadInt32Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadInt32Bytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadUintBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadUintBytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadUint8Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadUint8Bytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadUint16Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadUint16Bytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadUint32Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadUint32Bytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadUint64Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadUint64Bytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadIntfBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadIntfBytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadBytesZC"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadBytesZC"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadStringZC"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadStringZC"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadMapKeyZC"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadMapKeyZC"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadNilBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.Skip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendFloat32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendFloat32"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendFloat64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendFloat64"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendInt"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendInt8"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendInt8"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendInt16"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendInt16"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendInt32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendInt32"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendUint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendUint"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendUint8"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendUint8"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendUint16"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendUint16"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendUint32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendUint32"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendUint64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendUint64"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendTime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendTime"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendIntf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendIntf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendMapHeader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendArrayHeader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendNil"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.Require"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.IsNil"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.NextType"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.WrapError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ArrayError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.GuessSize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/twmb/franz-go/pkg/kgo ----
+
+[[neutral]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).Err"
+
+[[neutral]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).Errors"
+
+[[neutral]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).Err0"
+
+# ---- github.com/valyala/fasthttp ----
+
+[[neutral]]
+callee = "(github.com/valyala/fasthttp.Client).Get"
+
+[[neutral]]
+callee = "(github.com/valyala/fasthttp.Client).GetDeadline"
+
+[[neutral]]
+callee = "(github.com/valyala/fasthttp.Client).GetTimeout"
+
+[[neutral]]
+callee = "(github.com/valyala/fasthttp.Client).Post"
+
+[[neutral]]
+callee = "(github.com/valyala/fasthttp.HostClient).Get"
+
+[[neutral]]
+callee = "(github.com/valyala/fasthttp.HostClient).GetDeadline"
+
+[[neutral]]
+callee = "(github.com/valyala/fasthttp.HostClient).GetTimeout"
+
+[[neutral]]
+callee = "(github.com/valyala/fasthttp.HostClient).Post"
+
+[[neutral]]
+callee = "github.com/valyala/fasthttp.Get"
+
+[[neutral]]
+callee = "github.com/valyala/fasthttp.GetDeadline"
+
+[[neutral]]
+callee = "github.com/valyala/fasthttp.GetTimeout"
+
+[[neutral]]
+callee = "github.com/valyala/fasthttp.Post"
+
+[[summary]]
+callee = "(github.com/valyala/fasthttp.TCPDialer).Dial"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasthttp.TCPDialer).DialDualStack"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasthttp.TCPDialer).DialDualStackTimeout"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasthttp.TCPDialer).DialTimeout"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasthttp.Dial"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasthttp.DialDualStack"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasthttp.DialDualStackTimeout"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasthttp.DialTimeout"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- github.com/xuri/excelize/v2 ----
+
+[[summary]]
+callee = "github.com/xuri/excelize/v2.OpenReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.File).GetRows"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.File).GetCols"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.File).Rows"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.File).Cols"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.File).GetCellValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.File).GetSheetName"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.File).GetSheetList"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.File).GetSheetMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.Rows).Columns"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.Rows).Rows"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.Cols).Columns"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.Cols).Rows"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- syscall ----
+
+[[neutral]]
+callee = "syscall.ForkExec"
+
+[[neutral]]
+callee = "syscall.StartProcess"
+
+# ---- resty.dev/v3 ----
+
+[[summary]]
+callee = "(resty.dev/v3.Request).Get"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).Head"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).Post"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).Put"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).Patch"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).Delete"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).Options"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).Query"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).Trace"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).Execute"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetURL"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetBody"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetFormData"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetFormDataFromValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetHeaders"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetHeader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetPathParam"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetPathParams"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetQueryParam"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetQueryParams"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetQueryString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(resty.dev/v3.Request).SetAuthToken"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"

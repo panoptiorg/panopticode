@@ -1,0 +1,3045 @@
+# Where data from outside comes in.
+# The parameters of gRPC methods, GraphQL resolvers and HTTP handlers, the requests of fiber, the messages of queues, the events of AWS Lambda, and the metadata of a gRPC call.
+# Of a message of a queue the key, the content and the headers come from outside; its number, its time and the name of the queue do not.
+# Of an HTTP request only the URL, the headers, the body and the form come from outside; the context and the method do not.
+# `request = true` says that a call gives data of a request.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+[[source]]
+endpoint = "http"
+path = "<net/http.Request#URL>"
+
+[[source]]
+endpoint = "http"
+path = "<net/http.Request#Body>"
+
+[[source]]
+endpoint = "http"
+path = "<net/http.Request#Header>"
+
+[[source]]
+endpoint = "http"
+path = "<net/http.Request#Form>"
+
+[[source]]
+endpoint = "http"
+path = "<net/http.Request#PostForm>"
+
+[[source]]
+endpoint = "http"
+path = "<net/http.Request#MultipartForm>"
+
+[[source]]
+endpoint = "http"
+path = "<net/http.Request#RequestURI>"
+
+[[source]]
+endpoint = "http"
+path = "<net/http.Request#Host>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Header>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Form>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#PostForm>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#MultipartForm>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#RequestURI>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Host>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/gin-gonic/gin.Context#Params>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#URL>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Body>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Header>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Form>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#PostForm>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#MultipartForm>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#RequestURI>"
+
+[[source]]
+endpoint = "http"
+path = "<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Host>"
+
+[[source]]
+endpoint = "grpc"
+
+[[source]]
+endpoint = "graphql"
+
+[[source]]
+endpoint = "grpc-interceptor"
+
+# ---- net/http ----
+
+[[summary]]
+callee = "(net/http.Request).FormValue"
+from = "Arg(0).<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).PostFormValue"
+from = "Arg(0).<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).FormFile"
+from = "Arg(0).<net/http.Request#MultipartForm>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).FormFile"
+from = "Arg(0).<net/http.Request#MultipartForm>"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).MultipartReader"
+from = "Arg(0).<net/http.Request#Body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).PathValue"
+from = "Arg(0).<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).Cookie"
+from = "Arg(0).<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).Cookies"
+from = "Arg(0).<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).CookiesNamed"
+from = "Arg(0).<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).Referer"
+from = "Arg(0).<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).UserAgent"
+from = "Arg(0).<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).BasicAuth"
+from = "Arg(0).<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).BasicAuth"
+from = "Arg(0).<net/http.Request#Header>"
+to = "Return(1)"
+flow = "taint"
+
+# ---- cloud.google.com/go/internal/pubsub ----
+
+[[source]]
+field = "cloud.google.com/go/internal/pubsub.Message#Data"
+request = true
+
+[[source]]
+field = "cloud.google.com/go/internal/pubsub.Message#Attributes"
+request = true
+
+[[source]]
+field = "cloud.google.com/go/internal/pubsub.Message#OrderingKey"
+request = true
+
+# ---- connectrpc.com/connect ----
+# The types with `ForClient` in their name are the side of the client: they give the answer of another service.
+
+[[source]]
+field = "connectrpc.com/connect.Request#Msg"
+request = true
+
+[[source]]
+callee = "(*connectrpc.com/connect.Request).Any"
+out = "Return(0)"
+request = true
+getter = true
+
+[[source]]
+callee = "(*connectrpc.com/connect.Request).Header"
+out = "Return(0)"
+request = true
+getter = true
+
+[[source]]
+callee = "(connectrpc.com/connect.AnyRequest).Any"
+out = "Return(0)"
+request = true
+getter = true
+
+[[source]]
+callee = "(connectrpc.com/connect.AnyRequest).Header"
+out = "Return(0)"
+request = true
+getter = true
+
+[[source]]
+callee = "(*connectrpc.com/connect.ClientStream).Msg"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*connectrpc.com/connect.ClientStream).RequestHeader"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*connectrpc.com/connect.BidiStream).Receive"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*connectrpc.com/connect.BidiStream).RequestHeader"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(connectrpc.com/connect.StreamingHandlerConn).RequestHeader"
+out = "Return(0)"
+request = true
+
+# ---- github.com/IBM/sarama ----
+
+[[source]]
+callee = "(github.com/IBM/sarama.ConsumerGroupClaim).Messages"
+out = "Return(0).[].<github.com/IBM/sarama.ConsumerMessage#Key>"
+request = true
+
+[[source]]
+callee = "(github.com/IBM/sarama.ConsumerGroupClaim).Messages"
+out = "Return(0).[].<github.com/IBM/sarama.ConsumerMessage#Value>"
+request = true
+
+[[source]]
+callee = "(github.com/IBM/sarama.ConsumerGroupClaim).Messages"
+out = "Return(0).[].<github.com/IBM/sarama.ConsumerMessage#Headers>"
+request = true
+
+[[source]]
+callee = "(github.com/IBM/sarama.PartitionConsumer).Messages"
+out = "Return(0).[].<github.com/IBM/sarama.ConsumerMessage#Key>"
+request = true
+
+[[source]]
+callee = "(github.com/IBM/sarama.PartitionConsumer).Messages"
+out = "Return(0).[].<github.com/IBM/sarama.ConsumerMessage#Value>"
+request = true
+
+[[source]]
+callee = "(github.com/IBM/sarama.PartitionConsumer).Messages"
+out = "Return(0).[].<github.com/IBM/sarama.ConsumerMessage#Headers>"
+request = true
+
+# ---- github.com/Shopify/sarama ----
+
+[[source]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupClaim).Messages"
+out = "Return(0).[].<github.com/Shopify/sarama.ConsumerMessage#Key>"
+request = true
+
+[[source]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupClaim).Messages"
+out = "Return(0).[].<github.com/Shopify/sarama.ConsumerMessage#Value>"
+request = true
+
+[[source]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupClaim).Messages"
+out = "Return(0).[].<github.com/Shopify/sarama.ConsumerMessage#Headers>"
+request = true
+
+[[source]]
+callee = "(github.com/Shopify/sarama.PartitionConsumer).Messages"
+out = "Return(0).[].<github.com/Shopify/sarama.ConsumerMessage#Key>"
+request = true
+
+[[source]]
+callee = "(github.com/Shopify/sarama.PartitionConsumer).Messages"
+out = "Return(0).[].<github.com/Shopify/sarama.ConsumerMessage#Value>"
+request = true
+
+[[source]]
+callee = "(github.com/Shopify/sarama.PartitionConsumer).Messages"
+out = "Return(0).[].<github.com/Shopify/sarama.ConsumerMessage#Headers>"
+request = true
+
+# ---- github.com/ThreeDotsLabs/watermill/message ----
+
+[[source]]
+field = "github.com/ThreeDotsLabs/watermill/message.Message#Payload"
+request = true
+
+[[source]]
+field = "github.com/ThreeDotsLabs/watermill/message.Message#Metadata"
+request = true
+
+# ---- github.com/apache/pulsar-client-go/pulsar ----
+
+[[source]]
+callee = "(github.com/apache/pulsar-client-go/pulsar.Message).Payload"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/apache/pulsar-client-go/pulsar.Message).Key"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/apache/pulsar-client-go/pulsar.Message).Properties"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/apache/pulsar-client-go/pulsar.Message).OrderingKey"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/apache/pulsar-client-go/pulsar.Message).GetSchemaValue"
+out = "ArgOut(1)"
+request = true
+
+# ---- github.com/astaxie/beego ----
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetInt"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetInt8"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetInt16"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetInt32"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetInt64"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetUint8"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetUint16"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetUint32"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetUint64"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetFloat"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetBool"
+out = "Return(0)"
+request = true
+
+# ---- github.com/astaxie/beego/context ----
+
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Host"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Domain"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).IP"
+out = "Return(0)"
+request = true
+
+[[source]]
+field = "github.com/astaxie/beego/context.BeegoInput#RequestBody"
+request = true
+
+[[source]]
+field = "github.com/astaxie/beego/context.Context#Request"
+path = "<net/http.Request#URL>"
+request = true
+
+[[source]]
+field = "github.com/astaxie/beego/context.Context#Request"
+path = "<net/http.Request#Body>"
+request = true
+
+[[source]]
+field = "github.com/astaxie/beego/context.Context#Request"
+path = "<net/http.Request#Header>"
+request = true
+
+[[source]]
+field = "github.com/astaxie/beego/context.Context#Request"
+path = "<net/http.Request#Form>"
+request = true
+
+[[source]]
+field = "github.com/astaxie/beego/context.Context#Request"
+path = "<net/http.Request#PostForm>"
+request = true
+
+[[source]]
+field = "github.com/astaxie/beego/context.Context#Request"
+path = "<net/http.Request#MultipartForm>"
+request = true
+
+[[source]]
+field = "github.com/astaxie/beego/context.Context#Request"
+path = "<net/http.Request#RequestURI>"
+request = true
+
+[[source]]
+field = "github.com/astaxie/beego/context.Context#Request"
+path = "<net/http.Request#Host>"
+request = true
+
+# ---- github.com/aws/aws-lambda-go/events ----
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayProxyRequest#Path"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayProxyRequest#Headers"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayProxyRequest#MultiValueHeaders"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayProxyRequest#QueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayProxyRequest#MultiValueQueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayProxyRequest#PathParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayProxyRequest#Body"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2HTTPRequest#RawPath"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2HTTPRequest#RawQueryString"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2HTTPRequest#Cookies"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2HTTPRequest#Headers"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2HTTPRequest#QueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2HTTPRequest#PathParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2HTTPRequest#Body"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayWebsocketProxyRequest#Path"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayWebsocketProxyRequest#Headers"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayWebsocketProxyRequest#MultiValueHeaders"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayWebsocketProxyRequest#QueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayWebsocketProxyRequest#MultiValueQueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayWebsocketProxyRequest#PathParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayWebsocketProxyRequest#Body"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.LambdaFunctionURLRequest#RawPath"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.LambdaFunctionURLRequest#RawQueryString"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.LambdaFunctionURLRequest#Cookies"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.LambdaFunctionURLRequest#Headers"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.LambdaFunctionURLRequest#QueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.LambdaFunctionURLRequest#Body"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.ALBTargetGroupRequest#Path"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.ALBTargetGroupRequest#QueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.ALBTargetGroupRequest#MultiValueQueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.ALBTargetGroupRequest#Headers"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.ALBTargetGroupRequest#MultiValueHeaders"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.ALBTargetGroupRequest#Body"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.AppSyncResolverTemplate#Payload"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.SQSMessage#Body"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.SQSMessage#MessageAttributes"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.SNSEntity#Message"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.SNSEntity#Subject"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.SNSEntity#MessageAttributes"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.KinesisRecord#Data"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.KafkaRecord#Key"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.KafkaRecord#Value"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.KafkaRecord#Headers"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.RabbitMQMessage#Data"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.ActiveMQMessage#Data"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.CloudWatchEvent#Detail"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.S3Object#Key"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.S3Object#URLDecodedKey"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.KinesisRecord#PartitionKey"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.RabbitMQBasicProperties#Headers"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.ActiveMQMessage#Properties"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayCustomAuthorizerRequest#AuthorizationToken"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayCustomAuthorizerRequestTypeRequest#Headers"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayCustomAuthorizerRequestTypeRequest#MultiValueHeaders"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayCustomAuthorizerRequestTypeRequest#QueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayCustomAuthorizerRequestTypeRequest#MultiValueQueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayCustomAuthorizerRequestTypeRequest#PathParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayCustomAuthorizerRequestTypeRequest#Path"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2CustomAuthorizerV2Request#Headers"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2CustomAuthorizerV2Request#QueryStringParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2CustomAuthorizerV2Request#PathParameters"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2CustomAuthorizerV2Request#RawPath"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2CustomAuthorizerV2Request#RawQueryString"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2CustomAuthorizerV2Request#IdentitySource"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.APIGatewayV2CustomAuthorizerV2Request#Cookies"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.CloudwatchLogsRawData#Data"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.CloudwatchLogsLogEvent#Message"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.KinesisFirehoseEventRecord#Data"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.DynamoDBStreamRecord#NewImage"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.DynamoDBStreamRecord#OldImage"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-lambda-go/events.DynamoDBStreamRecord#Keys"
+request = true
+
+# ---- github.com/aws/aws-sdk-go-v2/service/sqs/types ----
+
+[[source]]
+field = "github.com/aws/aws-sdk-go-v2/service/sqs/types.Message#Body"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-sdk-go-v2/service/sqs/types.Message#MessageAttributes"
+request = true
+
+# ---- github.com/aws/aws-sdk-go/service/sqs ----
+
+[[source]]
+field = "github.com/aws/aws-sdk-go/service/sqs.Message#Body"
+request = true
+
+[[source]]
+field = "github.com/aws/aws-sdk-go/service/sqs.Message#MessageAttributes"
+request = true
+
+# ---- github.com/beego/beego ----
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetInt"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetInt8"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetInt16"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetInt32"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetInt64"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetUint8"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetUint16"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetUint32"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetUint64"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetFloat"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetBool"
+out = "Return(0)"
+request = true
+
+# ---- github.com/beego/beego/context ----
+
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Host"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Domain"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).IP"
+out = "Return(0)"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/context.BeegoInput#RequestBody"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/context.Context#Request"
+path = "<net/http.Request#URL>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/context.Context#Request"
+path = "<net/http.Request#Body>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/context.Context#Request"
+path = "<net/http.Request#Header>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/context.Context#Request"
+path = "<net/http.Request#Form>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/context.Context#Request"
+path = "<net/http.Request#PostForm>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/context.Context#Request"
+path = "<net/http.Request#MultipartForm>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/context.Context#Request"
+path = "<net/http.Request#RequestURI>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/context.Context#Request"
+path = "<net/http.Request#Host>"
+request = true
+
+# ---- github.com/beego/beego/v2/server/web ----
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetInt"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetInt8"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetInt16"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetInt32"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetInt64"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetUint8"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetUint16"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetUint32"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetUint64"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetFloat"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).GetBool"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).Bind"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).BindJSON"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).BindForm"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).BindXML"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web.Controller).BindYAML"
+out = "ArgOut(1)"
+request = true
+
+# ---- github.com/beego/beego/v2/server/web/context ----
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web/context.BeegoInput).Host"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web/context.BeegoInput).Domain"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web/context.BeegoInput).IP"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web/context.Context).Bind"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web/context.Context).BindJSON"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web/context.Context).BindForm"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web/context.Context).BindXML"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/beego/beego/v2/server/web/context.Context).BindYAML"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/v2/server/web/context.BeegoInput#RequestBody"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/v2/server/web/context.Context#Request"
+path = "<net/http.Request#URL>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/v2/server/web/context.Context#Request"
+path = "<net/http.Request#Body>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/v2/server/web/context.Context#Request"
+path = "<net/http.Request#Header>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/v2/server/web/context.Context#Request"
+path = "<net/http.Request#Form>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/v2/server/web/context.Context#Request"
+path = "<net/http.Request#PostForm>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/v2/server/web/context.Context#Request"
+path = "<net/http.Request#MultipartForm>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/v2/server/web/context.Context#Request"
+path = "<net/http.Request#RequestURI>"
+request = true
+
+[[source]]
+field = "github.com/beego/beego/v2/server/web/context.Context#Request"
+path = "<net/http.Request#Host>"
+request = true
+
+# ---- github.com/cloudwego/hertz/pkg/app ----
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).Query"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).DefaultQuery"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).GetQuery"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).Param"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).PostForm"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).DefaultPostForm"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).PostFormArray"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).GetPostForm"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).GetPostFormArray"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).FormValue"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).FormFile"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).MultipartForm"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).GetHeader"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).Cookie"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).Body"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).GetRawData"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).RequestBodyStream"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).QueryArgs"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).PostArgs"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).Path"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).URI"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).Host"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).UserAgent"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).Bind"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).BindAndValidate"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).BindByContentType"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).BindForm"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).BindHeader"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).BindJSON"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).BindPath"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).BindProtobuf"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).BindQuery"
+out = "ArgOut(1)"
+request = true
+
+# ---- github.com/confluentinc/confluent-kafka-go/kafka ----
+
+[[source]]
+field = "github.com/confluentinc/confluent-kafka-go/kafka.Message#Key"
+request = true
+
+[[source]]
+field = "github.com/confluentinc/confluent-kafka-go/kafka.Message#Value"
+request = true
+
+[[source]]
+field = "github.com/confluentinc/confluent-kafka-go/kafka.Message#Headers"
+request = true
+
+# ---- github.com/confluentinc/confluent-kafka-go/v2/kafka ----
+
+[[source]]
+field = "github.com/confluentinc/confluent-kafka-go/v2/kafka.Message#Key"
+request = true
+
+[[source]]
+field = "github.com/confluentinc/confluent-kafka-go/v2/kafka.Message#Value"
+request = true
+
+[[source]]
+field = "github.com/confluentinc/confluent-kafka-go/v2/kafka.Message#Headers"
+request = true
+
+# ---- github.com/danielgtaylor/huma/v2 ----
+
+# The library calls each function that the program registers with a request in a type of the program. So the data goes
+# into the API object, and from there to the functions.
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2.NewAPI"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humabunrouter.New"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humabunrouter.NewCompat"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humachi.New"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humaecho.New"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humaecho.NewWithGroup"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humafiber.New"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humafiber.NewWithGroup"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humaflow.New"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humaflow.NewWithPrefix"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humagin.New"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humagin.NewWithGroup"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humago.New"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humago.NewWithPrefix"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humahttprouter.New"
+out = 'Return(0).{"request"}'
+request = true
+
+[[source]]
+callee = "github.com/danielgtaylor/huma/v2/adapters/humamux.New"
+out = 'Return(0).{"request"}'
+request = true
+
+[[summary]]
+callee = "github.com/danielgtaylor/huma/v2.NewGroup"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/danielgtaylor/huma/v2.Get"
+from = 'Arg(0).{"request"}'
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/danielgtaylor/huma/v2.Post"
+from = 'Arg(0).{"request"}'
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/danielgtaylor/huma/v2.Put"
+from = 'Arg(0).{"request"}'
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/danielgtaylor/huma/v2.Patch"
+from = 'Arg(0).{"request"}'
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/danielgtaylor/huma/v2.Delete"
+from = 'Arg(0).{"request"}'
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/danielgtaylor/huma/v2.Head"
+from = 'Arg(0).{"request"}'
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/danielgtaylor/huma/v2.Register"
+from = 'Arg(0).{"request"}'
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+# ---- github.com/eclipse/paho.mqtt.golang ----
+
+[[source]]
+callee = "(github.com/eclipse/paho.mqtt.golang.Message).Payload"
+out = "Return(0)"
+request = true
+
+# ---- github.com/emicklei/go-restful ----
+
+[[source]]
+field = "github.com/emicklei/go-restful.Request#Request"
+path = "<net/http.Request#URL>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful.Request#Request"
+path = "<net/http.Request#Body>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful.Request#Request"
+path = "<net/http.Request#Header>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful.Request#Request"
+path = "<net/http.Request#Form>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful.Request#Request"
+path = "<net/http.Request#PostForm>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful.Request#Request"
+path = "<net/http.Request#MultipartForm>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful.Request#Request"
+path = "<net/http.Request#RequestURI>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful.Request#Request"
+path = "<net/http.Request#Host>"
+request = true
+
+# ---- github.com/emicklei/go-restful/v3 ----
+
+[[source]]
+field = "github.com/emicklei/go-restful/v3.Request#Request"
+path = "<net/http.Request#URL>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful/v3.Request#Request"
+path = "<net/http.Request#Body>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful/v3.Request#Request"
+path = "<net/http.Request#Header>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful/v3.Request#Request"
+path = "<net/http.Request#Form>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful/v3.Request#Request"
+path = "<net/http.Request#PostForm>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful/v3.Request#Request"
+path = "<net/http.Request#MultipartForm>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful/v3.Request#Request"
+path = "<net/http.Request#RequestURI>"
+request = true
+
+[[source]]
+field = "github.com/emicklei/go-restful/v3.Request#Request"
+path = "<net/http.Request#Host>"
+request = true
+
+# ---- github.com/gin-gonic/gin ----
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).Param"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Params>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).Query"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).DefaultQuery"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).GetQuery"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).QueryArray"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).QueryMap"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).PostForm"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).DefaultPostForm"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).GetPostForm"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).PostFormArray"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).PostFormMap"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).FormFile"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#MultipartForm>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).GetHeader"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).Cookie"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).GetRawData"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).Bind"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).BindJSON"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBind"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindJSON"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindXML"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindYAML"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).Bind"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).BindQuery"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBind"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindQuery"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).BindUri"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Params>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindUri"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Params>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).BindHeader"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Header>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindHeader"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Header>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ClientIP"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ContentType"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).MultipartForm"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#MultipartForm>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).GetPostFormArray"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).GetPostFormMap"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).GetQueryArray"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).GetQueryMap"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindWith"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).MustBindWith"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindBodyWith"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindBodyWithJSON"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindBodyWithXML"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindBodyWithYAML"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindBodyWithTOML"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).BindXML"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).BindYAML"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).BindTOML"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindTOML"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).ShouldBindWith"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Context).MustBindWith"
+from = "Arg(0).<github.com/gin-gonic/gin.Context#Request>.<net/http.Request#URL>"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/go-chi/chi ----
+
+[[summary]]
+callee = "github.com/go-chi/chi.URLParam"
+from = "Arg(0).<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/go-chi/chi/v5 ----
+
+[[summary]]
+callee = "github.com/go-chi/chi/v5.URLParam"
+from = "Arg(0).<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/go-chi/render ----
+
+[[source]]
+callee = "github.com/go-chi/render.Bind"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "github.com/go-chi/render.Decode"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "github.com/go-chi/render.DefaultDecoder"
+out = "ArgOut(1)"
+request = true
+
+# ---- github.com/go-kratos/kratos/v2/transport/http ----
+
+[[source]]
+callee = "(github.com/go-kratos/kratos/v2/transport/http.Context).Bind"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/go-kratos/kratos/v2/transport/http.Context).BindForm"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/go-kratos/kratos/v2/transport/http.Context).BindQuery"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/go-kratos/kratos/v2/transport/http.Context).BindVars"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/go-kratos/kratos/v2/transport/http.Context).Form"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/go-kratos/kratos/v2/transport/http.Context).Query"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/go-kratos/kratos/v2/transport/http.Context).Vars"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/go-kratos/kratos/v2/transport/http.Context).Header"
+out = "Return(0)"
+request = true
+
+# ---- github.com/go-redis/redis/v8 ----
+
+[[source]]
+field = "github.com/go-redis/redis/v8.Message#Payload"
+request = true
+
+[[source]]
+field = "github.com/go-redis/redis/v8.XMessage#Values"
+request = true
+
+[[source]]
+callee = "(*github.com/go-redis/redis/v8.Message).String"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/go-redis/redis/v8.cmdable).BLPop"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/go-redis/redis/v8.cmdable).BRPop"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/go-redis/redis/v8.cmdable).BRPopLPush"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/go-redis/redis/v8.cmdable).BLMove"
+out = "Return(0)"
+request = true
+
+# ---- github.com/gofiber/fiber/v2 ----
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).AllParams"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).BaseURL"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).Body"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).BodyRaw"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).Cookies"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).FormFile"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).FormValue"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).Get"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).GetReqHeaders"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).Hostname"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).MultipartForm"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).OriginalURL"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).Params"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).Path"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).Queries"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).Query"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).Subdomains"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).BodyParser"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).CookieParser"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).ParamsParser"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).QueryParser"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v2.Ctx).ReqHeaderParser"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v2.Ctx).ParamsInt"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v2.Ctx).QueryInt"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v2.Ctx).QueryFloat"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v2.Ctx).QueryBool"
+out = "Return(0)"
+request = true
+
+# ---- github.com/gofiber/fiber/v3 ----
+# `Ctx` takes these methods from `Req`, or has them itself.
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).BaseURL"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).Body"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).BodyRaw"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).BodyStream"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).Cookies"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).FormFile"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).FormValue"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).FullURL"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).Get"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).GetReqHeaders"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).Host"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).Hostname"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).MultipartForm"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).OriginalURL"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).Params"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).Path"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).Queries"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).Query"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Ctx).Subdomains"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).BaseURL"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).Body"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).BodyRaw"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).BodyStream"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).Cookies"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).FormFile"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).FormValue"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).FullURL"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).Get"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).GetHeaders"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).Host"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).Hostname"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).MultipartForm"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).OriginalURL"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).Params"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).Path"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).Queries"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).Query"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/gofiber/fiber/v3.Req).Subdomains"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v3.Bind).All"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v3.Bind).Body"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v3.Bind).Cookie"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v3.Bind).Form"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v3.Bind).Header"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v3.Bind).JSON"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v3.Bind).Query"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v3.Bind).URI"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v3.Bind).XML"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "(*github.com/gofiber/fiber/v3.Bind).Custom"
+out = "ArgOut(2)"
+request = true
+
+[[source]]
+callee = "github.com/gofiber/fiber/v3.Params"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "github.com/gofiber/fiber/v3.Query"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "github.com/gofiber/fiber/v3.GetReqHeader"
+out = "Return(0)"
+request = true
+
+# ---- github.com/gorilla/mux ----
+
+[[summary]]
+callee = "github.com/gorilla/mux.Vars"
+from = "Arg(0).<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/gorilla/websocket ----
+
+[[source]]
+callee = "(github.com/gorilla/websocket.Conn).NextReader"
+out = "Return(1)"
+request = true
+
+# ---- github.com/graphql-go/graphql ----
+
+[[source]]
+field = "github.com/graphql-go/graphql.ResolveParams#Args"
+request = true
+
+# ---- github.com/grpc-ecosystem/go-grpc-middleware/util/metautils ----
+
+[[source]]
+callee = "github.com/grpc-ecosystem/go-grpc-middleware/util/metautils.ExtractIncoming"
+out = "Return(0)"
+request = true
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/go-grpc-middleware/util/metautils.NiceMD).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/go-grpc-middleware/util/metautils.ExtractOutgoing"
+
+# ---- github.com/hibiken/asynq ----
+
+[[source]]
+callee = "(github.com/hibiken/asynq.Task).Payload"
+out = "Return(0)"
+request = true
+getter = true
+
+[[source]]
+callee = "(github.com/hibiken/asynq.Task).Headers"
+out = "Return(0)"
+request = true
+getter = true
+
+# ---- github.com/julienschmidt/httprouter ----
+
+[[source]]
+callee = "(github.com/julienschmidt/httprouter.Params).ByName"
+out = "Return(0)"
+request = true
+
+[[source]]
+field = "github.com/julienschmidt/httprouter.Param#Value"
+request = true
+
+# ---- github.com/labstack/echo/v4 ----
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).Request"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).Param"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).ParamValues"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).QueryParam"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).QueryParams"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).QueryString"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).FormValue"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).FormParams"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).FormFile"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#MultipartForm>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).Cookie"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).Cookies"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).Bind"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Body>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).Bind"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#URL>"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).RealIP"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Header>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.Context).MultipartForm"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#MultipartForm>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/labstack/echo/v4.QueryParamsBinder"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/labstack/echo/v4.PathParamsBinder"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#URL>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/labstack/echo/v4.FormFieldBinder"
+from = "Arg(0).<github.com/labstack/echo/v4.Context#Request>.<net/http.Request#Form>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).String"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustString"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Strings"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustStrings"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Int64"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustInt64"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Int64s"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Int"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustInt"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Ints"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Uint64"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustUint64"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Uint"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustUint"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Float64"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustFloat64"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Bool"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustBool"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Time"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustTime"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).JSONUnmarshaler"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).TextUnmarshaler"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Strings"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustStrings"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Int64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustInt64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Int64s"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Int"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Ints"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Uint64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustUint64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Uint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustUint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Float64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustFloat64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Bool"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustBool"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).Time"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).MustTime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).JSONUnmarshaler"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/labstack/echo/v4.ValueBinder).TextUnmarshaler"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+# ---- github.com/nats-io/nats.go ----
+
+[[source]]
+field = "github.com/nats-io/nats.go.Msg#Data"
+request = true
+
+[[source]]
+field = "github.com/nats-io/nats.go.Msg#Header"
+request = true
+
+# ---- github.com/nats-io/nats.go/jetstream ----
+
+[[source]]
+callee = "(github.com/nats-io/nats.go/jetstream.Msg).Data"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/nats-io/nats.go/jetstream.Msg).Headers"
+out = "Return(0)"
+request = true
+
+# ---- github.com/nsqio/go-nsq ----
+
+[[source]]
+field = "github.com/nsqio/go-nsq.Message#Body"
+request = true
+
+# ---- github.com/rabbitmq/amqp091-go ----
+
+[[source]]
+field = "github.com/rabbitmq/amqp091-go.Delivery#Body"
+request = true
+
+[[source]]
+field = "github.com/rabbitmq/amqp091-go.Delivery#Headers"
+request = true
+
+# ---- github.com/redis/go-redis/v9 ----
+
+[[source]]
+field = "github.com/redis/go-redis/v9.Message#Payload"
+request = true
+
+[[source]]
+field = "github.com/redis/go-redis/v9.XMessage#Values"
+request = true
+
+[[source]]
+callee = "(*github.com/redis/go-redis/v9.Message).String"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/redis/go-redis/v9.cmdable).BLPop"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/redis/go-redis/v9.cmdable).BRPop"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/redis/go-redis/v9.cmdable).BRPopLPush"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/redis/go-redis/v9.cmdable).BLMove"
+out = "Return(0)"
+request = true
+
+# ---- github.com/revel/revel ----
+
+[[source]]
+field = "github.com/revel/revel.Controller#Params"
+request = true
+
+# ---- github.com/segmentio/kafka-go ----
+
+[[source]]
+callee = "(github.com/segmentio/kafka-go.Reader).ReadMessage"
+out = "Return(0).<github.com/segmentio/kafka-go.Message#Key>"
+request = true
+
+[[source]]
+callee = "(github.com/segmentio/kafka-go.Reader).ReadMessage"
+out = "Return(0).<github.com/segmentio/kafka-go.Message#Value>"
+request = true
+
+[[source]]
+callee = "(github.com/segmentio/kafka-go.Reader).ReadMessage"
+out = "Return(0).<github.com/segmentio/kafka-go.Message#Headers>"
+request = true
+
+[[source]]
+callee = "(github.com/segmentio/kafka-go.Reader).FetchMessage"
+out = "Return(0).<github.com/segmentio/kafka-go.Message#Key>"
+request = true
+
+[[source]]
+callee = "(github.com/segmentio/kafka-go.Reader).FetchMessage"
+out = "Return(0).<github.com/segmentio/kafka-go.Message#Value>"
+request = true
+
+[[source]]
+callee = "(github.com/segmentio/kafka-go.Reader).FetchMessage"
+out = "Return(0).<github.com/segmentio/kafka-go.Message#Headers>"
+request = true
+
+# ---- github.com/streadway/amqp ----
+
+[[source]]
+field = "github.com/streadway/amqp.Delivery#Body"
+request = true
+
+[[source]]
+field = "github.com/streadway/amqp.Delivery#Headers"
+request = true
+
+# ---- github.com/twmb/franz-go/pkg/kgo ----
+
+[[source]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).PollFetches"
+out = "Return(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Key>"
+request = true
+
+[[source]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).PollRecords"
+out = "Return(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Key>"
+request = true
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).Records"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Key>"
+to = "Return(0).[].<github.com/twmb/franz-go/pkg/kgo.Record#Key>"
+flow = "value"
+
+[[source]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).PollFetches"
+out = "Return(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Value>"
+request = true
+
+[[source]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).PollRecords"
+out = "Return(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Value>"
+request = true
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).Records"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Value>"
+to = "Return(0).[].<github.com/twmb/franz-go/pkg/kgo.Record#Value>"
+flow = "value"
+
+[[source]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).PollFetches"
+out = "Return(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Headers>"
+request = true
+
+[[source]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).PollRecords"
+out = "Return(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Headers>"
+request = true
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).Records"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Headers>"
+to = "Return(0).[].<github.com/twmb/franz-go/pkg/kgo.Record#Headers>"
+flow = "value"
+
+# ---- github.com/uptrace/bunrouter ----
+
+[[source]]
+field = "github.com/uptrace/bunrouter.Request#Request"
+request = true
+
+[[source]]
+callee = "(github.com/uptrace/bunrouter.Request).Param"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/uptrace/bunrouter.Request).Params"
+out = "Return(0)"
+request = true
+
+# ---- github.com/valyala/fasthttp ----
+
+[[summary]]
+callee = "(github.com/valyala/fasthttp.Args).VisitAll"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasthttp.Args).VisitAll"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).FormValue"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).FormFile"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).MultipartForm"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).UserValue"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).UserValueBytes"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).GetUint"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).GetUintOrZero"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).GetUfloat"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).GetUfloatOrZero"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).GetBool"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "(github.com/valyala/fasthttp.URI).Host"
+out = "Return(0)"
+request = true
+
+# ---- github.com/zeromicro/go-zero/rest/httpx ----
+
+[[source]]
+callee = "github.com/zeromicro/go-zero/rest/httpx.Parse"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "github.com/zeromicro/go-zero/rest/httpx.ParseForm"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "github.com/zeromicro/go-zero/rest/httpx.ParseHeaders"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "github.com/zeromicro/go-zero/rest/httpx.ParseJsonBody"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "github.com/zeromicro/go-zero/rest/httpx.ParsePath"
+out = "ArgOut(1)"
+request = true
+
+[[source]]
+callee = "github.com/zeromicro/go-zero/rest/httpx.GetFormValues"
+out = "Return(0)"
+request = true
+
+# ---- google.golang.org/grpc/metadata ----
+
+[[source]]
+callee = "google.golang.org/grpc/metadata.FromIncomingContext"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "google.golang.org/grpc/metadata.ValueFromIncomingContext"
+out = "Return(0).[]"
+request = true
+
+# The MD is already caller data from the source rows; Get reads a value
+# out of it, both at the root (the fact sits on the whole MD) and on the
+# []string elements.
+[[summary]]
+callee = "(google.golang.org/grpc/metadata.MD).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(google.golang.org/grpc/metadata.MD).Get"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[neutral]]
+callee = "google.golang.org/grpc/metadata.FromOutgoingContext"
+
+[[neutral]]
+callee = "google.golang.org/grpc/metadata.NewOutgoingContext"
+
+[[neutral]]
+callee = "google.golang.org/grpc/metadata.AppendToOutgoingContext"

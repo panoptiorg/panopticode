@@ -1,0 +1,999 @@
+# The HTTP gateway of gRPC.
+# The body of the HTTP request fills the message, and the answer goes to the writer of the response and not into the request.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- github.com/grpc-ecosystem/grpc-gateway/runtime ----
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.ForwardResponseMessage"
+from = "Arg(5)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.HTTPError"
+from = "Arg(5)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.DefaultHTTPErrorHandler"
+from = "Arg(5)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.HTTPStreamError"
+from = "Arg(5)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.ForwardResponseStream"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.MarshalerForRequest"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.OtherErrorHandler"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.DefaultOtherErrorHandler"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.DefaultRoutingErrorHandler"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.AnnotateContext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.AnnotateIncomingContext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.NewServerMetadataContext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.Marshaler).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.JSONBuiltin).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.JSONPb).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.HTTPBodyMarshaler).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.ProtoMarshaller).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.Marshaler).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.JSONBuiltin).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.JSONPb).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.HTTPBodyMarshaler).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.ProtoMarshaller).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.Marshaler).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.JSONBuiltin).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.JSONPb).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.HTTPBodyMarshaler).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.ProtoMarshaller).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[neutral]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.Marshaler).ContentType"
+
+[[neutral]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.JSONBuiltin).ContentType"
+
+[[neutral]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.JSONPb).ContentType"
+
+[[neutral]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.HTTPBodyMarshaler).ContentType"
+
+[[neutral]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.ProtoMarshaller).ContentType"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.DecoderFunc).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.DecoderWrapper).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.EncoderFunc).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.PopulateQueryParameters"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.PopulateFieldFromPath"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.StringP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.StringValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Bool"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.BoolP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.BoolValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Int32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Int32P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Int32Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Int64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Int64P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Int64Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Uint32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Uint32P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Uint32Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Uint64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Uint64P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Uint64Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Float32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Float32P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Float32Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Float64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Float64P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Float64Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Enum"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.EnumP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.EnumValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.BytesP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.BytesValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Timestamp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.TimestampP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.TimestampValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Duration"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.DurationP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.DurationValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.StringSlice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.BoolSlice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Int32Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Int64Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Uint32Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Uint64Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Float32Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.Float64Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.EnumSlice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/runtime.BytesSlice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.ServerTransportStream).Header"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/runtime.ServerTransportStream).Trailer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/grpc-ecosystem/grpc-gateway/v2/runtime ----
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.ForwardResponseMessage"
+from = "Arg(5)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.HTTPError"
+from = "Arg(5)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.DefaultHTTPErrorHandler"
+from = "Arg(5)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.HTTPStreamError"
+from = "Arg(5)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.ForwardResponseStream"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.MarshalerForRequest"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.OtherErrorHandler"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.DefaultOtherErrorHandler"
+
+[[neutral]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.DefaultRoutingErrorHandler"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.AnnotateContext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.AnnotateIncomingContext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.NewServerMetadataContext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Marshaler).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.JSONBuiltin).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.JSONPb).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.HTTPBodyMarshaler).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.ProtoMarshaller).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Marshaler).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.JSONBuiltin).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.JSONPb).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.HTTPBodyMarshaler).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.ProtoMarshaller).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Marshaler).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.JSONBuiltin).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.JSONPb).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.HTTPBodyMarshaler).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.ProtoMarshaller).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[neutral]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Marshaler).ContentType"
+
+[[neutral]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.JSONBuiltin).ContentType"
+
+[[neutral]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.JSONPb).ContentType"
+
+[[neutral]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.HTTPBodyMarshaler).ContentType"
+
+[[neutral]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.ProtoMarshaller).ContentType"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.DecoderFunc).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.DecoderWrapper).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.EncoderFunc).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.PopulateQueryParameters"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.PopulateFieldFromPath"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.StringP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.StringValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Bool"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.BoolP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.BoolValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Int32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Int32P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Int32Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Int64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Int64P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Int64Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Uint32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Uint32P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Uint32Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Uint64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Uint64P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Uint64Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Float32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Float32P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Float32Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Float64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Float64P"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Float64Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Enum"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.EnumP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.EnumValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.BytesP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.BytesValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Timestamp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.TimestampP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.TimestampValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Duration"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.DurationP"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.DurationValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.StringSlice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.BoolSlice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Int32Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Int64Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Uint32Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Uint64Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Float32Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.Float64Slice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.EnumSlice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/grpc-ecosystem/grpc-gateway/v2/runtime.BytesSlice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.ServerTransportStream).Header"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/grpc-ecosystem/grpc-gateway/v2/runtime.ServerTransportStream).Trailer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- google.golang.org/grpc ----
+
+[[summary]]
+callee = "google.golang.org/grpc.NewContextWithServerTransportStream"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
