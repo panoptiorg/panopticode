@@ -1,0 +1,28 @@
+package main
+
+import (
+	"database/sql"
+	"database/sql/driver"
+
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/go-ozzo/ozzo-validation/v4/is"
+)
+
+type Code struct{ Text, Raw string }
+
+func (c Code) Value() (driver.Value, error) { return c.Text, nil }
+
+type Req struct {
+	Code Code
+	Name sql.NullString
+}
+
+func main() {
+	req := GetRequest()
+	if validation.Validate(req.Code, is.UUID) == nil {
+		Log(req.Code.Raw) // 23: text
+	}
+	if validation.Validate(req.Name, is.UUID) == nil {
+		Log(req.Name.String) // 26: text
+	}
+}

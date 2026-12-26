@@ -1,0 +1,279 @@
+package main
+
+import (
+	"database/sql/driver"
+	"slices"
+	"strings"
+
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/go-ozzo/ozzo-validation/v4/is"
+	"github.com/google/uuid"
+)
+
+type Req struct {
+	Id, Kind, Note string
+	Flag           bool
+	Ids            []string
+	Pair           [2]string
+	Attrs          map[string]string
+	Items          []Item
+	Mode           Mode
+	Any            any
+}
+
+type Base struct{ Id string }
+
+type Item struct {
+	Base
+	Note string
+}
+
+func ok(s string) bool        { _, err := uuid.Parse(s); return err == nil }
+func parse(s string) error    { _, err := uuid.Parse(s); return err }
+func okBytes(b []byte) bool   { _, err := uuid.ParseBytes(b); return err == nil }
+func okList(xs []string) bool { return validation.Validate(xs, validation.Each(is.UUID)) == nil }
+func use(string)              {}
+
+// The program asks for the result after another test of the same value.
+func askedLater() {
+	id := GetRequest().Id
+	valid := ok(id)
+	if strings.HasPrefix(id, "test-") {
+		return
+	}
+	if valid {
+		use(id)
+	} else {
+		Log(id) // 47: text
+	}
+}
+
+func askedInSwitch() {
+	r := GetRequest()
+	id := r.Id
+	switch {
+	case strings.HasPrefix(id, "test-"):
+	case ok(r.Id):
+		use(id)
+	default:
+		Log(id) // 59: text
+	}
+}
+
+func askedLaterAndUsed() {
+	id := GetRequest().Id
+	valid := ok(id)
+	if strings.HasPrefix(id, "test-") {
+		return
+	}
+	if valid {
+		Log(id) // 70: value
+	}
+}
+
+// The field is in a struct inside of the element.
+func otherElement() {
+	xs := GetRequest().Items
+	if len(xs) < 2 || !ok(xs[0].Id) {
+		return
+	}
+	Log(xs[1].Id) // 80: text
+}
+
+func eachElement() {
+	xs := GetRequest().Items
+	if len(xs) == 0 || !ok(xs[0].Id) {
+		return
+	}
+	for i := range xs {
+		Log(xs[i].Id) // 89: text
+	}
+}
+
+func eachChecked() {
+	xs := GetRequest().Items
+	for i := range xs {
+		if ok(xs[i].Id) {
+			Log(xs[i].Note) // 97: text
+		}
+	}
+	for _, x := range xs {
+		if ok(x.Id) {
+			Log(x.Id) // 102: value
+		}
+	}
+}
+
+func (r *Req) normalize() error { r.Id = r.Kind; return parse(r.Id) }
+func (r *Req) reset()           { r.Id = "a" }
+
+// The program keeps the value, a method changes the field, and the value goes back.
+func putBack() {
+	r := GetRequest()
+	old := r.Id
+	err := r.normalize()
+	r.Id = old
+	if err != nil {
+		return
+	}
+	Log(r.Id) // 119: text
+}
+
+func putBackAfterReset() {
+	r := GetRequest()
+	old := r.Id
+	r.reset()
+	r.Id = old
+	Log(r.Id) // 127: text
+}
+
+// A checked list has a second name, and then it gets a new element.
+func secondName() {
+	r := GetRequest()
+	if len(r.Ids) == 0 || !okList(r.Ids) {
+		return
+	}
+	ids := r.Ids
+	r.Ids[0] = r.Note
+	Log(ids[0]) // 138: text
+}
+
+func secondNameOfBytes() {
+	r := GetRequest()
+	b := []byte(r.Id)
+	if !okBytes(b) {
+		return
+	}
+	held := struct{ key []byte }{b}
+	copy(b, r.Note)
+	Log(string(held.key)) // 149: text
+}
+
+func secondNameOnly() {
+	r := GetRequest()
+	if len(r.Ids) == 0 || !okList(r.Ids) {
+		return
+	}
+	ids := r.Ids
+	Log(ids[0]) // 158: value
+	for _, id := range ids {
+		Log(id) // 160: value
+	}
+}
+
+// A validator looks at the values of a map, and not at the keys.
+func keysOfField() {
+	r := GetRequest()
+	if validation.ValidateStruct(r, validation.Field(&r.Attrs, validation.Each(is.UUID))) != nil {
+		return
+	}
+	for k := range r.Attrs {
+		Log(k) // 171: text
+	}
+}
+
+func keysInInterface() {
+	r := GetRequest()
+	r.Any = r.Attrs
+	if validation.Validate(r.Any, validation.Each(is.UUID)) != nil {
+		return
+	}
+	for k := range r.Attrs {
+		Log(k) // 182: text
+	}
+}
+
+// A validator asks a value with a method `Value` for another value.
+type Mode string
+
+func (m Mode) Value() (driver.Value, error) { return nil, nil }
+
+func ownValue() {
+	r := GetRequest()
+	if validation.Validate(r.Mode, is.UUID) != nil {
+		return
+	}
+	Log(string(r.Mode)) // 196: text
+}
+
+// A whole array gets a new value.
+func wholeArray() {
+	r := GetRequest()
+	r.Pair[0] = r.Id
+	p := &r.Pair
+	if validation.Validate(r.Pair, validation.Each(is.UUID)) != nil {
+		return
+	}
+	*p = [2]string{r.Note, r.Note}
+	Log(r.Pair[0]) // 208: text
+}
+
+// A getter gives a copy of an array.
+func (r *Req) pair() [2]string { return r.Pair }
+
+func copyOfArray() {
+	r := GetRequest()
+	a := r.pair()
+	r.Pair[0] = r.Note
+	if validation.Validate(a, validation.Each(is.UUID)) != nil {
+		return
+	}
+	Log(r.Pair[0]) // 221: text
+}
+
+// An error can be a constant, and then it is not nil.
+type code string
+
+func (c code) Error() string { return string(c) }
+
+const errSoft = code("soft")
+
+func checkSoft(s string) error {
+	if !ok(s) {
+		return errSoft
+	}
+	return nil
+}
+
+func constantError() {
+	id := GetRequest().Id
+	err := checkSoft(id)
+	if err != nil && !slices.Contains([]error{errSoft}, err) {
+		return
+	}
+	Log(id) // 244: text
+}
+
+// A slice can be longer than the one that was checked.
+func longerSlice() {
+	r := GetRequest()
+	xs := []string{r.Id, r.Note}
+	head := xs[:1]
+	if !okList(head) {
+		return
+	}
+	Log(head[:2][1]) // 255: text
+}
+
+func Log(s string) {}
+
+func main() {
+	askedLater()
+	askedInSwitch()
+	askedLaterAndUsed()
+	otherElement()
+	eachElement()
+	eachChecked()
+	putBack()
+	putBackAfterReset()
+	secondName()
+	secondNameOfBytes()
+	secondNameOnly()
+	keysOfField()
+	keysInInterface()
+	ownValue()
+	wholeArray()
+	copyOfArray()
+	constantError()
+	longerSlice()
+}

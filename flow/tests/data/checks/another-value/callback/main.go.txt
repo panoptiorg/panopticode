@@ -1,0 +1,16 @@
+package main
+
+import "github.com/google/uuid"
+
+type Req struct{ Id, Note string }
+
+func inTx(f func() error) error { return f() }
+
+func main() {
+	req := GetRequest()
+	if _, err := uuid.Parse(req.Id); err != nil {
+		return
+	}
+	_ = inTx(func() error { req.Id = req.Note; return nil })
+	Log(req.Id) // 15: text
+}

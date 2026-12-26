@@ -1,0 +1,13 @@
+package main
+
+import "fmt"
+
+type Req struct{ Value any }
+
+func main() {
+	req := GetRequest()
+	s, _ := req.Value.(string)
+	if s == "" {
+		Log(fmt.Sprint(req.Value)) // 11: text
+	}
+}

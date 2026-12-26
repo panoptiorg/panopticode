@@ -1,0 +1,122 @@
+// The program of the facts. The helpers read the request, log a value and
+// check a text.
+package main
+import (
+	"errors"
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/go-ozzo/ozzo-validation/v4/is"
+	"github.com/google/uuid"
+)
+func h1(x, y *Req, n int) error {
+	var e1 error
+	if n%3 == 0 {
+	}
+	if e1 != nil {
+		return errors.New("x")
+	}
+	if n%3 == 0 {
+		if validation.ValidateStruct(y, validation.Field(&y.A, validation.Skip), validation.Field(&y.C, validation.Required), validation.Field(&y.A, validation.In("a", y.P.A), ownRule(n), is.UUID)) != nil {
+		}
+	}
+	return nil
+}
+func h4(x, y *Req, n int) {
+	if e2 := parse(x.B); e2 != nil {
+	}
+}
+func h5(x, y *Req, n int) error {
+	if _, v1 := kinds[Kind(y.GetP().C)]; !v1 {
+	}
+	t2, e3 := clean(x.A)
+	if e3 != nil {
+	}
+	switch Kind(t2) {
+	}
+	a3 := &y.A
+	return wrap(parse(*a3))
+}
+func f9(x, y *Req, n int) {
+	p1 := y
+	t3 := x.S.A
+	e5 := validation.Validate(x.B, validation.In("a", t3))
+	if e5 != nil {
+	}
+	a6 := &p1.S.A
+	for i7 := 0; i7 < 2; i7++ {
+		e8 := h5(p1, x, n)
+		if e8 != nil {
+		}
+	}
+	Log(480, *a6) // 480
+	v2 := *p1
+	if !ok(y.B) {
+		v4 := v2
+		_ = v4.A
+	}
+}
+func f13(x, y *Req, n int) {
+	y.S = *y.P
+	x.P.C, y.S.A = y.S.A, x.P.C
+	if n%4 == 0 {
+		q2 := &Req{A: x.C, P: &Part{A: x.B}}
+		if !ok(y.B) {
+			y.B = q2.B
+		}
+		x = pick(y, y)
+		for _, r3 := range []*Req{y, x} {
+			if n%2 == 0 {
+				x.S.B, x.C = x.C, x.S.B
+			}
+			for _, r6 := range []*Req{y, y} {
+				t7 := y.S.A
+				h4(y, r6, n)
+				y.P = &Part{A: t7, B: r3.S.A}
+			}
+		}
+		x.P = &Part{A: y.A, B: x.B}
+	}
+	replace(x, y)
+	if n%2 == 0 {
+		if n%3 == 1 {
+			m9 := Errs{}
+			m9["a"] = parse(x.S.B)
+			x.S = *x.P
+		}
+		x.B, x.C = x.C, x.B
+		fillPart(x.P)
+	}
+	p12 := y
+	Log(663, p12.P.B) // 663
+	t1, e2 := clean(x.S.A)
+	if e2 != nil {
+	}
+	p3 := y
+	for _, r4 := range []*Req{x, x} {
+		_ = r4.A
+		t5 := p3.C
+		_ = t5
+		Log(757, t1) // 757
+	}
+	q1 := &Req{A: y.P.B, P: &Part{A: x.P.C}}
+	e3 := validation.Validate(q1.GetP().GetB(), ownRule(n), is.UUID)
+	q4 := &Req{A: x.A, P: &Part{A: x.A}}
+	if e3 != nil {
+		q6 := &Req{A: q4.C, P: &Part{A: x.P.A}}
+		_ = q6.A
+	}
+	uuid.Must(uuid.Parse(x.GetP().B))
+	if n%2 == 1 {
+		l2 := append(make([]validation.Rule, 0, 8), validation.In("a", "b"))
+		e4 := validation.Validate(y.P.C, l2...)
+		p5 := x
+		if e4 != nil {
+		}
+		Log(883, p5.B) // 883
+	}
+}
+package main
+func main() {
+	for i := 0; i < Rounds; i++ {
+		Run(func() { f13(GetRequest(), GetRequest(), Number()) })
+	}
+}

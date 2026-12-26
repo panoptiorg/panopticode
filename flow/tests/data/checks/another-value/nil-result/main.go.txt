@@ -1,0 +1,19 @@
+package main
+
+import "github.com/google/uuid"
+
+type Req struct{ Id string }
+
+func find(r *Req) *Req {
+	if _, err := uuid.Parse(r.Id); err == nil {
+		return r
+	}
+	return nil
+}
+
+func main() {
+	req := GetRequest()
+	if found := find(req); found == nil {
+		Log(req.Id) // 17: text
+	}
+}

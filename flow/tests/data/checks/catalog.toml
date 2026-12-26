@@ -1,0 +1,312 @@
+# The catalog of the check programs: one kind of source, two classes for the same log sink. In the class
+# `log` a value with the mark of a check is no free text; `log_data` takes every value.
+kinds = ["grpc_request", "graphql_input"]
+
+[[source]]
+callee = "guardcase.GetRequest"
+out = "Return(0)"
+kind = "grpc_request"
+
+[[class]]
+name = "log"
+barrier_types = ["text_free", "closed_set", "number", "time.Time", "github.com/google/uuid.UUID"]
+
+[[class]]
+name = "log_data"
+barrier_types = ["content_free"]
+
+[[sink]]
+callee = "guardcase.Log"
+arg = 0
+class = "log"
+accepts = ["grpc_request"]
+
+[[sink]]
+callee = "guardcase.Log"
+arg = 0
+class = "log_data"
+accepts = ["grpc_request"]
+
+[[neutral]]
+callee = "fmt.Println"
+
+[[summary]]
+callee = "(github.com/google/uuid.UUID).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# What the checks of the libraries say of a value.
+
+[[guard]]
+callee = "github.com/google/uuid.Parse"
+arg = 0
+outcome = "nil"
+label = "github.com/google/uuid.UUID"
+
+[[guard]]
+callee = "github.com/google/uuid.ParseBytes"
+arg = 0
+outcome = "nil"
+label = "github.com/google/uuid.UUID"
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.ValidateStruct"
+arg = 0
+outcome = "nil"
+field_args = [1]
+field_ctor = "github.com/go-ozzo/ozzo-validation/v4.Field"
+
+[[guard]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Validate"
+arg = 0
+outcome = "nil"
+rule_args = [1]
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4/is.UUID"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4/is.UUIDv4"
+label = "github.com/google/uuid.UUID"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4.In"
+call = true
+constants = true
+label = "closed_set"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4.Each"
+call = true
+through = true
+
+[[never]]
+callee = "errors.New"
+outcome = "nil"
+
+[[never]]
+callee = "fmt.Errorf"
+outcome = "nil"
+
+[[never]]
+callee = "google.golang.org/grpc/status.Error"
+outcome = "nil"
+arg = 0
+unless = ["0"]
+
+[[guard]]
+callee = "github.com/pkg/errors.Wrap"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+
+[[guard]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.Errors).Filter"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+each = true
+
+[[guard]]
+callee = "github.com/google/uuid.MustParse"
+arg = 0
+outcome = "returned"
+label = "github.com/google/uuid.UUID"
+
+[[guard]]
+callee = "github.com/google/uuid.Must"
+arg = 1
+outcome = "returned"
+label = "closed_set"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4.Skip"
+ends = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.skipRule).When"
+call = true
+ends = true
+
+[[guard]]
+callee = "slices.Contains"
+arg = 1
+outcome = "true"
+constants = [0]
+label = "closed_set"
+
+[[guard]]
+callee = "errors.Join"
+arg = 0
+outcome = "nil"
+label = "closed_set"
+each = true
+
+[[guard]]
+callee = "time.Parse"
+arg = 1
+outcome = "nil"
+constants = [0]
+label = "time.Time"
+
+[[guard]]
+callee = "time.ParseInLocation"
+arg = 1
+outcome = "nil"
+constants = [0]
+label = "time.Time"
+
+[[guard]]
+callee = "time.ParseDuration"
+arg = 0
+outcome = "nil"
+label = "number"
+
+[[shape_rule]]
+value = "github.com/go-ozzo/ozzo-validation/v4.Date"
+call = true
+constants = true
+label = "time.Time"
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).Error"
+call = true
+through = true
+
+[[shape_rule]]
+value = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).Max"
+call = true
+through = true
+
+# What other library calls do with a value.
+
+[[summary]]
+callee = "errors.Join"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/google/uuid.Must"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Field"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.ValidateStruct"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Validate"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Each"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.In"
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.Date"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.DateRule).Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-ozzo/ozzo-validation/v4.Errors).Filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Parse"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "time.ParseInLocation"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.ParseInLocation"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "time.ParseDuration"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.ParseDuration"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Sscan"
+from = "Arg(0)"
+to = "ArgOut(1).[].^"
+flow = "value"
+
+[[summary]]
+callee = "fmt.Sscan"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "fmt.Sscanf"
+from = "Arg(0)"
+to = "ArgOut(2).[].^"
+flow = "value"
+
+[[summary]]
+callee = "fmt.Sscanf"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[neutral]]
+callee = "strings.HasPrefix"
+
+[[neutral]]
+callee = "slices.Contains"
+
+[[neutral]]
+callee = "slices.Reverse"
+
+[[neutral]]
+callee = "errors.Is"

@@ -1,0 +1,319 @@
+package main
+
+import (
+	"errors"
+
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/go-ozzo/ozzo-validation/v4/is"
+	"github.com/google/uuid"
+	pkgerrors "github.com/pkg/errors"
+)
+
+type Filter struct{ Id, Note string }
+
+func (x *Filter) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Filter) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+type Req struct {
+	Id, Note, Kind string
+	Filter         *Filter
+}
+
+func (x *Req) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Req) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+func (x *Req) GetFilter() *Filter {
+	if x != nil {
+		return x.Filter
+	}
+	return nil
+}
+
+// the error goes through a wrapper of a library
+func wrapped(r *Req) error {
+	return pkgerrors.Wrap(validation.ValidateStruct(r, validation.Field(&r.Id, validation.Required, is.UUID)), "request")
+}
+
+func wrappedByCallee() {
+	req := GetRequest()
+	if err := wrapped(req); err != nil {
+		return
+	}
+	Log(req.Id)   // 64: value
+	Log(req.Note) // 65: text
+}
+
+func wrappedHere() {
+	req := GetRequest()
+	_, err := uuid.Parse(req.Id)
+	if pkgerrors.Wrap(err, "id") != nil {
+		return
+	}
+	Log(req.Id)   // 74: value
+	Log(req.Note) // 75: text
+}
+
+func wrapOwn(err error, s string) error {
+	if err == nil {
+		return nil
+	}
+	return errors.New(s + err.Error())
+}
+
+func wrappedByOwn() {
+	req := GetRequest()
+	_, err := uuid.Parse(req.Id)
+	if err := wrapOwn(err, "id"); err != nil {
+		return
+	}
+	Log(req.Id)   // 91: value
+	Log(req.Note) // 92: text
+}
+
+// a wrapper that can hide the error
+func hide(err error) error {
+	if err != nil && len(err.Error()) > 20 {
+		return nil
+	}
+	return err
+}
+
+func hidden() {
+	req := GetRequest()
+	_, err := uuid.Parse(req.Id)
+	if hide(err) != nil {
+		return
+	}
+	Log(req.Id) // 109: text
+}
+
+func many(r *Req) error {
+	return validation.Errors{
+		"id":   validation.Validate(r.Id, validation.Required, is.UUID),
+		"kind": validation.Validate(r.Kind, validation.In("a", "b")),
+		"note": validation.Validate(r.Note, validation.Required),
+	}.Filter()
+}
+
+func manyErrors() {
+	req := GetRequest()
+	if err := many(req); err != nil {
+		return
+	}
+	Log(req.Id)   // 125: value
+	Log(req.Kind) // 126: value
+	Log(req.Note) // 127: text
+}
+
+func manyWithGetters() {
+	req := GetRequest()
+	err := validation.Errors{
+		"id":     validation.Validate(req.GetId(), is.UUID),
+		"filter": validation.Validate(req.GetFilter().GetId(), is.UUID),
+		"note":   validation.Validate(req.GetNote(), validation.Required),
+	}.Filter()
+	if err != nil {
+		return
+	}
+	Log(req.Id)                    // 140: value
+	Log(req.GetId())               // 141: value
+	Log(req.GetFilter().GetId())   // 142: value
+	Log(req.GetFilter().GetNote()) // 143: text
+	Log(req.GetNote())             // 144: text
+}
+
+// only the last value of a key counts
+func twice(r *Req) error {
+	errs := validation.Errors{}
+	errs["id"] = validation.Validate(r.Id, is.UUID)
+	errs["id"] = nil
+	return errs.Filter()
+}
+
+func keyTwice() {
+	req := GetRequest()
+	if err := twice(req); err != nil {
+		return
+	}
+	Log(req.Id) // 160: text
+}
+
+func sometimes(r *Req) error {
+	errs := validation.Errors{}
+	if r.Kind == "a" {
+		errs["id"] = validation.Validate(r.Id, is.UUID)
+	}
+	return errs.Filter()
+}
+
+func keySometimes() {
+	req := GetRequest()
+	if err := sometimes(req); err != nil {
+		return
+	}
+	Log(req.Id) // 176: text
+}
+
+func deleted(r *Req) error {
+	errs := validation.Errors{"id": validation.Validate(r.Id, is.UUID)}
+	delete(errs, "id")
+	return errs.Filter()
+}
+
+func keyDeleted() {
+	req := GetRequest()
+	if err := deleted(req); err != nil {
+		return
+	}
+	Log(req.Id) // 190: text
+}
+
+func forget(errs validation.Errors) { errs["id"] = nil }
+
+func forgotten(r *Req) error {
+	errs := validation.Errors{"id": validation.Validate(r.Id, is.UUID)}
+	forget(errs)
+	return errs.Filter()
+}
+
+func keyForgotten() {
+	req := GetRequest()
+	if err := forgotten(req); err != nil {
+		return
+	}
+	Log(req.Id) // 206: text
+}
+
+func getters() {
+	req := GetRequest()
+	if _, err := uuid.Parse(req.GetId()); err != nil {
+		return
+	}
+	Log(req.GetId())   // 214: value
+	Log(req.Id)        // 215: value
+	Log(req.GetNote()) // 216: text
+}
+
+func nestedGetters() {
+	req := GetRequest()
+	if _, err := uuid.Parse(req.GetFilter().GetId()); err != nil {
+		return
+	}
+	Log(req.GetFilter().GetId())   // 224: value
+	Log(req.Filter.Id)             // 225: value
+	Log(req.GetFilter().GetNote()) // 226: text
+	Log(req.GetId())               // 227: text
+}
+
+func getterThenChange() {
+	req := GetRequest()
+	if _, err := uuid.Parse(req.GetId()); err != nil {
+		return
+	}
+	req.Id = GetRequest().Note
+	Log(req.GetId()) // 236: text
+	Log(req.Id)      // 237: text
+}
+
+func partOfGetter() {
+	req := GetRequest()
+	f := req.GetFilter()
+	if _, err := uuid.Parse(f.GetId()); err != nil {
+		return
+	}
+	Log(req.GetFilter().GetId()) // 246: value
+	f.Id = req.GetNote()
+	Log(req.GetFilter().GetId()) // 248: text
+}
+
+// gives another place for one kind
+func (x *Req) Shown() string {
+	if x.Kind == "x" {
+		return x.Note
+	}
+	return x.Id
+}
+
+// gives a constant for one kind
+func (x *Req) Known() string {
+	if x.Kind == "x" {
+		return ""
+	}
+	return x.Id
+}
+
+func noGetters() {
+	req := GetRequest()
+	if err := validation.Validate(req.Shown(), is.UUID); err != nil {
+		return
+	}
+	Log(req.Id) // 272: text
+	req = GetRequest()
+	if err := validation.Validate(req.Known(), is.UUID); err != nil {
+		return
+	}
+	Log(req.Id) // 277: text
+}
+
+func first(id string, other string) string {
+	if id == "" {
+		return other
+	}
+	return id
+}
+
+func otherValue() {
+	req := GetRequest()
+	if _, err := uuid.Parse(first(req.Id, "x")); err != nil {
+		return
+	}
+	Log(req.Id) // 292: value
+	req = GetRequest()
+	if err := validation.Validate(req.Id, is.UUID); err != nil {
+		return
+	}
+	Log(first(req.Id, req.Note)) // 297: text
+}
+
+func main() {
+	wrappedByCallee()
+	wrappedHere()
+	wrappedByOwn()
+	hidden()
+	manyErrors()
+	manyWithGetters()
+	keyTwice()
+	keySometimes()
+	keyDeleted()
+	keyForgotten()
+	getters()
+	nestedGetters()
+	getterThenChange()
+	partOfGetter()
+	noGetters()
+	otherValue()
+}
+
+func Log(s string) {}

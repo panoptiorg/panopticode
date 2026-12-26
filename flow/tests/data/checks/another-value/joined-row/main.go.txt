@@ -1,0 +1,23 @@
+package main
+
+type Req struct{ Note string }
+
+type Part struct{ A0, A1, A2, A3, A4, A5, A6, A7 string }
+
+func (p *Part) text() string { return p.A0 + p.A1 + p.A2 + p.A3 + p.A4 + p.A5 + p.A6 + p.A7 }
+
+type Side struct{ P0, P1, P2, P3, P4, P5, P6, P7 *Part }
+
+func (s *Side) text() string { return s.P0.text() + s.P1.text() + s.P2.text() + s.P3.text() + s.P4.text() + s.P5.text() + s.P6.text() + s.P7.text() }
+
+type Order struct{ From, To *Side }
+
+func (o *Order) text() string { return o.From.text() + o.To.text() }
+
+func newSide() *Side { return &Side{P0: &Part{}, P1: &Part{}, P2: &Part{}, P3: &Part{}, P4: &Part{}, P5: &Part{}, P6: &Part{}, P7: &Part{}} }
+
+func main() {
+	o := &Order{From: newSide(), To: newSide()}
+	o.To.P0.A0 = GetRequest().Note
+	Log(o.text()) // 22: text
+}

@@ -1,0 +1,376 @@
+package main
+
+import (
+	"errors"
+	"slices"
+
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/go-ozzo/ozzo-validation/v4/is"
+	"github.com/google/uuid"
+	pkgerrors "github.com/pkg/errors"
+)
+
+type Req struct {
+	Id, Note, Kind, Other string
+	Ids                   []string
+	N                     int
+}
+
+const kindA = "a"
+
+func words() {
+	r := GetRequest()
+	if validation.Validate(r.Kind, validation.Required, validation.In(kindA, "b")) != nil {
+		return
+	}
+	Log(r.Kind) // 26: value
+}
+
+func wordOfRequest() {
+	r := GetRequest()
+	if validation.Validate(r.Id, validation.Required, validation.In(r.Note)) != nil {
+		return
+	}
+	Log(r.Id) // 34: text
+}
+
+func oneWordOfRequest() {
+	r := GetRequest()
+	if validation.Validate(r.Id, validation.In("a", "b", r.Other)) != nil {
+		return
+	}
+	Log(r.Id) // 42: text
+}
+
+func listOfWords() {
+	r := GetRequest()
+	allowed := []interface{}{"a", "b"}
+	if validation.Validate(r.Kind, validation.In(allowed...)) != nil {
+		return
+	}
+	Log(r.Kind) // 51: value
+}
+
+func listWithMoreWords() {
+	r := GetRequest()
+	allowed := []interface{}{"a", "b"}
+	allowed = append(allowed, "c")
+	if r.N > 3 {
+		allowed = append(allowed, "d")
+	}
+	if validation.Validate(r.Kind, validation.In(allowed...)) != nil {
+		return
+	}
+	Log(r.Kind) // 64: text
+}
+
+func listWithWordOfRequest() {
+	r := GetRequest()
+	allowed := []interface{}{"a", "b"}
+	allowed = append(allowed, r.Note)
+	if validation.Validate(r.Kind, validation.In(allowed...)) != nil {
+		return
+	}
+	Log(r.Kind) // 74: text
+}
+
+func changedWord() {
+	r := GetRequest()
+	allowed := []interface{}{"a", "b"}
+	allowed[0] = r.Other
+	if validation.Validate(r.Kind, validation.In(allowed...)) != nil {
+		return
+	}
+	Log(r.Kind) // 84: text
+}
+
+func ruleOfBranch() {
+	r := GetRequest()
+	rule := is.UUID
+	if r.N > 2 {
+		rule = is.UUIDv4
+	}
+	if validation.Validate(r.Id, validation.Required, rule) != nil {
+		return
+	}
+	Log(r.Id) // 96: value
+}
+
+func noRuleOnOneWay() {
+	r := GetRequest()
+	var rule validation.Rule = is.UUID
+	if r.N > 2 {
+		rule = validation.Required
+	}
+	if validation.Validate(r.Id, rule) != nil {
+		return
+	}
+	Log(r.Id) // 108: text
+}
+
+func listOfBranch() {
+	r := GetRequest()
+	rules := []validation.Rule{validation.Required, is.UUID}
+	if r.N > 2 {
+		rules = []validation.Rule{validation.Required}
+	}
+	if validation.Validate(r.Id, rules...) != nil {
+		return
+	}
+	Log(r.Id) // 120: text
+}
+
+func listWithMoreRules() {
+	r := GetRequest()
+	rules := []validation.Rule{validation.Required, is.UUID}
+	if r.N > 2 {
+		rules = append(rules, validation.Length(1, 90))
+	}
+	if validation.Validate(r.Id, rules...) != nil {
+		return
+	}
+	Log(r.Id) // 132: value
+}
+
+func changedRule() {
+	r := GetRequest()
+	rules := []validation.Rule{validation.Required, is.UUID}
+	rules[1] = validation.Required
+	if validation.Validate(r.Id, rules...) != nil {
+		return
+	}
+	Log(r.Id) // 142: text
+}
+
+func noRules() {
+	r := GetRequest()
+	rules := []validation.Rule{is.UUID, validation.Required}
+	if validation.Validate(r.Id, rules[:0]...) != nil {
+		return
+	}
+	Log(r.Id) // 151: text
+}
+
+func forget(rs []validation.Rule) { rs[0] = validation.Required }
+
+func changedByCall() {
+	r := GetRequest()
+	rules := []validation.Rule{is.UUID}
+	forget(rules)
+	if validation.Validate(r.Id, rules...) != nil {
+		return
+	}
+	Log(r.Id) // 163: text
+}
+
+func changedByCopy() {
+	r := GetRequest()
+	rules := []validation.Rule{validation.Required, is.UUID}
+	copy(rules[1:], []validation.Rule{validation.Required})
+	if validation.Validate(r.Id, rules...) != nil {
+		return
+	}
+	Log(r.Id) // 173: text
+}
+
+func otherAppend() {
+	r := GetRequest()
+	base := append(make([]validation.Rule, 0, 4), validation.Required)
+	mine := append(base, is.UUID)
+	_ = append(base, validation.Required)
+	if validation.Validate(r.Id, mine...) != nil {
+		return
+	}
+	Log(r.Id) // 184: text
+}
+
+func fieldsOfBranch() {
+	r := GetRequest()
+	fields := []*validation.FieldRules{validation.Field(&r.Id, is.UUID)}
+	if r.N > 2 {
+		fields = append(fields, validation.Field(&r.Kind, validation.In("a", "b")))
+	}
+	if validation.ValidateStruct(r, fields...) != nil {
+		return
+	}
+	Log(r.Id)   // 196: value
+	Log(r.Kind) // 197: text
+}
+
+func lessFields() {
+	r := GetRequest()
+	fields := []*validation.FieldRules{validation.Field(&r.Id, is.UUID), validation.Field(&r.Note, is.UUID)}
+	if validation.ValidateStruct(r, fields[1:]...) != nil {
+		return
+	}
+	Log(r.Id) // 206: text
+}
+
+func skip() {
+	r := GetRequest()
+	if validation.Validate(r.Id, validation.Skip, is.UUID) != nil {
+		return
+	}
+	Log(r.Id) // 214: text
+	if validation.Validate(r.Note, is.UUID, validation.Skip) != nil {
+		return
+	}
+	Log(r.Note) // 218: value
+}
+
+func skipWhen() {
+	r := GetRequest()
+	if validation.Validate(r.Id, validation.Required, validation.Skip.When(r.N > 2), is.UUID) != nil {
+		return
+	}
+	Log(r.Id) // 226: text
+}
+
+func ownRule(r *Req) validation.Rule {
+	if r.N > 2 {
+		return validation.Skip
+	}
+	return validation.Required
+}
+
+func ruleOfFunction() {
+	r := GetRequest()
+	if validation.Validate(r.Id, ownRule(r), is.UUID) != nil {
+		return
+	}
+	Log(r.Id) // 241: text
+	if validation.Validate(r.Note, is.UUID, ownRule(r)) != nil {
+		return
+	}
+	Log(r.Note) // 245: value
+}
+
+func skipInEach() {
+	r := GetRequest()
+	if validation.Validate(r.Ids, validation.Each(validation.Skip, is.UUID)) != nil {
+		return
+	}
+	for _, id := range r.Ids {
+		Log(id) // 254: text
+	}
+}
+
+func each() {
+	r := GetRequest()
+	if validation.Validate(r.Ids, validation.Required, validation.Each(validation.Required, is.UUID)) != nil {
+		return
+	}
+	for _, id := range r.Ids {
+		Log(id) // 264: value
+	}
+}
+
+func mapOfBranch() {
+	r := GetRequest()
+	errs := validation.Errors{"id": validation.Validate(r.Id, is.UUID)}
+	if r.N > 2 {
+		errs = validation.Errors{}
+	}
+	if errs.Filter() != nil {
+		return
+	}
+	Log(r.Id) // 277: text
+}
+
+func swappedPointers() {
+	r := GetRequest()
+	p, q := &r.Id, &r.Other
+	for i := 0; i < r.N; i++ {
+		p, q = q, p
+	}
+	if validation.Validate(*p, validation.Required, is.UUID) != nil {
+		return
+	}
+	Log(*q) // 289: text
+	Log(*p) // 290: value
+}
+
+func soften(err error) error {
+	if errors.Is(err, errSoft) {
+		return nil
+	}
+	return err
+}
+
+var errSoft = errors.New("soft")
+
+func check(s string) error {
+	if _, err := uuid.Parse(s); err != nil {
+		return errSoft
+	}
+	return nil
+}
+
+func softened() {
+	r := GetRequest()
+	err := check(r.Id)
+	if err != nil {
+		if soften(err) != nil {
+			return
+		}
+	}
+	Log(r.Id) // 317: text
+}
+
+func softenedAtOnce() {
+	r := GetRequest()
+	if err := soften(check(r.Id)); err != nil {
+		return
+	}
+	Log(r.Id) // 325: text
+}
+
+func wrapped() {
+	r := GetRequest()
+	err := check(r.Id)
+	if err != nil {
+		if pkgerrors.Wrap(err, "x") != nil {
+			return
+		}
+	}
+	Log(r.Id) // 336: value
+}
+
+func contains() {
+	r := GetRequest()
+	if !slices.Contains([]string{"a", "b"}, r.Kind) {
+		return
+	}
+	Log(r.Kind) // 344: value
+	if !slices.Contains([]string{"a", r.Other}, r.Note) {
+		return
+	}
+	Log(r.Note) // 348: text
+}
+
+func oneOf(s string, all ...string) error {
+	if slices.Contains(all, s) {
+		return nil
+	}
+	return errSoft
+}
+
+func ownOneOf() {
+	r := GetRequest()
+	if oneOf(r.Kind, "a", r.Note) != nil {
+		return
+	}
+	Log(r.Kind) // 363: text
+}
+
+func main() {
+	for _, f := range []func(){words, wordOfRequest, oneWordOfRequest, listOfWords, listWithMoreWords, listWithWordOfRequest, changedWord,
+		ruleOfBranch, noRuleOnOneWay, listOfBranch, listWithMoreRules, changedRule, noRules, changedByCall, changedByCopy, otherAppend,
+		fieldsOfBranch, lessFields, skip, skipWhen, ruleOfFunction, skipInEach, each, mapOfBranch, swappedPointers, softened,
+		softenedAtOnce, wrapped, contains, ownOneOf} {
+		f()
+	}
+}
+
+// Log is the end of the routes.
+func Log(s string) {}

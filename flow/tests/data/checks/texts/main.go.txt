@@ -1,0 +1,187 @@
+package main
+
+import (
+	"errors"
+
+	"github.com/google/uuid"
+)
+
+type Kind string
+
+type ID string
+
+type Req struct {
+	Id, Note, Kind, Other string
+	Key                   ID
+	Raw                   []byte
+	N                     int
+}
+
+const (
+	KindA Kind = "a"
+	KindB Kind = "b"
+)
+
+var names = map[Kind]string{KindA: "x", KindB: "y"}
+
+func lookup() {
+	r := GetRequest()
+	if _, ok := names[Kind(r.Kind)]; !ok {
+		return
+	}
+	Log(r.Kind) // 32: value
+	Log(r.Note) // 33: text
+}
+
+func lookupVariable() {
+	r := GetRequest()
+	k := Kind(r.Kind)
+	if _, ok := names[k]; !ok {
+		return
+	}
+	Log(string(k)) // 42: value
+	Log(r.Kind)    // 43: value
+	k = Kind(r.Note)
+	Log(string(k)) // 45: text
+	Log(r.Kind)    // 46: value
+	r.Kind = r.Other
+	Log(r.Kind) // 48: text
+}
+
+func changedBefore() {
+	r := GetRequest()
+	k := Kind(r.Kind)
+	r.Kind = r.Note
+	if _, ok := names[k]; !ok {
+		return
+	}
+	Log(string(k)) // 58: value
+	Log(r.Kind)    // 59: text
+}
+
+func choose() {
+	r := GetRequest()
+	switch Kind(r.Kind) {
+	case KindA, KindB:
+		Log(r.Kind) // 66: value
+	default:
+		Log(r.Kind) // 68: text
+	}
+}
+
+func parseNamed() {
+	r := GetRequest()
+	if _, err := uuid.Parse(string(r.Key)); err != nil {
+		return
+	}
+	Log(string(r.Key)) // 77: value
+	r.Key = ID(r.Note)
+	Log(string(r.Key)) // 79: text
+}
+
+func (k Kind) Validate() error {
+	switch k {
+	case KindA, KindB:
+		return nil
+	}
+	return errors.New("kind")
+}
+
+func ownMethod() {
+	r := GetRequest()
+	if err := Kind(r.Kind).Validate(); err != nil {
+		return
+	}
+	Log(r.Kind) // 95: value
+	Log(r.Note) // 96: text
+}
+
+func (k Kind) Known() bool {
+	_, ok := names[k]
+	return ok
+}
+
+func ownQuestion() {
+	r := GetRequest()
+	if !Kind(r.Kind).Known() {
+		return
+	}
+	Log(r.Kind) // 109: value
+	if Kind(r.Note).Known() {
+		return
+	}
+	Log(r.Note) // 113: text
+}
+
+func longer() {
+	r := GetRequest()
+	k := Kind(r.Kind + r.Note)
+	if _, ok := names[k]; !ok {
+		return
+	}
+	Log(string(k)) // 122: value
+	Log(r.Kind)    // 123: text
+}
+
+func oneOfTwo() {
+	r := GetRequest()
+	k := Kind(r.Kind)
+	if r.N > 2 {
+		k = Kind(r.Note)
+	}
+	if _, ok := names[k]; !ok {
+		return
+	}
+	Log(string(k)) // 135: value
+	Log(r.Kind)    // 136: text
+	Log(r.Note)    // 137: text
+}
+
+func loop() {
+	r := GetRequest()
+	k := Kind(r.Kind)
+	for i := 0; i < r.N; i++ {
+		if _, ok := names[k]; !ok {
+			return
+		}
+		Log(string(k)) // 147: value
+		k = Kind(r.Note)
+		Log(string(k)) // 149: text
+	}
+	Log(string(k)) // 151: text
+}
+
+func bytesOfText() {
+	r := GetRequest()
+	raw := []byte(r.Id)
+	if _, err := uuid.ParseBytes(raw); err != nil {
+		return
+	}
+	copy(raw, r.Note)
+	Log(string(raw)) // 161: text
+}
+
+func toKind(s string) (Kind, error) {
+	k := Kind(s)
+	if err := k.Validate(); err != nil {
+		return "", err
+	}
+	return k, nil
+}
+
+func converted() {
+	r := GetRequest()
+	k, err := toKind(r.Kind)
+	if err != nil {
+		return
+	}
+	Log(string(k)) // 178: value
+	Log(r.Kind)    // 179: value
+	Log(r.Note)    // 180: text
+}
+
+func main() {
+	for _, f := range []func(){lookup, lookupVariable, changedBefore, choose, parseNamed, ownMethod, ownQuestion, longer, oneOfTwo, loop, bytesOfText, converted} {
+		f()
+	}
+}

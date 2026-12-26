@@ -1,0 +1,22 @@
+package main
+
+import (
+	"strings"
+
+	"github.com/google/uuid"
+)
+
+type Req struct{ Id, Note string }
+
+func (r *Req) fill() string {
+	r.Id = r.Note
+	return ""
+}
+
+func main() {
+	req := GetRequest()
+	if _, err := uuid.Parse(req.Id); err != nil {
+		return
+	}
+	Log(strings.Join([]string{req.Id, req.fill()}, "")) // 21: text
+}

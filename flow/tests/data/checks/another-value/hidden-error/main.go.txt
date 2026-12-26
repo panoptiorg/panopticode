@@ -1,0 +1,27 @@
+package main
+
+import "github.com/google/uuid"
+
+type Req struct{ Id string }
+
+func known(err error) error {
+	if uuid.IsInvalidLengthError(err) {
+		return nil
+	}
+	return err
+}
+
+func check(id string) error {
+	if _, err := uuid.Parse(id); err != nil {
+		return known(err)
+	}
+	return nil
+}
+
+func main() {
+	req := GetRequest()
+	if err := check(req.Id); err != nil {
+		return
+	}
+	Log(req.Id) // 26: text
+}

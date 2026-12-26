@@ -1,0 +1,19 @@
+package main
+
+import (
+	"encoding/hex"
+
+	"github.com/google/uuid"
+)
+
+type Req struct{ Raw, Note string }
+
+func main() {
+	req := GetRequest()
+	b, src := []byte(req.Raw), []byte(hex.EncodeToString([]byte(req.Note)))
+	if _, err := uuid.ParseBytes(b); err != nil {
+		return
+	}
+	n, _ := hex.Decode(b, src)
+	Log(string(b[:n])) // 18: text
+}

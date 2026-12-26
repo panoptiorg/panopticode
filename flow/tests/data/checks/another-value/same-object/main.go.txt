@@ -1,0 +1,17 @@
+package main
+
+import "github.com/google/uuid"
+
+type Req struct{ Id, Note string }
+
+func show(a, b *Req) {
+	b.Id = b.Note
+	Log(a.Id) // 9: text
+}
+
+func main() {
+	req := GetRequest()
+	if _, err := uuid.Parse(req.Id); err == nil {
+		show(req, req)
+	}
+}

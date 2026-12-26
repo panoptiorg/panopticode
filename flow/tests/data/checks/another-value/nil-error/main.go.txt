@@ -1,0 +1,22 @@
+package main
+
+import "github.com/google/uuid"
+
+type Req struct{ Id string }
+
+var errBad error
+
+func check(id string) error {
+	if _, err := uuid.Parse(id); err != nil {
+		return errBad
+	}
+	return nil
+}
+
+func main() {
+	req := GetRequest()
+	if err := check(req.Id); err != nil {
+		return
+	}
+	Log(req.Id) // 21: text
+}

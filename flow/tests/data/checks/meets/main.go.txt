@@ -1,0 +1,364 @@
+package main
+
+import (
+	"errors"
+
+	"github.com/google/uuid"
+)
+
+type Part struct{ Id, Note string }
+
+type Req struct {
+	Id, Kind, Note string
+	Part           Part
+	Ptr            *Part
+	Parts          []Part
+}
+
+func ok(s string) bool     { _, err := uuid.Parse(s); return err == nil }
+func parse(s string) error { _, err := uuid.Parse(s); return err }
+
+func chosen() {
+	a, b := GetRequest(), GetRequest()
+	req := a
+	if a.Kind == "x" {
+		req = b
+	}
+	if !ok(req.Id) {
+		return
+	}
+	Log(req.Id) // 30: value
+	Log(a.Id)   // 31: text
+	Log(b.Id)   // 32: text
+}
+
+func chosenLater() {
+	a, b := GetRequest(), GetRequest()
+	if !ok(a.Id) {
+		return
+	}
+	req := a
+	if a.Kind == "x" {
+		req = b
+	}
+	Log(req.Id) // 44: text
+}
+
+func chosenFromChecked() {
+	a, b := GetRequest(), GetRequest()
+	if !ok(a.Id) || !ok(b.Id) {
+		return
+	}
+	req := a
+	if a.Kind == "x" {
+		req = b
+	}
+	Log(req.Id) // 56: value
+}
+
+func copyOfStruct() {
+	req := GetRequest()
+	f := req.Part
+	req.Part.Id = req.Note
+	if !ok(f.Id) {
+		return
+	}
+	Log(f.Id)        // 66: value
+	Log(req.Part.Id) // 67: text
+}
+
+func copyChanged() {
+	req := GetRequest()
+	f := req.Part
+	f.Id = req.Note
+	if !ok(req.Part.Id) {
+		return
+	}
+	Log(req.Part.Id) // 77: value
+	Log(f.Id)        // 78: text
+}
+
+func copyOfPointer() {
+	req := GetRequest()
+	f := req.Ptr
+	if !ok(f.Id) {
+		return
+	}
+	Log(req.Ptr.Id) // 87: value
+	req.Ptr = &Part{Id: req.Note}
+	Log(req.Ptr.Id) // 89: text
+	Log(f.Id)       // 90: value
+}
+
+func exchange() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	req.Id, req.Note = req.Note, req.Id
+	Log(req.Id)   // 99: text
+	Log(req.Note) // 100: value
+}
+
+func inMap() {
+	req := GetRequest()
+	m := map[string]string{"a": req.Id}
+	if !ok(m["a"]) {
+		return
+	}
+	m["a"] = req.Note
+	Log(m["a"]) // 110: text
+}
+
+func inInterface() {
+	req := GetRequest()
+	var v any = req.Id
+	if !ok(v.(string)) {
+		return
+	}
+	Log(req.Id) // 119: value
+}
+
+func captured() {
+	req := GetRequest()
+	id := req.Id
+	set := func() { id = req.Note }
+	if !ok(id) {
+		return
+	}
+	set()
+	Log(id) // 130: text
+}
+
+func otherError() {
+	req := GetRequest()
+	err := parse(req.Id)
+	err = parse(req.Note)
+	if err != nil {
+		return
+	}
+	Log(req.Id)   // 140: text
+	Log(req.Note) // 141: value
+}
+
+func onlyBothBad() {
+	req := GetRequest()
+	e1, e2 := parse(req.Id), parse(req.Note)
+	if e1 != nil && e2 != nil {
+		return
+	}
+	Log(req.Id)   // 150: text
+	Log(req.Note) // 151: text
+}
+
+func noneBad() {
+	req := GetRequest()
+	e1, e2 := parse(req.Id), parse(req.Note)
+	if e1 != nil || e2 != nil {
+		return
+	}
+	Log(req.Id)   // 160: value
+	Log(req.Note) // 161: value
+}
+
+func sometimesParsed() {
+	req := GetRequest()
+	var err error
+	if req.Kind == "x" {
+		err = parse(req.Id)
+	}
+	if err != nil {
+		return
+	}
+	Log(req.Id) // 173: text
+}
+
+func eachThenAll() {
+	req := GetRequest()
+	for i := range req.Parts {
+		if !ok(req.Parts[i].Id) {
+			return
+		}
+	}
+	for i := range req.Parts {
+		Log(req.Parts[i].Note) // 184: text
+	}
+}
+
+func onlyGood() {
+	req := GetRequest()
+	id := ""
+	if ok(req.Id) {
+		id = req.Id
+	}
+	Log(id) // 194: value
+}
+
+func badReplaced() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		req.Id = "none"
+	}
+	Log(req.Id) // 202: value
+}
+
+func badReplacedByText() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		req.Id = req.Note
+	}
+	Log(req.Id) // 210: text
+}
+
+// a function that gives the checked value
+func clean(s string) (string, error) {
+	if err := parse(s); err != nil {
+		return "", errors.New("bad")
+	}
+	return s, nil
+}
+
+func checkedResult() {
+	req := GetRequest()
+	id, err := clean(req.Id)
+	if err != nil {
+		return
+	}
+	Log(id)     // 227: value
+	Log(req.Id) // 228: value
+}
+
+func resultWithoutTest() {
+	req := GetRequest()
+	id, _ := clean(req.Id)
+	Log(id)     // 234: value
+	Log(req.Id) // 235: text
+}
+
+func sameNameInCallee(r *Req) {
+	r = GetRequest()
+	Log(r.Id) // 240: text
+}
+
+func replacedInCallee() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	sameNameInCallee(req)
+}
+
+func setsParam(r *Req, n string) { r.Id = n }
+
+func writtenThenChecked() {
+	req := GetRequest()
+	setsParam(req, req.Note)
+	if !ok(req.Id) {
+		return
+	}
+	Log(req.Id)   // 259: value
+	Log(req.Note) // 260: text
+}
+
+// the validator changes what it checks
+func trims(r *Req) error {
+	if err := parse(r.Id); err != nil {
+		return err
+	}
+	r.Id = r.Note
+	return nil
+}
+
+func changedByValidator() {
+	req := GetRequest()
+	if trims(req) != nil {
+		return
+	}
+	Log(req.Id) // 277: text
+}
+
+// the check reads another object
+func parsesOther(r *Req) error {
+	r = GetRequest()
+	return parse(r.Id)
+}
+
+func otherChecked() {
+	req := GetRequest()
+	if parsesOther(req) != nil {
+		return
+	}
+	Log(req.Id) // 291: text
+}
+
+type list struct{ all []*Req }
+
+func (l *list) Validate() error {
+	for _, r := range l.all {
+		if err := parse(r.Id); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func ofList() {
+	l := &list{all: []*Req{GetRequest()}}
+	if l.Validate() != nil {
+		return
+	}
+	Log(l.all[0].Note) // 310: text
+}
+
+func recovered() {
+	req := GetRequest()
+	func() {
+		defer func() { _ = recover() }()
+		if err := parse(req.Id); err != nil {
+			panic(err)
+		}
+	}()
+	Log(req.Id) // 321: text
+}
+
+func panics() {
+	req := GetRequest()
+	must(parse(req.Id))
+	Log(req.Id) // 327: value
+}
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	chosen()
+	chosenLater()
+	chosenFromChecked()
+	copyOfStruct()
+	copyChanged()
+	copyOfPointer()
+	exchange()
+	inMap()
+	inInterface()
+	captured()
+	otherError()
+	onlyBothBad()
+	noneBad()
+	sometimesParsed()
+	eachThenAll()
+	onlyGood()
+	badReplaced()
+	badReplacedByText()
+	checkedResult()
+	resultWithoutTest()
+	replacedInCallee()
+	writtenThenChecked()
+	changedByValidator()
+	otherChecked()
+	ofList()
+	recovered()
+	panics()
+}

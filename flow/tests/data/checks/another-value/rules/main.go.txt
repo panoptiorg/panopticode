@@ -1,0 +1,62 @@
+package main
+
+import (
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/go-ozzo/ozzo-validation/v4/is"
+)
+
+type Req struct {
+	Id, Kind string
+	Flag     bool
+}
+
+func main() {
+	req := GetRequest()
+	replaced(req.Id)
+	chosen(req.Id, req.Flag)
+	part(req.Id)
+	fields(req)
+	errors(req)
+}
+
+func replaced(id string) {
+	rules := []validation.Rule{is.UUID}
+	rules[0] = validation.Required
+	if validation.Validate(id, rules...) == nil {
+		Log(id) // 26: text
+	}
+}
+
+func chosen(id string, any bool) {
+	var rule validation.Rule = is.UUID
+	if any {
+		rule = validation.Required
+	}
+	if validation.Validate(id, rule) == nil {
+		Log(id) // 36: text
+	}
+}
+
+func part(id string) {
+	rules := []validation.Rule{validation.Required, is.UUID}
+	if validation.Validate(id, rules[:1]...) == nil {
+		Log(id) // 43: text
+	}
+}
+
+func fields(r *Req) {
+	all := []*validation.FieldRules{validation.Field(&r.Kind, validation.Required), validation.Field(&r.Id, is.UUID)}
+	if validation.ValidateStruct(r, all[:1]...) == nil {
+		Log(r.Id) // 50: text
+	}
+}
+
+func errors(r *Req) {
+	errs := validation.Errors{"id": validation.Validate(r.Id, is.UUID)}
+	if r.Flag {
+		errs = validation.Errors{"kind": validation.Validate(r.Kind, validation.Required)}
+	}
+	if errs.Filter() == nil {
+		Log(r.Id) // 60: text
+	}
+}

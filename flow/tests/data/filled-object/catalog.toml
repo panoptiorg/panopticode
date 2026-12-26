@@ -1,0 +1,40 @@
+# A small catalog for the tests of checks: one source kind, two views of
+# the same log sink. The `log` class lists the value labels that a check
+# proves as barriers (its default view drops marked findings). The `log_data`
+# class has only `content_free`, so its findings stay.
+kinds = ["grpc_request", "graphql_input"]
+
+[[source]]
+callee = "guardcase.GetRequest"
+out = "Return(0)"
+kind = "grpc_request"
+
+[[class]]
+name = "log"
+barrier_types = ["text_free", "closed_set", "github.com/google/uuid.UUID"]
+
+[[class]]
+name = "log_data"
+barrier_types = ["content_free"]
+
+[[sink]]
+callee = "guardcase.Log"
+arg = 1
+class = "log"
+accepts = ["grpc_request"]
+
+[[sink]]
+callee = "guardcase.Log"
+arg = 1
+class = "log_data"
+accepts = ["grpc_request"]
+
+[[neutral]]
+callee = "fmt.Println"
+
+[[summary]]
+callee = "(github.com/google/uuid.UUID).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+

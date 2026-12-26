@@ -1,0 +1,19 @@
+package main
+
+type Item struct {
+	N    int
+	Note string
+}
+type Req struct{ Vals []Item }
+
+func main() {
+	req := GetRequest()
+	var best *Item
+	for i := range req.Vals {
+		v := &req.Vals[i]
+		if best == nil || v.N > best.N {
+			best = v
+		}
+	}
+	Log(best.Note) // 18: text
+}

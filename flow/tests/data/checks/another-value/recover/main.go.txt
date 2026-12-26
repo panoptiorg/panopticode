@@ -1,0 +1,24 @@
+package main
+
+import (
+	"example.com/lib"
+	"github.com/google/uuid"
+)
+
+type Req struct{ Id string }
+
+func check(id string) error {
+	defer lib.Quiet()()
+	if _, err := uuid.Parse(id); err != nil {
+		panic(err)
+	}
+	return nil
+}
+
+func main() {
+	req := GetRequest()
+	if err := check(req.Id); err != nil {
+		return
+	}
+	Log(req.Id) // 23: text
+}

@@ -1,0 +1,137 @@
+package main
+
+import (
+	"time"
+
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+)
+
+type Req struct {
+	Day, Other, Layout string
+}
+
+func day() {
+	r := GetRequest()
+	if _, err := time.Parse(time.DateOnly, r.Day); err != nil {
+		Log(r.Day) // 16: text
+		return
+	}
+	Log(r.Day)   // 19: value
+	Log(r.Other) // 20: text
+}
+
+// The request gives the layout too: then each text can pass.
+func layoutOfRequest() {
+	r := GetRequest()
+	if _, err := time.Parse(r.Layout, r.Day); err != nil {
+		return
+	}
+	Log(r.Day) // 29: text
+}
+
+func written() {
+	r := GetRequest()
+	if _, err := time.Parse(time.RFC3339, r.Day); err != nil {
+		return
+	}
+	r.Day = r.Other
+	Log(r.Day) // 38: text
+}
+
+func inLocation() {
+	r := GetRequest()
+	if _, err := time.ParseInLocation("02.01.2006", r.Day, time.UTC); err != nil {
+		return
+	}
+	Log(r.Day) // 46: value
+}
+
+func duration() {
+	r := GetRequest()
+	if _, err := time.ParseDuration(r.Day); err != nil {
+		return
+	}
+	Log(r.Day) // 54: value
+}
+
+const layout = "2006-01-02 15:04"
+
+func isDay(s string) bool {
+	_, err := time.Parse(layout, s)
+	return err == nil
+}
+
+func byHelper() {
+	r := GetRequest()
+	if !isDay(r.Day) {
+		return
+	}
+	Log(r.Day)   // 69: value
+	Log(r.Other) // 70: text
+}
+
+func twoLayouts() {
+	r := GetRequest()
+	form := time.DateOnly
+	if len(r.Day) > 10 {
+		form = time.RFC3339
+	}
+	if _, err := time.Parse(form, r.Day); err != nil {
+		return
+	}
+	Log(r.Day) // 82: value
+}
+
+func oneLayoutOfRequest() {
+	r := GetRequest()
+	form := time.DateOnly
+	if r.Layout != "" {
+		form = r.Layout
+	}
+	if _, err := time.Parse(form, r.Day); err != nil {
+		return
+	}
+	Log(r.Day) // 94: text
+}
+
+func validator() {
+	r := GetRequest()
+	err := validation.ValidateStruct(r, validation.Field(&r.Day, validation.Required, validation.Date(time.DateOnly)))
+	if err != nil {
+		return
+	}
+	Log(r.Day)   // 103: value
+	Log(r.Other) // 104: text
+}
+
+func validatorWithMessage() {
+	r := GetRequest()
+	if err := validation.Validate(r.Day, validation.Date(time.DateOnly).Error("no date").Max(time.Now())); err != nil {
+		return
+	}
+	Log(r.Day) // 112: value
+}
+
+func validatorOfRequest() {
+	r := GetRequest()
+	if err := validation.Validate(r.Day, validation.Date(r.Layout)); err != nil {
+		return
+	}
+	Log(r.Day) // 120: text
+}
+
+func Log(args ...any) {}
+
+func main() {
+	day()
+	layoutOfRequest()
+	written()
+	inLocation()
+	duration()
+	byHelper()
+	twoLayouts()
+	oneLayoutOfRequest()
+	validator()
+	validatorWithMessage()
+	validatorOfRequest()
+}

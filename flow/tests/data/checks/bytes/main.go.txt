@@ -1,0 +1,115 @@
+package main
+
+import (
+	"fmt"
+	"strings"
+	"unicode"
+)
+
+type Req struct{ Id, Kind, Note string }
+
+// A function builds a text from the characters of a text.
+func clean(s string) string {
+	var b strings.Builder
+	for _, c := range s {
+		if c >= ' ' {
+			b.WriteRune(c)
+		}
+	}
+	return b.String()
+}
+
+func byRune() {
+	Log(clean(GetRequest().Note)) // 23: text
+}
+
+func byByte() {
+	b := []byte("name: ")
+	b = append(b, []byte(GetRequest().Note)...)
+	Log(string(b)) // 29: text
+}
+
+func byIndex() {
+	s, out := GetRequest().Note, ""
+	for i := range len(s) {
+		out += string(s[i])
+	}
+	Log(out) // 37: text
+}
+
+func lower() {
+	var out []rune
+	for _, c := range GetRequest().Note {
+		out = append(out, unicode.ToLower(c))
+	}
+	Log(string(out)) // 45: text
+}
+
+func copied() {
+	b := []byte(GetRequest().Note)
+	out := make([]byte, len(b))
+	copy(out, b)
+	Log(string(out)) // 52: text
+}
+
+// A function fills the slice of bytes that it gets.
+func put(b []byte, s string) int { return copy(b, s) }
+
+func filled() {
+	b := make([]byte, 100)
+	n := put(b, GetRequest().Note)
+	Log(string(b[:n])) // 61: text
+}
+
+func filledPart() {
+	b := make([]byte, 100)
+	n := copy(b[10:], GetRequest().Note)
+	Log(string(b[10 : 10+n])) // 67: text
+}
+
+type buffer struct{ data []byte }
+
+func (b *buffer) put(s string) { copy(b.data, s) }
+
+func filledField() {
+	b := &buffer{data: make([]byte, 100)}
+	b.put(GetRequest().Note)
+	Log(string(b.data)) // 77: text
+}
+
+func replacedBytes() {
+	r := GetRequest()
+	b, other := []byte(r.Id), []byte("a")
+	put(other, r.Note)
+	Log(string(b)) // 84: text
+}
+
+// `Sscan` fills the variables behind the pointers.
+func scanned() {
+	var a, b string
+	fmt.Sscan(GetRequest().Note, &a, &b)
+	Log(b) // 91: text
+}
+
+func scannedWithForm() {
+	var a string
+	var n int
+	fmt.Sscanf(GetRequest().Note, "%s %d", &a, &n)
+	Log(a) // 98: text
+}
+
+func Log(s string) {}
+
+func main() {
+	byRune()
+	byByte()
+	byIndex()
+	lower()
+	copied()
+	filled()
+	filledPart()
+	filledField()
+	replacedBytes()
+	scanned()
+	scannedWithForm()
+}

@@ -1,0 +1,233 @@
+package main
+
+import (
+	"database/sql"
+	"encoding/json"
+	"io"
+	"reflect"
+	"sort"
+	"sync"
+
+	"github.com/google/uuid"
+)
+
+type Req struct {
+	Id, Note string
+	Sub      *Sub
+}
+type Sub struct{ Id string }
+type Order struct{ Id string }
+
+type Counter interface{ Inc(name string) }
+
+type Store struct {
+	mu    sync.Mutex
+	db    *sql.DB
+	count Counter
+}
+
+func GetRequest() *Req { return nil }
+func Log(s string)     {}
+
+func ok(s string) bool { _, err := uuid.Parse(s); return err == nil }
+
+// A library function that gets no request changes none.
+func (s *Store) lock() { s.mu.Lock() }
+
+func (s *Store) order(id string) *Order {
+	var o Order
+	s.db.QueryRow("SELECT id FROM orders WHERE id = $1", id).Scan(&o.Id)
+	return &o
+}
+
+func (s *Store) helpers() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	s.lock()
+	Log(req.Id) // 49: value
+	s.order("x")
+	Log(req.Id) // 51: value
+}
+
+func (s *Store) calls() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	s.mu.Lock()
+	Log(req.Id) // 60: value
+	s.count.Inc("x")
+	Log(req.Id) // 62: value
+}
+
+func (s *Store) scan() {
+	req := GetRequest()
+	if !ok(req.Note) {
+		return
+	}
+	var o Order
+	s.db.QueryRow("SELECT id FROM orders").Scan(&o.Id)
+	Log(req.Note) // 72: value
+	list := []any{req}
+	s.db.QueryRow("SELECT id FROM orders").Scan(list...)
+	Log(req.Note) // 75: text
+}
+
+// A decoder writes the fields of the object that it gets.
+func fill(r io.Reader, req *Req)      { json.NewDecoder(r).Decode(req) }
+func fillAny(r io.Reader, v any)      { json.NewDecoder(r).Decode(v) }
+func fillSub(r io.Reader, req *Req)   { json.NewDecoder(r).Decode(req.Sub) }
+func fillText(r io.Reader, s *string) { json.NewDecoder(r).Decode(s) }
+func fillList(r io.Reader, req *Req) {
+	list := []any{req}
+	json.NewDecoder(r).Decode(&list)
+}
+
+func part(r io.Reader) {
+	req := GetRequest()
+	if !ok(req.Id) || !ok(req.Sub.Id) {
+		return
+	}
+	fillSub(r, req)
+	Log(req.Id)     // 94: value
+	Log(req.Sub.Id) // 95: text
+}
+
+func whole(r io.Reader) {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	fill(r, req)
+	Log(req.Id) // 104: text
+}
+
+func behindInterface(r io.Reader) {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	fillAny(r, req)
+	Log(req.Id) // 113: text
+}
+
+func field(r io.Reader) {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	fillText(r, &req.Id)
+	Log(req.Id) // 122: text
+}
+
+func inList(r io.Reader) {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	fillList(r, req)
+	Log(req.Id) // 131: text
+}
+
+func itself(r io.Reader) {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	json.NewDecoder(r).Decode(req)
+	Log(req.Id) // 140: text
+}
+
+// A function value can be each function of the program that fits.
+func run(f func())                  { f() }
+func start(f func())                { go f() }
+func give(f func(string), t string) { f(t) }
+func (r *Req) setId(id string)      { r.Id = id }
+
+func functionValue() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	run(func() { req.Id = req.Note })
+	Log(req.Id) // 155: text
+}
+
+func startedFunction() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	start(func() { req.Id = req.Note })
+	Log(req.Id) // 164: text
+}
+
+func methodValue() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	give(req.setId, req.Note)
+	Log(req.Id) // 173: text
+}
+
+// The library calls the function, and this one changes nothing.
+func literal() {
+	req, list := GetRequest(), []string{"b", "a"}
+	if !ok(req.Id) {
+		return
+	}
+	sort.Slice(list, func(i, j int) bool { return list[i] < list[j] })
+	Log(req.Id) // 183: value
+}
+
+// An object of a library can hold what its maker got.
+func reflected() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	reflect.ValueOf(req).Elem().Field(0).Set(reflect.ValueOf(req.Note))
+	Log(req.Id) // 193: text
+}
+
+type byId []Req
+
+func (b byId) Len() int           { return len(b) }
+func (b byId) Less(i, j int) bool { return b[i].Id < b[j].Id }
+func (b byId) Swap(i, j int)      { b[i], b[j] = b[j], b[i] }
+
+func first() ([]Req, *Req) {
+	list := []Req{*GetRequest(), *GetRequest()}
+	return list, &list[0]
+}
+
+func sorted() {
+	list, req := first()
+	if !ok(req.Id) {
+		return
+	}
+	sort.Stable(byId(list))
+	Log(req.Id) // 213: text
+}
+
+func main() {
+	s := &Store{}
+	s.helpers()
+	s.calls()
+	s.scan()
+	part(nil)
+	whole(nil)
+	behindInterface(nil)
+	field(nil)
+	inList(nil)
+	itself(nil)
+	functionValue()
+	startedFunction()
+	methodValue()
+	literal()
+	reflected()
+	sorted()
+}
