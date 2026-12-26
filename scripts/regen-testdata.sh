@@ -55,6 +55,9 @@ rm -rf "$STAGE"
 mkdir -p "$STAGE"
 cp -R "$FIX_GO/." "$STAGE/"
 cp -R "$FIX_TS/." "$STAGE/"
+cp -R "$ROOT/testdata/contract-sharer-go-src/." "$STAGE/"
+cp -R "$ROOT/testdata/contract-sharer-ts-src/." "$STAGE/"
+cp -R "$ROOT/testdata/routeorder-go-src" "$STAGE/routeorder"
 
 # go_fixture <dest-name> <fixture> [extra pc-fe flags...]
 go_fixture() {
@@ -120,10 +123,10 @@ go_fixture libwrites     libwrites --scope "$LIBWRITES_SCOPE"
 go_fixture libwrites-off libwrites --scope "$LIBWRITES_SCOPE" --library-writeback=false
 
 # --- e2e-ts: the TypeScript/Svelte fixture ----------------------------------
-# fixtures/webapp mimics an in-house BFF gateway whose helper lives in an
+# fixtures/webapp mimics a BFF gateway whose helper lives in an
 # ADAPTER. The stand-in has no real dependency in its package.json, so
 # auto-detection cannot see it and the adapter is named explicitly.
-# coverage wave 1: HTTP routes / accessor reads / client sites, Kafka topic cells.
+# HTTP routes / accessor reads / client sites, Kafka topic cells.
 # The kafka fixtures are nested modules; httpapi and kafka/* pull their real
 # libraries through the module proxy (or GOFLAGS=-mod=mod with a warm cache).
 go_fixture httpapi           httpapi
@@ -139,9 +142,18 @@ go_fixture kafka-consumer    kafka/consumer
 go_fixture xgrpc-client xgrpc/client
 go_fixture xgrpc-server xgrpc/server --scope './app/...'
 
-echo ">> webapp (pc-fe-ts, adapter=$ADAPTER)" >&2
-rm -rf "$DEST/webapp"
+# --- determinism.sh: repositories that serve the same contract, and a route
+# that depends on the order of the summary rows. Their sources are in testdata/.
+for name in gledger gping gquiet gviolet; do
+  go_fixture "sharer-$name" "$name"
+done
+go_fixture routeorder routeorder
+
+echo ">> webapp, sharer-gweb (pc-fe-ts, adapter=$ADAPTER)" >&2
+rm -rf "$DEST/webapp" "$DEST/sharer-gweb"
 "$FE_TS" build --repo "$STAGE/webapp" --repo-id webapp --out "$DEST/webapp" \
+  --adapter "$ADAPTER" --quiet
+"$FE_TS" build --repo "$STAGE/gweb" --repo-id gweb --out "$DEST/sharer-gweb" \
   --adapter "$ADAPTER" --quiet
 
 # --- e2e-libwrites, TS half: JS built-ins that write into an object -------

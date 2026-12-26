@@ -1,5 +1,5 @@
 {
-  "note": "Canonical HTTP path vectors (plans: coverage wave 1, design §1.1). Every frontend and the core must map `in` to `out` exactly. A hole the frontend could not resolve is written into the input as the two characters {} before canonicalising.",
+  "note": "Canonical HTTP path vectors for the join key of a client call and a server route. Every frontend and the core must map `in` to `out` exactly. A hole the frontend could not resolve is written into the input as the two characters {} before canonicalising.",
   "vectors": [
     {"in": "/api/users/{id}", "out": "/api/users/{}"},
     {"in": "/api/users/:id", "out": "/api/users/{}"},

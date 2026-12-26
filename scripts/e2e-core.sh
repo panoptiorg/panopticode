@@ -86,8 +86,8 @@ OUT="${OUT:-${TMPDIR:-/tmp}/pc-e2e-core}"
 # full battery reads these out of the fixture source, which is not in this repo;
 # they are pinned here and re-checked by the assertion that the two routes land
 # on DIFFERENT lines, which is the half that cannot pass vacuously.
-FIELDPATH_SINK_LINE_MASKEQ=46
-FIELDPATH_SINK_LINE_NOTE=44
+FIELDPATH_SINK_LINE_MASKEQ=47
+FIELDPATH_SINK_LINE_NOTE=45
 
 rm -rf "$OUT"; mkdir -p "$OUT"
 
@@ -637,7 +637,7 @@ def hops(c):
 # and not around it; wrapped: the real method behind it.
 for src, marker, wrapped in (
     ("HandleBound",    "$bound", "query"),    # method value in a struct field
-    ("HandleThunk",    "$thunk", "lookup"),   # method expression
+    ("HandleThunk",    "$thunk", "lookup"),   # method expression in a struct field
     ("HandlePromoted", "Search", "Search"),   # embedded promotion wrapper
 ):
     c = one(src)
@@ -651,6 +651,12 @@ for src, marker, wrapped in (
     assert c["route"].get("incomplete") is None, f"{src}: route incomplete: {c['route']}"
     print(f"PASS: {src:<15} {len(hs)} hops through {marker} -> {wrapped} -> Selectx")
 
+# ---- a package variable that is set once is a direct call of the method ----
+direct = hops(one("HandleVariable"))
+blob = " ".join(h["func"] + " " + h.get("callee", "") for h in direct)
+assert "lookup" in blob and "$thunk" not in blob, f"HandleVariable: want a direct call of lookup, got {blob}"
+print("PASS: HandleVariable reaches lookup directly")
+
 # ---- scope guard: an out-of-scope wrapper must stay dropped ----
 # strings.Builder.WriteString$bound resolves to package `strings`, which is not
 # in scope, so declaringScopePkg rejects it. Without this, every wrapper in the
@@ -659,8 +665,8 @@ oos = [c for c in chains if "HandleOutOfScope" in c["source_fn"]]
 assert not oos, f"out-of-scope wrapper leaked a chain: {[c['source_fn'] for c in oos]}"
 print("PASS: out-of-scope wrapper (strings.Builder) stays dropped")
 
-assert len(chains) == 3, \
-    f"want exactly 3 chains, got {len(chains)}: {[c['source_fn'] for c in chains]}"
+assert len(chains) == 4, \
+    f"want exactly 4 chains, got {len(chains)}: {[c['source_fn'] for c in chains]}"
 print(f"PASS chains: {len(chains)}")
 PY
 
@@ -829,7 +835,7 @@ print(f"PASS chains: {len(on)} on / 0 chan / 0 off")
 
 # ---- interface-typed cells: the narrowing ----
 # `Evt.Src` is written with two different concrete types and read in ONE place
-# behind `.(SBPParam)`. The narrowing must remove the impossible pairing and
+# behind `.(PhoneParam)`. The narrowing must remove the impossible pairing and
 # nothing else. Keyed on (handler, sink class) — the dedupe collapses two
 # same-class chains from one source, which is why readMixed's two reads land on
 # different classes.
@@ -839,15 +845,15 @@ def keyed(cs):
 kon, knar, kdrop = keyed(on), keyed(narrow), keyed(drop)
 
 removed = kon - knar
-assert removed == {("HandleDFAArm", "sqli"), ("HandleMixedDFA", "exec")}, \
+assert removed == {("HandleEmailArm", "sqli"), ("HandleMixedEmail", "exec")}, \
     f"--heap-iface-narrow removed the wrong set: {sorted(removed)}"
 assert not (knar - kon), f"narrowing must only REMOVE, it added {sorted(knar - kon)}"
 print("PASS: narrowing removes exactly the two pairings the assertion rejects")
 
 # the legal pairing survives — the whole reason the cheap filter was rejected
-assert ("HandleSBPArm", "sqli") in knar, \
+assert ("HandlePhoneArm", "sqli") in knar, \
     "the ONE legal writer->reader pairing was removed: the narrowing is not type-precise"
-print("PASS: the legal SBPParam pairing survives")
+print("PASS: the legal PhoneParam pairing survives")
 
 # a reader that does NOT discriminate keeps every writer (recall guard)
 assert ("HandleRawIface", "sqli") in knar, \
@@ -855,9 +861,9 @@ assert ("HandleRawIface", "sqli") in knar, \
 print("PASS: an unasserted interface cell is untouched")
 
 # per-READ-SITE, not per-function: readMixed asserts AND uses the raw value.
-assert ("HandleMixedDFA", "sqli") in knar, \
+assert ("HandleMixedEmail", "sqli") in knar, \
     "the RAW read in readMixed lost its writer — the constraint leaked to an unguarded read site"
-assert ("HandleMixedSBP", "exec") in knar and ("HandleMixedSBP", "sqli") in knar, \
+assert ("HandleMixedPhone", "exec") in knar and ("HandleMixedPhone", "sqli") in knar, \
     "the satisfiable writer lost a read site"
 print("PASS: one function, two read sites, only the guarded one is constrained")
 
@@ -869,7 +875,7 @@ print("PASS: non-interface cells unchanged")
 # ---- and the argument against the blunt filter, as an assertion ----
 # "never open an interface-typed cell" is free on today's corpora and silently
 # lossy in general. Here it deletes 5 pairings, 3 of them TRUE.
-lost_true = {("HandleSBPArm", "sqli"), ("HandleRawIface", "sqli"), ("HandleMixedSBP", "exec")}
+lost_true = {("HandlePhoneArm", "sqli"), ("HandleRawIface", "sqli"), ("HandleMixedPhone", "exec")}
 assert lost_true <= (kon - kdrop), \
     f"--heap-iface-drop was expected to delete these true flows: {sorted(lost_true - (kon - kdrop))}"
 assert lost_true & kdrop == set(), "blunt filter kept a flow it cannot keep"
@@ -957,8 +963,8 @@ echo
 echo "########## e2e-errorleaf — error-typed result ports"
 # ===========================================================================
 # The FP: a callsite with no resolvable summary passes taint arg -> ALL results,
-# one of which is the `error`, and the error is logged. That was measured at
-# roughly a quarter of all findings on one corpus — the largest FP class here.
+# one of which is the `error`, and the error is logged. That gives
+# many findings — a large false-positive class.
 # Every suppression is paired with the recall guard that must survive it.
 cgf_differs errorleaf-on errorleaf-off || suite_fail "e2e-errorleaf (--error-results CGF identical)"
 # base:  OFF corpus, no rule            -> the pre-rule behaviour
@@ -1017,8 +1023,7 @@ kept("HandleHelperWraps",   "in-scope helper BUILDS its error from the request �
 # A 2-result leaf still leaks. Result port 0 doubles as the alias for the whole
 # Call value, and computeEdges walks each source VALUE, so the tuple's walk
 # lands port 0 on the consumers of `err` too — the per-port filter never sees
-# it. Two emission fixes were built and BOTH were rejected on measurement: each
-# cost real findings elsewhere and bought fewer than it cost.
+# it. A fix in the emission also removes real findings elsewhere.
 #
 # These assertions pin the limitation so it cannot be forgotten OR silently
 # "fixed" without re-measuring: they FAIL the day someone closes the leak, which
@@ -1040,14 +1045,13 @@ print(f"PASS chains: {len(off)} without the rule / {len(fix)} with it "
       f"(the 2 that remain beyond the recall guards are the pinned port-0 leak)")
 PY
 
-# --error-results-strict on the CURRENT frontend (doc 31 §6a). Doc 31 measured
-# strict at "+79 FP keys removed, 2 real keys lost" and kept it off by default.
+# --error-results-strict on the CURRENT frontend. Strict is off by default
+# because it can also remove real findings.
 # On today's builder the per-extract registration also builds the result-0 path
 # variants, so strict should close the leak with no recall cost on this fixture.
 # The pinned leak above stays pinned for the DEFAULT emission; this corpus must
 # close it without touching a single recall guard, and strict must change
-# nothing while the core rule is off. Whether the internal 2-key cost is gone is
-# a separate, pending measurement (tech-debt B1r) — this only pins the fixture.
+# nothing while the core rule is off. This only pins the fixture.
 cgf_differs errorleaf-on errorleaf-strict || suite_fail "e2e-errorleaf (--error-results-strict CGF identical)"
 taint err-strict-off --cgf "$CGF/errorleaf-strict"
 taint err-strict     --cgf "$CGF/errorleaf-strict" --no-error-leaf
@@ -1218,7 +1222,7 @@ def key(c):
 
 vo, vn = verdicts(off), verdicts(on)
 
-# --- flag OFF: the pinned expectation (derived 2026-09-05, pre-unview code) --
+# --- flag OFF: the pinned expectation --------------------------------------
 assert len(off) == 15, f"chain count changed: {len(off)}, want 15"
 assert (vo["confirmed"], vo["refuted"], vo["undecided"]) == (8, 0, 7), \
     f"--backward without --backward-unview changed verdicts: {dict(vo)}, want 8/0/7"
@@ -1472,19 +1476,19 @@ def boundaries(c):
 api = load("http-api")
 # one handler per framework reaches SQL from an accessor-level source
 for src, why in [
-    ("stdapi.Server).createUser", "E2: json.NewDecoder(r.Body).Decode(&req) — a field read is a source"),
+    ("stdapi.Server).createUser", "json.NewDecoder(r.Body).Decode(&req) — a field read is a source"),
     ("stdapi.Server).getUser",    "net/http 1.22 r.PathValue"),
-    ("ginapi.itemHandler).create", "E1: c.ShouldBindJSON(&req) seeds req, not err"),
+    ("ginapi.itemHandler).create", "c.ShouldBindJSON(&req) seeds req, not err"),
     ("chiapi.Handler).CreateOrder", "chi, router passed into registerX(r)"),
     ("gorillaapi.notes).create",  "gorilla subrouter"),
     ("echoapi.New$1",             "echo"),
 ]:
     assert sqli_from(api, src), f"no sqli chain from {src} ({why}); have {[c['source_fn'] for c in api]}"
-assert not sqli_from(api, "stdapi.Server).stats"), "E3: a ctx-only QueryContext with a constant query must not fire"
-print(f"PASS: e2e-http in-repo — {len(api)} chains; E1 bind, E2 body read, E3 ctx filter all hold")
+assert not sqli_from(api, "stdapi.Server).stats"), "a ctx-only QueryContext with a constant query must not fire"
+print(f"PASS: e2e-http in-repo — {len(api)} chains; bind, body read and ctx filter all hold")
 
 nos = load("http-nosurface")
-assert not sqli_from(nos, "stdapi.Server).createUser"), "E2 chain must vanish with --surface-reads=false"
+assert not sqli_from(nos, "stdapi.Server).createUser"), "the body-read chain must vanish with --surface-reads=false"
 print("PASS: e2e-http — the r.Body chain exists only with surface reads")
 
 dump = open(os.path.join(OUT, "http-dump.txt")).read()

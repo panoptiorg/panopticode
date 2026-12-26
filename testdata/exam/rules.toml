@@ -1,0 +1,17 @@
+# The two ends of the test programs: data from outside starts at api.Remote, a log line is api.Log.
+
+[[source]]
+callee = "example.com/exam/api.Remote"
+out = "Return(0)"
+
+# The message.
+[[sink]]
+callee = "example.com/exam/api.Log"
+arg = 1
+class = "log"
+
+# The values after the message, one list.
+[[sink]]
+callee = "example.com/exam/api.Log"
+arg = 2
+class = "log"

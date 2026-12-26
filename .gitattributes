@@ -1,0 +1,3 @@
+# GitHub counts the languages of a repository. The Go code here is input for tests and examples.
+testdata/** linguist-vendored
+examples/** linguist-documentation

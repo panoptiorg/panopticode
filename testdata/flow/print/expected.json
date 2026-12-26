@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "name": "orders",
+      "project": "example.com/shop",
+      "commit": "0123abcd",
+      "folder": "",
+      "level": "all values",
+      "too_large": [
+        "(*acme.com/shop/orders/app.Server).Report"
+      ],
+      "routes": [
+        {
+          "id": "f835938c502b51172183aa7c1d1797d4",
+          "level": "sure",
+          "kind": "log",
+          "class": "log",
+          "start": {
+            "kind": "grpc",
+            "method": "(*acme.com/shop/orders/app.Server).Buy",
+            "contract": "c1",
+            "fields": [
+              "Email"
+            ]
+          },
+          "end": {
+            "file": "/home/u/go/pkg/mod/acme.com/lib@v1.2.0/trace.go",
+            "line": 12,
+            "function": "acme.com/lib.Trace",
+            "rule": "log.Print"
+          },
+          "steps": [
+            {
+              "file": "app/server.go",
+              "line": 39,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "read the field"
+            },
+            {
+              "file": "/home/u/go/pkg/mod/acme.com/lib@v1.2.0/trace.go",
+              "line": 12,
+              "function": "acme.com/lib.Trace",
+              "what": "call log.Print"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "46f8c0e97181993c3eef66284db2a168",
+          "level": "sure",
+          "kind": "log",
+          "class": "log",
+          "start": {
+            "kind": "grpc",
+            "method": "(*acme.com/shop/orders/app.Server).Buy",
+            "contract": "c1",
+            "fields": [
+              "Email",
+              "ID"
+            ]
+          },
+          "end": {
+            "file": "app/server.go",
+            "line": 20,
+            "function": "(*acme.com/shop/orders/app.Server).Buy",
+            "rule": "log.Print"
+          },
+          "steps": [
+            {
+              "file": "app/server.go",
+              "line": 19,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "read the field"
+            },
+            {
+              "file": "app/server.go",
+              "line": 20,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "call log.Print"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "2f67d49f556d88256755c1aa84fb3ec7",
+          "level": "sure",
+          "kind": "log",
+          "class": "log",
+          "start": {
+            "kind": "grpc",
+            "method": "(*acme.com/shop/orders/app.Server).Buy",
+            "contract": "c1",
+            "fields": [
+              "ID"
+            ]
+          },
+          "end": {
+            "file": "app/server.go",
+            "line": 50,
+            "function": "(*acme.com/shop/orders/app.Server).Buy",
+            "rule": "log.Print"
+          },
+          "steps": [
+            {
+              "file": "app/server.go",
+              "line": 49,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "read the field"
+            },
+            {
+              "file": "app/server.go",
+              "line": 50,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "call log.Print"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "1bc3d0db0505d2e31c0b6f46769df03e",
+          "level": "sure",
+          "kind": "log",
+          "class": "log",
+          "start": {
+            "kind": "grpc",
+            "method": "(*acme.com/shop/orders/app.Server).Buy",
+            "contract": "c1",
+            "fields": [
+              "Note"
+            ]
+          },
+          "end": {
+            "file": "app/server.go",
+            "line": 60,
+            "function": "(*acme.com/shop/orders/app.Server).Buy",
+            "rule": "log.Print"
+          },
+          "steps": [
+            {
+              "file": "app/server.go",
+              "line": 59,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "read the field"
+            },
+            {
+              "file": "app/server.go",
+              "line": 60,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "call log.Print"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "70fea141c652a18aa685e68a5dd25e3d",
+          "level": "sure",
+          "kind": "log",
+          "class": "log",
+          "start": {
+            "kind": "grpc",
+            "method": "(*acme.com/shop/orders/app.Server).Buy",
+            "contract": "c1",
+            "fields": [
+              "Note"
+            ]
+          },
+          "end": {
+            "file": "app/server.go",
+            "line": 61,
+            "function": "(*acme.com/shop/orders/app.Server).Buy",
+            "rule": "log.Print"
+          },
+          "steps": [
+            {
+              "file": "app/server.go",
+              "line": 60,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "read the field"
+            },
+            {
+              "file": "app/server.go",
+              "line": 61,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "call log.Print"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "7c6eacf013ab6d21710c29ccf9add278",
+          "level": "sure",
+          "kind": "call",
+          "class": "call",
+          "start": {
+            "kind": "grpc",
+            "method": "(*acme.com/shop/orders/app.Server).Buy",
+            "contract": "c1",
+            "fields": [
+              "Email"
+            ]
+          },
+          "end": {
+            "file": "app/server.go",
+            "line": 55,
+            "function": "(*acme.com/shop/orders/app.Server).Buy",
+            "rule": "pb.Billing/Charge",
+            "called": {
+              "contract": "0c206ebd6c409a6a3941379da4afcecbb7abf9f95f73eecc34f5190d466b9e84",
+              "field": "Payer"
+            }
+          },
+          "steps": [
+            {
+              "file": "app/server.go",
+              "line": 54,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "read the field"
+            },
+            {
+              "file": "app/server.go",
+              "line": 55,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "call Charge"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "cd16be7ded01368ced2aa8b209efe18a",
+          "level": "sure",
+          "kind": "sql",
+          "class": "sql",
+          "start": {
+            "kind": "grpc",
+            "method": "(*acme.com/shop/orders/app.Server).Buy",
+            "contract": "c1",
+            "fields": [
+              "ID"
+            ]
+          },
+          "end": {
+            "file": "app/store.go",
+            "line": 41,
+            "function": "acme.com/shop/orders/app.write",
+            "rule": "database/sql.DB.Query"
+          },
+          "steps": [
+            {
+              "file": "app/server.go",
+              "line": 13,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "read the field"
+            },
+            {
+              "file": "app/store.go",
+              "line": 41,
+              "function": "acme.com/shop/orders/app.write",
+              "what": "concat into the query"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "11cbb0055d036cc077181e17f852738a",
+          "level": "likely",
+          "kind": "file",
+          "class": "file",
+          "start": {
+            "kind": "grpc",
+            "method": "(*acme.com/shop/orders/app.Server).Buy",
+            "contract": "c1",
+            "fields": [
+              "Note"
+            ]
+          },
+          "end": {
+            "file": "app/log file #1.go",
+            "line": 7,
+            "function": "acme.com/shop/orders/app.write",
+            "rule": "os.Create"
+          },
+          "steps": [
+            {
+              "file": "app/server.go",
+              "line": 21,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "read the field"
+            },
+            {
+              "file": "app/log file #1.go",
+              "line": 7,
+              "function": "acme.com/shop/orders/app.write",
+              "what": "call os.Create"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "8d6a05649a525aea3223a679e135694e",
+          "level": "likely",
+          "kind": "file",
+          "class": "file",
+          "start": {
+            "kind": "grpc",
+            "method": "(*acme.com/shop/orders/app.Server).Buy",
+            "contract": "c1",
+            "fields": [
+              "ID"
+            ]
+          },
+          "end": {
+            "file": "app/server.go",
+            "line": 35,
+            "function": "(*acme.com/shop/orders/app.Server).Buy",
+            "rule": "os.Open"
+          },
+          "steps": [
+            {
+              "file": "app/server.go",
+              "line": 34,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "read the field"
+            },
+            {
+              "file": "app/server.go",
+              "line": 35,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "call log.Print"
+            }
+          ],
+          "guesses": [],
+          "checks": [
+            "github.com/google/uuid.UUID"
+          ],
+          "checked": true
+        },
+        {
+          "id": "a70f9973cdede213868f91e1ae153203",
+          "level": "guess",
+          "kind": "exec",
+          "class": "exec",
+          "start": {
+            "kind": "grpc",
+            "method": "(*acme.com/shop/orders/app.Server).Buy",
+            "contract": "c1",
+            "fields": [
+              "Email"
+            ]
+          },
+          "end": {
+            "file": "app/server.go",
+            "line": 30,
+            "function": "(*acme.com/shop/orders/app.Server).Buy",
+            "rule": "os/exec.Command"
+          },
+          "steps": [
+            {
+              "file": "app/server.go",
+              "line": 29,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "read the field"
+            },
+            {
+              "file": "app/server.go",
+              "line": 30,
+              "function": "(*acme.com/shop/orders/app.Server).Buy",
+              "what": "call log.Print"
+            }
+          ],
+          "guesses": [
+            "dispatch: acme.com/shop/orders/app.Runner.Run -> (*acme.com/shop/orders/app.Shell).Run (app/server.go:30)"
+          ],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "0a994a12d0251071e0ab873cfc224a52",
+          "level": "sure",
+          "kind": "http",
+          "class": "http",
+          "start": {
+            "kind": "value",
+            "method": "(*acme.com/shop/orders/app.Hooks).Paid",
+            "contract": "",
+            "fields": []
+          },
+          "end": {
+            "file": "app/hooks.go",
+            "line": 12,
+            "function": "(*acme.com/shop/orders/app.Hooks).Paid",
+            "rule": "net/http.Redirect"
+          },
+          "steps": [
+            {
+              "file": "app/hooks.go",
+              "line": 11,
+              "function": "(*acme.com/shop/orders/app.Hooks).Paid",
+              "what": "read the field"
+            },
+            {
+              "file": "app/hooks.go",
+              "line": 12,
+              "function": "(*acme.com/shop/orders/app.Hooks).Paid",
+              "what": "call http.Redirect"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "ad43a3d41fbdc53d34525d6c7356e7d3",
+          "level": "sure",
+          "kind": "http",
+          "class": "http",
+          "start": {
+            "kind": "http",
+            "method": "(*acme.com/shop/orders/app.Hooks).Paid",
+            "contract": "",
+            "fields": []
+          },
+          "end": {
+            "file": "app/hooks.go",
+            "line": 14,
+            "function": "(*acme.com/shop/orders/app.Hooks).Paid",
+            "rule": "net/http.Get"
+          },
+          "steps": [
+            {
+              "file": "app/hooks.go",
+              "line": 11,
+              "function": "(*acme.com/shop/orders/app.Hooks).Paid",
+              "what": "read the field"
+            },
+            {
+              "file": "app/hooks.go",
+              "line": 12,
+              "function": "(*acme.com/shop/orders/app.Hooks).Paid",
+              "what": "call http.Redirect"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        },
+        {
+          "id": "6feba854aad678c25c8199cd880fbf77",
+          "level": "sure",
+          "kind": "queue",
+          "class": "queue",
+          "start": {
+            "kind": "message",
+            "method": "acme.com/shop/orders/app.listen",
+            "contract": "",
+            "fields": [
+              "Text"
+            ]
+          },
+          "end": {
+            "file": "app/listen.go",
+            "line": 15,
+            "function": "acme.com/shop/orders/app.listen",
+            "rule": "kafka.Writer.WriteMessages"
+          },
+          "steps": [
+            {
+              "file": "app/listen.go",
+              "line": 14,
+              "function": "acme.com/shop/orders/app.listen",
+              "what": "read the field"
+            },
+            {
+              "file": "app/listen.go",
+              "line": 15,
+              "function": "acme.com/shop/orders/app.listen",
+              "what": "call WriteMessages"
+            }
+          ],
+          "guesses": [],
+          "checks": [],
+          "checked": false
+        }
+      ]
+    }
+  ]
+}
