@@ -4,9 +4,9 @@ name: pr-title
 # release-please reads those messages to pick the next version and write the
 # changelog, so the title has to be a Conventional Commit:
 #
-#   feat: ...          new behaviour             -> minor bump (pre-1.0)
+#   feat: ...          new behaviour             -> minor bump
 #   fix(scope): ...    bug fix                   -> patch bump
-#   feat!: ...         breaking change           -> minor bump while 0.x
+#   feat!: ...         breaking change           -> major bump
 #   docs|test|ci|build|chore|refactor|perf|style|revert: ...
 on:
   pull_request:

@@ -13,6 +13,10 @@
           "path": "README.md"
         },
         {
+          "type": "generic",
+          "path": "docs/changes.md"
+        },
+        {
           "type": "toml",
           "path": "core/Cargo.toml",
           "jsonpath": "$.package.version"

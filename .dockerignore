@@ -1,6 +1,7 @@
 .git
 .github
-core/target
+**/target
+examples
 output
 out
 testdata
