@@ -1056,14 +1056,24 @@ fn is_same_service(old: &ScanNote, name: &str, version: &Version, out: &Path) ->
     // the origin of the repository can change
     let root = field::<PathBuf>(old, ROOT).unwrap_or_default();
     let same_root = !root.as_os_str().is_empty() && root == version.root;
-    // without an origin, the project is the path of the folder. It can have moved, or it is in a repository now
+    // the same folder can be in another repository now, or in none. Outside of a repository, the project is its path
+    let place = |project: &str, root: &Path, folder: &str| {
+        if root.as_os_str().is_empty() {
+            PathBuf::from(project)
+        } else {
+            root.join(folder)
+        }
+    };
+    let same_place = place(&old.project, &root, &old.folder)
+        == place(&version.project, &version.root, &version.subfolder);
+    // without an origin, the project is the path of the folder, and the folder can have moved
     let path = Path::new(&old.project);
-    let same_path = path == version.root.join(&version.subfolder);
-    let moved = path.is_absolute() && (same_path || !path.exists());
+    let moved = path.is_absolute() && !path.exists();
     // a service can move inside of its repository
     let has_moved = |folder: &str| !version.root.join(folder).join("go.mod").exists();
     let same_folder = old.folder == version.subfolder || has_moved(&old.folder);
-    if old.service == name && (moved || same_folder && (same_project || same_root)) {
+    let same = same_place || moved || same_folder && (same_project || same_root);
+    if old.service == name && same {
         return Ok(());
     }
     bail!(

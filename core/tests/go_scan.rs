@@ -50,20 +50,20 @@ arg = 2
 class = "sql"
 "#;
 
+fn git(folder: &Path, args: &str) {
+    let done = Command::new("git")
+        .args(args.split(' '))
+        .current_dir(folder)
+        .status()
+        .unwrap();
+    assert!(done.success(), "git {args}");
+}
+
 fn make_repository(folder: &Path) {
+    git(folder, "init --quiet");
+    git(folder, "-c advice.addEmbeddedRepo=false add .");
     let commit = "-c user.name=t -c user.email=t@example.com commit --quiet -m x";
-    for args in [
-        "init --quiet",
-        "-c advice.addEmbeddedRepo=false add .",
-        commit,
-    ] {
-        let done = Command::new("git")
-            .args(args.split(' '))
-            .current_dir(folder)
-            .status()
-            .unwrap();
-        assert!(done.success(), "git {args}");
-    }
+    git(folder, commit);
 }
 
 /// A folder with the scripts, the services and the results of one test.
@@ -138,6 +138,8 @@ impl Place {
             .env("TMPDIR", self.path("temp"))
             .env("TEST_CALLS", self.path("calls"))
             .env("TEST_PIDS", self.path("pids"))
+            // the folder of the tests can be in a repository, and it is no part of a test
+            .env("GIT_CEILING_DIRECTORIES", &self.0)
             .env_remove("PANOPTI_GO_FRONTEND")
             .env_remove("PANOPTI_RESULTS")
             .current_dir(self.path("code"));
@@ -895,6 +897,25 @@ fn another_service_with_the_same_name_replaces_no_result() {
     )
     .unwrap();
     let o = place.scan(&["services/orders"]);
+    assert_eq!(o.status.code(), Some(0), "{}", errors(&o));
+}
+
+#[test]
+fn a_service_can_get_its_own_repository() {
+    let place = Place::new("own-repository");
+    let service = place.service("orders");
+    place.commit();
+    git(
+        &place.path("code"),
+        "remote add origin https://example.com/team/all.git",
+    );
+    assert_eq!(place.scan(&["orders"]).status.code(), Some(0));
+    make_repository(&service);
+    let o = place.scan(&["orders"]);
+    assert_eq!(o.status.code(), Some(0), "{}", errors(&o));
+    // and it can be a part of the other repository again
+    fs::remove_dir_all(service.join(".git")).unwrap();
+    let o = place.scan(&["orders"]);
     assert_eq!(o.status.code(), Some(0), "{}", errors(&o));
 }
 
