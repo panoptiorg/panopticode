@@ -1,16 +1,14 @@
-// Sink-seeded backward demand analysis — the bidirectional confirmation pass
-// (doc 35).
+// Sink-seeded backward demand analysis — the bidirectional confirmation pass.
 //
 // Phase 1 (ifds.rs) is FORWARD and compositional: every function is summarised
 // once, per in-slot, in its own local vocabulary — the field paths its body
-// happens to project. That vocabulary is the root of the dominant route defect
-// on two corpora (doc 25 §3 R1, measurements FP-02): a pass-through frame has
+// happens to project. That vocabulary is the root of the main route defect:
+// a pass-through frame has
 // only the whole-object in-slot, `slot_compat` fires it for a caller fact
 // `req.Amount` and the unconsumed tail is dropped, so two frames later every
-// SIBLING field reads as tainted. Stage W (witness.rs) repairs the ROUTE by
-// carrying the residual through the descent; Stage C (doc 26) would carry it
-// through `propagate`, at the price of a new summary format and a whole-corpus
-// re-baseline.
+// SIBLING field reads as tainted. The witness pass (witness.rs) repairs the
+// ROUTE by carrying the residual through the descent. To carry it through
+// `propagate` would need a new summary format, and all results would change.
 //
 // This module takes the other end. For a chain the forward engine reported it
 // asks, on demand: *which in-facts of the source function reach THIS terminal,
@@ -20,8 +18,8 @@
 // result port it descends into the callee's body with the demanded out-slot
 // instead of consulting the callee's summary rows, and it carries the part of
 // the demand the frame does not spell out as a RESIDUAL — state is
-// `(vertex, residual)`, exactly the model doc 26 §7 prescribes for Stage C, but
-// on a per-chain demand instead of on every summary. A pass-through frame with
+// `(vertex, residual)`, but only on a per-chain demand, not on every summary.
+// A pass-through frame with
 // only whole-object vertices therefore rides the demand intact, and a mapper
 // that fills `ClientId` from the session and `Amount` from the request tells the
 // two apart, because backward from `req.ClientId` the only predecessor is the
@@ -93,7 +91,7 @@ fn is_false(b: &bool) -> bool {
 
 /// Handler frame -> client frame for an IN-slot: exactly the `map_in` of
 /// `compose::contract_view` / `compose::contract_view_graphql`, on the slot
-/// alone (a field path rides a contract untouched, doc 20 §2.4).
+/// alone (a field path rides a contract untouched).
 ///
 /// This is the direction the BACKWARD pass needs. Demand travels sink ->
 /// source: a walk that descended into the handler comes back carrying demands
@@ -237,7 +235,7 @@ pub struct BackReport {
     /// site, because that is what one forward chain stands for). A chain that
     /// is confirmed while its terminal is refuted has a real flow and a wrong
     /// route label — the witness picked a sibling sink that a session value,
-    /// not the request, reaches (measurements FP-02 / idx 11).
+    /// not the request, reaches.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub terminal: Option<Verdict>,
     /// The source-side field(s) whose demand reaches the route's OWN terminal
@@ -402,7 +400,7 @@ struct St {
     /// start, a demand landed through the call's summary, propagator or
     /// default leaf), not as the value the call wrote back through it. A
     /// by-ref source seed is only ever the latter in `propagate`, so only the
-    /// latter may meet it here (coverage wave 1 §4.1).
+    /// latter may meet it here.
     into_call: bool,
 }
 
@@ -622,7 +620,7 @@ impl<'a, 'e> Back<'a, 'e> {
         if v_off != v_any {
             self.flips.set(self.flips.get() + 1);
         }
-        // Doc 35 §safety, restated for the unview step: a wrong unview yields a
+        // The safety rule of this pass, for the unview step: a wrong unview yields a
         // wrong REFUTATION, and under --backward-prune a refutation deletes a
         // finding. So the default prune never acts on one that crossed a
         // remapped contract — it is reported undecided instead, which `retain`
@@ -736,7 +734,7 @@ impl<'a, 'e> Back<'a, 'e> {
         let cat = self.engine.cat;
         let mut fo = FrameOut::default();
         let mut starts: Vec<St> = Vec::new();
-        // W1F: a heap-mediated sink inside this cone is invisible to a
+        // A heap-mediated sink inside this cone is invisible to a
         // positional walk; only relevant once heap::fixpoint populated cells.
         if !self.engine.heap_cells.is_empty()
             && b.flow.vertices.iter().any(|v| {
@@ -1019,7 +1017,7 @@ impl<'a, 'e> Back<'a, 'e> {
                     fo.unview_dropped = true;
                 }
             },
-            // Safety net for the flag (doc 35): `is_identity()` is exactly what
+            // Safety net for the flag: `is_identity()` is exactly what
             // the flag-OFF path trusts when it descends without a remap, so it
             // had better agree with the map. A drop is allowed — `Graphql([])`
             // is vacuously identity and has no params to map — a REMAP is not.
@@ -1211,7 +1209,7 @@ impl<'a, 'e> Back<'a, 'e> {
             let Some(vx) = b.verts.get(&st.v).copied() else { continue };
             let Ok(kind) = cgf::VertexKind::try_from(vx.kind) else { continue };
             let declared = Path::from_vertex(vx);
-            // k-guard (doc 26 §7 / ifds::compose_path): a declared path of
+            // k-guard (as in ifds::compose_path): a declared path of
             // length k may be a frontend truncation, so a residual below it
             // cannot be placed. Dropping it demands the whole subtree — wider.
             let (resid, exact) = if !st.resid.is_empty()
@@ -1251,7 +1249,7 @@ impl<'a, 'e> Back<'a, 'e> {
                         // the value its call wrote back, not an input to it
                         work.push(St { v: u, resid: resid.clone(), exact, uv, into_call: false });
                     }
-                    // Coverage wave 1 §4.1 (E1): a by-ref catalog source seeds
+                    // A by-ref catalog source seeds
                     // this arg port itself (`c.ShouldBindJSON(&req)`), so a
                     // demand that arrives along its write-back edge has met a
                     // forward seed — exactly like a source getter's result
@@ -1264,7 +1262,7 @@ impl<'a, 'e> Back<'a, 'e> {
                     {
                         fo.seeds.push((declared.concat(&resid), exact, uv));
                     }
-                    // W1a: an arg port with out-edges is a by-ref SOURCE — the
+                    // An arg port with out-edges is a by-ref SOURCE — the
                     // callee wrote through it. Demand the callee's by-ref out.
                     if kind == cgf::VertexKind::CallArgPort && b.has_out.contains(&st.v) {
                         let cs_idx = vx.callsite_id as usize;
@@ -1361,7 +1359,7 @@ mod tests {
         assert_eq!(p(&[1, NAME_ID], &[]).render(), "1.?");
     }
 
-    // ---- end-to-end: the FP-02 shape (measurements dossier, idx 6) ----------
+    // ---- end-to-end: a pass-through frame hides which field is read ---------
     //
     //   S(req)            source_params=[0]; passes req whole to M
     //   M(p)              mapper: dto.Amount = p.Amount, dto.ClientId = sess.Get()
@@ -1861,7 +1859,7 @@ mod tests {
         assert_eq!(unview_out_slot(&Slot::StreamOut, &shape), Some(Slot::StreamOut));
     }
 
-    /// Coverage wave 1 §4.1: `err := c.ShouldBindJSON(&req); db.Exec(req);
+    /// By-ref source: `err := c.ShouldBindJSON(&req); db.Exec(req);
     /// db.Exec(err)` under a by-ref source. Forward, the seed leaves only along
     /// the `&req` write-back, so only the `req` sink is a chain. Backward must
     /// agree: the `err` sink reaches the seeded port as an INPUT of the bind
@@ -1917,7 +1915,7 @@ mod tests {
         assert!(err.seeds.is_empty() && !err.incomplete, "the err sink must refute: {err:?}");
     }
 
-    /// Coverage wave 1 §4.4: every request param is the client's port 0;
+    /// HTTP route view: every request param is the client's port 0;
     /// the response writer and every return are not client-addressable.
     #[test]
     fn http_inverse_folds_request_params_and_drops_the_response() {
@@ -2013,7 +2011,7 @@ mod tests {
     // SDL arg 0 is the resolver's InParam 3, so the published view is
     // `Param(3) -> Param(0)` — as non-identity as it gets, and today's walk
     // refuses the crossing outright. With --backward-unview the demand is
-    // re-expressed in the client's frame and the FP-02 discrimination works
+    // re-expressed in the client's frame and the field discrimination works
     // ACROSS the boundary.
     fn vxi(id: u32, kind: cgf::VertexKind, index: u32, cs: u32, path: &[u32], names: &[&str]) -> cgf::FlowVertex {
         cgf::FlowVertex { index, ..vx(id, kind, cs, path, names) }

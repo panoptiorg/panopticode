@@ -1,6 +1,6 @@
 // Postgres persistence (sqlx): graph nodes (functions + grpc-method contract
 // nodes), call/binds_to/invokes_remote edges, the contract registry + invokes
-// reverse index, and content-addressed summary blobs (doc 06 §8.1). Everything
+// reverse index, and content-addressed summary blobs. Everything
 // runs in one transaction; edges/invokes have no unique key, so they are
 // refreshed per analyzed repo (delete + bulk insert) to stay idempotent.
 // Bulk writes go through COPY FROM STDIN; tables that need upsert semantics
@@ -26,13 +26,12 @@ const REL_CALLS: i16 = 0;
 const REL_BINDS_TO: i16 = 2;
 const REL_INVOKES_REMOTE: i16 = 3;
 
-/// Versioned summary blob (doc 18 B.1). v1 had no `v` field and tuple-shaped
+/// Versioned summary blob. v1 had no `v` field and tuple-shaped
 /// sink_hits; readers treat anything that isn't a decodable v2 as skip-with-
 /// warning (v1 blobs age out on the next persist — ON CONFLICT DO UPDATE).
-// v3 = field-path slots (`param_1[3,0]`, doc 20 §2): older binaries would
+// v3 = field-path slots (`param_1[3,0]`): older binaries would
 // slot_parse→None new-style strings and silently drop flows (an FN); the
-// version gate turns that into the loud skip below. Doc 20 §3.3 reserved v3
-// for the transform monoid — that becomes v4 when Part B lands.
+// version gate turns that into the loud skip below.
 // v4 = sink hits carry the terminal sink identity (leaf fn iid + callsite in
 // the leaf): older binaries reading a v4 blob would reconstruct hits without
 // it, and two same-class sinks below one call site would collapse back into
@@ -130,7 +129,7 @@ pub fn persist(prog: &Program, eng: &Engine<'_>, pg_url: &str) -> Result<Persist
 }
 
 /// A call into a contract this store can resolve: an INVOKES_REMOTE site,
-/// except a linked HTTP client site (`http_call` set). Coverage wave 1 §4.3:
+/// except a linked HTTP client site (`http_call` set):
 /// that link is made at LOAD time against the routes of this run only, and its
 /// callee is never in `contracts`/`contract_summaries` (see
 /// `persisted_contracts`), so treating it as remote would look its route up in
@@ -141,8 +140,8 @@ fn is_remote(cs: &cgf::CallSite) -> bool {
 }
 
 /// The contracts this store persists: gRPC methods and GraphQL fields. HTTP
-/// routes are an in-memory, per-run contract in wave 1 — persisting their
-/// views to `contract_summaries` is out of scope (design §6), and a node or a
+/// routes are an in-memory, per-run contract — their views are not persisted
+/// to `contract_summaries`, and a node or a
 /// registry row without the view would let a later PG-backed run believe it
 /// can resolve a route it cannot. Filtering here, at the one enumeration
 /// storage reads, keeps every table consistent with that.
@@ -155,7 +154,7 @@ fn persisted_contracts(p: &cgf::CgfPackage) -> Vec<crate::graph::ContractDef<'_>
 
 /// Contract iids referenced by invokes_remote callsites but not defined by any
 /// loaded package's grpc_methods — the set a PG-backed run resolves from
-/// `contract_summaries` (doc 18 B.3) and `persist` materializes foreign
+/// `contract_summaries` and `persist` materializes foreign
 /// contract nodes for.
 pub fn missing_remote_contracts(prog: &Program) -> Vec<Vec<u8>> {
     let local: HashSet<IidHex> = prog
@@ -412,7 +411,7 @@ async fn upsert_contracts(tx: &mut Transaction<'_, Postgres>, prog: &Program) ->
     )
     .await?;
     for p in &prog.packages {
-        // gRPC methods (kind 0) and GraphQL fields (kind 1, doc 36 §3.3) —
+        // gRPC methods (kind 0) and GraphQL fields (kind 1) —
         // `kind` is what distinguishes them; a field's full_name is its
         // SDL type_field and it has no input/output message.
         for c in persisted_contracts(p) {
@@ -1047,12 +1046,12 @@ async fn persist_summaries(
     .execute(&mut **tx)
     .await?;
 
-    // Publish each LOCAL contract's post-fixpoint VIEW (doc 18 B.1):
+    // Publish each LOCAL contract's post-fixpoint VIEW:
     // eng.summaries[contract_iid] is the handler summary already remapped into
     // the client frame by compose::publish_view, so a remote reader composes
     // it without needing the streaming flags. Only local grpc_methods are
     // iterated — contracts merely consumed as PG leaves are never re-published
-    // (write-back guard, doc 18 B.3).
+    // (write-back guard).
     for p in &prog.packages {
         for gm in persisted_contracts(p) {
             if gm.handler_iid.is_empty() {
@@ -1081,7 +1080,7 @@ async fn persist_summaries(
 }
 
 /// Load post-fixpoint contract views from PG for the given contract iids
-/// (doc 18 B.3). Blocking, like `persist`. Undecodable / non-v2 blobs are
+/// Blocking, like `persist`. Undecodable / non-v2 blobs are
 /// skipped with a warning — sound (the callsite stays a default leaf).
 pub fn load_contract_views(pg_url: &str, iids: &[Vec<u8>]) -> Result<HashMap<IidHex, Summary>> {
     if iids.is_empty() {
@@ -1166,7 +1165,7 @@ mod tests {
         );
     }
 
-    /// Coverage wave 1: HTTP routes are not persisted, and a linked HTTP
+    /// HTTP routes are not persisted, and a linked HTTP
     /// client site is not a remote call this store could resolve — so a
     /// `--pg` run neither writes a route nor goes looking for one.
     #[test]
@@ -1707,7 +1706,7 @@ pub struct Blast {
     pub graph_commit_sha: Option<String>,
 }
 
-/// Part-A blast radius from PG (doc 18 Part C): seed fn nodes of `repo` whose
+/// Blast radius from PG: seed fn nodes of `repo` whose
 /// span_file ends with one of `files` (span_file is absolute, git diff names
 /// are repo-relative — suffix match; the `_` LIKE wildcard in file names is
 /// pre-existing behavior, kept for parity), then walk edges BACKWARDS over

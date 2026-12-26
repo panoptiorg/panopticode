@@ -1,14 +1,14 @@
-// W1F — abstract heap cells (doc 24 §3 N5, doc 28).
+// Abstract heap cells.
 //
 // A struct field is a program-wide abstract cell `sym = H(type, field)`, emitted
 // by the frontend as IN_GLOBAL (read) / OUT_FIELD-with-sym (write) vertices, so
-// phase 1 already produces, for free:
+// phase 1 (the bottom-up per-function summaries) already produces, for free:
 //
 //   writer W:  flows  (X            -> Global(s))
 //   reader R:  flows  (Global(s)    -> Global(s2))     cell-to-cell
 //              sinks  (Global(s), class)
 //
-// What phase 1 cannot do is JOIN them. Debt A1 is the canonical case: `Submit`
+// What phase 1 cannot do is JOIN them. The canonical case: `Submit`
 // (producer) and `runBatcher` (consumer) are reached by disjoint call paths from
 // the same *Pool, so no call site ever holds both sides and no amount of summary
 // composition connects them. That is what this module is for and the ONLY reason
@@ -25,20 +25,19 @@
 // the source functions `report::intra_chains` roots at.
 //
 // ---------------------------------------------------------------------------
-// W1F CACHE DISCIPLINE — the property most likely to be broken by a
-// well-meaning refactor, so it is stated here rather than in a doc:
+// CACHE DISCIPLINE — the property most likely to be broken by a
+// well-meaning refactor, so it is stated here:
 //
-//   The sym fixpoint runs in PHASE 2. It mutates nothing in `summary_keys`,
+//   The sym fixpoint runs in PHASE 2 (after all summaries).
+//   It mutates nothing in `summary_keys`,
 //   `contract_hashes`, `recomputed` or the summary store, and it never
 //   re-summarizes anything into the store. Its entire output is
 //   `Engine::heap_hits`, an in-memory side table that `summarize` appends and
 //   that is empty for the whole of phase 1.
 //
-// That is the same discipline `ifds.rs:207-215` mandates for compose and debt A6
-// tracks: a cached summary and a freshly tabulated one must have seen identical
-// callee environments, or `summary_key` stops meaning what it claims and warm
-// MR reuse silently rots. The observable check is the real-MR reuse figure —
-// 100.000% before and after this module (doc 28 §3).
+// Cross-repo composition follows the same discipline: a cached summary and a
+// freshly tabulated one must have seen identical callee environments, or
+// `summary_key` stops meaning what it claims and warm MR reuse silently rots.
 // ---------------------------------------------------------------------------
 use crate::graph::IidHex;
 use crate::ifds::{cell_split, paths_comparable, Engine, HeapEntry, HeapVia, Slot, SlotP};
@@ -75,7 +74,7 @@ struct CellSink {
     reader_slot: String,
     /// the cell the READER takes it from — the one whose name is rendered
     cell: String,
-    /// A16: the concrete type the reader's type assertion demands, when it has
+    /// The concrete type the reader's type assertion demands, when it has
     /// one. Carried through the fixpoint and applied per WRITE SITE in
     /// `propagate` — see `HeapEntry::admits`.
     assert: Option<String>,
@@ -86,7 +85,7 @@ struct CellSink {
     terminal: crate::ifds::SinkOrigin,
 }
 
-/// The cell a slot addresses, with the A16 reader constraint stripped off.
+/// The cell a slot addresses, with the reader's type constraint stripped off.
 /// Every map in the fixpoint is keyed on the BARE cell: a guarded read and a raw
 /// read of the same field are the same cell, they merely accept different
 /// writers.
@@ -118,11 +117,11 @@ fn cell_names(prog: &crate::graph::Program) -> HashMap<String, String> {
 // OUT_FIELD vertex itself and takes that vertex's own span, so the crossing
 // renders at the exact write that carried the fact — not at some other write of
 // the same cell in the same function. That is what lets a heap-mediated route be
-// opened against source (doc 24 N2).
+// opened against source.
 
 /// Join heap-cell writers to heap-cell readers. Returns zeroed stats when the
 /// CGF carries no cells at all (i.e. pc-fe ran without --heap-slots), which is
-/// the no-op path every pre-W1F corpus takes.
+/// a no-op path.
 pub fn fixpoint(engine: &mut Engine) -> HeapStats {
     let mut stats = HeapStats::default();
 
@@ -137,7 +136,7 @@ pub fn fixpoint(engine: &mut Engine) -> HeapStats {
     // Census only (the `heap-cell` trace event): the join itself needs the
     // reader only where it reaches a sink or another cell, but "how many
     // unrelated functions read this field" is precisely the shape that tells an
-    // accumulator apart from a pipe (debt A14).
+    // accumulator apart from a pipe.
     let mut readers: HashMap<String, HashSet<IidHex>> = HashMap::new();
 
     for (iid, sum) in engine.summaries.iter() {
@@ -147,7 +146,7 @@ pub fn fixpoint(engine: &mut Engine) -> HeapStats {
             }
             match (global_of(isl), global_of(osl)) {
                 // cell -> cell: the reader forwards taint to another cell.
-                // The A16 constraint is DROPPED across a crossing: what the far
+                // The type constraint is DROPPED across a crossing: what the far
                 // cell's readers accept says nothing about this one. Keeping the
                 // pairing is the sound direction.
                 (Some((from, _)), Some((to, _))) => {
@@ -218,16 +217,15 @@ pub fn fixpoint(engine: &mut Engine) -> HeapStats {
             for to in tos {
                 let Some(rs) = reach.get(to) else { continue };
                 for cs in rs {
-                    // A16: the reader's assertion constrains what `to` holds,
+                    // The reader's assertion constrains what `to` holds,
                     // NOT what `from` holds — and the entry ends up applied at
                     // `from`'s write sites, whose concrete types belong to a
                     // different field. Carrying it across the crossing would
                     // compare two unrelated types and delete real flows. Strip
                     // it: keeping the pairing is the sound direction.
                     //
-                    // Found by the instrument, not by reasoning: `Event.Time`
-                    // (not an interface at all) came back with 12 inherited
-                    // assertions, harmless only because its writes are untagged.
+                    // Without this, a field that is not an interface at all
+                    // could inherit assertions through the crossing.
                     let cs = CellSink { assert: None, ..cs.clone() };
                     if !reach.get(from).is_some_and(|s| s.contains(&cs)) {
                         adds.push((from.clone(), cs));
@@ -339,7 +337,7 @@ pub fn fixpoint(engine: &mut Engine) -> HeapStats {
 
     // ---- 2b. census (`--trace-events heap-cell`) --------------------------
     // Pure logging, and the only place the writer/reader shape of every cell is
-    // visible at once. A14 reads it to tell a producer/consumer pipe (few
+    // visible at once. It tells a producer/consumer pipe (few
     // writers, few readers, one request path) from an accumulator (many writers
     // into one field read program-wide), which is the FP shape object
     // insensitivity manufactures. Nothing here may touch `engine`.
@@ -399,7 +397,7 @@ pub fn fixpoint(engine: &mut Engine) -> HeapStats {
         tr.flush();
     }
 
-    // ---- 2c. A16 instrument (`--trace-events heap-narrow`) ----------------
+    // ---- 2c. type-narrowing trace (`--trace-events heap-narrow`) ----------
     // One line per cell that has a constraint on EITHER side. The two sides are
     // reported separately on purpose: a cell with asserts and no write types
     // narrows nothing, and that is a frontend gap (the writers were not
@@ -438,7 +436,7 @@ pub fn fixpoint(engine: &mut Engine) -> HeapStats {
                 entries.iter().filter_map(|e| e.assert.clone()).collect();
             let writes = write_tags.get(cell).cloned().unwrap_or_default();
             if asserts.is_empty() && writes.is_empty() {
-                continue; // not an interface cell, or nothing tagged: no A16 story
+                continue; // not an interface cell, or nothing tagged: nothing to narrow
             }
             let name = names.get(cell).cloned().unwrap_or_else(|| cell.clone());
             if !tr.on(&name) {
@@ -513,7 +511,7 @@ mod tests {
     /// An empty program + catalog. These tests exercise the cell join, which
     /// reads `engine.summaries` only — the same hand-built-facts discipline
     /// `ifds::slot_mapping_tests` uses, and the only way to test a defect no
-    /// fixture can express yet (HANDOFF trap 5b).
+    /// fixture can express yet.
     fn empty() -> (Program, Catalog) {
         (
             Program {
@@ -536,7 +534,8 @@ mod tests {
         }
     }
 
-    /// The A1 shape in miniature: W writes a cell, R reads it and sinks. Nothing
+    /// The producer/consumer shape in miniature: W writes a cell, R reads
+    /// it and sinks. Nothing
     /// connects them by call graph, so no composition can find this.
     #[test]
     fn a_cell_carries_its_readers_sink() {
@@ -563,7 +562,7 @@ mod tests {
         assert_eq!(entries[0].via.reader, r, "witness must be told where to resume");
     }
 
-    /// The `heap-cell` census (A14). Two writers, one reader that sinks and one
+    /// The `heap-cell` census. Two writers, one reader that sinks and one
     /// that only forwards: `reader_fns` must count BOTH, because a reader that
     /// forwards to a non-cell out-slot is invisible to the join and is exactly
     /// what makes a field look like an accumulator. Also pins that the census is
@@ -616,7 +615,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    /// Two crossings, which is what the real epool needs: incoming -> pending ->
+    /// Two crossings, which a worker pool needs: incoming -> pending ->
     /// batches. A one-pass join finds nothing here.
     #[test]
     fn cell_to_cell_edges_compose_transitively() {
@@ -681,11 +680,11 @@ mod tests {
         assert!(e.heap_cells.is_empty());
     }
 
-    // ---- A16: interface-typed cells (doc 30 §6.1) --------------------------
+    // ---- interface-typed cells ---------------------------------------------
     //
     // No fixture could express these before the frontend emitted `iface_type`,
     // and the pairing they narrow is cross-function by construction — the
-    // hand-built-summary discipline of trap 5b is the only way to pin them.
+    // hand-built summaries are the only way to pin them.
 
     fn tagged(cell_hex: &str, ty: &str) -> String {
         format!("{cell_hex}@{}", hex::encode(ty))
@@ -706,7 +705,7 @@ mod tests {
         ws.flows
             .insert((Slot::Param(0).into(), Slot::Global(c.clone()).into()));
         let mut rs = Summary::default();
-        rs.sink_hits.push(sink(&tagged(&c, "domain.SBPParam"), "sqli"));
+        rs.sink_hits.push(sink(&tagged(&c, "domain.PhoneParam"), "sqli"));
         e.summaries.insert(w, Arc::new(ws));
         e.summaries.insert(r, Arc::new(rs));
 
@@ -718,13 +717,13 @@ mod tests {
         assert_eq!(entries.len(), 1);
         assert_eq!(
             entries[0].assert.as_deref(),
-            Some(hex::encode("domain.SBPParam").as_str()),
+            Some(hex::encode("domain.PhoneParam").as_str()),
             "the assertion is the whole point — it must reach the write site"
         );
     }
 
-    /// One cell read twice in one program: once behind `.(SBPParam)`, once raw
-    /// (e.g. `fmt.Errorf(..., event.EventSrc)` on the failure branch). They
+    /// One cell read twice in one program: once behind `.(PhoneParam)`, once raw
+    /// (e.g. `fmt.Errorf(..., event.Payload)` on the failure branch). They
     /// must stay SEPARATE entries — collapsing them either loses the constraint
     /// or wrongly applies it to the raw sink.
     #[test]
@@ -738,7 +737,7 @@ mod tests {
         e.summaries.insert(hexid(&[1u8; 32]), Arc::new(ws));
 
         let mut rs = Summary::default();
-        rs.sink_hits.push(sink(&tagged(&c, "domain.SBPParam"), "sqli"));
+        rs.sink_hits.push(sink(&tagged(&c, "domain.PhoneParam"), "sqli"));
         rs.sink_hits.push(sink(&c, "log"));
         e.summaries.insert(hexid(&[2u8; 32]), Arc::new(rs));
 
@@ -755,10 +754,9 @@ mod tests {
     /// cell's write sites, whose concrete types belong to a different field, so
     /// carrying it would compare two unrelated types and delete real flows.
     ///
-    /// Found by `--trace-events heap-narrow` on a real corpus, not by reasoning:
-    /// `domain.Event.Time` — not an interface at all — came back carrying 12
-    /// inherited assertions, harmless there only because a non-interface field's
-    /// writes are never tagged.
+    /// `--trace-events heap-narrow` shows such inherited assertions. They do no
+    /// harm on a field that is not an interface, because its writes are never
+    /// tagged.
     #[test]
     fn an_assertion_does_not_survive_a_cell_to_cell_crossing() {
         let (prog, cat) = empty();
@@ -772,7 +770,7 @@ mod tests {
         ms.flows
             .insert((Slot::Global(c1.clone()).into(), Slot::Global(c2.clone()).into()));
         let mut rs = Summary::default();
-        rs.sink_hits.push(sink(&tagged(&c2, "domain.SBPParam"), "sqli"));
+        rs.sink_hits.push(sink(&tagged(&c2, "domain.PhoneParam"), "sqli"));
         e.summaries.insert(hexid(&[1u8; 32]), Arc::new(ws));
         e.summaries.insert(hexid(&[2u8; 32]), Arc::new(ms));
         e.summaries.insert(hexid(&[3u8; 32]), Arc::new(rs));
@@ -780,7 +778,7 @@ mod tests {
         fixpoint(&mut e);
         assert_eq!(
             e.heap_cells[&c2][0].assert.as_deref(),
-            Some(hex::encode("domain.SBPParam").as_str()),
+            Some(hex::encode("domain.PhoneParam").as_str()),
             "the cell the reader actually reads keeps the constraint"
         );
         assert!(
@@ -791,12 +789,12 @@ mod tests {
     }
 
     /// `admits` is the whole narrowing, applied per write site in `propagate`.
-    /// The three "unknown" rows are the sound direction: A16 removes pairings it
+    /// The three "unknown" rows are the sound direction: narrowing removes pairings it
     /// can PROVE impossible and nothing else.
     #[test]
     fn admits_drops_only_a_provably_impossible_pairing() {
-        let sbp = hex::encode("domain.SBPParam");
-        let dfa = hex::encode("domain.DFAParam");
+        let phone = hex::encode("domain.PhoneParam");
+        let email = hex::encode("domain.EmailParam");
         let mk = |assert: Option<&str>| crate::ifds::HeapEntry {
             class: "sqli".into(),
             via: HeapVia {
@@ -812,19 +810,18 @@ mod tests {
         };
         let bytes = |h: &str| hex::decode(h).expect("hex");
 
-        assert!(mk(Some(&sbp)).admits(&bytes(&sbp)), "same concrete type: the legal pairing");
+        assert!(mk(Some(&phone)).admits(&bytes(&phone)), "same concrete type: the legal pairing");
         assert!(
-            !mk(Some(&sbp)).admits(&bytes(&dfa)),
+            !mk(Some(&phone)).admits(&bytes(&email)),
             "a different type-switch arm cannot be the value the assertion accepted"
         );
-        assert!(mk(Some(&sbp)).admits(&[]), "unknown write type ⇒ keep");
-        assert!(mk(None).admits(&bytes(&dfa)), "reader does not discriminate ⇒ keep");
+        assert!(mk(Some(&phone)).admits(&[]), "unknown write type ⇒ keep");
+        assert!(mk(None).admits(&bytes(&email)), "reader does not discriminate ⇒ keep");
         assert!(mk(None).admits(&[]), "nothing known on either side ⇒ keep");
     }
 
-    /// A CGF with no cells at all (every corpus before W1F, and every run with
-    /// --heap-slots off) must be an exact no-op — this is what keeps `off`
-    /// byte-identical and the A/B attributable.
+    /// A CGF with no cells at all (every run with --heap-slots off) must be an
+    /// exact no-op — this is what keeps the output of `off` byte-identical.
     #[test]
     fn no_cells_is_a_no_op() {
         let (prog, cat) = empty();
@@ -840,12 +837,12 @@ mod tests {
     }
 }
 
-/// Coverage wave 1 §2.4: a Kafka topic is a heap cell with
+/// A Kafka topic is a heap cell with
 /// `sym = ContractIID("msg:kafka:<topic>")`, written by the producer
-/// (OUT_FIELD) and read by the consumer (IN_GLOBAL) — in DIFFERENT repos. The
-/// design claims this needs no engine change because the phase-2 join above is
-/// program-wide and every `--cgf` dir is merged into one program. This pins
-/// the claim through the same phase order `taint` runs.
+/// (OUT_FIELD) and read by the consumer (IN_GLOBAL) — in DIFFERENT repos. This
+/// needs no special engine support because the phase-2 join above is
+/// program-wide and every `--cgf` dir is merged into one program. The test pins
+/// this through the same phase order `taint` runs.
 #[cfg(test)]
 mod topic_cell_tests {
     use crate::catalog::Catalog;

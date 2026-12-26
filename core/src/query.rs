@@ -1,4 +1,4 @@
-// `panopticode query` — pure Postgres graph reads (doc 08 consumer surface):
+// `panopticode query` — pure Postgres graph reads for consumers:
 // no extraction, no taint, just the persisted graph from a prior analyze run.
 // JSON to stdout (a service invokes this as a process), stats to stderr.
 use anyhow::Result;

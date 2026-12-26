@@ -1,4 +1,4 @@
-// catalog.toml loader — sources / sinks / sanitizers / propagators (doc 04 §3).
+// catalog.toml loader — sources / sinks / sanitizers / propagators.
 use crate::ids;
 use anyhow::{Context, Result};
 use regex::Regex;
@@ -11,7 +11,7 @@ pub struct RawCatalog {
     /// sink class -> `"error" | "warning" | "note"`, used by `--format sarif`
     #[serde(default)]
     pub severity: BTreeMap<String, String>,
-    /// Coverage wave 1 §4.2 (E3): a sink never fires on an arg port whose
+    /// A sink never fires on an arg port whose
     /// vertex `type` is one of these exact strings (`"context.Context"`). A
     /// request object seeded whole would otherwise turn every `ctx`-taking sink
     /// into a finding. Absent = every port is eligible, exactly as before.
@@ -23,7 +23,7 @@ pub struct RawCatalog {
     pub sinks: Vec<RawRule>,
     #[serde(default)]
     pub sanitizers: Vec<RawRule>,
-    /// B1 / doc 31 §4: calls that BUILD an error out of other values, so their
+    /// Calls that BUILD an error out of other values, so their
     /// `error` result legitimately carries request data
     /// (`fmt.Errorf("… %s", account, err)`). Everything else's error result is
     /// treated as non-data by the default leaf under `--no-error-leaf`.
@@ -202,7 +202,7 @@ fn matcher(section: &str, r: &RawRule) -> Result<Matcher> {
 pub struct SourceRule {
     pub kind: String,
     pub m: Matcher,
-    /// Coverage wave 1 §4.1 (E1): the ports of a matched call that the
+    /// The ports of a matched call that the
     /// untrusted data lands on. `[Return]` — the default — is a getter's result
     /// (`r.FormValue("x")`). An arg port is a BIND: `c.ShouldBindJSON(&req)`
     /// fills `req`, and the frontends' library write-back gives that arg port
@@ -244,7 +244,7 @@ fn parse_source_to(spec: Option<&str>) -> Result<Vec<PortSpec>> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SinkArg {
     Any,
-    /// Coverage wave 1 §4.2: every port except the receiver. For a method
+    /// Every port except the receiver. For a method
     /// whose receiver is not data (`(net/http.Header).Set`, a client handle),
     /// a tainted receiver is not the dangerous input.
     Args,
@@ -272,8 +272,8 @@ pub struct SanitizerRule {
     pub kind: String,
     pub m: Matcher,
 }
-/// An error-constructing callee (a measurement on one large Go service found
-/// where such a call has a non-error operand, i.e. genuinely carries data).
+/// An error-constructing callee. Such a call can have a non-error operand, and
+/// then its error result genuinely carries data.
 pub struct ErrorWrapperRule {
     pub m: Matcher,
 }
@@ -443,8 +443,7 @@ impl Catalog {
 
     /// Catalog fit: every rule that matches NO callee fqn in the loaded
     /// program. A catalog is policy fitted to some corpus; on another corpus a
-    /// rule that matches nothing yields silent zero recall — 41 recall points
-    /// on the broker vertical hinged on exactly this. Returns `(section,
+    /// rule that matches nothing yields silent zero recall. Returns `(section,
     /// class-or-kind, selector)` per inert rule; the `__annotation__` escape
     /// hatch is not a selector and is skipped.
     pub fn unmatched_rules<'a, I>(&self, fqns: I) -> Vec<(&'static str, String, String)>
@@ -615,7 +614,7 @@ impl Catalog {
     /// `vtype` ("" = unknown, never filtered)? The ONE predicate for "a sink
     /// fires on this arg port": `propagate`, the witness descent and the
     /// backward pass all call it, because a forward hit the other two do not
-    /// reproduce is a route that ends nowhere (coverage wave 1 §4.2).
+    /// reproduce is a route that ends nowhere.
     pub fn sink_fires_on(&self, sink: &SinkRule, arg_idx: u32, recv: bool, vtype: &str) -> bool {
         sink.arg.admits(arg_idx, recv)
             && (vtype.is_empty() || !self.sink_ignore_arg_types.iter().any(|t| t == vtype))
@@ -713,7 +712,7 @@ to   = "none"
         assert!(Catalog::load_str(bad_re).is_err(), "an invalid regex must fail, not silently never match");
     }
 
-    /// Coverage wave 1 §4.1: a source names the ports its data lands on with
+    /// A source names the ports its data lands on with
     /// the propagator `to` syntax; absent means the result, as before.
     #[test]
     fn source_to_parses_and_defaults_to_the_result() {
@@ -774,7 +773,7 @@ to = "receiver, return"
         assert_eq!(out, vec![("bind".to_string(), "x.Bind".to_string(), 2)]);
     }
 
-    /// Coverage wave 1 §4.2: `arg = "args"` skips the receiver, and
+    /// `arg = "args"` skips the receiver, and
     /// `sink_ignore_arg_types` skips a port by its vertex type.
     #[test]
     fn sink_args_and_ignored_arg_types() {
@@ -953,7 +952,7 @@ arg = "3"
             ("os.WriteFile", "file"),
             ("path/filepath.Join", "path"),
             ("(*github.com/redis/go-redis/v9.Client).Set", "storage"),
-            // -- TS (coverage wave 1 §4.5): JSX facts and server-side Node --
+            // -- TS: JSX facts and server-side Node --
             ("jsx:html", "xss"),
             ("jsx:attr:srcDoc", "xss"),
             ("jsx:attr-unsanitized:srcDoc", "xss"),
@@ -1030,7 +1029,7 @@ arg = "3"
             "(*github.com/gin-gonic/gin.Context).ShouldBindJSON",
             "(github.com/labstack/echo/v4.Context).QueryParam",
             "github.com/gorilla/mux.Vars",
-            // coverage wave 1 §4.5
+            // server-side Node
             "read:net/http.Request.Body",
             "read:net/http.Request.Form",
             "read:net/http.Request.PostForm",
@@ -1079,7 +1078,7 @@ arg = "3"
             assert!(cat.source_of(fqn).unwrap().seeds_results(), "{fqn:?}");
         }
 
-        // E3 (§4.2): a ctx argument never fires, and handle receivers are not data
+        // a ctx argument never fires, and handle receivers are not data
         assert_eq!(cat.sink_ignore_arg_types, vec!["context.Context".to_string()]);
         for fqn in ["(net/http.Header).Set", "(net/http.Header).Add", "(*net/http.Client).Do"] {
             assert_eq!(cat.sink_of(fqn).map(|s| s.arg), Some(SinkArg::Args), "{fqn:?}");

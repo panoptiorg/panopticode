@@ -1,8 +1,8 @@
-//! By-name → positional call-argument normalization (doc 36 §3.1).
+//! By-name → positional call-argument normalization.
 //!
 //! Go's call convention is positional, so a Go frontend can emit
 //! `CALL_ARG_PORT.index` directly. A frontend whose GraphQL calls come from an
-//! *operation document* (the TS frontend, doc 36 §4) knows argument NAMES, not
+//! *operation document* (the TS frontend) knows argument NAMES, not
 //! the resolver's parameter positions — those are a property of the SERVER's
 //! generated code, which the client never sees. Such a frontend emits
 //! `CallSite.arg_names` and numbers its ports in document order.

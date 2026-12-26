@@ -1,4 +1,4 @@
-// Content addressing (doc 03 §2 + the contract_hash/summary_key soundness fix).
+// Content addressing: iid, bid, contract_hash and summary_key.
 use sha2::{Digest, Sha256};
 
 pub type Hash = [u8; 32];
@@ -44,7 +44,7 @@ mod tests {
     fn summary_key_source_params() {
         let bid = b"body-hash";
         let a: Hash = [1u8; 32];
-        // seeding an endpoint arg re-keys the summary (doc 20 §4 option 3)
+        // seeding an endpoint arg re-keys the summary
         let plain = summary_key("fn-a", bid, &[], vec![a]);
         let seeded = summary_key("fn-a", bid, &[1], vec![a]);
         assert_ne!(plain, seeded);
@@ -62,8 +62,8 @@ mod tests {
 /// sorted[callee.contract_hash]).
 /// A body-only edit to a callee whose behavior is unchanged leaves its
 /// contract_hash unchanged => caller summary_key unchanged => cache hit.
-/// source_params (doc 19 endpoint seeding) is a summary input that is NOT part
-/// of bid (doc 20 §4 option 3): a schema change re-keys the summary without
+/// source_params (endpoint seeding) is a summary input that is NOT part
+/// of bid: a schema change re-keys the summary without
 /// mislabeling the fn as body-changed. Empty source_params contributes nothing,
 /// so keys of unseeded functions are unchanged (no store cold start).
 /// own_iid is in the key because a summary is NOT purely behavioral: a direct

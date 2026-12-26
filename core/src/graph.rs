@@ -24,8 +24,8 @@ pub struct Program {
     pub packages: Vec<cgf::CgfPackage>,
 }
 
-/// One cross-repo contract a package DEFINES: a gRPC method, (doc 36 §3.2) a
-/// GraphQL field, or (coverage wave 1 §4.4) an HTTP route. All are keyed by a
+/// One cross-repo contract a package DEFINES: a gRPC method, a
+/// GraphQL field, or an HTTP route. All are keyed by a
 /// `ContractIID` a client can recompute from the contract's name alone, and all
 /// name a local handler — a gRPC handler, a gqlgen resolver, a route handler —
 /// so composition, witness, the backward pass, persistence and impact treat
@@ -124,7 +124,7 @@ pub struct HttpContract {
 /// `GET /health` share it, and one view per key would make whichever handler
 /// published last win. Only in that case each handler gets its own key,
 /// derived from (iid, handler); the linker then fans a client out over both,
-/// which is the honest answer (coverage wave 1 §4.3).
+/// which is the honest answer.
 pub fn contracts(prog: &Program) -> Vec<Contract> {
     let defs: Vec<ContractDef<'_>> = prog
         .packages
@@ -210,7 +210,7 @@ pub struct DupStats {
 
 /// Examples are unique per iid and split between the two kinds: at most 5
 /// function duplicates and 5 contract duplicates. Identical function
-/// duplicates can number in the hundreds (one corpus had 858) and would
+/// duplicates can number in the hundreds and would
 /// otherwise crowd out the differing contract definitions — the examples a
 /// reader actually needs.
 pub const MAX_DUP_EXAMPLES_PER_KIND: usize = 5;

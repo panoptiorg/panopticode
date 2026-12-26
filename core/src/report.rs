@@ -1,6 +1,6 @@
 // Taint chains (JSON). A chain is a source→…→sink path, possibly spanning repos
-// (doc 04 §6, doc 08). MVP: intra-repo chains from unconditional catalog sources;
-// cross-repo hops are added by the composer (Phase 4) via invokes_remote.
+// Chains start inside one repository, at unconditional catalog sources;
+// the composer adds the cross-repo hops via invokes_remote.
 use crate::graph::IidHex;
 use crate::ifds::{Engine, FnCtx};
 use crate::proto::cgf;
@@ -34,11 +34,11 @@ pub struct Chain {
     pub sink_class: String,
     pub sink_span: Option<Span>,
     /// field path of the fact arriving at the sink, when narrower than the
-    /// whole object (doc 20 §2): names when emitted, else numeric ("3.1")
+    /// whole object: names when emitted, else numeric ("3.1")
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sink_field: Option<String>,
     /// Every field variant that reaches this sink by this route. Populated only
-    /// when dedupe merged more than one (doc 24 N12): `propagate` fires once per
+    /// when dedupe merged more than one: `propagate` fires once per
     /// tainted arg-port field variant, so `req.SortBy` and `req.SortOrder`
     /// travelling the identical route used to be two separate chains. They are
     /// one finding; this keeps both field identities.
@@ -48,7 +48,7 @@ pub struct Chain {
     /// existing consumers; `route` is the full function-by-function path.
     pub hops: Vec<Hop>,
     /// Complete route from source to sink, descending through callees and
-    /// across service boundaries (doc 24 WS-A). None only if reconstruction
+    /// across service boundaries. None only if reconstruction
     /// could not run at all; a route that stops early carries `incomplete`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub route: Option<Route>,
@@ -57,12 +57,10 @@ pub struct Chain {
     /// only (`hops` scope). Kept as-is for existing consumers.
     pub confidence: f32,
     /// Weakest hop of the full `route` (min over `route.hops[].confidence`).
-    /// BUG-01 (measurements 2026-09-01): `confidence` never sees dispatch
-    /// deeper than the source function, so 37 of 849 broker chains carried a
-    /// sub-1.0 hop and every one reported 1.0; the one such chain in the
-    /// verified sample was the batch's only dispatch FP. New field rather than
-    /// a redefinition, so nothing keyed on `confidence` changes meaning. 1.0
-    /// when there is no route.
+    /// `confidence` never sees dispatch deeper than the source function, so a
+    /// chain can report 1.0 there and still carry a weaker hop. This is a
+    /// separate field, not a redefinition, so nothing keyed on `confidence`
+    /// changes meaning. 1.0 when there is no route.
     pub route_confidence: f32,
     /// iid of the source function — internal, so backward.rs can seed from it
     #[serde(skip)]
@@ -83,7 +81,7 @@ pub struct Chain {
     /// but fire at different vertices; this is what tells them apart.
     #[serde(skip)]
     pub sink_last: u32,
-    /// doc 35: the sink-seeded backward confirmation of this chain. None unless
+    /// The sink-seeded backward confirmation of this chain. None unless
     /// `taint --backward` ran; then confirmed / refuted / undecided plus the
     /// source-side field the terminal actually reads.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -262,7 +260,7 @@ pub fn intra_chains(engine: &Engine, filter: Option<&str>, verify_routes: bool) 
     // A route that could not reproduce its sink from the narrowed fact fell back
     // to the widened one (witness.rs). That only happens when the chain depends
     // on pass-through widening, so the count sizes the residual false-positive
-    // population — see doc 25 §3 R1. stderr, not the JSON: it is a property of
+    // population. stderr, not the JSON: it is a property of
     // the run, not of any one chain.
     if wstats.widened > 0 {
         eprintln!(
@@ -574,7 +572,7 @@ fn chains_for_source<'a, 'e>(
     chains
 }
 
-/// doc 35: run the sink-seeded backward confirmation over every reported chain
+/// Run the sink-seeded backward confirmation over every reported chain
 /// and attach its verdict. With `prune` (also `opts.prune`), refuted chains are
 /// dropped — the only place this pass ever removes a finding, and only behind
 /// its own flag.
@@ -584,9 +582,9 @@ fn chains_for_source<'a, 'e>(
 /// content depends on the DEPTH BUDGET left when it was first computed
 /// (`MAX_DEPTH`) — so a chain's verdict can depend on which chains ran before
 /// it in the same `Back`. Sharding chains over threads would change which
-/// sub-walk a fresh memo computes first, and 21 of broker-v1's 3007 chains
-/// flipped `exact` under a chunked `Back` (verdicts stable, but the JSON is
-/// not byte-stable). The memo wins are exactly what would be lost anyway.
+/// sub-walk a fresh memo computes first, and `exact` can flip under a chunked
+/// `Back` (verdicts stable, but the JSON is not byte-stable). The memo wins
+/// are exactly what would be lost anyway.
 pub fn backward_check(
     engine: &Engine,
     chains: &mut Vec<Chain>,
@@ -630,8 +628,8 @@ pub fn backward_check(
 /// NOT in the key: `propagate` emits one `PropSink` per tainted arg-port field
 /// variant and `intra_chains` emits one chain per `PropSink`, so the same
 /// logical flow becomes several chains that differ only in which field of the
-/// request travelled — on a large service one route was emitted 20 times
-/// N12). Those are one finding, and merging them is lossless: every variant is
+/// request travelled, so one route can be emitted many times.
+/// Those are one finding, and merging them is lossless: every variant is
 /// preserved in `sink_fields` and `RouteHop.fields`.
 type ChainKey = (String, String, String, String, i32, String, String, usize);
 
@@ -667,7 +665,7 @@ fn chain_key(c: &Chain) -> ChainKey {
 /// That tail matters: the order `propagate` produces sinks in derives from a
 /// HashSet walk (ifds.rs:624) and Rust reseeds hashes per process, so a
 /// representative chosen by "first seen" would make the JSON differ run to run.
-/// `e2e-route.sh` gates exactly that.
+/// The `e2e-route` suite of `scripts/e2e-core.sh` checks exactly that.
 fn rep_rank(c: &Chain) -> (std::cmp::Reverse<usize>, String, Vec<String>, u32, usize, String) {
     let f = c.sink_field.clone().unwrap_or_default();
     let depth = if f.is_empty() { 0 } else { f.split('.').count() };

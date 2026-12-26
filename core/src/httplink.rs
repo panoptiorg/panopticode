@@ -1,4 +1,4 @@
-//! HTTP client -> route linking (coverage wave 1 §1.1, §4.3).
+//! HTTP client -> route linking.
 //!
 //! Two frontend facts meet only here. A server route is an `HttpRoute`
 //! (method, canonical path, handler). A client request call is, IN ADDITION to
@@ -15,7 +15,8 @@
 //! handler under the key and `propagate` composes it at the site, like a gRPC
 //! method.
 //!
-//! Cache safety. Phase 1 never sees a contract view (compose runs after it),
+//! Cache safety. Phase 1 (the per-function summaries) never sees a contract view
+//! (compose runs after it),
 //! and the site has no result port, so a linked and an unlinked site compose
 //! the same nothing: no summary exists under a contract key, the default leaf
 //! taints zero results, and `Program::callees` — hence `summary_key` — skips
@@ -28,11 +29,11 @@ use std::collections::{BTreeMap, HashMap};
 
 /// More equally-good routes than this and the site stays unlinked: a client
 /// joined to every `GET /{}/{}` in the corpus is a false-positive generator,
-/// not a recall feature (§4.3 step 3).
+/// not a recall feature.
 pub const MAX_FANOUT: usize = 4;
 
-/// A suffix match must agree on at least this many literal segments (§4.3
-/// step 2): `/users` alone is not evidence that `{}/users` is this service.
+/// A suffix match must agree on at least this many literal segments:
+/// `/users` alone is not evidence that `{}/users` is this service.
 pub const MIN_SUFFIX_LITERALS: usize = 2;
 
 /// An exact match must agree on at least one. Without it `/api/users` is an
@@ -40,7 +41,7 @@ pub const MIN_SUFFIX_LITERALS: usize = 2;
 /// corpus — shape coincidences that would outrank any real suffix evidence.
 pub const MIN_EXACT_LITERALS: usize = 1;
 
-/// The canonical path (§1.1), the same function both frontends implement and
+/// The canonical path, the same function both frontends implement and
 /// `testdata/http-canon-vectors.json` pins. The frontends emit canonical
 /// paths already; the core re-applies it (it is idempotent) so a template that
 /// slipped through un-canonicalised still compares equal to its route.
@@ -181,7 +182,7 @@ fn score(route: &Route, method: &str, base: usize, client: &[Seg]) -> Option<Sco
     }
     let rest = &client[base..];
     // 1. exact — only a client whose start is known: a leading `{}` is an
-    //    unresolved base URL of unknown length (§1.1 rule 5), so its segment
+    //    unresolved base URL of unknown length, so its segment
     //    count says nothing.
     if base == 0 {
         if let Some((l, tail)) = align(&route.segs, rest) {
@@ -315,7 +316,7 @@ fn best_routes(routes: &[Route], method: &str, path: &str) -> (Vec<IidHex>, Kind
 
 /// `link` plus the stderr census — what every command that loads CGF for
 /// analysis calls right after `normalize_loaded`. Silent on a corpus with no
-/// HTTP facts, so every pre-wave-1 run prints exactly what it printed before.
+/// HTTP facts.
 /// `enabled = false` is `taint --no-http-link`: nothing is linked, and the
 /// census says how many sites that left inert.
 pub fn link_loaded(prog: &mut Program, enabled: bool) -> Stats {
@@ -499,8 +500,8 @@ mod tests {
         assert_eq!((st.linked, st.suffix), (1, 1), "{st:?}");
     }
 
-    /// Review finding: an all-parameter route matched "exactly" with no
-    /// literal in agreement, and exact outranked every suffix match.
+    /// An all-parameter route must not match "exactly" with no literal in
+    /// agreement: exact would outrank every suffix match.
     #[test]
     fn an_exact_match_needs_a_literal_in_agreement() {
         let mut p = prog(
@@ -523,7 +524,7 @@ mod tests {
         assert_eq!((st.linked, st.suffix, st.unlinked), (1, 1, 2), "{st:?}");
     }
 
-    /// Review finding: a catch-all tied a single-param route on literals.
+    /// A catch-all must not tie a single-param route on literals.
     #[test]
     fn a_single_param_route_beats_a_catch_all() {
         let mut p = prog(
@@ -584,7 +585,7 @@ mod tests {
         assert_eq!(linked(&p)[0].0, STATIC);
     }
 
-    // -- cache safety (§4.3) ------------------------------------------------
+    // -- cache safety -------------------------------------------------------
 
     /// `F(p) { http:POST /api/users (p); db.Exec(p) }` plus a route serving the
     /// template. Phase 1 — every summary, `summary_key` and contract hash —

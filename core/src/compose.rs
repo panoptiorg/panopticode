@@ -1,4 +1,4 @@
-// Cross-repo composition at invokes_remote sites (doc 04 §4). A gRPC method's
+// Cross-repo composition at invokes_remote sites. A gRPC method's
 // summary IS its handler's summary — remapped into the CLIENT's slot frame
 // (contract_view), so a caller's invokes_remote call site — whose callee_iids
 // = [contract_iid] — resolves it via the same summary lookup the intra-repo
@@ -15,10 +15,10 @@ use std::sync::Arc;
 pub enum ContractShape {
     /// gRPC method: (client_streaming, server_streaming).
     Grpc(bool, bool),
-    /// GraphQL field (doc 36 §3.2): the resolver InParam index carrying each
+    /// GraphQL field: the resolver InParam index carrying each
     /// SDL argument, in SDL order. `args[j]` is the client's arg port j.
     Graphql(Vec<u32>),
-    /// HTTP route (coverage wave 1 §4.4): the handler InParam indices that
+    /// HTTP route: the handler InParam indices that
     /// carry request data. A linked client site has ONE arg port, into which
     /// every data-bearing argument of the real request call flows, so each of
     /// these params is that port.
@@ -51,7 +51,7 @@ impl ContractShape {
 }
 
 /// Remap an HTTP route HANDLER's summary into the frame of a linked client
-/// site (coverage wave 1 §4.4).
+/// site.
 ///
 /// The client site is synthetic: `argc 1, resultc 0`, no receiver, every
 /// data-bearing argument of the real request call (URL, body) flowing into
@@ -59,7 +59,7 @@ impl ContractShape {
 /// and every other positional slot is dropped — `w http.ResponseWriter`, a
 /// method receiver and by-ref writes are not client-addressable.
 ///
-/// Every RETURN is dropped too: v1 is request-direction only. A response body
+/// Every RETURN is dropped too: HTTP links are request-direction only. A response body
 /// does not reach the client's variables, because the client site has no
 /// result port to land it on, and the frontends do not model the response
 /// side (docs/limitations.md). Non-positional slots (Source, Global, stream)
@@ -167,7 +167,7 @@ pub fn contract_view(sum: &Summary, client_streaming: bool, server_streaming: bo
     // server-stream keeps its req param (shifted); client-stream/bidi handlers
     // take only the stream object, which a client can never taint.
     // Contract remap touches base slots only; field paths ride through
-    // unchanged (doc 20 §2.4).
+    // unchanged.
     let map_in = |s: &SlotP| -> Option<SlotP> {
         match &s.slot {
             Slot::Param(0) if server_streaming && !client_streaming => {
@@ -257,7 +257,7 @@ fn publish_view(engine: &mut Engine, contract: &IidHex, handlers: &[(IidHex, Con
     }
 }
 
-/// Cross-repo composition to a fixpoint (doc 17). Must run AFTER
+/// Cross-repo composition to a fixpoint. Must run AFTER
 /// Engine::run_with_store (phase 1, cache-sound) and BEFORE report generation.
 ///
 /// Iteration 0 publishes every contract's handler-summary view (the old
@@ -286,8 +286,8 @@ pub struct FixpointStats {
     pub remote_leaves: usize,
 }
 
-/// `fixpoint`, plus externally-loaded contract views (PG `contract_summaries`,
-/// doc 18 B.3) injected at iteration 0 — NEVER during phase 1, which would
+/// `fixpoint`, plus externally-loaded contract views (from PG
+/// `contract_summaries`) injected at iteration 0 — NEVER during phase 1, which would
 /// poison summary_key cache environments. A leaf is injected only when the
 /// contract has no locally-defined handler (fresher local extraction wins);
 /// injected leaves dirty their remote callers exactly like a republished view.
@@ -296,8 +296,8 @@ pub fn fixpoint_with_leaves(
     leaves: HashMap<IidHex, Summary>,
 ) -> FixpointStats {
     // (contract, handler, shape) from every repo — gRPC methods, GraphQL
-    // fields (doc 36 §3.2: a resolver is a contract handler like any other) and
-    // HTTP routes (coverage wave 1 §4.4) — from the one enumeration witness and
+    // fields (a resolver is a contract handler like any other) and
+    // HTTP routes — from the one enumeration witness and
     // the backward pass also read, so all three agree on keys and shapes.
     //
     // handler iid -> contracts it serves (republish targets on handler change).
@@ -451,7 +451,7 @@ mod tests {
         assert_eq!(v.sink_hits.len(), 1);
     }
 
-    /// doc 20 §2.4: contract remap shifts base slots; field paths ride through.
+    /// Contract remap shifts base slots; field paths ride through.
     #[test]
     fn server_stream_remap_carries_field_path() {
         let mut s = Summary {
@@ -536,7 +536,7 @@ mod tests {
         assert_eq!(hits, vec![Slot::Param(1)], "b's sink moves to arg port 1; ctx's is dropped");
     }
 
-    /// Coverage wave 1 §4.4: every request param lands on the client's one
+    /// HTTP route view: every request param lands on the client's one
     /// port; the response writer, the receiver and every return are dropped
     /// (request direction only); Source/Global pass through.
     #[test]
@@ -708,7 +708,7 @@ arg = "any"
             .any(|h| h.class == "sqli" && h.in_slot == slot)
     }
 
-    // --- doc 36 §3: GraphQL contracts + by-name argument normalization.
+    // --- GraphQL contracts + by-name argument normalization.
 
     /// A "ts" package calling a "go" gqlgen resolver by ARGUMENT NAME, in the
     /// wrong positional order. normalize.rs must swap the ports and the GraphQL
@@ -1025,7 +1025,7 @@ arg = "any"
     }
 }
 
-/// Coverage wave 1 §4.3-4.4 end to end: a client in one repo, a route handler
+/// HTTP linking end to end: a client in one repo, a route handler
 /// in another, the linker, phase 1, compose, witness and the backward pass.
 #[cfg(test)]
 mod http_tests {

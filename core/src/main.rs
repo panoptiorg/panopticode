@@ -22,6 +22,12 @@ mod query;
 mod cli;
 mod phase;
 mod shard;
+mod go;
+
+// The allocator of musl is slow with many small blocks and gives no memory back.
+#[cfg(target_env = "musl")]
+#[global_allocator]
+static MEMORY: flow::alloc::FreeLists = flow::alloc::FreeLists;
 
 fn main() -> anyhow::Result<()> {
     cli::run()

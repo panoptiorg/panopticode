@@ -147,7 +147,7 @@ fn text(chains: &[Chain]) -> String {
 
 /// Percent-encode what a URI reference cannot hold; `/`, `:`, `$`, `+` and the
 /// rest of a path stay as written.
-fn uri_escape(p: &str) -> String {
+pub(crate) fn uri_escape(p: &str) -> String {
     let mut s = String::with_capacity(p.len());
     for b in p.bytes() {
         match b {

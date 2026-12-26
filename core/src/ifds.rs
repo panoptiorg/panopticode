@@ -24,9 +24,9 @@ pub enum Slot {
     Global(String),
     Return(u32),
     ByRefParam(u32),
-    /// W1a: the RECEIVER mutated by-ref. Distinct from `ByRefParam`
+    /// The RECEIVER mutated by-ref. Distinct from `ByRefParam`
     /// because that index is IN_PARAM-relative and the caller shifts it past
-    /// the receiver (N3), leaving arg port 0 unaddressable. Mirrors the IN
+    /// the receiver, leaving arg port 0 unaddressable. Mirrors the IN
     /// direction, where port 0 is `Receiver`.
     ByRefReceiver,
     Field(u32),
@@ -41,7 +41,7 @@ pub enum Slot {
 /// into the unmodeled-call report.
 pub const UNMODELED_CLASS: &str = "unmodeled-write";
 
-/// k≤2 field path (doc 20 §2), truncated by the frontend; empty = whole object.
+/// k≤2 field path, truncated by the frontend; empty = whole object.
 pub type FieldPath = Vec<u32>;
 
 /// The frontend's k (flow.go `maxFieldPath`). A declared path of exactly this
@@ -56,8 +56,7 @@ pub const MAX_FIELD_PATH: usize = 2;
 /// `slot_compat` fires a row whose path is a PREFIX of the caller's fact — a
 /// sound coarsening, but the unconsumed tail is then dropped and the fact reads
 /// as whole-object from there on. Every sibling field of the struct becomes
-/// tainted, which is the single root cause behind 5 of the 6 defects in doc 25
-/// (§3 R1). This returns that tail so a caller can carry it forward.
+/// tainted. This returns that tail so a caller can carry it forward.
 pub fn residual_after(matched: &[u32], full: &[u32]) -> FieldPath {
     if full.len() > matched.len() && full.starts_with(matched) {
         full[matched.len()..].to_vec()
@@ -86,7 +85,7 @@ pub fn compose_path(declared: &[u32], residual: &[u32]) -> FieldPath {
     out
 }
 
-/// The taint fact: a slot plus an accessed field path (doc 20 §2.3). `Slot`
+/// The taint fact: a slot plus an accessed field path. `Slot`
 /// stays the catalog/contract vocabulary; paths ride alongside, never inside
 /// the enum. Empty path ⇒ exactly the pre-fieldpath fact.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -124,7 +123,7 @@ pub fn slot_compat(row: &SlotP, fact: &SlotP) -> bool {
 }
 
 /// The `Slot::Global` payload for an IN_GLOBAL vertex: the cell sym, plus the
-/// A16 reader constraint when the frontend tagged one.
+/// reader's type constraint when the frontend tagged one.
 fn cell_of(v: &cgf::FlowVertex) -> String {
     if v.iface_type.is_empty() {
         hex::encode(&v.sym)
@@ -133,7 +132,7 @@ fn cell_of(v: &cgf::FlowVertex) -> String {
     }
 }
 
-/// A16 (doc 30 §6.1). An interface-typed cell's READ slot carries the concrete
+/// An interface-typed cell's READ slot carries the concrete
 /// type the reader asserts, appended to the cell sym as `<cell>@<typetag>`; both
 /// halves are hex, so this is unambiguous and `slot_str`'s `[` path syntax is
 /// untouched. Splits a `Slot::Global` payload into (cell, that constraint).
@@ -234,7 +233,7 @@ pub fn stream_of(cs: &cgf::CallSite) -> Option<(cgf::call_site::StreamOp, bool)>
 /// witness needs to render the crossing and keep descending on the far side.
 #[derive(Clone, Debug, PartialEq)]
 pub struct HeapVia {
-    /// human name of the cell, e.g. "epool.Pool.incoming"
+    /// human name of the cell, e.g. "pool.Pool.incoming"
     pub cell: String,
     /// the function that READS the cell and owns the rest of the route
     pub reader: IidHex,
@@ -243,7 +242,7 @@ pub struct HeapVia {
 }
 
 /// One sink a heap cell carries, as `heap::fixpoint` computed it. `assert` is
-/// the A16 constraint the READER imposes: the concrete type its type assertion
+/// the constraint the READER imposes: the concrete type its type assertion
 /// demands. A write whose own concrete type is known and different cannot
 /// possibly be the value that reader saw, so `propagate` drops the pairing.
 #[derive(Clone, Debug, PartialEq)]
@@ -261,7 +260,7 @@ pub struct HeapEntry {
 impl HeapEntry {
     /// Can a write whose concrete type is `write_ty` (empty = unknown) be the
     /// value this reader asserted? Unknown on either side ⇒ yes, the sound
-    /// direction: A16 removes pairings it can PROVE impossible, nothing else.
+    /// direction: narrowing removes pairings it can PROVE impossible, nothing else.
     pub fn admits(&self, write_ty: &[u8]) -> bool {
         match (&self.assert, write_ty.is_empty()) {
             (Some(a), false) => *a == hex::encode(write_ty),
@@ -319,7 +318,8 @@ pub struct Engine<'a> {
     pub summary_keys: HashMap<IidHex, ids::Hash>,
     /// fns actually (re)tabulated this run — cache misses + SCC members
     pub recomputed: HashSet<IidHex>,
-    /// W1F phase-2 side table: cell (hex sym) -> the sinks reachable from it.
+    /// Heap side table of phase 2 (after all summaries): cell (hex sym) -> the
+    /// sinks reachable from it.
     /// `propagate` consults it when a fact reaches an OUT_FIELD write, so a heap
     /// hit is DERIVED on every summarize rather than spliced into a summary that
     /// `resummarize` would recompute away — and, because it is derived at a real
@@ -329,13 +329,13 @@ pub struct Engine<'a> {
     pub heap_cells: HashMap<String, Vec<HeapEntry>>,
     /// step-level event log (--trace); None = off
     pub trace: Option<&'a crate::trace::Trace>,
-    /// B1 / doc 31: the default leaf does not taint an `error`-typed result port
+    /// The default leaf does not taint an `error`-typed result port
     /// (`CallSite.error_results`) unless the callee is a catalog error wrapper.
     /// Default false = today's behaviour exactly. A semantics flag, so it is part
     /// of the summary-store namespace (`summarystore.rs`) — a store warmed with
     /// it off must not serve those summaries to a run with it on.
     pub no_error_leaf: bool,
-    /// doc 35: an out-of-scope protobuf getter (`(*pb.T).GetX`, receiver only,
+    /// An out-of-scope protobuf getter (`(*pb.T).GetX`, receiver only,
     /// one result) is a PROJECTION, not a default leaf — only the receiver's
     /// whole-object variant or its `X` variant reaches the result. The frontend
     /// canonicalises the same getters when their body is in scope
@@ -491,7 +491,7 @@ impl<'a> Engine<'a> {
         if self.cat.propagators_for(&cs.callee_fqn).next().is_some() {
             return false;
         }
-        // A by-ref source (`[[sources]] to = "1"`, coverage wave 1 §4.1) IS the
+        // A by-ref source (`[[sources]] to = "1"`) IS the
         // model of what this call writes into its other arguments — reviewed.
         if self.cat.source_of(&cs.callee_fqn).is_some_and(|s| s.writes_args()) {
             return false;
@@ -505,9 +505,9 @@ impl<'a> Engine<'a> {
         })
     }
 
-    /// B1 / doc 31: how much of the corpus the `--no-error-leaf` rule can see.
+    /// How much of the program the `--no-error-leaf` rule can see.
     /// Computed ONCE over the static callsite population — never from
-    /// `propagate`, which re-derives every leaf on every summarize (trap 8c).
+    /// `propagate`, which re-derives every leaf on every summarize.
     /// Returns (callsites with an error result, of those exempt as wrappers,
     /// error result ports, functions touched).
     pub fn error_leaf_census(&self) -> (usize, usize, usize, usize) {
@@ -822,7 +822,7 @@ impl<'a> Engine<'a> {
             }
             // no bid (shouldn't happen with pc-fe output): fall through
         }
-        // recursive SCC (or keyless fn): fixpoint, never cached (MVP)
+        // recursive SCC (or keyless fn): fixpoint, never cached
         // `iterate` is the real predicate: a multi-fn SCC, or a singleton
         // that is its own callee. A NON-recursive singleton still runs
         // exactly one round below and never calls summarize twice, so its
@@ -1173,8 +1173,7 @@ impl<'a> Engine<'a> {
         // Set semantics: composing a callee summary with k identical sinks (or
         // re-summarizing inside an SCC whose members' summaries grew last
         // iteration) pushes duplicate SinkHits. Without dedup the multiset
-        // grows every SCC iteration and the fixpoint never converges (54GB
-        // trace / 80GB RAM on real repos).
+        // grows every SCC iteration and the fixpoint never converges.
         dedup_sink_hits(&mut out.sink_hits);
         out
     }
@@ -1202,7 +1201,7 @@ impl<'a> Engine<'a> {
                 work.push(*s);
             }
         }
-        // Coverage wave 1 §4.1: a by-ref source seed is data the call WROTE
+        // A by-ref source seed is data the call WROTE
         // through its arg port. It leaves along the port's write-back edges
         // only — it is not an input to its own call, so no sink check, no
         // callee summary and no default leaf (which would taint the bind's
@@ -1421,25 +1420,23 @@ impl<'a> Engine<'a> {
                             if cs.opaque { " (opaque)" } else { "" }
                         ));
                     }
-                    // B1 / doc 31 §4: an `error`-typed result is not request
-                    // data. Skipping it is the largest measured FP reduction in
-                    // this tree (doc 30 §6.2 / doc 31 §3: 214-278 keys, ~25%).
+                    // An `error`-typed result is not request data. Skipping it
+                    // removes a large class of false positives.
                     // Two things make it safe:
                     //   - the mask is EXACT (types.Implements in the frontend),
-                    //     not "the last result" — that proxy was measured at 21
-                    //     of 278 keys (doc 31 §3a) and rejected;
+                    //     not "the last result", which is only a weak proxy;
                     //   - error WRAPPERS are exempt, because
                     //     `fmt.Errorf("… %s", account, err)` really does carry
-                    //     request data (doc 25 R3). An in-scope producer needs no
+                    //     request data. An in-scope producer needs no
                     //     rule of its own: its error return is tainted only if
                     //     something inside it tainted it — a leaf (killed here)
                     //     or a wrapper (kept here), so this composes transitively.
-                    // error_results is 0 on every pre-B1 CGF, so this is inert
-                    // unless the corpus was extracted with --error-results.
+                    // error_results is 0 on a CGF extracted without
+                    // --error-results, so the rule is inert there.
                     let skip_err = self.no_error_leaf
                         && cs.error_results != 0
                         && !self.cat.is_error_wrapper(&cs.callee_fqn);
-                    // doc 35: a protobuf getter projects ONE field. A receiver
+                    // A protobuf getter projects ONE field. A receiver
                     // variant that carries a different field (`req.Amount`
                     // reaching `GetClientId`) cannot reach the result; the
                     // whole-object variant and the matching variant can.
@@ -1457,12 +1454,11 @@ impl<'a> Engine<'a> {
                         }
                     }
                     for j in 0..cs.resultc {
-                        // No trace event here on purpose (HANDOFF trap 8c):
-                        // `propagate` re-derives every leaf on every summarize,
-                        // so a per-drop log counts DESCENT WORK — A16's version
-                        // of it produced 7.8 M lines / 2 GB. The population is a
-                        // static property of the corpus, so `error_leaf_census`
-                        // counts it once instead.
+                        // No trace event here on purpose: `propagate`
+                        // re-derives every leaf on every summarize, so a
+                        // per-drop log counts DESCENT WORK and grows without
+                        // limit. The population is a static property of the
+                        // program, so `error_leaf_census` counts it once instead.
                         if skip_err && j < 63 && (cs.error_results >> j) & 1 == 1 {
                             continue;
                         }
@@ -1476,7 +1472,7 @@ impl<'a> Engine<'a> {
                 }
             }
         }
-        // W1F: a fact that reached an OUT_FIELD write has entered an abstract
+        // A fact that reached an OUT_FIELD write has entered an abstract
         // heap cell, and heap::fixpoint already knows which sinks that cell
         // reaches. Emitting it here rather than splicing it into the summary
         // afterwards means (a) `last` is a real vertex, so the local hops
@@ -1499,16 +1495,15 @@ impl<'a> Engine<'a> {
                 };
                 let Some(reach) = self.heap_cells.get(&cell) else { continue };
                 for e in reach {
-                    // A16: this WRITE's concrete type against the reader's
+                    // This WRITE's concrete type against the reader's
                     // assertion. Per write site, exactly like the path filter —
                     // one arm of a type switch cannot be the value a different
-                    // arm's type assertion accepted (doc 30 §6.1).
+                    // arm's type assertion accepted.
                     // Deliberately NOT logged here. `propagate` re-derives every
                     // heap hit on every summarize, so a per-drop line counts
-                    // descent WORK, not drops: the first run of this filter
-                    // emitted 7.8 M lines / 2 GB on a large internal corpus, past the 2 GB
-                    // `ulimit -f` guard. The `heap-narrow` instrument computes
-                    // the same set once, statically, in heap.rs.
+                    // descent WORK, not drops, and the log grows without limit.
+                    // The `heap-narrow` trace computes the same set once,
+                    // statically, in heap.rs.
                     if !e.admits(&vtx.iface_type) {
                         continue;
                     }
@@ -1555,7 +1550,7 @@ pub struct PropSink {
     pub callsite: usize,
     pub span: Option<cgf::Span>,
     pub last: u32,
-    /// W1F: the sink is not at `callsite` — the fact was written into a heap
+    /// Heap crossing: the sink is not at `callsite` — the fact was written into a heap
     /// cell here and some function this frame never calls picks it up. `last` is
     /// still a real vertex (the OUT_FIELD write), so the local backtrace and
     /// every hop before the crossing render normally.
@@ -1568,8 +1563,8 @@ pub struct PropSink {
     pub terminal: SinkOrigin,
 }
 
-/// Per-function precomputed indices over LocalFlow. Path-variant vertices
-/// (doc 20 §2): a vertex's `field_path` makes it one (slot, path) fact; the
+/// Per-function precomputed indices over LocalFlow. About path-variant
+/// vertices: a vertex's `field_path` makes it one (slot, path) fact; the
 /// per-(callsite, index) ports are therefore multi-valued.
 #[derive(Default)]
 pub struct FnCtx {
@@ -1590,13 +1585,13 @@ pub struct FnCtx {
     pub stream_recv: HashMap<IidHex, Vec<u32>>,
     pub vspan: HashMap<u32, Option<cgf::Span>>,
     pub vtype: HashMap<u32, String>,
-    /// reporting names of a vertex's field path, only when complete (doc 35:
-    /// the pb-getter rule matches the receiver variant's head by name)
+    /// reporting names of a vertex's field path, only when complete (the
+    /// pb-getter rule matches the receiver variant's head by name)
     pub vnames: HashMap<u32, Vec<String>>,
     /// `arg0_is_receiver` per callsite index. Needed by
     /// `callee_out_to_vertices`, which maps a CALLEE-side slot back onto this
     /// frame's arg ports and must therefore invert `arg_to_callee_slot`'s
-    /// receiver shift (N3).
+    /// receiver shift.
     pub arg0_receiver: Vec<bool>,
 }
 
@@ -1630,7 +1625,7 @@ impl FnCtx {
                 ctx.vnames.insert(v.id, v.field_names.clone());
             }
             let vpath = || v.field_path.clone();
-            // N6 (doc 24 §3): an UNRECOGNISED kind must be skipped, not coerced.
+            // An UNRECOGNISED kind must be skipped, not coerced.
             // `unwrap_or(InParam)` used to fabricate an in-slot `Param(v.index)`
             // out of it — garbage facts rather than a missing one, and the exact
             // opposite of the reader policy stated above (skip what you cannot
@@ -1643,7 +1638,7 @@ impl FnCtx {
                 cgf::VertexKind::InParam => {
                     ctx.in_slots
                         .push((v.id, SlotP { slot: Slot::Param(v.index), path: vpath() }));
-                    // endpoint-driven sourcing (doc 19): untrusted endpoint args
+                    // endpoint-driven sourcing: untrusted endpoint args
                     // (e.g. GraphQL resolver fc.Args) are unconditional sources.
                     // Whole-object seeding: every path variant of the param is
                     // its own vertex, so each gets seeded here.
@@ -1656,7 +1651,7 @@ impl FnCtx {
                     .push((v.id, SlotP { slot: Slot::Receiver, path: vpath() })),
                 cgf::VertexKind::InGlobal => ctx.in_slots.push((
                     v.id,
-                    // A16: a set `iface_type` here is the reader's type
+                    // A set `iface_type` here is the reader's type
                     // assertion. It has to ride the SLOT (not the vertex),
                     // because the join in heap.rs sees only summaries — and two
                     // reads of the same field in one function, one guarded and
@@ -1676,11 +1671,11 @@ impl FnCtx {
                         .insert(v.id, SlotP { slot: Slot::ByRefReceiver, path: vpath() });
                 }
                 cgf::VertexKind::OutField => {
-                    // W1F: a set `sym` makes this a WRITE to an abstract heap
+                    // A set `sym` makes this a WRITE to an abstract heap
                     // cell, whose identity is program-wide — so it must be
                     // Global(sym), not Field(index). Field indices are only
                     // meaningful relative to the frame's receiver/return
-                    // aggregate (doc 24 N4), which is why the cell needs its own
+                    // aggregate, which is why the cell needs its own
                     // vocabulary rather than a reuse of Field.
                     let slot = if v.sym.is_empty() {
                         Slot::Field(v.index)
@@ -1697,7 +1692,7 @@ impl FnCtx {
                         .or_default()
                         .push((vpath(), v.id));
                     let cs = &flow.callsites[v.callsite_id as usize];
-                    // Coverage wave 1 §4.1 (E1): a by-ref source writes the
+                    // A by-ref source writes the
                     // untrusted data THROUGH this port (`c.ShouldBindJSON(&req)`).
                     // The frontend's library write-back gives the port out-edges
                     // into the caller's variable — the same vertices a
@@ -1768,7 +1763,7 @@ impl FnCtx {
         };
         match &out.slot {
             Slot::Return(j) => pick(self.result_port.get(&(cs_idx, *j))),
-            // N3 (doc 24 §3): the EXACT inverse of `arg_to_callee_slot`. The
+            // The EXACT inverse of `arg_to_callee_slot`. The
             // frontend emits an arg port for every argument INCLUDING the
             // receiver (flow.go:251,302), so port `k` always exists and the old
             // presence-keyed `k` -> `k+1` fallback was dead code: for
@@ -1783,7 +1778,7 @@ impl FnCtx {
                 };
                 pick(self.arg_port_of.get(&(cs_idx, port)))
             }
-            // W1a. Port 0, and ONLY when this call site actually passes a
+            // Port 0, and ONLY when this call site actually passes a
             // receiver — a callee that mutates its receiver reached through a
             // plain function value has no receiver port here, and port 0 would
             // be an ordinary argument.
@@ -1802,7 +1797,7 @@ impl FnCtx {
             // can never be an out-slot). Routing those to result port 0 was
             // simply wrong — a package global or a heap field written by the
             // callee is not this call's first result. Neither is emitted today
-            // (N4), so returning nothing is behaviour-neutral now and correct
+            // today, so returning nothing is behaviour-neutral now and correct
             // when they land; heap facts get their own propagation then.
             _ => Vec::new(),
         }
@@ -1816,7 +1811,7 @@ pub fn is_pb_package(path: &str) -> bool {
     path.contains("/pb/") || path.ends_with("/pb") || path.contains("/api/") || path.ends_with("/api")
 }
 
-/// doc 35: the Go field a protobuf getter leaf projects, or None. Fires only
+/// The Go field a protobuf getter leaf projects, or None. Fires only
 /// for the generated shape — `(*pkg/path.T).GetX` with a receiver-only arg list
 /// and one result, `T` in a pb/api package — and only when the rule is
 /// enabled (`Engine::pb_getters`). The frontend applies the same
@@ -1843,7 +1838,7 @@ pub fn leaf_getter_field(cs: &cgf::CallSite, enabled: bool) -> Option<&str> {
 
 /// The callee-side fact for a tainted arg-port variant: positional remap of
 /// the base slot; the field path is carried through verbatim (the core only
-/// matches paths, it never composes them — doc 20 §2.3).
+/// matches paths, it never composes them).
 pub fn arg_to_callee_slot(cs: &cgf::CallSite, arg_idx: u32, path: &[u32]) -> SlotP {
     let slot = if cs.arg0_is_receiver {
         if arg_idx == 0 {
@@ -1930,7 +1925,7 @@ mod slot_tests {
         let ids = SlotP { slot: Slot::Param(1), path: compose_path(&[], &[9]) };
         let keysets = SlotP { slot: Slot::Param(1), path: vec![8] };
         let whole = SlotP { slot: Slot::Param(1), path: vec![] };
-        // this is the doc 25 §3 R1 defect in one assertion: before composition
+        // this is the sibling-field defect in one assertion: before composition
         // the fact is `whole`, which fires the sibling's row; after, it does not
         assert!(slot_compat(&keysets, &whole));
         assert!(!slot_compat(&keysets, &ids));
@@ -2125,7 +2120,7 @@ arg = "any"
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
-    // doc 05 mechanism B: body edit with unchanged behavior must not cascade.
+    // Early cutoff: body edit with unchanged behavior must not cascade.
     #[test]
     fn early_cutoff_callee_bid_change_same_behavior() {
         let cat = Catalog::load_str(CAT).unwrap();
@@ -2173,10 +2168,10 @@ arg = "any"
     }
 }
 
-/// N6 + N3: how a vertex kind becomes a fact, and how a CALLEE-side out-fact is
-/// mapped back onto this frame's ports. Both bugs are latent on today's corpus
-/// (no unknown kinds, no `OUT_PARAM_BYREF` emitted — N4), so only a synthetic
-/// CGF can hold them still.
+/// How a vertex kind becomes a fact, and how a CALLEE-side out-fact is mapped
+/// back onto this frame's ports. Errors here stay latent on frontend output
+/// (no unknown kinds, no `OUT_PARAM_BYREF` emitted), so only a synthetic CGF
+/// can hold them still.
 #[cfg(test)]
 mod slot_mapping_tests {
     use super::*;
@@ -2199,10 +2194,10 @@ arg = "any"
         }
     }
 
-    /// N6. A kind this build does not know must contribute NOTHING. It used to
-    /// be coerced to `InParam`, inventing an in-slot `Param(index)` that no
-    /// frontend ever emitted — and in-slots are what `summarize` iterates, so
-    /// the fabrication would propagate into every caller's summary.
+    /// A kind this build does not know must contribute NOTHING. A coercion to
+    /// `InParam` would invent an in-slot `Param(index)` that no frontend ever
+    /// emitted — and in-slots are what `summarize` iterates, so the
+    /// fabrication would propagate into every caller's summary.
     #[test]
     fn an_unknown_vertex_kind_is_skipped_not_coerced_to_a_param() {
         let cat = Catalog::load_str(CAT).unwrap();
@@ -2230,7 +2225,7 @@ arg = "any"
         );
     }
 
-    /// N3. `x.M(a, b)` with `arg0_is_receiver`: the callee's `ByRefParam(1)` is
+    /// `x.M(a, b)` with `arg0_is_receiver`: the callee's `ByRefParam(1)` is
     /// its second non-receiver param, i.e. `b` = arg port 2. Landing it on port
     /// 1 taints `a` (FP) and leaves `b` clean (FN) in one step.
     #[test]
@@ -2271,12 +2266,12 @@ arg = "any"
         );
     }
 
-    // ---- W1a: by-ref RECEIVER out-slots (doc 29 §1b).
+    // ---- by-ref RECEIVER out-slots.
     //
-    // Every one of these fails on the pre-W1a tree, where the only way to
-    // express "the callee mutated its receiver" was `ByRefParam(0)`. Test 1 is
-    // the defect itself: that encoding lands the receiver's write on the first
-    // real ARGUMENT, which is the N3 bug arriving from the other direction.
+    // Every one of these fails if the only way to express "the callee mutated
+    // its receiver" is `ByRefParam(0)`. Test 1 is the defect itself: that
+    // encoding lands the receiver's write on the first real ARGUMENT, which is
+    // the receiver-shift bug arriving from the other direction.
 
     fn recv_ports() -> Vec<cgf::FlowVertex> {
         vec![
@@ -2378,7 +2373,7 @@ arg = "any"
 
     /// 5. The receiver's field path survives the crossing. `(*T).M` writing
     /// `t.f` must taint the caller's `x.f`, not the whole of `x` — the whole
-    /// point of doc 20 §2, and paths ride the out-slot, not the base slot.
+    /// point of field paths, and paths ride the out-slot, not the base slot.
     #[test]
     fn a_receiver_out_fact_carries_its_field_path_to_the_caller_port() {
         let cat = Catalog::load_str(CAT).unwrap();
@@ -2397,7 +2392,7 @@ arg = "any"
 
     /// 6. Composition end to end: a callee summary `Param(0) -> ByRefReceiver`
     /// (i.e. `func (t *T) M(a string) { t.f = a }`) taints the caller's receiver
-    /// argument when the ARGUMENT is tainted. Without W1a this flow has no
+    /// argument when the ARGUMENT is tainted. Without `ByRefReceiver` this flow has no
     /// representable out-slot at all, so the callee's whole effect is invisible.
     #[test]
     fn a_param_to_receiver_flow_taints_the_callers_receiver_arg() {
@@ -2419,7 +2414,7 @@ arg = "any"
         assert_eq!(hit, vec![10], "the receiver arg port, not a result and not arg 1");
     }
 
-    /// N3, second half: a callee `Global`/`Field` out-fact is not this call's
+    /// A callee `Global`/`Field` out-fact is not this call's
     /// first result. Routing it there invented a dataflow edge.
     #[test]
     fn a_global_out_fact_does_not_land_on_result_zero() {
@@ -2544,7 +2539,7 @@ arg = "any"
         );
     }
 
-    /// Endpoint-driven sourcing (doc 19): a fn with source_params=[1] taints
+    /// Endpoint-driven sourcing: a fn with source_params=[1] taints
     /// Param(1) unconditionally — no catalog source getter involved.
     #[test]
     fn source_params_seed_param_without_getter() {
@@ -2612,7 +2607,7 @@ arg = "any"
         );
     }
 
-    /// P11: a numeric sink `arg` fires only when taint reaches that exact
+    /// A numeric sink `arg` fires only when taint reaches that exact
     /// arg-port index ("any" is covered by every other sink test here).
     #[test]
     fn sink_arg_index_matches_only_that_arg() {
@@ -2896,7 +2891,7 @@ arg = "1"
     }
 }
 
-/// Field-path composition (doc 20 §2.3): path-variant vertices in the CGF,
+/// Field-path composition: path-variant vertices in the CGF,
 /// prefix-comparable matching at call sites, whole-object default leaf.
 #[cfg(test)]
 mod fieldpath_tests {
@@ -3088,7 +3083,7 @@ arg = "any"
     }
 
     /// unsummarized callee = default leaf: ALL result variants taint (the
-    /// doc 20 §2.2.6 whole-object escape hatch for opaque/serialization).
+    /// whole-object escape hatch for opaque/serialization).
     #[test]
     fn default_leaf_taints_every_result_variant() {
         let cat = Catalog::load_str(CAT).unwrap();
@@ -3219,9 +3214,8 @@ arg = "any"
         assert!(sqli_reached(vec![caller_of_targets(0xC1, &[])], 0xC1));
     }
 
-    /// B1 / doc 31 §4. A synthetic CGF is the only way to test this: no fixture
-    /// can produce `error_results` on a tree whose frontend does not emit it yet
-    /// (HANDOFF trap 5b). Shape: one 2-result leaf whose result 1 is the error,
+    /// A synthetic CGF tests this without a frontend that emits
+    /// `error_results`. Shape: one 2-result leaf whose result 1 is the error,
     /// each result port wired to its own sink.
     fn leaf_with_error_result(callee: &str) -> cgf::Function {
         func(
@@ -3298,7 +3292,7 @@ selector = "fmt.Errorf"
 
     #[test]
     fn an_error_wrapper_keeps_its_error_result() {
-        // doc 25 R3: `fmt.Errorf("… %s", account, err)` genuinely carries request
+        // `fmt.Errorf("… %s", account, err)` genuinely carries request
         // data, so a catalog error_wrapper is exempt even with the flag on.
         assert_eq!(
             leaf_hits("fmt.Errorf", true),
@@ -3309,8 +3303,8 @@ selector = "fmt.Errorf"
 
     #[test]
     fn a_zero_mask_means_unknown_and_changes_nothing() {
-        // Every pre-B1 CGF has error_results == 0. The rule must be inert there —
-        // that is what makes the flag an escape hatch rather than a re-baseline.
+        // A CGF without the facts has error_results == 0. The rule must be inert
+        // there, so that the flag cannot change the results of such a CGF.
         let cat = Catalog::load_str(CAT_ERR).unwrap();
         let mut f = leaf_with_error_result("opaque.Marshal");
         f.flow.as_mut().unwrap().callsites[0].error_results = 0;
@@ -3330,7 +3324,7 @@ selector = "fmt.Errorf"
     }
 
     /// The census must count the STATIC population once — never per descent
-    /// (HANDOFF trap 8c: A16's per-drop log produced 7.8 M lines / 2 GB).
+    /// (a count per descent grows without limit).
     #[test]
     fn error_leaf_census_counts_sites_and_exempts_wrappers() {
         let cat = Catalog::load_str(CAT_ERR).unwrap();
@@ -3561,8 +3555,8 @@ arg = "any"
     /// return ONLY by riding the recursive call's result. Seeding the iteration
     /// with an EMPTY summary (⊥) must still find it: the ascent adds the base
     /// case's `Param(1) -> Return(0)` in round 1 and composes it at the
-    /// recursive site in round 2. A regression guard on the ⊥ seeding — the old
-    /// default-leaf round found this flow only by over-approximating.
+    /// recursive site in round 2. A regression guard on the ⊥ seeding — a
+    /// default-leaf round finds this flow only by over-approximating.
     #[test]
     fn a_flow_that_exists_only_through_the_recursive_call_survives_bottom_seeding() {
         let f = func(
@@ -3692,7 +3686,7 @@ to   = "none"
     }
 }
 
-/// Coverage wave 1 §4.1 (E1) and §4.2 (E3), end to end through summary,
+/// By-ref sources and the sink ctx filter, end to end through summary,
 /// witness and the backward pass — the three places a source seed or a sink
 /// port is interpreted, which must agree.
 #[cfg(test)]
@@ -3800,8 +3794,8 @@ mod catalog_port_tests {
         assert!(r.tainted.contains(&4));
     }
 
-    /// Review finding: `err := c.ShouldBindJSON(&req); db.Exec(err)` — no use
-    /// of req at all — reported a Source chain through the bind's `err`.
+    /// `err := c.ShouldBindJSON(&req); db.Exec(err)` — no use of req at all —
+    /// must not report a Source chain through the bind's `err`.
     #[test]
     fn a_bind_source_never_reaches_a_sink_through_the_error() {
         let f = func(
@@ -3851,7 +3845,7 @@ mod catalog_port_tests {
     /// func Q(ctx context.Context, q string) { db.QueryContext(ctx, q) }   // source_params = [0, 1]
     /// ```
     /// `ctx_only` drops the `q` edge: the shape that made every ctx-taking sink
-    /// a finding once a whole request object was seeded (E3).
+    /// a finding once a whole request object was seeded.
     fn query_fn(ctx_only: bool) -> cgf::Function {
         let typed = |mut v: cgf::FlowVertex, t: &str| {
             v.r#type = t.into();
@@ -4218,7 +4212,7 @@ arg = "any"
     }
 }
 
-/// Prod-scale stress: 1.74M functions overflow the 1M-entry store LRU, so the
+/// Large-scale stress: more functions than the 1M entries of the store LRU, so the
 /// phase runs with a CHURNING cache — evictions, FS blob re-reads and lazy
 /// moka housekeeping all mid-flight — and with dependency chains thousands of
 /// SCCs deep. Small-graph fuzz cannot reach that state. This fixture builds
@@ -4400,9 +4394,10 @@ arg = "any"
     }
 }
 
-/// Reproduction of the production correctness incident (t8 subset summaries).
+/// Reproduction of a scheduler race: a run with 8 threads produced subset
+/// summaries.
 ///
-/// The scheduler that shipped to prod tabulated an SCC from TWO sites — the
+/// A scheduler without a spawn claim tabulates an SCC from TWO sites — the
 /// initial ready-scan and a callee's release path — both gated only on the
 /// readiness counter, with no atomic claim:
 ///
@@ -4412,7 +4407,7 @@ arg = "any"
 /// ```
 ///
 /// When a release brings `deps[d]` to 0 while the scan has not reached `d`
-/// yet (guaranteed on a 1.7M-function program, where the scan walks for
+/// yet (certain on a very large program, where the scan walks for
 /// seconds while early callees finish), BOTH sites spawn `d`. The SCC is then
 /// tabulated twice concurrently, and EACH copy runs the release loop, so
 /// every dependent's counter is decremented twice:
@@ -4424,14 +4419,14 @@ arg = "any"
 ///   completed (the counter hits 0 on the duplicate decrement).
 ///
 /// The stale round's insert can also land after the final one, leaving a
-/// non-fixpoint summary in the map. Either way the t8 summary is a strict
-/// subset of the sequential one — the production signature.
+/// non-fixpoint summary in the map. Either way the summary of the 8-thread
+/// run is a strict subset of the sequential one.
 ///
 /// This fixture replays that exact pre-fix schedule deterministically (the
 /// scan sleeps past the first callee's completion before it reaches the
 /// released SCC) and asserts the divergence appears. The current scheduler
 /// (claim_scc at both spawn sites) makes the double spawn impossible, which
-/// is why this test is `#[ignore]`d: it documents the incident, it must NOT
+/// is why this test is `#[ignore]`d: it documents the race, it must NOT
 /// run in CI against the fixed code. Run with `cargo test -- --ignored`.
 #[cfg(test)]
 mod sched_race_repro {
@@ -4642,9 +4637,9 @@ arg = "any"
         rayon::scope(|scope| {
             for i in 0..n {
                 // Hold the scan back so the first callee's release lands
-                // before the scan reaches the released SCC — the window the
-                // 1.74M-function production run fell into (its scan walked
-                // for seconds while early callees finished in milliseconds).
+                // before the scan reaches the released SCC. A very large program
+                // opens this window by itself: its scan walks for seconds while
+                // early callees finish in milliseconds.
                 std::thread::sleep(std::time::Duration::from_millis(2));
                 if deps[i].load(Ordering::SeqCst) == 0 {
                     spawn_pre(scope, eng, store, &sccs, &deps, &dependents, &out, i);
@@ -4654,7 +4649,7 @@ arg = "any"
     }
 
     #[test]
-    #[ignore = "replays the pre-claim prod scheduler to demonstrate the subset-summary race; the shipped scheduler claims spawns, so this must not run in CI"]
+    #[ignore = "shows the race of a scheduler that does not claim its tasks; the scheduler of this program claims them, so the test must fail and does not run in CI"]
     fn pre_fix_scheduler_loses_summaries() {
         let cat = Catalog::load_str(CAT).unwrap();
         let prog = race_program();
