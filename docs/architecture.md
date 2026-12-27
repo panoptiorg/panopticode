@@ -4,6 +4,8 @@ This page is about `taint`, the analysis over CGF for all languages, and the
 commands that use it (`impact`, `summary`, `graph-dump`, `query`). The analysis
 of `scan` is in [how-it-works.md](how-it-works.md).
 
+`taint` is the older analysis. Version 2.0.0 will remove it.
+
 ## Components
 
 | component | repo | job |

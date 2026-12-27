@@ -213,8 +213,10 @@ own libraries and services need [a few lines](docs/rules.md).
 
 Start with `scan`. It is the more exact one: it follows the order of the code,
 objects, closures and interfaces, and it has rules for popular libraries. `taint`
-stays for users of 0.5.0, and for React or Svelte pages and Go services in one
-picture, with your own catalog. The route in the picture above comes from `taint`.
+is the older analysis. It stays in all versions 1.x, and version 2.0.0 will remove
+it, so use `scan` for new work. Until then, `taint` is also there for React or
+Svelte pages and Go services in one picture, with your own catalog. The route in
+the picture above comes from `taint`.
 You can repeat it without a frontend, because this repository
 has the extracted facts:
 

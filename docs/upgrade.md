@@ -48,7 +48,8 @@ exact than `taint`, so start with it when you begin something new. For Go it nee
 `pc-fe` 1.0.0 and Go on the `PATH`; for TypeScript `pc-fe-ts` 1.0.0 and Node.js. See
 [cli.md](cli.md#scan).
 
-`taint` stays for users of 0.5.0. Use it too when you want React or Svelte pages and
+`taint` stays in all versions 1.x, and version 2.0.0 will remove it. Plan your
+move to `scan` before that. Use `taint` too when you want React or Svelte pages and
 Go services in one program, with your own catalog.
 
 `scan` does not read the catalog of `taint`. It has its own
