@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.0.0](https://github.com/panoptiorg/panopticode/compare/v0.5.0...v1.0.0) (2026-12-27)
+
+
+### ⚠ BREAKING CHANGES
+
+* the Linux programs are static now. Their files end in `-unknown-linux-musl.tar.gz` and not in `-unknown-linux-gnu.tar.gz`. See [docs/upgrade.md](https://github.com/panoptiorg/panopticode/blob/main/docs/upgrade.md).
+
+### Features
+
+* **ask:** answer questions about the routes of one or more services ([b7bbb75](https://github.com/panoptiorg/panopticode/commit/b7bbb7572c1d9fecafa70eabf826182bf5049cb7))
+* **diff:** show the data flows that a change adds, removes or moves, and the flows that lost a check ([b7bbb75](https://github.com/panoptiorg/panopticode/commit/b7bbb7572c1d9fecafa70eabf826182bf5049cb7))
+* **docker:** an image for CI with the engine, the Go frontend, Go and git ([b7bbb75](https://github.com/panoptiorg/panopticode/commit/b7bbb7572c1d9fecafa70eabf826182bf5049cb7))
+* **links:** join services at gRPC, HTTP, GraphQL and Kafka, also when separate jobs scanned them ([b7bbb75](https://github.com/panoptiorg/panopticode/commit/b7bbb7572c1d9fecafa70eabf826182bf5049cb7))
+* **rules:** built-in rules for popular open-source libraries, and TOML files for your own libraries ([b7bbb75](https://github.com/panoptiorg/panopticode/commit/b7bbb7572c1d9fecafa70eabf826182bf5049cb7))
+* scan Go, TypeScript and JavaScript services, join them, and compare two versions ([b7bbb75](https://github.com/panoptiorg/panopticode/commit/b7bbb7572c1d9fecafa70eabf826182bf5049cb7))
+* **scan:** show where the data of each API method, HTTP handler and message goes, with a file and a line for every step ([b7bbb75](https://github.com/panoptiorg/panopticode/commit/b7bbb7572c1d9fecafa70eabf826182bf5049cb7))
+
 ## [0.5.0](https://github.com/panoptiorg/panopticode/compare/v0.4.3...v0.5.0) (2026-11-06)
 
 
