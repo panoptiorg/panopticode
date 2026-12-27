@@ -59,7 +59,7 @@ The scan names "the HTTP request of the handler" as the start, not the header, t
 
 ## mailer
 
-The scan names the message as the start, not the field in it.
+The scan names the value of the message as the start, not the field in it.
 
 | # | start | end | where | mark |
 |---|---|---|---|---|
@@ -80,8 +80,9 @@ The scan names the message as the start, not the field in it.
 | X6 | `gateway` path `id` | log `orders/server.go:111`, `billing/server.go:63` (check) | gateway, orders, billing |
 | X7 | `gateway` body: city, zip, country, instructions, pickup point | log lines O1 to O5 | gateway, orders |
 | X8 | `gateway` body: email, city | queue `orders/notify.go:49` | gateway, orders |
+| X9 | `gateway` body: email, city | log `mailer/consume.go:44`, HTTP request `mailer/sender.go:33` | gateway, orders, mailer |
 
-`scan` joins services at gRPC calls. It does not join the queue: `mailer` starts again at the message.
+`scan` joins the services at gRPC calls and at the Kafka topic `order-events`.
 
 ## No route
 

@@ -224,13 +224,13 @@ enum Cmd {
         q: QueryCmd,
     },
     #[command(display_order = 1)]
-    Scan(crate::go::ScanArgs),
+    Scan(crate::scan::ScanArgs),
     #[command(display_order = 4)]
-    Links(crate::go::LinksArgs),
+    Links(crate::scan::LinksArgs),
     #[command(display_order = 2)]
-    Ask(crate::go::AskArgs),
+    Ask(crate::scan::AskArgs),
     #[command(display_order = 3)]
-    Diff(crate::go::DiffArgs),
+    Diff(crate::scan::DiffArgs),
     /// The engine of `scan` alone, for work on the engine and on rules: `panopticode flow run --help`
     #[command(hide = true, disable_help_flag = true)]
     Flow {
@@ -295,10 +295,10 @@ enum QueryCmd {
 
 pub fn run() -> Result<()> {
     match Cli::parse().cmd {
-        Cmd::Scan(a) => end(crate::go::scan::run(&a)),
-        Cmd::Links(a) => end(crate::go::links::run(&a)),
-        Cmd::Ask(a) => end(crate::go::ask::run(&a)),
-        Cmd::Diff(a) => end(crate::go::diff::run(&a)),
+        Cmd::Scan(a) => end(crate::scan::service::run(&a)),
+        Cmd::Links(a) => end(crate::scan::links::run(&a)),
+        Cmd::Ask(a) => end(crate::scan::ask::run(&a)),
+        Cmd::Diff(a) => end(crate::scan::diff::run(&a)),
         Cmd::Flow { args } => end(Ok(flow::cli::run(args))),
         Cmd::Extract {
             repo,

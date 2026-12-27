@@ -11,10 +11,15 @@
 //! the test compares the class of a value, and for a pointer to a struct the
 //! last part of its name, which an alias in another package mostly keeps. A
 //! part that is not known fits each other part.
+//!
+//! In TypeScript a call can give more or fewer arguments than the function
+//! declares, and two types with different names can have the same parts. There
+//! the test compares only the group of each value ([`Kind::loose`]) at the
+//! places that both have.
 
 use super::local::Structs;
 use crate::algebra::{Base, Path};
-use crate::ir::{Func, Program};
+use crate::ir::{Func, Language, Program};
 use crate::proto::{Node, NodeKind, Site, TypeClass};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
@@ -32,6 +37,22 @@ const ANY: Kind = Kind {
 };
 
 impl Kind {
+    /// The value in a language that compares types by their parts: a text and
+    /// a number are one group (`string | number`), an object has no name, and
+    /// a caught error can be each object.
+    fn loose(self) -> Kind {
+        let class = match TypeClass::try_from(self.class) {
+            Ok(TypeClass::TypeNumber | TypeClass::TypeBool) => TypeClass::TypeString,
+            Ok(TypeClass::TypeError | TypeClass::TypeStructPointer) => TypeClass::TypeOpaque,
+            Ok(other) => other,
+            Err(_) => TypeClass::TypeOpaque,
+        };
+        Kind {
+            class: class as i32,
+            of: None,
+        }
+    }
+
     /// An interface can stand for a type parameter, so it says nothing.
     fn open(self) -> bool {
         self.class == ANY.class || self.class == TypeClass::TypeInterface as i32
@@ -62,6 +83,17 @@ pub(super) struct Signature {
 }
 
 impl Signature {
+    /// Do the arguments and the first result that both have fit? `by_shape`:
+    /// the language compares types by their parts.
+    fn fits_what_both_have(&self, call: &Signature, by_shape: bool) -> bool {
+        let fits = |(a, b): (&Kind, &Kind)| match by_shape {
+            true => a.loose().fits(b.loose()),
+            false => a.fits(*b),
+        };
+        self.takes.iter().zip(&call.takes).all(fits)
+            && self.gives.iter().zip(&call.gives).take(1).all(fits)
+    }
+
     fn fits(&self, call: &Signature) -> bool {
         let both = |a: &[Kind], b: &[Kind]| a.iter().zip(b).all(|(a, b)| a.fits(*b));
         let rest = |a: &[Kind], b: &[Kind]| a.iter().skip(b.len()).all(|k| k.open());
@@ -123,6 +155,7 @@ pub(super) struct Signatures {
     last: Vec<u32>,
     /// The signature of each function that has a body.
     own: Vec<Option<Signature>>,
+    languages: Vec<Language>,
 }
 
 impl Signatures {
@@ -138,6 +171,7 @@ impl Signatures {
         let mut out = Signatures {
             last,
             own: Vec::new(),
+            languages: prog.funcs.iter().map(|f| f.language).collect(),
         };
         let own = |f: &Func| f.has_body().then(|| out.of_function(f, structs));
         out.own = prog.funcs.iter().map(own).collect();
@@ -188,7 +222,13 @@ impl Signatures {
     /// Can the call run the function `g`?
     pub(super) fn fits(&self, g: u32, call: &Call) -> bool {
         match (self.own.get(g as usize), call) {
-            (Some(Some(own)), Some(call)) => own.fits(call),
+            (Some(Some(own)), Some(call)) => {
+                let language = self.languages[g as usize];
+                match language.free_arguments {
+                    true => own.fits_what_both_have(call, language.types_by_shape),
+                    false => own.fits(call),
+                }
+            }
             _ => true,
         }
     }

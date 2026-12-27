@@ -1,0 +1,6557 @@
+# The functions of the library of Node.js.
+#
+# An emitter keeps its functions under `<object#listeners>{event}` and its values
+# under `<object#events>{event}`; the chunks of a stream are the values of the event
+# `data`. The first name of a module counts for `node:` too: `fs.readFile`.
+
+# ---- events: an emitter keeps its functions and its values under the name of the event ----
+
+[[summary]]
+callee = "events.EventEmitter.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "events.EventEmitter.off"
+
+[[neutral]]
+callee = "events.EventEmitter.removeListener"
+
+[[neutral]]
+callee = "events.EventEmitter.removeAllListeners"
+
+[[neutral]]
+callee = "events.EventEmitter.listenerCount"
+
+[[neutral]]
+callee = "events.EventEmitter.eventNames"
+
+[[neutral]]
+callee = "events.EventEmitter.setMaxListeners"
+
+[[neutral]]
+callee = "events.EventEmitter.getMaxListeners"
+
+[[summary]]
+callee = "stream.Readable.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "stream.Readable.off"
+
+[[neutral]]
+callee = "stream.Readable.removeListener"
+
+[[neutral]]
+callee = "stream.Readable.removeAllListeners"
+
+[[neutral]]
+callee = "stream.Readable.listenerCount"
+
+[[neutral]]
+callee = "stream.Readable.eventNames"
+
+[[neutral]]
+callee = "stream.Readable.setMaxListeners"
+
+[[neutral]]
+callee = "stream.Readable.getMaxListeners"
+
+[[summary]]
+callee = "stream.Writable.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "stream.Writable.off"
+
+[[neutral]]
+callee = "stream.Writable.removeListener"
+
+[[neutral]]
+callee = "stream.Writable.removeAllListeners"
+
+[[neutral]]
+callee = "stream.Writable.listenerCount"
+
+[[neutral]]
+callee = "stream.Writable.eventNames"
+
+[[neutral]]
+callee = "stream.Writable.setMaxListeners"
+
+[[neutral]]
+callee = "stream.Writable.getMaxListeners"
+
+[[summary]]
+callee = "stream.Duplex.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "stream.Duplex.off"
+
+[[neutral]]
+callee = "stream.Duplex.removeListener"
+
+[[neutral]]
+callee = "stream.Duplex.removeAllListeners"
+
+[[neutral]]
+callee = "stream.Duplex.listenerCount"
+
+[[neutral]]
+callee = "stream.Duplex.eventNames"
+
+[[neutral]]
+callee = "stream.Duplex.setMaxListeners"
+
+[[neutral]]
+callee = "stream.Duplex.getMaxListeners"
+
+[[summary]]
+callee = "stream.Stream.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "stream.Stream.off"
+
+[[neutral]]
+callee = "stream.Stream.removeListener"
+
+[[neutral]]
+callee = "stream.Stream.removeAllListeners"
+
+[[neutral]]
+callee = "stream.Stream.listenerCount"
+
+[[neutral]]
+callee = "stream.Stream.eventNames"
+
+[[neutral]]
+callee = "stream.Stream.setMaxListeners"
+
+[[neutral]]
+callee = "stream.Stream.getMaxListeners"
+
+[[summary]]
+callee = "http.IncomingMessage.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "http.IncomingMessage.off"
+
+[[neutral]]
+callee = "http.IncomingMessage.removeListener"
+
+[[neutral]]
+callee = "http.IncomingMessage.removeAllListeners"
+
+[[neutral]]
+callee = "http.IncomingMessage.listenerCount"
+
+[[neutral]]
+callee = "http.IncomingMessage.eventNames"
+
+[[neutral]]
+callee = "http.IncomingMessage.setMaxListeners"
+
+[[neutral]]
+callee = "http.IncomingMessage.getMaxListeners"
+
+[[summary]]
+callee = "http.ServerResponse.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "http.ServerResponse.off"
+
+[[neutral]]
+callee = "http.ServerResponse.removeListener"
+
+[[neutral]]
+callee = "http.ServerResponse.removeAllListeners"
+
+[[neutral]]
+callee = "http.ServerResponse.listenerCount"
+
+[[neutral]]
+callee = "http.ServerResponse.eventNames"
+
+[[neutral]]
+callee = "http.ServerResponse.setMaxListeners"
+
+[[neutral]]
+callee = "http.ServerResponse.getMaxListeners"
+
+[[summary]]
+callee = "http.ClientRequest.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "http.ClientRequest.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "http.ClientRequest.off"
+
+[[neutral]]
+callee = "http.ClientRequest.removeListener"
+
+[[neutral]]
+callee = "http.ClientRequest.removeAllListeners"
+
+[[neutral]]
+callee = "http.ClientRequest.listenerCount"
+
+[[neutral]]
+callee = "http.ClientRequest.eventNames"
+
+[[neutral]]
+callee = "http.ClientRequest.setMaxListeners"
+
+[[neutral]]
+callee = "http.ClientRequest.getMaxListeners"
+
+[[summary]]
+callee = "http.Server.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "http.Server.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "http.Server.off"
+
+[[neutral]]
+callee = "http.Server.removeListener"
+
+[[neutral]]
+callee = "http.Server.removeAllListeners"
+
+[[neutral]]
+callee = "http.Server.listenerCount"
+
+[[neutral]]
+callee = "http.Server.eventNames"
+
+[[neutral]]
+callee = "http.Server.setMaxListeners"
+
+[[neutral]]
+callee = "http.Server.getMaxListeners"
+
+[[summary]]
+callee = "https.Server.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "https.Server.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "https.Server.off"
+
+[[neutral]]
+callee = "https.Server.removeListener"
+
+[[neutral]]
+callee = "https.Server.removeAllListeners"
+
+[[neutral]]
+callee = "https.Server.listenerCount"
+
+[[neutral]]
+callee = "https.Server.eventNames"
+
+[[neutral]]
+callee = "https.Server.setMaxListeners"
+
+[[neutral]]
+callee = "https.Server.getMaxListeners"
+
+[[summary]]
+callee = "net.Socket.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "net.Socket.off"
+
+[[neutral]]
+callee = "net.Socket.removeListener"
+
+[[neutral]]
+callee = "net.Socket.removeAllListeners"
+
+[[neutral]]
+callee = "net.Socket.listenerCount"
+
+[[neutral]]
+callee = "net.Socket.eventNames"
+
+[[neutral]]
+callee = "net.Socket.setMaxListeners"
+
+[[neutral]]
+callee = "net.Socket.getMaxListeners"
+
+[[summary]]
+callee = "net.Server.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "net.Server.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "net.Server.off"
+
+[[neutral]]
+callee = "net.Server.removeListener"
+
+[[neutral]]
+callee = "net.Server.removeAllListeners"
+
+[[neutral]]
+callee = "net.Server.listenerCount"
+
+[[neutral]]
+callee = "net.Server.eventNames"
+
+[[neutral]]
+callee = "net.Server.setMaxListeners"
+
+[[neutral]]
+callee = "net.Server.getMaxListeners"
+
+[[summary]]
+callee = "tls.TLSSocket.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "tls.TLSSocket.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "tls.TLSSocket.off"
+
+[[neutral]]
+callee = "tls.TLSSocket.removeListener"
+
+[[neutral]]
+callee = "tls.TLSSocket.removeAllListeners"
+
+[[neutral]]
+callee = "tls.TLSSocket.listenerCount"
+
+[[neutral]]
+callee = "tls.TLSSocket.eventNames"
+
+[[neutral]]
+callee = "tls.TLSSocket.setMaxListeners"
+
+[[neutral]]
+callee = "tls.TLSSocket.getMaxListeners"
+
+[[summary]]
+callee = "child_process.ChildProcess.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "child_process.ChildProcess.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "child_process.ChildProcess.off"
+
+[[neutral]]
+callee = "child_process.ChildProcess.removeListener"
+
+[[neutral]]
+callee = "child_process.ChildProcess.removeAllListeners"
+
+[[neutral]]
+callee = "child_process.ChildProcess.listenerCount"
+
+[[neutral]]
+callee = "child_process.ChildProcess.eventNames"
+
+[[neutral]]
+callee = "child_process.ChildProcess.setMaxListeners"
+
+[[neutral]]
+callee = "child_process.ChildProcess.getMaxListeners"
+
+[[summary]]
+callee = "worker_threads.Worker.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.Worker.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "worker_threads.Worker.off"
+
+[[neutral]]
+callee = "worker_threads.Worker.removeListener"
+
+[[neutral]]
+callee = "worker_threads.Worker.removeAllListeners"
+
+[[neutral]]
+callee = "worker_threads.Worker.listenerCount"
+
+[[neutral]]
+callee = "worker_threads.Worker.eventNames"
+
+[[neutral]]
+callee = "worker_threads.Worker.setMaxListeners"
+
+[[neutral]]
+callee = "worker_threads.Worker.getMaxListeners"
+
+[[summary]]
+callee = "worker_threads.MessagePort.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "worker_threads.MessagePort.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "worker_threads.MessagePort.off"
+
+[[neutral]]
+callee = "worker_threads.MessagePort.removeListener"
+
+[[neutral]]
+callee = "worker_threads.MessagePort.removeAllListeners"
+
+[[neutral]]
+callee = "worker_threads.MessagePort.listenerCount"
+
+[[neutral]]
+callee = "worker_threads.MessagePort.eventNames"
+
+[[neutral]]
+callee = "worker_threads.MessagePort.setMaxListeners"
+
+[[neutral]]
+callee = "worker_threads.MessagePort.getMaxListeners"
+
+[[summary]]
+callee = "readline.Interface.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "readline.Interface.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "readline.Interface.off"
+
+[[neutral]]
+callee = "readline.Interface.removeListener"
+
+[[neutral]]
+callee = "readline.Interface.removeAllListeners"
+
+[[neutral]]
+callee = "readline.Interface.listenerCount"
+
+[[neutral]]
+callee = "readline.Interface.eventNames"
+
+[[neutral]]
+callee = "readline.Interface.setMaxListeners"
+
+[[neutral]]
+callee = "readline.Interface.getMaxListeners"
+
+[[summary]]
+callee = "process.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "process.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "process.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "process.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "process.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "process.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "process.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "process.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "process.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "process.off"
+
+[[neutral]]
+callee = "process.removeListener"
+
+[[neutral]]
+callee = "process.removeAllListeners"
+
+[[neutral]]
+callee = "process.listenerCount"
+
+[[neutral]]
+callee = "process.eventNames"
+
+[[neutral]]
+callee = "process.setMaxListeners"
+
+[[neutral]]
+callee = "process.getMaxListeners"
+
+[[summary]]
+callee = "cluster.Worker.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "cluster.Worker.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "cluster.Worker.off"
+
+[[neutral]]
+callee = "cluster.Worker.removeListener"
+
+[[neutral]]
+callee = "cluster.Worker.removeAllListeners"
+
+[[neutral]]
+callee = "cluster.Worker.listenerCount"
+
+[[neutral]]
+callee = "cluster.Worker.eventNames"
+
+[[neutral]]
+callee = "cluster.Worker.setMaxListeners"
+
+[[neutral]]
+callee = "cluster.Worker.getMaxListeners"
+
+[[summary]]
+callee = "fs.ReadStream.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "fs.ReadStream.off"
+
+[[neutral]]
+callee = "fs.ReadStream.removeListener"
+
+[[neutral]]
+callee = "fs.ReadStream.removeAllListeners"
+
+[[neutral]]
+callee = "fs.ReadStream.listenerCount"
+
+[[neutral]]
+callee = "fs.ReadStream.eventNames"
+
+[[neutral]]
+callee = "fs.ReadStream.setMaxListeners"
+
+[[neutral]]
+callee = "fs.ReadStream.getMaxListeners"
+
+[[summary]]
+callee = "fs.WriteStream.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "fs.WriteStream.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "fs.WriteStream.off"
+
+[[neutral]]
+callee = "fs.WriteStream.removeListener"
+
+[[neutral]]
+callee = "fs.WriteStream.removeAllListeners"
+
+[[neutral]]
+callee = "fs.WriteStream.listenerCount"
+
+[[neutral]]
+callee = "fs.WriteStream.eventNames"
+
+[[neutral]]
+callee = "fs.WriteStream.setMaxListeners"
+
+[[neutral]]
+callee = "fs.WriteStream.getMaxListeners"
+
+[[summary]]
+callee = "dgram.Socket.on"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.on"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.once"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.addListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.addListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.prependListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.prependListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.prependListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.prependOnceListener"
+from = "Arg(2)"
+to = "ArgOut(0).<object#listeners>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.prependOnceListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.prependOnceListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.emit"
+from = "Arg(2).[0]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.emit"
+from = "Arg(2).[1]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.emit"
+from = "Arg(2).[2]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.emit"
+from = "Arg(2).[3]"
+to = "Arg(0).<object#listeners>.{Arg(1)}.Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "dgram.Socket.emit"
+from = "Arg(2).[0]"
+to = "ArgOut(0).<object#events>.{Arg(1)}"
+flow = "value"
+
+[[neutral]]
+callee = "dgram.Socket.off"
+
+[[neutral]]
+callee = "dgram.Socket.removeListener"
+
+[[neutral]]
+callee = "dgram.Socket.removeAllListeners"
+
+[[neutral]]
+callee = "dgram.Socket.listenerCount"
+
+[[neutral]]
+callee = "dgram.Socket.eventNames"
+
+[[neutral]]
+callee = "dgram.Socket.setMaxListeners"
+
+[[neutral]]
+callee = "dgram.Socket.getMaxListeners"
+
+[[summary]]
+callee = "events.EventEmitter.listeners"
+from = "Arg(0).<object#listeners>.{Arg(1)}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "events.EventEmitter.rawListeners"
+from = "Arg(0).<object#listeners>.{Arg(1)}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "events.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Return(0).[0]"
+flow = "value"
+
+[[summary]]
+callee = "events.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Return(0).{}.[0]"
+flow = "value"
+
+# ---- streams: the chunks are the values of the event `data` ----
+
+[[summary]]
+callee = "stream.Readable.from"
+from = "Arg(0).{}"
+to = 'Return(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.from"
+from = "Arg(0)"
+to = 'Return(0).<object#events>.["data"]'
+flow = "taint"
+
+[[summary]]
+callee = "stream.Duplex.from"
+from = "Arg(0).{}"
+to = 'Return(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.from"
+from = "Arg(0)"
+to = 'Return(0).<object#events>.["data"]'
+flow = "taint"
+
+[[summary]]
+callee = "stream.Readable.[Symbol.asyncIterator]"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.iterator"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.[Symbol.asyncIterator]"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.iterator"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.[Symbol.asyncIterator]"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.iterator"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.[Symbol.asyncIterator]"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.iterator"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.[Symbol.asyncIterator]"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.iterator"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.read"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.read"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "http.IncomingMessage.read"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.read"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "fs.ReadStream.read"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.push"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.unshift"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.push"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.unshift"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.push"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.unshift"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.toArray"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.map"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.map"
+from = "Arg(1).ReturnValue"
+to = 'Return(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.flatMap"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.flatMap"
+from = "Arg(1).ReturnValue"
+to = 'Return(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.filter"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.filter"
+from = 'Arg(0).<object#events>.["data"]'
+to = 'Return(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.forEach"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable"
+from = "Arg(0)"
+to = "Return(0).<object#options>"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable"
+from = "Arg(0)"
+to = "Return(0).<object#options>"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex"
+from = "Arg(0)"
+to = "Return(0).<object#options>"
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform"
+from = "Arg(0)"
+to = "Return(0).<object#options>"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.write"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.write"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.write"
+from = "Arg(1)"
+to = "Arg(0).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.write"
+from = "Arg(1)"
+to = "Arg(0).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.write"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.write"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.write"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.write"
+from = "Arg(1)"
+to = "Arg(0).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.write"
+from = "Arg(1)"
+to = "Arg(0).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.write"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.write"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.write"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.write"
+from = "Arg(1)"
+to = "Arg(0).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.write"
+from = "Arg(1)"
+to = "Arg(0).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.write"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.PassThrough.write"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.PassThrough.write"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.PassThrough.write"
+from = "Arg(1)"
+to = "Arg(0).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.PassThrough.write"
+from = "Arg(1)"
+to = "Arg(0).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.PassThrough.write"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.write"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.write"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.write"
+from = "Arg(1)"
+to = "Arg(0).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.write"
+from = "Arg(1)"
+to = "Arg(0).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.write"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.end"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.end"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.end"
+from = "Arg(1)"
+to = "Arg(0).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.end"
+from = "Arg(1)"
+to = "Arg(0).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Writable.end"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.end"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.end"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.end"
+from = "Arg(1)"
+to = "Arg(0).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.end"
+from = "Arg(1)"
+to = "Arg(0).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Duplex.end"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.end"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.end"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.end"
+from = "Arg(1)"
+to = "Arg(0).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.end"
+from = "Arg(1)"
+to = "Arg(0).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Transform.end"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.PassThrough.end"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.PassThrough.end"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.PassThrough.end"
+from = "Arg(1)"
+to = "Arg(0).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.PassThrough.end"
+from = "Arg(1)"
+to = "Arg(0).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.PassThrough.end"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.end"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.end"
+from = "Arg(1)"
+to = "Arg(0).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.end"
+from = "Arg(1)"
+to = "Arg(0).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.end"
+from = "Arg(1)"
+to = "Arg(0).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "net.Socket.end"
+from = "Arg(1)"
+to = 'ArgOut(0).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = 'ArgOut(1).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Stream.pipe"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = 'ArgOut(1).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.pipe"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "NodeJS.ReadableStream.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "NodeJS.ReadableStream.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "NodeJS.ReadableStream.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "NodeJS.ReadableStream.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "NodeJS.ReadableStream.pipe"
+from = 'Arg(0).<object#events>.["data"]'
+to = 'ArgOut(1).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "NodeJS.ReadableStream.pipe"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.compose"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.compose"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.compose"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.compose"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.compose"
+from = 'Arg(0).<object#events>.["data"]'
+to = 'ArgOut(1).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.Readable.compose"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# pipeline(first, …, last): each stream gets the chunks of the one before it; up to four streams, the last can be a function
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = 'ArgOut(1).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).Parameter(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = "Arg(0).{}"
+to = 'ArgOut(1).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = "Arg(0).ReturnValue.{}"
+to = 'ArgOut(1).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = "Arg(2).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = "Arg(2).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = "Arg(2).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = "Arg(2).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = 'ArgOut(2).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = "Arg(2).Parameter(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = "Arg(1).{}"
+to = 'ArgOut(2).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = "Arg(1).ReturnValue.{}"
+to = 'ArgOut(2).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = "Arg(3).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = "Arg(3).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = "Arg(3).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = "Arg(3).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = 'ArgOut(3).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = "Arg(3).Parameter(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = "Arg(2).{}"
+to = 'ArgOut(3).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream.pipeline"
+from = "Arg(2).ReturnValue.{}"
+to = 'ArgOut(3).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = 'ArgOut(1).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(0).<object#events>.["data"]'
+to = "Arg(1).Parameter(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = "Arg(0).{}"
+to = 'ArgOut(1).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = "Arg(0).ReturnValue.{}"
+to = 'ArgOut(1).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = "Arg(2).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = "Arg(2).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = "Arg(2).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = "Arg(2).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = 'ArgOut(2).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(1).<object#events>.["data"]'
+to = "Arg(2).Parameter(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = "Arg(1).{}"
+to = 'ArgOut(2).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = "Arg(1).ReturnValue.{}"
+to = 'ArgOut(2).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = "Arg(3).<object#options>.<object#write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = "Arg(3).<object#options>.<object#transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = "Arg(3).<object#_write>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = "Arg(3).<object#_transform>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = 'ArgOut(3).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = 'Arg(2).<object#events>.["data"]'
+to = "Arg(3).Parameter(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = "Arg(2).{}"
+to = 'ArgOut(3).<object#events>.["data"]'
+flow = "value"
+
+[[summary]]
+callee = "stream/promises.pipeline"
+from = "Arg(2).ReturnValue.{}"
+to = 'ArgOut(3).<object#events>.["data"]'
+flow = "value"
+
+[[neutral]]
+callee = "stream.finished"
+
+[[neutral]]
+callee = "stream/promises.finished"
+
+[[neutral]]
+callee = "stream.Readable.pause"
+
+[[neutral]]
+callee = "stream.Readable.resume"
+
+[[neutral]]
+callee = "stream.Readable.destroy"
+
+[[neutral]]
+callee = "stream.Readable.setEncoding"
+
+[[neutral]]
+callee = "stream.Readable.isPaused"
+
+[[neutral]]
+callee = "stream.Readable.unpipe"
+
+[[neutral]]
+callee = "stream.Readable.cork"
+
+[[neutral]]
+callee = "stream.Readable.uncork"
+
+[[neutral]]
+callee = "stream.Readable.setDefaultEncoding"
+
+[[neutral]]
+callee = "stream.Readable.ref"
+
+[[neutral]]
+callee = "stream.Readable.unref"
+
+[[neutral]]
+callee = "stream.Readable.setTimeout"
+
+[[neutral]]
+callee = "stream.Readable.setNoDelay"
+
+[[neutral]]
+callee = "stream.Readable.setKeepAlive"
+
+[[neutral]]
+callee = "stream.Writable.pause"
+
+[[neutral]]
+callee = "stream.Writable.resume"
+
+[[neutral]]
+callee = "stream.Writable.destroy"
+
+[[neutral]]
+callee = "stream.Writable.setEncoding"
+
+[[neutral]]
+callee = "stream.Writable.isPaused"
+
+[[neutral]]
+callee = "stream.Writable.unpipe"
+
+[[neutral]]
+callee = "stream.Writable.cork"
+
+[[neutral]]
+callee = "stream.Writable.uncork"
+
+[[neutral]]
+callee = "stream.Writable.setDefaultEncoding"
+
+[[neutral]]
+callee = "stream.Writable.ref"
+
+[[neutral]]
+callee = "stream.Writable.unref"
+
+[[neutral]]
+callee = "stream.Writable.setTimeout"
+
+[[neutral]]
+callee = "stream.Writable.setNoDelay"
+
+[[neutral]]
+callee = "stream.Writable.setKeepAlive"
+
+[[neutral]]
+callee = "stream.Duplex.pause"
+
+[[neutral]]
+callee = "stream.Duplex.resume"
+
+[[neutral]]
+callee = "stream.Duplex.destroy"
+
+[[neutral]]
+callee = "stream.Duplex.setEncoding"
+
+[[neutral]]
+callee = "stream.Duplex.isPaused"
+
+[[neutral]]
+callee = "stream.Duplex.unpipe"
+
+[[neutral]]
+callee = "stream.Duplex.cork"
+
+[[neutral]]
+callee = "stream.Duplex.uncork"
+
+[[neutral]]
+callee = "stream.Duplex.setDefaultEncoding"
+
+[[neutral]]
+callee = "stream.Duplex.ref"
+
+[[neutral]]
+callee = "stream.Duplex.unref"
+
+[[neutral]]
+callee = "stream.Duplex.setTimeout"
+
+[[neutral]]
+callee = "stream.Duplex.setNoDelay"
+
+[[neutral]]
+callee = "stream.Duplex.setKeepAlive"
+
+[[neutral]]
+callee = "http.IncomingMessage.pause"
+
+[[neutral]]
+callee = "http.IncomingMessage.resume"
+
+[[neutral]]
+callee = "http.IncomingMessage.destroy"
+
+[[neutral]]
+callee = "http.IncomingMessage.setEncoding"
+
+[[neutral]]
+callee = "http.IncomingMessage.isPaused"
+
+[[neutral]]
+callee = "http.IncomingMessage.unpipe"
+
+[[neutral]]
+callee = "http.IncomingMessage.cork"
+
+[[neutral]]
+callee = "http.IncomingMessage.uncork"
+
+[[neutral]]
+callee = "http.IncomingMessage.setDefaultEncoding"
+
+[[neutral]]
+callee = "http.IncomingMessage.ref"
+
+[[neutral]]
+callee = "http.IncomingMessage.unref"
+
+[[neutral]]
+callee = "http.IncomingMessage.setTimeout"
+
+[[neutral]]
+callee = "http.IncomingMessage.setNoDelay"
+
+[[neutral]]
+callee = "http.IncomingMessage.setKeepAlive"
+
+[[neutral]]
+callee = "net.Socket.pause"
+
+[[neutral]]
+callee = "net.Socket.resume"
+
+[[neutral]]
+callee = "net.Socket.destroy"
+
+[[neutral]]
+callee = "net.Socket.setEncoding"
+
+[[neutral]]
+callee = "net.Socket.isPaused"
+
+[[neutral]]
+callee = "net.Socket.unpipe"
+
+[[neutral]]
+callee = "net.Socket.cork"
+
+[[neutral]]
+callee = "net.Socket.uncork"
+
+[[neutral]]
+callee = "net.Socket.setDefaultEncoding"
+
+[[neutral]]
+callee = "net.Socket.ref"
+
+[[neutral]]
+callee = "net.Socket.unref"
+
+[[neutral]]
+callee = "net.Socket.setTimeout"
+
+[[neutral]]
+callee = "net.Socket.setNoDelay"
+
+[[neutral]]
+callee = "net.Socket.setKeepAlive"
+
+# ---- paths ----
+
+[[summary]]
+callee = "path.join"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path.resolve"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path.normalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path.dirname"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path.toNamespacedPath"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path.basename"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "file_name"
+
+[[summary]]
+callee = "path.extname"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "file_name"
+
+[[summary]]
+callee = "path.relative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path.relative"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path.parse"
+from = "Arg(0)"
+to = "Return(0).<object#root>"
+flow = "taint"
+
+[[summary]]
+callee = "path.parse"
+from = "Arg(0)"
+to = "Return(0).<object#dir>"
+flow = "taint"
+
+[[summary]]
+callee = "path.parse"
+from = "Arg(0)"
+to = "Return(0).<object#base>"
+flow = "taint"
+label = "file_name"
+
+[[summary]]
+callee = "path.parse"
+from = "Arg(0)"
+to = "Return(0).<object#name>"
+flow = "taint"
+label = "file_name"
+
+[[summary]]
+callee = "path.parse"
+from = "Arg(0)"
+to = "Return(0).<object#ext>"
+flow = "taint"
+label = "file_name"
+
+[[summary]]
+callee = "path.format"
+from = "Arg(0).?"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "path.isAbsolute"
+
+[[neutral]]
+callee = "path.matchesGlob"
+
+# ---- addresses and queries ----
+
+[[summary]]
+callee = "url.parse"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "taint"
+
+[[summary]]
+callee = "url.format"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url.resolve"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url.resolve"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url.fileURLToPath"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url.pathToFileURL"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url.domainToASCII"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url.domainToUnicode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url.urlToHttpOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "querystring.parse"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "taint"
+
+[[summary]]
+callee = "querystring.parse"
+from = "Arg(0)"
+to = "Return(0).{key}"
+flow = "taint"
+
+[[summary]]
+callee = "querystring.decode"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "taint"
+
+[[summary]]
+callee = "querystring.decode"
+from = "Arg(0)"
+to = "Return(0).{key}"
+flow = "taint"
+
+[[summary]]
+callee = "querystring.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "url_escaped"
+
+[[summary]]
+callee = "querystring.encode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "url_escaped"
+
+[[summary]]
+callee = "querystring.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "url_escaped"
+
+[[summary]]
+callee = "querystring.unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- texts for people ----
+
+[[summary]]
+callee = "util.format"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "util.format"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "util.formatWithOptions"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "util.formatWithOptions"
+from = "Arg(2).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "util.inspect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "util.stripVTControlCharacters"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "util.toUSVString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "util.styleText"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "util.parseArgs"
+from = "Arg(0).<object#args>.{}"
+to = "Return(0).<object#values>.?"
+flow = "taint"
+
+[[summary]]
+callee = "util.parseArgs"
+from = "Arg(0).<object#args>.{}"
+to = "Return(0).<object#positionals>.{}"
+flow = "taint"
+
+[[summary]]
+callee = "util.parseEnv"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "taint"
+
+# promisify(f): the same function without its callback
+
+[[summary]]
+callee = "util.promisify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "util.callbackify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "util.deprecate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "util.inherits"
+
+[[neutral]]
+callee = "util.isDeepStrictEqual"
+
+[[neutral]]
+callee = "util.debuglog"
+
+[[neutral]]
+callee = "util.getSystemErrorName"
+
+[[neutral]]
+callee = "util.isArray"
+
+[[neutral]]
+callee = "util.aborted"
+
+[[neutral]]
+callee = "util.types.isPromise"
+
+[[neutral]]
+callee = "util.types.isDate"
+
+[[neutral]]
+callee = "util.types.isRegExp"
+
+[[neutral]]
+callee = "util.types.isProxy"
+
+[[neutral]]
+callee = "util.types.isNativeError"
+
+[[neutral]]
+callee = "util.types.isMap"
+
+[[neutral]]
+callee = "util.types.isSet"
+
+[[neutral]]
+callee = "util.types.isUint8Array"
+
+[[neutral]]
+callee = "util.types.isTypedArray"
+
+[[neutral]]
+callee = "util.types.isArrayBuffer"
+
+[[neutral]]
+callee = "util.types.isAsyncFunction"
+
+[[neutral]]
+callee = "util.types.isGeneratorFunction"
+
+[[neutral]]
+callee = "util/types.isPromise"
+
+[[neutral]]
+callee = "util/types.isDate"
+
+[[neutral]]
+callee = "util/types.isRegExp"
+
+[[neutral]]
+callee = "util/types.isProxy"
+
+[[neutral]]
+callee = "util/types.isNativeError"
+
+[[neutral]]
+callee = "util/types.isMap"
+
+[[neutral]]
+callee = "util/types.isSet"
+
+[[neutral]]
+callee = "util/types.isUint8Array"
+
+[[neutral]]
+callee = "util/types.isTypedArray"
+
+[[neutral]]
+callee = "util/types.isArrayBuffer"
+
+[[neutral]]
+callee = "util/types.isAsyncFunction"
+
+[[neutral]]
+callee = "util/types.isGeneratorFunction"
+
+# ---- hashes, signatures and random values ----
+
+[[summary]]
+callee = "crypto.Hash.update"
+from = "Arg(1)"
+to = "ArgOut(0).<object#input>"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.Hash.update"
+from = "Arg(1)"
+to = "Return(0).<object#input>"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.Hash.update"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "crypto.Hmac.update"
+from = "Arg(1)"
+to = "ArgOut(0).<object#input>"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.Hmac.update"
+from = "Arg(1)"
+to = "Return(0).<object#input>"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.Hmac.update"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "crypto.Sign.update"
+from = "Arg(1)"
+to = "ArgOut(0).<object#input>"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.Sign.update"
+from = "Arg(1)"
+to = "Return(0).<object#input>"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.Sign.update"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "crypto.Hash.digest"
+from = "Arg(0).<object#input>"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto.Hmac.digest"
+from = "Arg(0).<object#input>"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto.Sign.sign"
+from = "Arg(0).<object#input>"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto.Hash.copy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "crypto.createHmac"
+from = "Arg(1)"
+to = "Return(0).<object#input>"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.hash"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto.sign"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto.pbkdf2Sync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto.scryptSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto.hkdfSync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "SubtleCrypto.digest"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+# a text that only the owner of the key can read
+
+[[summary]]
+callee = "crypto.Cipheriv.update"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "content_free"
+
+[[summary]]
+callee = "crypto.Cipher.update"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "content_free"
+
+[[summary]]
+callee = "crypto.CipherGCM.update"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "content_free"
+
+[[summary]]
+callee = "crypto.publicEncrypt"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "content_free"
+
+[[summary]]
+callee = "crypto.privateEncrypt"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "content_free"
+
+[[summary]]
+callee = "SubtleCrypto.encrypt"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+label = "content_free"
+
+[[summary]]
+callee = "crypto.Decipheriv.update"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.Decipher.update"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.DecipherGCM.update"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.privateDecrypt"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.publicDecrypt"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "SubtleCrypto.decrypt"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.createSecretKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.createPrivateKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto.createPublicKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "crypto.createHash"
+
+[[neutral]]
+callee = "crypto.createSign"
+
+[[neutral]]
+callee = "crypto.createVerify"
+
+[[neutral]]
+callee = "crypto.createCipheriv"
+
+[[neutral]]
+callee = "crypto.createDecipheriv"
+
+[[neutral]]
+callee = "crypto.timingSafeEqual"
+
+[[neutral]]
+callee = "crypto.verify"
+
+[[neutral]]
+callee = "crypto.randomUUID"
+
+[[neutral]]
+callee = "crypto.randomBytes"
+
+[[neutral]]
+callee = "crypto.randomInt"
+
+[[neutral]]
+callee = "crypto.randomFillSync"
+
+[[neutral]]
+callee = "crypto.getHashes"
+
+[[neutral]]
+callee = "crypto.generateKeyPairSync"
+
+[[neutral]]
+callee = "crypto.generateKeySync"
+
+[[neutral]]
+callee = "crypto.Verify.update"
+
+[[neutral]]
+callee = "crypto.Verify.verify"
+
+[[neutral]]
+callee = "crypto.Cipheriv.final"
+
+[[neutral]]
+callee = "crypto.Decipheriv.final"
+
+[[neutral]]
+callee = "crypto.Cipher.final"
+
+[[neutral]]
+callee = "crypto.Decipher.final"
+
+[[neutral]]
+callee = "Crypto.randomUUID"
+
+[[neutral]]
+callee = "Crypto.getRandomValues"
+
+[[neutral]]
+callee = "SubtleCrypto.verify"
+
+[[neutral]]
+callee = "SubtleCrypto.generateKey"
+
+[[neutral]]
+callee = "crypto.Hmac.copy"
+
+[[neutral]]
+callee = "crypto.CipherGCM.getAuthTag"
+
+# ---- files: an exception shows the path ----
+
+[[summary]]
+callee = "fs/promises.readFile"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.writeFile"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.appendFile"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.open"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.stat"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.lstat"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.access"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.unlink"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.rm"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.rmdir"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.mkdir"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.readdir"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.rename"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.copyFile"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.cp"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.chmod"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.chown"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.utimes"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.truncate"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.link"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.symlink"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.readlink"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.realpath"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.opendir"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readFileSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.writeFileSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.appendFileSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.openSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.statSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.lstatSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.accessSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.unlinkSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rmSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rmdirSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.mkdirSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readdirSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.renameSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.copyFileSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.cpSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.chmodSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.chownSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.utimesSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.truncateSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.linkSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.symlinkSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readlinkSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.realpathSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.opendirSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.realpath"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "fs.realpathSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "fs/promises.mkdtemp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "fs.mkdtempSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readFile"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.writeFile"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.appendFile"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.open"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.stat"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.lstat"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.access"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.unlink"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rm"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rmdir"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.mkdir"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readdir"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rename"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.copyFile"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.cp"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.chmod"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.chown"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.utimes"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.truncate"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.link"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.symlink"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readlink"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.realpath"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.opendir"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readFile"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.writeFile"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.appendFile"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.open"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.stat"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.lstat"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.access"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.unlink"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rm"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rmdir"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.mkdir"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readdir"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rename"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.copyFile"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.cp"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.chmod"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.chown"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.utimes"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.truncate"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.link"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.symlink"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readlink"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.realpath"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.opendir"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readFile"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.writeFile"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.appendFile"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.open"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.stat"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.lstat"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.access"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.unlink"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rm"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rmdir"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.mkdir"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readdir"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.rename"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.copyFile"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.cp"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.chmod"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.chown"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.utimes"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.truncate"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.link"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.symlink"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.readlink"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.realpath"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs.opendir"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[neutral]]
+callee = "fs.existsSync"
+
+[[neutral]]
+callee = "fs.closeSync"
+
+[[neutral]]
+callee = "fs.fstatSync"
+
+[[neutral]]
+callee = "fs.fsyncSync"
+
+[[neutral]]
+callee = "fs.watch"
+
+[[neutral]]
+callee = "fs.watchFile"
+
+[[neutral]]
+callee = "fs.unwatchFile"
+
+[[neutral]]
+callee = "fs.createReadStream"
+
+[[neutral]]
+callee = "fs.createWriteStream"
+
+[[neutral]]
+callee = "fs.readSync"
+
+[[neutral]]
+callee = "fs.statfsSync"
+
+[[neutral]]
+callee = "fs/promises.statfs"
+
+[[neutral]]
+callee = "fs/promises.watch"
+
+# ---- commands: an exception shows the command ----
+
+[[summary]]
+callee = "child_process.execSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "child_process.execFileSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "child_process.exec"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "child_process.execFile"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "child_process.exec"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "child_process.execFile"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "child_process.exec"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "child_process.execFile"
+from = "Arg(0)"
+to = "Arg(3).Parameter(0).<object#message>"
+flow = "taint"
+
+[[neutral]]
+callee = "child_process.spawn"
+
+[[neutral]]
+callee = "child_process.spawnSync"
+
+[[neutral]]
+callee = "child_process.fork"
+
+[[neutral]]
+callee = "child_process.ChildProcess.kill"
+
+[[neutral]]
+callee = "child_process.ChildProcess.disconnect"
+
+# ---- compressed bytes ----
+
+[[summary]]
+callee = "zlib.gzipSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.gunzipSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.deflateSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.inflateSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.deflateRawSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.inflateRawSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.brotliCompressSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.brotliDecompressSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.unzipSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.gzip"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.gunzip"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.deflate"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.inflate"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.deflateRaw"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.inflateRaw"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.brotliCompress"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.brotliDecompress"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.unzip"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.gzip"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.gunzip"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.deflate"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.inflate"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.deflateRaw"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.inflateRaw"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.brotliCompress"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.brotliDecompress"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zlib.unzip"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "string_decoder.StringDecoder.write"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "string_decoder.StringDecoder.end"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "v8.serialize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "v8.deserialize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- a store that each function of one request can read ----
+
+[[summary]]
+callee = "async_hooks.AsyncLocalStorage.run"
+from = "Arg(1)"
+to = "ArgOut(0).<object#store>"
+flow = "value"
+
+[[summary]]
+callee = "async_hooks.AsyncLocalStorage.run"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "async_hooks.AsyncLocalStorage.run"
+from = "Arg(3).[0]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "async_hooks.AsyncLocalStorage.run"
+from = "Arg(3).[1]"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "async_hooks.AsyncLocalStorage.run"
+from = "Arg(3).[2]"
+to = "Arg(2).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "async_hooks.AsyncLocalStorage.enterWith"
+from = "Arg(1)"
+to = "ArgOut(0).<object#store>"
+flow = "value"
+
+[[summary]]
+callee = "async_hooks.AsyncLocalStorage.getStore"
+from = "Arg(0).<object#store>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "async_hooks.AsyncLocalStorage.exit"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "async_hooks.AsyncLocalStorage"
+
+[[neutral]]
+callee = "async_hooks.AsyncLocalStorage.disable"
+
+# ---- time ----
+
+[[summary]]
+callee = "timers/promises.setTimeout"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "timers/promises.setImmediate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "timers/promises.setInterval"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "process.nextTick"
+from = "Arg(1).[0]"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "process.nextTick"
+from = "Arg(1).[1]"
+to = "Arg(0).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "process.nextTick"
+from = "Arg(1).[2]"
+to = "Arg(0).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "process.nextTick"
+from = "Arg(0).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+# ---- lines of a stream ----
+
+[[summary]]
+callee = "readline.createInterface"
+from = 'Arg(0).<object#input>.<object#events>.["data"]'
+to = 'Return(0).<object#events>.["line"]'
+flow = "taint"
+
+[[summary]]
+callee = "readline/promises.createInterface"
+from = 'Arg(0).<object#input>.<object#events>.["data"]'
+to = 'Return(0).<object#events>.["line"]'
+flow = "taint"
+
+[[summary]]
+callee = "readline.Interface.[Symbol.asyncIterator]"
+from = 'Arg(0).<object#events>.["line"]'
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "readline/promises.Interface.[Symbol.asyncIterator]"
+from = 'Arg(0).<object#events>.["line"]'
+to = "Return(0).{}"
+flow = "value"
+
+# ---- claims: the exception shows the values ----
+
+[[summary]]
+callee = "assert.equal"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.equal"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.equal"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert.strictEqual"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.strictEqual"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.strictEqual"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert.deepEqual"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.deepEqual"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.deepEqual"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert.deepStrictEqual"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.deepStrictEqual"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.deepStrictEqual"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert.notEqual"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.notEqual"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.notEqual"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert.notStrictEqual"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.notStrictEqual"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert.notStrictEqual"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert/strict.equal"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.equal"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.equal"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert/strict.strictEqual"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.strictEqual"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.strictEqual"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert/strict.deepEqual"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.deepEqual"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.deepEqual"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert/strict.deepStrictEqual"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.deepStrictEqual"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.deepStrictEqual"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert/strict.notEqual"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.notEqual"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.notEqual"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert/strict.notStrictEqual"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.notStrictEqual"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "assert/strict.notStrictEqual"
+from = "Arg(2)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert.ok"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert/strict"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert/strict.ok"
+from = "Arg(1)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert.fail"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert/strict.fail"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "assert.AssertionError"
+from = "Arg(0).<object#message>"
+to = "Return(0).<object#message>"
+flow = "value"
+
+# ---- the system ----
+
+[[neutral]]
+callee = "os.hostname"
+
+[[neutral]]
+callee = "os.tmpdir"
+
+[[neutral]]
+callee = "os.homedir"
+
+[[neutral]]
+callee = "os.platform"
+
+[[neutral]]
+callee = "os.arch"
+
+[[neutral]]
+callee = "os.cpus"
+
+[[neutral]]
+callee = "os.totalmem"
+
+[[neutral]]
+callee = "os.freemem"
+
+[[neutral]]
+callee = "os.uptime"
+
+[[neutral]]
+callee = "os.networkInterfaces"
+
+[[neutral]]
+callee = "os.userInfo"
+
+[[neutral]]
+callee = "os.type"
+
+[[neutral]]
+callee = "os.release"
+
+[[neutral]]
+callee = "os.loadavg"
+
+[[neutral]]
+callee = "os.endianness"
+
+[[neutral]]
+callee = "os.availableParallelism"
+
+[[neutral]]
+callee = "process.exit"
+
+[[neutral]]
+callee = "process.cwd"
+
+[[neutral]]
+callee = "process.uptime"
+
+[[neutral]]
+callee = "process.hrtime"
+
+[[neutral]]
+callee = "process.memoryUsage"
+
+[[neutral]]
+callee = "process.kill"
+
+[[neutral]]
+callee = "process.chdir"
+
+[[neutral]]
+callee = "process.getuid"
+
+[[neutral]]
+callee = "process.getgid"
+
+[[neutral]]
+callee = "process.cpuUsage"
+
+[[neutral]]
+callee = "process.abort"
+
+[[neutral]]
+callee = "process.emitWarning"
+
+[[neutral]]
+callee = "http.createServer"
+
+[[neutral]]
+callee = "https.createServer"
+
+[[neutral]]
+callee = "http2.createServer"
+
+[[neutral]]
+callee = "http.Server.listen"
+
+[[neutral]]
+callee = "net.Server.listen"
+
+[[neutral]]
+callee = "net.createServer"
+
+[[neutral]]
+callee = "http.Server.close"
+
+[[neutral]]
+callee = "net.Server.close"
+
+[[neutral]]
+callee = "http.Agent"
+
+[[neutral]]
+callee = "https.Agent"
+
+[[neutral]]
+callee = "net.Server.address"
+
+[[neutral]]
+callee = "http.ServerResponse.setHeader"
+
+[[neutral]]
+callee = "http.ServerResponse.getHeader"
+
+[[neutral]]
+callee = "http.ServerResponse.writeHead"
+
+[[neutral]]
+callee = "http.ServerResponse.removeHeader"

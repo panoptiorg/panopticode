@@ -2,7 +2,10 @@
 //! relies on. The names of functions, the callee names and candidates of
 //! call sites, and the endpoints all come from the Flow IR.
 
-use crate::ir::{content_of, Callee, Candidate, EndpointInfo, Func, ParamPart, Program, SiteInfo};
+use crate::contract;
+use crate::ir::{
+    content_of, Callee, Candidate, EndpointInfo, Func, Language, ParamPart, Program, SiteInfo,
+};
 use crate::proto::{
     self, content::C, BodyState, Dispatch, FactKind, FlowPackage, NodeKind, Op, Outcome,
 };
@@ -167,14 +170,22 @@ struct RawSite {
     closed: bool,
     stated: bool,
     remote: bool,
+    like: Option<String>,
+    /// The contract that the name of the callee ends with. A callee without code in the program has it in its name too.
+    contract: String,
 }
 
 /// The name of the callee, as the rows of the catalog name it. The streams of two methods can have one type, so the
 /// name of a call that sends a message into a stream ends with the method: `(pkg.Stream).Send to /pkg.Service/Method`.
+/// One function of an HTTP client sends the requests of all contracts: `fetch to http:GET /users/{}`.
 fn callee_name(site: &proto::Site, strings: &[String]) -> String {
     let callee = &strings[site.callee as usize];
-    match site.sends && site.rpc != 0 {
-        true => format!("{callee} to {}", strings[site.rpc as usize]),
+    let contract = &strings[site.rpc as usize];
+    match site.sends && site.rpc != 0 || contract::kind(contract).is_some() {
+        true => contract::call_name(
+            callee,
+            &contract::with_host(contract, &strings[site.host as usize]),
+        ),
         false => callee.clone(),
     }
 }
@@ -220,6 +231,24 @@ fn check_function(f: &proto::FlowFunction, file: &str, remap: &Remap) -> Result<
             _ => Ok(()),
         }
     };
+    let message = |what: &str, m: &proto::MessagePart| -> Result<(), LoadError> {
+        for c in &m.path {
+            content(what, c)?;
+        }
+        let texts = [m.place, m.contract];
+        let mut texts = texts.iter().chain(&m.names);
+        texts.try_for_each(|&i| at(what, i, ns_strings))
+    };
+    for (i, s) in f.sites.iter().enumerate() {
+        let what = format!("site {i} part of a message");
+        for m in &s.request {
+            at(&what, m.param, s.args.len() as u32)?;
+        }
+        // a result that the code does not use has no node, so an answer can have none
+        for m in s.request.iter().chain(&s.response) {
+            message(&what, m)?;
+        }
+    }
     // A closed part names a parameter the endpoint enters, and its path is
     // a path of contents.
     for (i, e) in f.endpoints.iter().enumerate() {
@@ -235,8 +264,8 @@ fn check_function(f: &proto::FlowFunction, file: &str, remap: &Remap) -> Result<
                 content(&format!("endpoint {i} closed {j} path {k}"), c)?;
             }
         }
-        for c in e.requests.iter().chain(&e.answer).flat_map(|m| &m.path) {
-            content(&format!("endpoint {i} messages"), c)?;
+        for m in e.requests.iter().chain(&e.answer) {
+            message(&format!("endpoint {i} messages"), m)?;
         }
     }
     for (i, s) in f.steps.iter().enumerate() {
@@ -336,6 +365,7 @@ fn check_function(f: &proto::FlowFunction, file: &str, remap: &Remap) -> Result<
     for (i, s) in f.sites.iter().enumerate() {
         at(&format!("site {i} callee"), s.callee, ns_strings)?;
         at(&format!("site {i} method"), s.rpc, ns_strings)?;
+        at(&format!("site {i} host"), s.host, ns_strings)?;
         for t in &s.targets {
             at(&format!("site {i} target"), *t, remap.callees.len() as u32)?;
             if *t == 0 {
@@ -422,6 +452,9 @@ fn candidates(
     for t in &site.targets {
         let callee = match by_iid.get(&t.iid) {
             Some(&g) if !t.iid.is_empty() => Callee::Func(g),
+            _ if !site.contract.is_empty() => {
+                prog.extern_callee(&contract::call_name(&t.symbol, &site.contract))
+            }
             _ => prog.extern_callee(&t.symbol),
         };
         let recv_type = if dispatch == Dispatch::Interface {
@@ -534,7 +567,9 @@ pub fn load_repos(inputs: &[(String, PathBuf)]) -> Result<Program, LoadError> {
                             .get(f.owner_type as usize)
                             .map(|t| norm_type(t).to_string())
                             .unwrap_or_default();
-                        prog.field_def(&owner, &f.name, &f.wire).payload()
+                        let i = prog.field_def(&owner, &f.name, &f.wire).payload();
+                        prog.fields[i as usize].loops |= f.loops;
+                        i
                     })
                     .collect(),
                 consts: pkg.consts.iter().map(|c| prog.constant(c)).collect(),
@@ -545,6 +580,13 @@ pub fn load_repos(inputs: &[(String, PathBuf)]) -> Result<Program, LoadError> {
             if remap.types.first() != Some(&0) && !pkg.types.is_empty() {
                 return err(format!("{name}: type 0 must be the empty string"));
             }
+            let stated = pkg.manifest.as_ref().and_then(|m| m.language.clone());
+            let stated = stated.unwrap_or_default();
+            let language = Language {
+                free_arguments: stated.free_arguments,
+                types_by_shape: stated.types_by_shape,
+                named_interface_is_object: stated.named_interface_is_object,
+            };
             // FACT_TEXT_FREE_TYPES is optional: when a manifest states it, the
             // package's `text_free_types` name the types whose values can hold
             // no text. The indices are into the package's type table; the
@@ -715,8 +757,15 @@ pub fn load_repos(inputs: &[(String, PathBuf)]) -> Result<Program, LoadError> {
                     return err(format!("{name}: function {} has no symbol", ff.iid));
                 }
                 let file = remap.strings[ff.file as usize].clone();
+                // FACT_REQUESTS is optional: a manifest without it does not state where the parts of a request are
+                let states_requests = pkg
+                    .manifest
+                    .as_ref()
+                    .is_some_and(|m| m.facts.contains(&(FactKind::FactRequests as i32)));
                 let part = |param: u32, path: &[proto::Content]| ParamPart {
                     param,
+                    placed: false,
+                    in_result: false,
                     path: path
                         .iter()
                         .cloned()
@@ -738,8 +787,19 @@ pub fn load_repos(inputs: &[(String, PathBuf)]) -> Result<Program, LoadError> {
                         contract: remap.strings[e.contract as usize].clone(),
                         params: e.params.clone(),
                         closed: closed_parts(e),
-                        requests: e.requests.iter().map(|m| part(m.param, &m.path)).collect(),
-                        answer: e.answer.as_ref().map(|m| part(m.param, &m.path)),
+                        requests: e
+                            .requests
+                            .iter()
+                            .map(|m| ParamPart {
+                                placed: states_requests && m.place != 0,
+                                ..part(m.param, &m.path)
+                            })
+                            .collect(),
+                        answer: e.answer.as_ref().map(|m| ParamPart {
+                            placed: states_requests && m.place != 0,
+                            in_result: states_requests && m.result,
+                            ..part(m.param, &m.path)
+                        }),
                     })
                     .collect();
                 // FACT_CLOSED_DISPATCH is optional: a manifest without it states
@@ -773,6 +833,14 @@ pub fn load_repos(inputs: &[(String, PathBuf)]) -> Result<Program, LoadError> {
                         closed: states_closed_dispatch && s.closed || s.stated,
                         stated: s.stated,
                         remote: states_remote && s.remote,
+                        like: (s.like != 0).then(|| remap.strings[s.like as usize].clone()),
+                        contract: match contract::kind(&remap.strings[s.rpc as usize]) {
+                            Some(_) => contract::with_host(
+                                &remap.strings[s.rpc as usize],
+                                &remap.strings[s.host as usize],
+                            ),
+                            None => String::new(),
+                        },
                     })
                     .collect();
                 // the indexes of the package tables mean nothing outside it
@@ -790,10 +858,17 @@ pub fn load_repos(inputs: &[(String, PathBuf)]) -> Result<Program, LoadError> {
                     s.targets.clear();
                     s.remote = false;
                     s.rpc = 0;
+                    s.host = 0;
                     s.answer = 0;
                     s.sends = false;
+                    s.like = 0;
+                    s.request.clear();
+                    s.response.clear();
                 }
+                let mut folders = stated.library_folders.iter();
                 let func = Func {
+                    language,
+                    is_library: folders.any(|x| !x.is_empty() && symbol.starts_with(x.as_str())),
                     name: symbol,
                     file,
                     line: ff.line,
@@ -862,7 +937,9 @@ pub fn load_repos(inputs: &[(String, PathBuf)]) -> Result<Program, LoadError> {
                 stated: raw.stated,
                 remote: raw.remote,
                 renders: Vec::new(),
-                like: None,
+                like: raw.like.clone(),
+                value_name: (site.dispatch() == Dispatch::FuncValue && !raw.callee.is_empty())
+                    .then(|| raw.callee.clone()),
             });
         }
         funcs.push(func);

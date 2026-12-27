@@ -11,6 +11,7 @@ fn manifest() -> proto::Manifest {
     let mut facts: Vec<i32> = (1..=20).collect();
     facts.push(proto::FactKind::FactFormatVerbs as i32);
     proto::Manifest {
+        language: None,
         schema_version: flow::load::SCHEMA_VERSION,
         frontend: "test".into(),
         frontend_version: "0".into(),

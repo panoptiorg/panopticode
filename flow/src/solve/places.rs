@@ -13,9 +13,10 @@ use super::local::last_field;
 use super::signatures::{open_call, Call};
 use super::*;
 
-/// The passes after the first one: a function that a place gives can put
-/// other functions into other places.
-const PLACE_PASSES: usize = 8;
+/// The most passes in a program with functions of such a language, see
+/// `Limits::place_passes`.
+const PASSES_WITH_FREE_ARGUMENTS: usize = 3;
+
 /// The functions that one place can give. A place that holds one value at
 /// a time and gets more functions than this says nothing about one of them.
 const PLACE_FUNCTIONS: usize = 16;
@@ -153,6 +154,9 @@ pub struct Want {
     pub from: BTreeSet<Place>,
     /// The signature of the call.
     pub(super) call: Call,
+    /// A rule names the place: a field with this name in another object says
+    /// nothing about this one.
+    pub(super) of_rule: bool,
 }
 
 /// A call of a function value, as a solve of its function left it.
@@ -332,6 +336,7 @@ impl Table {
         own: &impl Fn(Place) -> bool,
         fits: &impl Fn(u32) -> bool,
         of_start: bool,
+        of_rule: bool,
     ) -> Answer {
         let many = place.path().items().iter().any(|c| {
             matches!(
@@ -341,7 +346,7 @@ impl Table {
         });
         let (mut funcs, mut complete) = self.functions(place, fits);
         let whole = !funcs.is_empty();
-        if !whole {
+        if !whole && !of_rule {
             // nothing is known of this object: the functions that the inner
             // objects have in other places
             let found = place
@@ -440,8 +445,9 @@ impl<'p, W: Weight> Solver<'p, W> {
             .iter()
             .map(|x| {
                 let owner = prog.types[x.owner as usize].as_str();
-                // a struct type without a name belongs to the program
+                // a type without a name belongs to the program: `struct{…}` in Go, `object` in TypeScript
                 owner.is_empty()
+                    || owner == "object"
                     || owner.starts_with("struct")
                     || packages.contains(package_of(owner))
             })
@@ -456,7 +462,15 @@ impl<'p, W: Weight> Solver<'p, W> {
         let mut clock = 0usize;
         let mut solved = vec![0usize; n];
         let mut changed = vec![0usize; n];
-        for pass in 0..=PLACE_PASSES {
+        // Where one call can reach many functions, the places of a large
+        // program do not settle in any number of passes, and each pass
+        // solves most functions again.
+        let free = prog.funcs.iter().any(|f| f.language.free_arguments);
+        let last_pass = match free {
+            true => self.limits.place_passes.min(PASSES_WITH_FREE_ARGUMENTS),
+            false => self.limits.place_passes,
+        };
+        for pass in 0..=last_pass {
             let mut called = vec![false; n];
             for (f, x) in self.places.found.iter().enumerate() {
                 let by_place: BTreeSet<u32> = self.places.seeds[f].iter().map(|s| s.func).collect();
@@ -504,7 +518,7 @@ impl<'p, W: Weight> Solver<'p, W> {
                         .chain([place])
                         .any(|p| table.outside.contains(&p))
             };
-            let mut answers: BTreeMap<(Place, Call), Answer> = BTreeMap::new();
+            let mut answers: BTreeMap<(Place, Call, bool), Answer> = BTreeMap::new();
             let mut fresh = vec![false; n];
             if self.limits.exact_callbacks {
                 self.carry_more(&table, &mut fresh);
@@ -526,22 +540,24 @@ impl<'p, W: Weight> Solver<'p, W> {
                             *path,
                             place,
                             open_call(&self.open_signatures[f], (*b, *path)),
+                            false,
                         )
                     })
                 });
-                let asked = x
-                    .wants
-                    .iter()
-                    .flat_map(|w| w.from.iter().map(|p| (w.at, w.path, *p, w.call.clone())));
-                for (at, path, place, call) in asked.chain(given) {
+                let asked = x.wants.iter().flat_map(|w| {
+                    w.from
+                        .iter()
+                        .map(|p| (w.at, w.path, *p, w.call.clone(), w.of_rule))
+                });
+                for (at, path, place, call, of_rule) in asked.chain(given) {
                     let of_start = matches!(place, Place::Global(s, _) if prog.start_lists.has(s));
                     let fits = |g: u32| {
                         self.setup.signatures.fits(g, &call)
                             && !(of_start && prog.start_lists.gets_no_more(g))
                     };
                     let answer = answers
-                        .entry((place, call.clone()))
-                        .or_insert_with(|| table.answer(place, &own, &fits, of_start));
+                        .entry((place, call.clone(), of_rule))
+                        .or_insert_with(|| table.answer(place, &own, &fits, of_start, of_rule));
                     for &(func, sure) in &answer.funcs {
                         match seeds
                             .iter_mut()
@@ -561,7 +577,7 @@ impl<'p, W: Weight> Solver<'p, W> {
                 let old = &mut self.places.seeds[f];
                 if seeds != *old {
                     fresh[f] = true;
-                    if pass == PLACE_PASSES {
+                    if pass == last_pass {
                         // the places did not settle: no function is sure
                         old.retain(|o| {
                             !seeds
@@ -589,7 +605,7 @@ impl<'p, W: Weight> Solver<'p, W> {
             if open == 0 {
                 break;
             }
-            if pass == PLACE_PASSES {
+            if pass == last_pass {
                 self.stats.place_pass_limit = open;
             }
             self.stats.place_passes += 1;

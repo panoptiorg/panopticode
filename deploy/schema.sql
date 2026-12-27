@@ -1,8 +1,7 @@
--- Panopticode graph store + contract registry (doc 06 §8.1).
--- MVP: single Postgres. Serving reads are 1-hop point lookups, not deep traversal.
--- We use a plain repos dimension table + node/edge tables. Partitioning by
--- repo_id (LIST) is documented in doc 06; for MVP we keep it simple (indexed,
--- not physically partitioned) — swap to PARTITION BY LIST(repo_id) at scale.
+-- Panopticode graph store + contract registry.
+-- Single Postgres. Serving reads are 1-hop point lookups, not deep traversal.
+-- A plain repos dimension table + node/edge tables, indexed and not partitioned.
+-- At scale, use PARTITION BY LIST(repo_id).
 
 CREATE TABLE IF NOT EXISTS repos (
   repo_id    SERIAL PRIMARY KEY,
@@ -42,7 +41,7 @@ CREATE INDEX IF NOT EXISTS edges_from_idx ON edges(from_id, rel_type);
 CREATE INDEX IF NOT EXISTS edges_to_idx   ON edges(to_id, rel_type);
 CREATE INDEX IF NOT EXISTS edges_repo_idx ON edges(repo_id, rel_type);
 
--- Contract registry: iid -> defining repo. Unique on iid (doc 06 §2).
+-- Contract registry: iid -> defining repo. Unique on iid.
 CREATE TABLE IF NOT EXISTS contracts (
   iid        BYTEA PRIMARY KEY,
   kind       SMALLINT NOT NULL,   -- 0 grpc, 1 graphql
@@ -52,7 +51,7 @@ CREATE TABLE IF NOT EXISTS contracts (
   output_msg TEXT
 );
 
--- Reverse index: which repos/call-sites invoke a given contract iid (doc 05 §4).
+-- Reverse index: which repos/call-sites invoke a given contract iid.
 CREATE TABLE IF NOT EXISTS invokes (
   iid         BYTEA NOT NULL,
   caller_repo TEXT NOT NULL,
@@ -81,7 +80,7 @@ CREATE TABLE IF NOT EXISTS endpoints (
 );
 
 -- Contract summary store (durable tier; hot tier is in-process moka LRU).
--- Immutable, content-addressed by summary_key (doc 06 §8.2).
+-- Immutable, content-addressed by summary_key.
 CREATE TABLE IF NOT EXISTS summaries (
   summary_key   BYTEA PRIMARY KEY,
   fn_iid        BYTEA NOT NULL,

@@ -50,6 +50,7 @@ fn fact_kinds() -> Vec<i32> {
 fn write_flowir(dir: &std::path::Path, funcs: Vec<FlowFunction>) {
     let pkg = FlowPackage {
         manifest: Some(Manifest {
+            language: None,
             schema_version: flow::load::SCHEMA_VERSION,
             frontend: "test".to_string(),
             frontend_version: "0".to_string(),

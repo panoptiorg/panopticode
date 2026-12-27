@@ -121,6 +121,7 @@ fn arrives(tag: &str, name: &str, text: &str, data_is: usize, reuse: bool) -> (u
     ];
     let p = proto::FlowPackage {
         manifest: Some(proto::Manifest {
+            language: None,
             schema_version: 1,
             frontend: "test".into(),
             frontend_version: "0".into(),

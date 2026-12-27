@@ -1,0 +1,21 @@
+# Where data from outside comes in: the request of an entry point.
+[[source]]
+endpoint = "http"
+
+[[source]]
+endpoint = "page"
+
+[[source]]
+endpoint = "action"
+
+[[source]]
+endpoint = "graphql"
+
+[[source]]
+endpoint = "trpc"
+
+[[source]]
+endpoint = "socket"
+
+[[source]]
+endpoint = "message"

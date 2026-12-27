@@ -138,3 +138,61 @@ fn over_the_last_step_the_function_is_defaulted() {
     let o = solve(200, 20, false, 0, true);
     assert_eq!((o.defaulted, o.coarse, o.inside.len()), (1, 0, 0));
 }
+
+/// The rows and the coarse solves of a run with this bound of the work.
+/// `loose`: the language has free arguments, like TypeScript.
+fn solve_with_work(work: u64, loose: bool, name: &str) -> (Vec<Vec<String>>, u64, u64) {
+    let mut p = program(200, 20, false);
+    if loose {
+        p.set_language(Language {
+            free_arguments: true,
+            ..Default::default()
+        });
+    }
+    let library = loose && name.starts_with("node_modules/");
+    let at = p.funcs.iter().position(|f| f.name == "big").unwrap();
+    p.funcs[at].name = name.to_string();
+    p.funcs[at].is_library = library;
+    let cat = Catalog::parse(CAT, &mut p).expect("catalog");
+    let mut s = Solver::<MinSets>::new(&p, &cat);
+    s.limits.paths_per_node = 256;
+    s.limits.paths_per_pair = 4096;
+    s.limits.rows_per_function = 65536;
+    s.limits.facts_per_static = 1_000_000;
+    s.limits.work_per_solve = work;
+    s.coarse_steps = true;
+    s.solve_all();
+    let found = s.findings();
+    let j = flow::cli::findings_json(&p, &cat, &found);
+    (
+        j.iter().map(|f| f.guesses.clone()).collect(),
+        s.stats.functions_solved_coarse,
+        s.stats.functions_defaulted_by_bound,
+    )
+}
+
+/// The work alone never takes the body of a function away: the last step has
+/// no bound for it. A Go program has no such bound at all.
+#[test]
+fn a_solve_with_too_much_work_gets_smaller_limits() {
+    let (found, coarse, defaulted) = solve_with_work(1, true, "big");
+    assert_eq!((coarse, defaulted, found.len()), (1, 0, 1), "{found:?}");
+    let exact = (vec![Vec::<String>::new()], 0, 0);
+    assert_eq!(solve_with_work(0, true, "big"), exact, "no bound");
+    assert_eq!(solve_with_work(1, false, "big"), exact, "a Go program");
+}
+
+/// A function of an installed package has smaller limits from the start: here
+/// a path is cut, and the finding says so.
+#[test]
+fn a_function_of_a_package_has_smaller_limits() {
+    let of = |loose, name| solve_with_work(0, loose, name).0;
+    let package = "node_modules/a/index.js:big";
+    let cut = of(true, package);
+    assert!(
+        cut.iter().flatten().any(|g| g.starts_with("widened")),
+        "{cut:?}"
+    );
+    assert_eq!(of(true, "src/a.ts:big"), vec![Vec::<String>::new()]);
+    assert_eq!(of(false, package), vec![Vec::<String>::new()]);
+}

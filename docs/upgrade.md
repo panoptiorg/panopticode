@@ -2,7 +2,7 @@
 
 For `taint` and the other commands of 0.5.0: update the download name and read
 about the new facts of the frontend. Nothing else is necessary. For the new
-analysis of Go services, read [how-it-works.md](how-it-works.md).
+analysis `scan`, read [how-it-works.md](how-it-works.md).
 
 ## What is the same
 
@@ -42,10 +42,16 @@ because a limit was reached or the frontend failed.
 
 ## If you want `scan`
 
-`scan` is a second analysis, only for Go services. It needs `pc-fe` 1.0.0 and
-Go on the `PATH`. See [cli.md](cli.md#scan).
+`scan` is a second analysis, for services in Go, TypeScript and JavaScript, with
+Svelte and JSX. It joins them at gRPC, HTTP, GraphQL and Kafka calls. It is more
+exact than `taint`, so start with it when you begin something new. For Go it needs
+`pc-fe` 1.0.0 and Go on the `PATH`; for TypeScript `pc-fe-ts` 1.0.0 and Node.js. See
+[cli.md](cli.md#scan).
 
-It does not read the catalog of `taint`. It has its own
+`taint` stays for users of 0.5.0. Use it too when you want React or Svelte pages and
+Go services in one program, with your own catalog.
+
+`scan` does not read the catalog of `taint`. It has its own
 [rule files](rules.md), and the built-in ones are on by default. If you have a
 catalog of your own, write its rows again:
 

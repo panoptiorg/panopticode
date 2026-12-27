@@ -23,7 +23,7 @@ the same object, another caller of the same helper, a masked value.
 
     scripts/exam.py --panopticode core/target/release/panopticode
 
-This needs Go, `panopticode` and the frontend `pc-fe` (`--frontend PATH`). Each package is scanned as a program of its
+This needs Go, `panopticode` and the frontend `pc-fe` (`--go-frontend PATH`). Each package is scanned as a program of its
 own. The table gives the real pairs, the pairs found with strong routes and with all routes, and the false pairs of
 both.
 

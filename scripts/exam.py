@@ -176,7 +176,7 @@ def scan(packages, options, temp):
     folders = [make_service(temp / "code", package) for package in packages]
     results = temp / "results"
     command = [options.panopticode, "scan", *map(str, folders), "--results", str(results),
-               "--frontend", options.frontend, "--rules", str(RULES), "--jobs", str(options.jobs),
+               "--go-frontend", options.go_frontend, "--rules", str(RULES), "--jobs", str(options.jobs),
                # api is the edge of each program: its code is no part of the scan
                "--leave-out", r"^example\.com/exam/api$", "--format", "json", "--guesses"]
     log = temp / "scan.log"
@@ -252,7 +252,7 @@ def arguments():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("packages", nargs="*", metavar="PACKAGE", help="only these packages, one line for each")
     parser.add_argument("--panopticode", default="panopticode", help="the program to measure")
-    parser.add_argument("--frontend", default=os.environ.get("PANOPTI_GO_FRONTEND", "pc-fe"),
+    parser.add_argument("--go-frontend", default=os.environ.get("PANOPTI_GO_FRONTEND", "pc-fe"),
                         help="the Go frontend")
     parser.add_argument("--set", help="only the packages of this set, for example v or w1")
     parser.add_argument("--show", choices=["lost", "false", "false-sure"],

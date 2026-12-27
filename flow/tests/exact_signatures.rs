@@ -7,6 +7,12 @@ use flow::catalog::Catalog;
 use flow::ir::*;
 use flow::solve::{Finding, Solver};
 
+const TYPESCRIPT: Language = Language {
+    free_arguments: true,
+    types_by_shape: true,
+    named_interface_is_object: true,
+};
+
 const CAT: &str = r#"
 kinds = ["remote"]
 
@@ -225,6 +231,57 @@ fn what_is_not_known_excludes_no_function() {
         let on = solve(&field_of(of_function, of_function, of_call), true);
         assert_eq!(on.others, 0, "a function was excluded");
         assert_eq!(hits(&on), BOTH, "{:#?}", on.findings);
+    }
+}
+
+/// `onClick((text, index) => {…})`, and the caller gives only the text. Two
+/// objects with other type names can have the same parts, and `string | number`
+/// takes both. But a text is no list.
+#[test]
+fn a_typescript_call_runs_each_function_that_can_take_its_values() {
+    const LIST: Of = Of(Class::TypeCollection, "");
+    let cases: [(&[Of], &[Of], &[(&str, u8)]); 5] = [
+        (&[TEXT, TEXT], &[TEXT], &BOTH),
+        (&[TEXT], &[TEXT, COUNT], &BOTH),
+        (&[SECOND], &[FIRST], &BOTH),
+        (&[TEXT], &[COUNT], &BOTH),
+        (&[LIST], &[TEXT], &ONE),
+    ];
+    for (second, called, want) in cases {
+        let mut p = field_of((called, &[]), (second, &[]), (called, &[]));
+        p.set_language(TYPESCRIPT);
+        let on = solve(&p, true);
+        assert_eq!(hits(&on), want, "{:#?}", on.findings);
+    }
+}
+
+/// `const f = (a, b) => show(kept)` and `f()`: the captured variable stands
+/// after the two parameters, also when the call gives no argument.
+#[test]
+fn a_call_with_fewer_arguments_reads_the_captured_variable() {
+    for given in 0..3 {
+        let mut p = Program::new();
+        p.set_language(TYPESCRIPT);
+        let inner = p.declare("pkg.use$1");
+        let mut b = FuncBuilder::new(inner, "pkg.use$1");
+        let _ = (b.param(0, S), b.param(1, S));
+        let kept = b.capture_param(2, 0, S);
+        let c = p.extern_callee("one.Do");
+        b.call(Disp::Static, static_call(c), false, &[kept], &[]);
+        b.finish(&mut p);
+
+        let id = p.declare("pkg.use");
+        let mut b = FuncBuilder::new(id, "pkg.use");
+        let c = p.extern_callee("src.Get");
+        let data = b.call(Disp::Static, static_call(c), false, &[], &[S]).1[0];
+        let f = b.func_ref(inner);
+        b.store(data, Content::capture(0), f);
+        let args: Vec<NodeId> = (0..given).map(|_| b.local(S)).collect();
+        b.call_value(f, &args, &[]);
+        b.finish(&mut p);
+
+        let on = solve(&p, true);
+        assert_eq!(hits(&on), ONE, "{given} arguments: {:#?}", on.findings);
     }
 }
 

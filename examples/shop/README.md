@@ -32,7 +32,7 @@ panopticode ask api orders CreateOrder
 panopticode ask into billing server.go:49
 ```
 
-With more than one folder, `scan` also joins the services at their gRPC calls. It does not join the queue.
+With more than one folder, `scan` also joins the services: at their gRPC calls, and at the Kafka topic between `orders` and `mailer`.
 
 ## What to look for
 
@@ -50,7 +50,7 @@ The scan joins the four services. The part about `orders`:
 
 ```text
 …
-orders: 15 routes, 14 strong, 3 API methods
+orders: 18 routes, 17 strong, 3 API methods
 
 gRPC orders.Server.ListOrders  (server.go:128)
   sql    store.go:49  <- Page.SortBy
@@ -65,6 +65,7 @@ gRPC orders.Server.CreateOrder  (server.go:42)
   log    server.go:103  <- Pickup.PointId
   log    notify.go:24  <- Address.Zip  [likely]
   call   server.go:85  to shop.billing.v1.BillingService/Charge: CustomerEmail <- CustomerEmail, Comment <- Note
+  call   notify.go:49  to kafka:order-events: value.email <- CustomerEmail, value <- (Address.City, CustomerEmail) and 1 more  [likely]
 
 gRPC orders.Server.GetOrder  (server.go:107)
   log    server.go:111  <- Id  [checked]
@@ -87,7 +88,7 @@ services:
 
 1. sure: `AmountCents, Comment, CustomerEmail, OrderId` of `billing.Charge`
 2. sure: `CustomerEmail, Note` of `orders.CreateOrder` → field Comment of `billing.Charge`
-3. sure: `any field` of `gateway.createOrder` → field Note of `orders.CreateOrder` → field Comment of `billing.Charge`
+3. sure: `body` of `gateway.createOrder` → field Note of `orders.CreateOrder` → field Comment of `billing.Charge`
 …
 ```
 

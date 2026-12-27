@@ -1,0 +1,34 @@
+diff --git a/examples/notes/src/notes.ts b/examples/notes/src/notes.ts
+index ca8fcfc..d568ce3 100644
+--- a/examples/notes/src/notes.ts
++++ b/examples/notes/src/notes.ts
+@@ -10,7 +10,7 @@ export class NotesController {
+   };
+ 
+   show = async (req: Request, res: Response) => {
+-    const id = Number(req.params.id);
++    const id = req.params.id;
+     const note = await this.store.find(id);
+     if (!note) {
+       log.warn(`no note ${req.params.id}`);
+@@ -22,6 +22,7 @@ export class NotesController {
+ 
+   async create(req: Request, res: Response) {
+     const { text, friend } = req.body;
++    log.info({ text }, "new note");
+     await this.store.add(text);
+     if (friend) {
+       await fetch(`https://mail.example.com/send?to=${friend}`, { method: "POST" });
+diff --git a/examples/notes/src/store.ts b/examples/notes/src/store.ts
+index aea3f69..cf5e11f 100644
+--- a/examples/notes/src/store.ts
++++ b/examples/notes/src/store.ts
+@@ -8,7 +8,7 @@ export class NotesStore {
+     return rows;
+   }
+ 
+-  async find(id: number) {
++  async find(id: string) {
+     const { rows } = await pool.query("SELECT id, text FROM notes WHERE id = " + id);
+     return rows[0];
+   }

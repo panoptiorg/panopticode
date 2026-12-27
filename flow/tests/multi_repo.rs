@@ -79,6 +79,7 @@ fn pkg(flows: bool, pad: usize) -> proto::FlowPackage {
     ];
     proto::FlowPackage {
         manifest: Some(proto::Manifest {
+            language: None,
             schema_version: 1,
             frontend: "test".into(),
             frontend_version: "0".into(),
@@ -491,6 +492,7 @@ accepts = ["t"]
         });
         proto::FlowPackage {
             manifest: Some(proto::Manifest {
+                language: None,
                 schema_version: 1,
                 frontend: "test".into(),
                 frontend_version: "0".into(),

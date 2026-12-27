@@ -16,7 +16,7 @@
 //! nothing more. Only the sets of results that the run took count, so a solve
 //! that is ahead of the run notes also if it got the set.
 
-use super::content::{longest, set_longest, Path, LAST_SET};
+use super::content::{longest, looping, set_longest, set_looping, Path, LAST_SET};
 use std::cell::RefCell;
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -229,6 +229,7 @@ pub struct SharedSets {
     most: u32,
     printers: Vec<Printer>,
     longest: usize,
+    looping: Arc<[u64]>,
 }
 
 struct AllSets {
@@ -264,6 +265,7 @@ impl SharedSets {
                 most: l.most,
                 printers: l.printers.clone(),
                 longest: longest(),
+                looping: looping(),
             };
             for (place, n) in l.places.iter().zip(1..).filter(|(p, _)| **p > 0) {
                 shared.place(n).store(*place as u64, Relaxed);
@@ -301,6 +303,7 @@ impl SharedSets {
     /// This thread solves with the shared sets from now on.
     pub fn join(self: &Arc<Self>) {
         set_longest(self.longest);
+        set_looping(Arc::clone(&self.looping));
         let new = LeftOut {
             printers: self.printers.clone(),
             solve: Some(Solve::new(self)),

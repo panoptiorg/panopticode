@@ -423,6 +423,7 @@ fn a_package_without_decl_types_is_counted() {
         });
         proto::FlowPackage {
             manifest: Some(proto::Manifest {
+                language: None,
                 schema_version: 1,
                 frontend: "test".into(),
                 frontend_version: "0".into(),
@@ -436,12 +437,14 @@ fn a_package_without_decl_types_is_counted() {
                     r#type: 0,
                     name: String::new(),
                     wire: String::new(),
+                    loops: false,
                 },
                 proto::FieldDef {
                     owner_type: 0,
                     r#type: 0,
                     name: "href".into(),
                     wire: String::new(),
+                    loops: false,
                 },
             ],
             consts: vec![String::new()],

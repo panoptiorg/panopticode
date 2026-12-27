@@ -65,9 +65,79 @@ const BEHIND_POINTER: u32 = u32::MAX;
 /// it does not count in `SharedWrites::writes_some`.
 const ELEMENT: u32 = u32::MAX - 1;
 
+/// The same for a store that can reach each field of an object, in a language
+/// where an object is like a map: `o[name] = v`, `Object.assign(o, p)`.
+const ANY_FIELD: u32 = u32::MAX - 2;
+
 /// The same for an element that is a struct: this number and the number of the
 /// type.
 const STRUCT_ELEMENT: u32 = 1 << 31;
+
+/// The steps that can write each field of an object, with their numbers. In a
+/// language with types of its own for objects, no step does this.
+pub fn writes_of_any_field(func: &crate::ir::Func) -> impl Iterator<Item = (u32, &Step)> {
+    let is_map = func.language.free_arguments;
+    let nodes = &func.flow.nodes;
+    let steps = (0..).zip(&func.flow.steps).filter(move |_| is_map);
+    steps.filter(|(_, st)| match st.op() {
+        Op::Store => kind_of(st) == Some(ContentKind::Unknown),
+        // a new value has a node of its own: this one goes into the object
+        Op::Copy => !matches!(
+            nodes[st.to as usize].kind(),
+            NodeKind::NodeLocal | NodeKind::NodeConst | NodeKind::NodeReturn
+        ),
+        _ => false,
+    })
+}
+
+/// The object that a function gives to a method.
+#[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+enum On {
+    /// The function makes the object: what the method writes there is not in an
+    /// object that somebody else has. `new Router()` runs a constructor so.
+    New,
+    /// The object of the function itself.
+    Receiver,
+    Other,
+}
+
+/// For each method that the function calls directly: on which object. `given`
+/// are the nodes that can hold an object that the function did not make.
+fn called_on(func: &crate::ir::Func, given: &BTreeSet<u32>) -> BTreeMap<u32, On> {
+    let mut out = BTreeMap::new();
+    for (s, info) in func.flow.sites.iter().zip(&func.sites) {
+        let on = match s.args.first().filter(|_| s.has_receiver) {
+            Some(n) if !given.contains(n) => On::New,
+            Some(n) if func.flow.nodes[*n as usize].kind() == NodeKind::NodeReceiver => {
+                On::Receiver
+            }
+            _ => On::Other,
+        };
+        for c in &info.candidates {
+            if let crate::ir::Callee::Func(g) = c.callee {
+                let known = out.entry(g).or_insert(on);
+                *known = on.max(*known);
+            }
+        }
+    }
+    out
+}
+
+/// Sets of bits, each one once.
+#[derive(Default)]
+struct Interned {
+    sets: Vec<Vec<u64>>,
+    ids: HashMap<Vec<u64>, u32>,
+}
+
+impl Interned {
+    fn id(&mut self, set: Vec<u64>) -> u32 {
+        *self.ids.entry(set).or_insert_with_key(|set| {
+            self.sets.push(set.clone());
+            self.sets.len() as u32 - 1
+        })
+    }
+}
 
 impl SharedWrites {
     /// Does the function `f` write one of the fields at all?
@@ -84,6 +154,11 @@ impl SharedWrites {
     /// Can the function `f` write an element of a list or of a map that it gets?
     pub fn writes_elements(&self, f: u32) -> bool {
         self.has(Some(f), ELEMENT)
+    }
+
+    /// Can the function `f` write each field of an object that it gets?
+    pub fn writes_any_field(&self, f: u32) -> bool {
+        self.has(Some(f), ANY_FIELD)
     }
 
     /// Can the function `f` write an element that is a struct of the type?
@@ -372,6 +447,9 @@ pub fn shared_writes(
 ) -> SharedWrites {
     let mut out = SharedWrites::default();
     let mut written: Vec<BTreeSet<u32>> = Vec::with_capacity(prog.funcs.len());
+    // the same for the object of the method itself
+    let mut own_written: Vec<BTreeSet<u32>> = Vec::with_capacity(prog.funcs.len());
+    let mut calls: Vec<BTreeMap<u32, On>> = Vec::with_capacity(prog.funcs.len());
     let captured = captured(prog);
     for cells in captured.variables().into_values() {
         for c in &cells {
@@ -427,7 +505,7 @@ pub fn shared_writes(
         .collect();
     for (f, func) in prog.funcs.iter().enumerate() {
         let flow = &func.flow;
-        let mut fields = BTreeSet::new();
+        let (mut fields, mut own_fields) = (BTreeSet::new(), BTreeSet::new());
         // the nodes that get their value from the caller, from a call or
         // from a step: what they hold can be an object that this function
         // did not make
@@ -462,6 +540,9 @@ pub fn shared_writes(
         let read: BTreeSet<(u32, u32, u32)> = loads
             .filter_map(|st| Some((st.to, st.from, field(st)?.payload())))
             .collect();
+        if all && writes_of_any_field(func).any(|(_, st)| given.contains(&st.to)) {
+            fields.insert(ANY_FIELD);
+        }
         for st in flow
             .steps
             .iter()
@@ -487,7 +568,10 @@ pub fn shared_writes(
             };
             let counts = all || holds_object(prog, (f as u32, st.from));
             if counts && !read.contains(&(st.from, st.to, c.payload())) {
-                fields.insert(c.payload());
+                match flow.nodes[st.to as usize].kind() {
+                    NodeKind::NodeReceiver => own_fields.insert(c.payload()),
+                    _ => fields.insert(c.payload()),
+                };
             }
         }
         // `&x.name`: the value goes into a cell
@@ -533,8 +617,10 @@ pub fn shared_writes(
             fields.extend(fields_of.get(name).into_iter().flatten());
         }
         written.push(fields);
+        own_written.push(own_fields);
+        calls.push(called_on(func, &given));
     }
-    for x in written.iter().flatten() {
+    for x in written.iter().chain(&own_written).flatten() {
         let n = out.fields.len() as u32;
         out.fields.entry(*x).or_insert(n);
     }
@@ -559,40 +645,57 @@ pub fn shared_writes(
     {
         out.no_fields[*bit as usize / 64] |= 1 << (bit % 64);
     }
-    out.set_of = vec![0; comps.iter().map(|c| c.len()).sum()];
-    // the empty set is the set of most functions
-    out.sets.push(Vec::new());
-    for comp in comps {
+    // for each function what it writes in its own object, in other objects, and
+    // both
+    let mut sets = Interned::default();
+    let nothing = sets.id(vec![0; words]);
+    let functions = comps.iter().map(|c| c.len()).sum();
+    let (mut own_of, mut other_of) = (vec![nothing; functions], vec![nothing; functions]);
+    out.set_of = vec![nothing; functions];
+    let bits = |of: &[BTreeSet<u32>], comp: &[u32]| {
         let mut set = vec![0u64; words];
-        let written = comp.iter().filter_map(|f| written.get(*f as usize));
-        for x in written.flatten() {
+        for x in comp.iter().filter_map(|f| of.get(*f as usize)).flatten() {
             let bit = out.fields[x];
             set[bit as usize / 64] |= 1 << (bit % 64);
         }
-        let of_callees: BTreeSet<u32> = comp
-            .iter()
-            .flat_map(|f| below(*f))
-            .map(|g| out.set_of[g as usize])
-            .collect();
-        for i in &of_callees {
-            for (w, x) in set.iter_mut().zip(&out.sets[*i as usize]) {
-                *w |= x;
+        set
+    };
+    let join = |to: &mut Vec<u64>, from: &[u64]| {
+        to.iter_mut().zip(from).for_each(|(w, x)| *w |= x);
+    };
+    let mut set_of = std::mem::take(&mut out.set_of);
+    for comp in comps {
+        let (mut own, mut other) = (bits(&own_written, comp), bits(&written, comp));
+        // in a group of functions that call each other an object can go around
+        let is_group = comp.len() > 1 || below(comp[0]).contains(&comp[0]);
+        let mut callees: BTreeSet<(u32, u32, On)> = BTreeSet::new();
+        for f in comp {
+            let on = calls.get(*f as usize).filter(|_| !is_group);
+            callees.extend(below(*f).into_iter().map(|g| {
+                let on = on.and_then(|c| c.get(&g)).copied().unwrap_or(On::Other);
+                (own_of[g as usize], other_of[g as usize], on)
+            }));
+        }
+        for (of_object, of_others, on) in callees {
+            join(&mut other, &sets.sets[of_others as usize]);
+            match on {
+                On::New => {}
+                On::Receiver => join(&mut own, &sets.sets[of_object as usize]),
+                On::Other => join(&mut other, &sets.sets[of_object as usize]),
             }
         }
-        if set.iter().all(|w| *w == 0) {
-            continue;
+        if is_group {
+            join(&mut other, &own);
+            own.fill(0);
         }
-        // a function that adds nothing shares the set of its callee
-        let known = of_callees
-            .into_iter()
-            .find(|i| out.sets[*i as usize] == set);
-        let id = known.unwrap_or_else(|| {
-            out.sets.push(set);
-            out.sets.len() as u32 - 1
-        });
-        for f in comp {
-            out.set_of[*f as usize] = id;
+        let mut all = own.clone();
+        join(&mut all, &other);
+        let (own, other, all) = (sets.id(own), sets.id(other), sets.id(all));
+        for f in comp.iter().map(|f| *f as usize) {
+            (own_of[f], other_of[f], set_of[f]) = (own, other, all);
         }
     }
+    out.set_of = set_of;
+    out.sets = sets.sets;
     out
 }

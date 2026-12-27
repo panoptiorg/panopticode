@@ -1,9 +1,13 @@
-# How the Go analysis works
+# How `scan` works
 
 This page says what happens between `panopticode scan ./orders` and the list of
 routes, and when you can trust a route. It is about `scan` and the commands on
 top of it (`links`, `ask`, `diff`). The other analysis, `taint`, has its own
 page: [architecture.md](architecture.md).
+
+The examples are in Go. For TypeScript, JavaScript, Svelte and JSX, the frontend
+is `pc-fe-ts`, and the engine and all steps after it are the same.
+[TypeScript and JavaScript](#typescript-and-javascript) says what is different.
 
 ## The picture
 
@@ -30,7 +34,7 @@ flowchart LR
 5. `ask` answers questions about the routes. `diff` compares two versions of a
    service. `ask` runs no engine.
 
-No code of your service runs. The service must build: `pc-fe` needs its types.
+No code of your service runs. A Go service must build: `pc-fe` needs its types.
 
 `scan` reads the code of the service, and these libraries:
 
@@ -88,6 +92,44 @@ HTTP request, or a field of a request to another service.
 The files `starts.toml` and `sinks-*.toml` in [`rules/`](../rules/README.md)
 list the starts and the ends. Add your own with `--rules`.
 
+## TypeScript and JavaScript
+
+**What the scan reads.** All files of the folder with the endings `.ts`, `.tsx`,
+`.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs` and `.svelte`. It does not read:
+
+- test files and stories (`*.test.*`, `*.spec.*`, `*.stories.*`), and folders
+  such as `test`, `tests` and `__tests__`;
+- folders with results of a build, such as `dist`, `build` and `out`;
+- folders with a dot at the start of the name;
+- `node_modules`, as a part of your service. The scan reads the types of a
+  package there, and the rules say what its functions do. When no rule describes a
+  package that the project imports, the scan [reads its
+  code](https://github.com/panoptiorg/panoptife-ts/blob/main/docs/facts.md#which-packages-are-read),
+  if it is not too large.
+
+For a repository with several packages, scan its root folder. Then a call from
+one package to another is an ordinary call. When you scan only one package, the
+others are a black box.
+
+**Entries.** A function is an entry when a rule says that a library calls it:
+
+- handlers of web servers, such as `app.get("/users", handler)` of Express or a
+  method with `@Get()` of NestJS;
+- the route files of Next.js and SvelteKit;
+- resolvers of GraphQL, procedures of tRPC, and functions that get messages.
+
+The [list of the libraries](../rules/README.md#typescript-and-javascript) has the
+names. A value that a page reads is a start too, for example `location.search`.
+
+**Names.** A function has the name of its file and its own name:
+`src/users.ts:UsersController.create`. Many handlers have no name of their own.
+Then the scan shows a number and the address: `server.ts:$1 of POST /users`. The
+number changes when a new function comes before it. So use the address in a
+[question](cli.md#names-in-a-question).
+
+**Types.** The scan needs the types of the libraries, but the project does not
+have to compile without an error.
+
 ## One function, then the next one
 
 The engine solves each function by itself and writes a **summary**: what goes
@@ -119,8 +161,8 @@ The summary of `normalize` in words:
 and not in `text`. So the scan shows one route, to the second log line:
 
 ```text
-HTTP handler tiny.handle  (main.go:19)
-  log    main.go:23
+HTTP handler tiny.handle of POST /users  (main.go:19)
+  log    main.go:23  <- body, query
 ```
 
 The order of the work follows from this:
@@ -200,8 +242,8 @@ log.Print(lib.Clean(in))
 ```
 
 ```text
-HTTP handler uses.unknown  (main.go:11)
-  log    main.go:12  [guess]  guess: assumed: lib.Clean argument 0 reaches result 0
+HTTP handler uses.unknown of GET /clean  (main.go:11)
+  log    main.go:12  <- body, query  [guess]  guess: assumed: lib.Clean argument 0 reaches result 0
 ```
 
 Look at `lib.Clean`. There are two cases:
@@ -245,7 +287,7 @@ below that path, and that `url.QueryEscape` gives a text that cannot change an
 address. It sees a check also in a function of yours:
 after `if err := checkID(id); err != nil { return err }` the value is a UUID when
 `checkID` returns an error each time that `uuid.Parse` fails.
-[`checks.toml`](../rules/checks.toml) has the list.
+[`checks.toml`](../rules/go/checks.toml) has the list.
 
 A check of a field ends where the field can get another value: at an assignment,
 and at a call that can write the object, such as `json.Unmarshal(body, &form)`. A
@@ -291,9 +333,9 @@ on random programs:
 [`join_is_one_run.rs`](../flow/tests/join_is_one_run.rs) and
 [`answers_are_one_run.rs`](../flow/tests/answers_are_one_run.rs).
 
-Some things are lost at a border: a queue, a database and a plain HTTP call are
-not joined, and a constant that the caller sends does not switch off code in the
-other service. See [many-services.md](many-services.md) and
+The borders are gRPC, HTTP, GraphQL and Kafka calls. Some things are lost there:
+a database and other queues are not joined, and a constant that the caller sends
+does not switch off code in the other service. See [many-services.md](many-services.md) and
 [limitations.md](limitations.md#scan).
 
 ## Limits of a run

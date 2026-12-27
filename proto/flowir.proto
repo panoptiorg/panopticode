@@ -69,6 +69,16 @@ message Manifest {
   string frontend = 2;                // "go", "ts", "jvm"
   string frontend_version = 3;
   repeated FactKind facts = 4;
+  Language language = 5;              // absent: each statement in it is false
+}
+
+// What the language of the functions in this file allows. The engine follows it
+// for each function, so one program can have functions of several languages.
+message Language {
+  bool free_arguments = 1;            // a call can give more or fewer arguments than the function declares
+  bool types_by_shape = 2;            // two types with the same parts are the same type, whatever their names are
+  bool named_interface_is_object = 3; // a value whose type is an interface with a name is an object, never a text
+  repeated string library_folders = 4; // the code of installed libraries: symbols of functions start with one of these folders
 }
 
 enum FactKind {
@@ -104,11 +114,15 @@ enum FactKind {
   FACT_REMOTE_SITES = 29;             // Site.remote is stated (absent: not stated, not "no remote call")
   FACT_ORDER = 30;                    // FlowFunction.blocks and Site.step are stated (absent: the order of steps and calls is not known)
   FACT_CHECKS = 31;                   // Block.checks and Block.endings are stated (absent: it is not known what a branch tells)
+  FACT_REQUESTS = 32;                 // Site.request, Site.response, and place and names of MessagePart are stated (absent: not stated, not "no request")
 }
 
 // Interned (owner type, field name). `wire` is set when the field has a wire
-// identity (protobuf field number, JSON key), so that languages agree at a
-// service boundary. `json:` without a key: JSON leaves the field out.
+// identity, so that languages agree at a service boundary: `pb:<number>` for a
+// protobuf field, `json:<name>` for a name in JSON, in a form, in a query, in a
+// path or in the headers. Empty: the name of the field. `json:` without a name:
+// the field does not go over the wire. `json:*`: the fields of the value stand
+// in the place of this field (an embedded struct).
 message FieldDef {
   uint32 owner_type = 1;              // index into FlowPackage.types
   string name = 2;
@@ -116,6 +130,8 @@ message FieldDef {
   // index into FlowPackage.types, 0 = not stated. A package states the fields and their types of
   // each message that its gRPC methods, and its calls of other services, take or give.
   uint32 type = 4;
+  // The value can lead back to an object that has the field: `node.parent`, `block.next`.
+  bool loops = 5;
 }
 
 message FlowFunction {
@@ -193,9 +209,15 @@ message Ending {
 // the endpoint kind; the frontend states only the entry.
 message Endpoint {
   uint32 kind = 1;                    // transport ("grpc", "http", "kafka", "graphql", ...), index into FlowPackage.strings
-  // The contract, index into FlowPackage.strings; 0 when there is none. For a gRPC method it is the
-  // full name of the method on the wire ("/acme.billing.v1.Billing/Charge"), when the generated code
-  // says it. Else it is the contract key of the CGF.
+  // The contract, index into FlowPackage.strings; 0 when there is none, or when it is not known. Both
+  // sides of a call have the same text:
+  //   gRPC     "/acme.billing.v1.Billing/Charge", the full name of the method on the wire, when the
+  //            generated code says it; else the contract key of the CGF
+  //   HTTP     "http:POST /users/{}": the method, `*` for any or not known, and the canonical path
+  //            (testdata/http-canon-vectors.json). The path of a client can begin with `{}`: the base
+  //            address is not known
+  //   GraphQL  "graphql:Mutation.createUser": the type and the field of the schema
+  //   Kafka    "kafka:orders": the topic
   uint32 contract = 2;
   repeated uint32 params = 3;         // parameter indexes (the numbering of NODE_PARAM)
   // Parts of the entered parameters that can only hold one of a set of
@@ -206,17 +228,39 @@ message Endpoint {
   // text. Leaf paths only: a parent that also holds other parts is not listed.
   repeated ClosedPath closed = 4;
   // The parameters that are not the request but hold it. All other parameters are the request.
+  // With FACT_REQUESTS: also where each part of the request is on the wire.
   repeated MessagePart requests = 5;
-  // The parameter that gets the answer. Absent: the first result is the answer.
+  // The part that gets the answer: in a parameter, or with `result` in the first result. Absent: the
+  // first result is the answer.
+  // With FACT_REQUESTS and a contract that is not of gRPC: an answer without a place says that the
+  // handler answers in a way that the facts do not show, so the reader must not say "nothing comes back".
   MessagePart answer = 6;
 }
 
-// The part of a parameter that holds messages: a gRPC stream has those that come in under one
-// path, and those that go out under another one.
+// The part of a value that holds a message, or a part of a request or an answer: a gRPC stream has
+// the messages that come in under one path, and those that go out under another one; an HTTP request
+// has a body and headers.
 message MessagePart {
-  uint32 param = 1;                   // numbered as Endpoint.params
-  repeated Content path = 2;          // from the parameter to a message, as in ClosedPath
-  uint32 type = 3;                    // the type of the messages, index into FlowPackage.types
+  uint32 param = 1;                   // numbered as Endpoint.params; in Site.request the index of the argument, in Site.response the index of the result
+  repeated Content path = 2;          // from the value to the part, as in ClosedPath
+  // The type of the part, index into FlowPackage.types: the owner of the fields below it. 0 = not
+  // stated. In a language with one owner for all objects it is this owner.
+  uint32 type = 3;
+  // Where the part is on the wire (FACT_REQUESTS), index into FlowPackage.strings: "body", "query",
+  // "path" and "headers" of HTTP, "args" and "data" of GraphQL, "value", "key" and "headers" of
+  // Kafka. Empty: it is the whole request, or its place is not known. One part can be at two places:
+  // then there are two entries with the same path.
+  uint32 place = 4;
+  // The names on the wire from the place to this part, indexes into FlowPackage.strings: the argument
+  // `input` of a GraphQL field is at "args" with the name "input". A part below another part can have
+  // its own entry: the entry says which name a value has that has no name in the code.
+  repeated uint32 names = 5;
+  // Only in Site.request and Site.response: the contract, when it is not the one of the call. One
+  // GraphQL operation can ask for more than one field. Index into FlowPackage.strings; 0 = Site.rpc.
+  uint32 contract = 6;
+  // Only in Endpoint.answer: the part is in the first result, not in a parameter. A handler that gives
+  // an object of the platform for its answer has the data in the body of this object.
+  bool result = 7;
 }
 
 // A part of an endpoint parameter, by path from the parameter value.
@@ -554,10 +598,11 @@ message Site {
   // The arguments that are a list which the function made (FACT_CHECKS). An argument that has no
   // entry can be such a list too.
   repeated ListArg lists = 15;
-  // The gRPC method of another service that gets data at this call: its full name, as
-  // Endpoint.contract has it, index into FlowPackage.strings; 0 = not known. Stated on the call of
-  // a method of a generated client, also through an interface of the program that only this client
-  // has, and on each Send or SendMsg into the stream of such a method.
+  // The contract of the other service that gets data at this call, as Endpoint.contract has it, index
+  // into FlowPackage.strings; 0 = not known. For gRPC it is stated on the call of a method of a
+  // generated client, also through an interface of the program that only this client has, and on each
+  // Send or SendMsg into the stream of such a method. For HTTP, GraphQL and Kafka it is stated on the
+  // call that sends the request (FACT_REQUESTS).
   uint32 rpc = 16;
   // The steps of the function say everything that this call does: a method of a gRPC stream reads or
   // writes the messages of the stream, and runs no code of the program. The site has no targets, and
@@ -570,6 +615,27 @@ message Site {
   // Only with `rpc`: the call puts a message, its first argument after the receiver, into a stream
   // that is open.
   bool sends = 19;
+  // The parts of the arguments that go over the wire (FACT_REQUESTS), for a call whose `rpc` is a
+  // contract of HTTP, GraphQL or Kafka. A frontend can put one more argument behind the real ones,
+  // when the function made the text of the request from a value: `fetch(u, {body: JSON.stringify(x)})`
+  // has the argument x, at the place "body". So the names in x are not lost.
+  repeated MessagePart request = 20;
+  // The parts of the results that hold the answer (FACT_REQUESTS). For Kafka: the message that the
+  // call gets from the topic; such a call has no `request`.
+  repeated MessagePart response = 21;
+  // Where the request goes (FACT_REQUESTS), for a contract of HTTP, index into FlowPackage.strings:
+  // the host and the port that the code says (`orders:8080`); `/` when the address has no host, so the
+  // request goes to the server that gave the page; `{ORDERS_URL}`, the name of the setting or of the
+  // variable, when the code has only a name for the host; empty when it does not say anything.
+  uint32 host = 22;
+  // One more name whose rules count for this call, index into FlowPackage.strings; 0 = none. An
+  // element of a page has the name of its tag, and the rules for each element count too.
+  uint32 like = 30;
+  // The framework makes this call of an entry, for example of the function that loads the data of a
+  // page. The call stands for the caller outside, so what the entry gives back comes here. Each
+  // other caller of an entry in the program gets nothing of the request that comes from outside,
+  // but for a call of a function value: a function around the entry calls it for the framework.
+  bool by_framework = 31;
 }
 
 // A list between the arguments of a call. When the call starts, it begins with these values, in this

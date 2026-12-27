@@ -642,21 +642,34 @@ impl<'a, W: Weight> Ways<'a, W> {
                 .chain(self.constant(st.from).map(|m| (Path::EMPTY, m)))
                 .collect()
         };
-        let new: Vec<(&crate::proto::Step, Vec<(Path, Mark)>)> =
-            steps.map(|st| (st, known(st))).collect();
-        for (st, _) in &new {
-            self.renew(&mut s, self.n(st.to));
+        // a node can get one of several values from the same block: only what is
+        // true for each of them counts
+        let mut new: BTreeMap<u32, (State, Vec<&crate::proto::Step>)> = BTreeMap::new();
+        for st in steps {
+            let to = self.n(st.to);
+            let places = known(st)
+                .into_iter()
+                .map(|(p, m)| (Known::Place(to, p), m))
+                .collect();
+            new.entry(to)
+                .and_modify(|(all, from)| {
+                    *all = meet(all, &places);
+                    from.push(st);
+                })
+                .or_insert((places, vec![st]));
         }
-        for (st, known) in &new {
-            for (p, m) in known {
-                self.put(&mut s, Known::Place(self.n(st.to), *p), m.clone());
+        for to in new.keys() {
+            self.renew(&mut s, *to);
+        }
+        for (to, (known, from)) in &new {
+            for (k, m) in known {
+                self.put(&mut s, *k, m.clone());
             }
-            if new.iter().all(|(x, _)| self.n(x.to) != self.n(st.from)) {
-                self.put(
-                    &mut s,
-                    Known::Holds(self.n(st.to), self.n(st.from), Path::EMPTY),
-                    self.same(st),
-                );
+            if let [st] = from[..] {
+                if !new.contains_key(&self.n(st.from)) {
+                    let holds = Known::Holds(*to, self.n(st.from), Path::EMPTY);
+                    self.put(&mut s, holds, self.same(st));
+                }
             }
         }
         s
@@ -2181,6 +2194,14 @@ impl<'a, W: Weight> Ways<'a, W> {
             steps(stores(&into_pointed)),
             both(steps(wholes), calls(&by_callee, &|t| !t.is_empty())),
         );
+        let any_field = both(
+            steps(
+                crate::variables::writes_of_any_field(self.func)
+                    .map(|w| w.0)
+                    .collect(),
+            ),
+            calls(&|f| self.shared.writes_any_field(f), &|_| false),
+        );
         let mut changes: BTreeMap<Moment, BTreeSet<Content>> = BTreeMap::new();
         let mut sure = BTreeSet::new();
         for c in items {
@@ -2202,7 +2223,9 @@ impl<'a, W: Weight> Ways<'a, W> {
                     let elements = both(steps(stores(&element)), calls(&callee, &of_type));
                     fields
                         .iter()
-                        .fold(elements, |all, f| both(all, written[f].clone()))
+                        .fold(both(elements, any_field.clone()), |all, f| {
+                            both(all, written[f].clone())
+                        })
                 }
             };
             if let Some(at) = at {

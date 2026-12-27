@@ -1,7 +1,7 @@
 # Limitations
 
 This page says what the two analyses do not find, where they are wrong, and
-why. [`scan`](#scan) is the analysis for Go services. [`taint`](#taint) is the
+why. [`scan`](#scan) is the analysis for Go and TypeScript services. [`taint`](#taint) is the
 analysis over CGF for all languages.
 
 ## scan
@@ -62,12 +62,31 @@ func (s *Server) show(w http.ResponseWriter, r *http.Request) { log.Print(s.last
 A package variable works: `scan` joins the function that writes it and the
 function that reads it.
 
-**Joins that are not gRPC.** `links` joins services at gRPC calls, and at other
-calls that the frontend names as a contract. A queue between two services and an
-HTTP call from one service to another are not joined. The route ends at the
-request or at the message, and the other service starts again at its own
-handler. The same is true for connect-go: its handlers are starts, but a call by
-its client is not joined with them.
+**Calls without a known contract.** `links` joins services at gRPC, HTTP, GraphQL
+and Kafka ([where services are joined](many-services.md#where-services-are-joined)).
+The code of the calling function must show the method and a part of the path, or
+the topic:
+
+```go
+func send(address string) { http.Get(address) } // not joined: the address is not in this function
+```
+
+A Kafka writer or reader can come from another function when all writers, or all
+readers, of the program have the same constant topic. With two topics, the
+function with the call must show its own.
+
+Without a contract, the route ends at the request or at the message, and the
+other service starts again at its own handler. The same is true for connect-go
+and for queues other than Kafka.
+
+**Names of fields in a Go handler.** `json.NewDecoder(r.Body).Decode(&in)` gives
+the whole body to `in`. So each field that the client sends also reaches
+`log.Print(in.Text)`. A gRPC method, a GraphQL resolver and a TypeScript handler
+keep the names.
+
+**The answer of gin and echo.** `c.JSON(200, answer)` writes the answer into the
+context of the library. The scan does not see which data comes back. At a handler
+with an `http.ResponseWriter` it does.
 
 **Metadata of a gRPC call.** `links` joins the messages, and the error of a
 method that is no stream. It does not join metadata: `metadata.FromIncomingContext`
@@ -150,10 +169,10 @@ not seen on Linux. Set `GOOS`, `GOARCH` or `GOFLAGS=-tags=…` for another build
   `clause.Column{Name: in, Raw: true}`;
 - a request that goes out by `RoundTrip` of a transport, without an
   `http.Client`;
-- the HTTP answer of a handler as an end. So `scan` does not find cross-site
-  scripting or an open redirect;
+- the HTTP answer of a Go handler as an end. So `scan` does not find cross-site
+  scripting or an open redirect in Go. In TypeScript it does;
 - values that an SQL statement binds (`WHERE id = $1`). They cannot change the
-  statement. The file `rules/optional/database-values.toml` adds them.
+  statement. The file `rules/go/optional/database-values.toml` adds them.
 
 **Handlers that only a library knows.** A function that takes only the request
 is no HTTP handler for the scan, because many helpers have the same type. It is
@@ -183,8 +202,83 @@ request = true
 The simple handlers of connect-go are lost too: `connect.NewUnaryHandlerSimple`
 takes a function that gets the message itself, without a `connect.Request`.
 
+**Stores that copy into each other.** In a large TypeScript application, one
+store can get its data from many others, and these from many more. After a limit,
+the engine leaves out the ways with the most guesses, and the output says so.
+
 **Functions that are too large.** See
 [limits of a run](how-it-works.md#limits-of-a-run).
+
+### TypeScript and JavaScript
+
+The parts above are also true for TypeScript, except those about reflection,
+builds and gRPC. These limits are its own. In the examples, `in` is
+`String(req.query.v)` in a handler of Express.
+
+**Packages that are not installed.** Without `node_modules`, the scan does not
+know the types of the libraries, and many routes are missing. The scan prints a
+warning.
+
+**One package of a repository with many.** The scan reads the source of the other
+packages that this one imports, when `node_modules` has a link to them. Without
+the link, they are a black box. Then install the packages, or scan the root folder
+of the repository.
+
+**A file with a syntax error.** The scan reads what it can of this file, and all
+other files. It names the file and the line at the end of its text. Repair the
+file and scan again.
+
+**Routers and middleware.** The scan puts the path of `app.use`, of `prefix` in
+Fastify and of similar functions in front of each address of a router. A handler
+also gets what a middleware or a hook of its router left in the request
+(`res.locals.user = …`, `ctx.state.user = …`, `c.set("user", …)`). For both, the
+scan must find the router in the code. It does not find:
+
+- a router that a package loads from a folder, for example `@fastify/autoload`: the
+  address of its handlers does not have the first part;
+- a function that `app.decorate` of Fastify puts into the application;
+- a guard or a middleware class of NestJS that changes the request.
+
+A path that is no constant is `{}` in the address.
+
+**Methods of a value with the type `any`.** The scan does not know which function
+it is. The data itself goes on:
+
+```ts
+const data: any = JSON.parse(in);
+console.log(data.user.name);      // found
+data.logger.info(data.user.name); // not found
+```
+
+**Classes without `class`.** A function that `new` calls, with its methods in
+`prototype`, is no class for the scan. The data in its object is lost:
+
+```ts
+function Cart(name) { this.name = name; }
+Cart.prototype.show = function () { console.log(this.name); };
+new Cart(in).show(); // not found
+```
+
+**The type of an answer.** `res.end(text)` and `res.send(text)` are ends of the
+kind `html`, when no line of the same function gives the answer another type. For
+Fastify, Hono and `new Response(…)`, the same function must give the type
+`text/html`. A type that another function sets is not seen.
+
+**Arguments of a program.** `spawn("ls", [in])` is no end: no shell reads `in`.
+This is also true with the option `shell: true` and for `spawn("sh", ["-c", in])`,
+where it is a risk.
+
+**Fields that lead back.** A path goes through one field that leads back to the
+type of its object, such as `next` or `parent`. Behind a second one, the engine
+does not know the names of the fields any more, so all of them count.
+
+**Groups of functions.** One call can reach many functions here, so many functions
+can call each other. When one function or such a group needs too much work, the
+engine solves it again with smaller limits. Then it knows fewer names of fields,
+and some routes get a guess or are not found.
+
+**A library without a rule.** The scan does not know that a function of it is an
+end. [Rows of your own](rules.md) say it.
 
 ### Routes that are wrong
 
@@ -312,7 +406,13 @@ give no mark `[checked]`:
 - a regular expression, or a function such as `isPhone(in)`;
 - `strings.HasPrefix(path, "/data/")`;
 - `slices.Index(names, in) >= 0`: write `slices.Contains(names, in)`;
-- a rule in a struct tag, such as `binding:"oneof=id name"`.
+- a rule in a struct tag, such as `binding:"oneof=id name"`;
+- a list of values in a schema library, such as `z.enum(['id', 'name'])` of zod.
+  `z.number()` and `z.string().uuid()` give the mark.
+- a type in TypeScript, such as `req.body as Page` or `@Query('n') n: number`,
+  because it does not exist when the program runs. This also holds for a class
+  with the decorators of `class-validator`. `Number(n)`, `ParseIntPipe` and
+  `typeof n === 'number'` give the mark.
 
 [rules.md](rules.md) shows how to write a rule for a helper of yours.
 

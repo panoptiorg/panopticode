@@ -1,0 +1,3853 @@
+# Rules for the platform group: the language and browser objects, svelte, vue,
+# validators, date tools and small front-end libraries.
+# Most of these functions move no data; `neutral` stops the guess of the engine.
+
+# ---- dates and math ----
+
+[[summary]]
+callee = "Date.getTime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getDay"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getFullYear"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getHours"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getMilliseconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getMinutes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getMonth"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getSeconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getUTCDay"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getUTCDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getUTCFullYear"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getUTCHours"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getUTCMilliseconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getUTCMinutes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getUTCMonth"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getUTCSeconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getTimezoneOffset"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.getYear"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Date.toISOString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Date.toUTCString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Date.toDateString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Date.toTimeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Date.toLocaleString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Date.toLocaleDateString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Date.toLocaleTimeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Date.toJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Date.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Date.toGMTString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Date.setTime"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setDate"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setFullYear"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setHours"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setMilliseconds"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setMinutes"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setMonth"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setSeconds"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setUTCDate"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setUTCFullYear"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setUTCHours"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setUTCMilliseconds"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setUTCMinutes"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setUTCMonth"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setUTCSeconds"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Date.setYear"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "Math.max"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.min"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.hypot"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.round"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.round"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.floor"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.floor"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.ceil"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.ceil"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.abs"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.abs"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.sign"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.sign"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.trunc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.trunc"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.sqrt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.sqrt"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.log10"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.log10"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.cos"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.cos"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.sin"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.sin"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.exp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.exp"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.log"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.log"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.log2"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.log2"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.pow"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Math.pow"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Intl.NumberFormat.format"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Intl.NumberFormat.formatToParts"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "Intl.DateTimeFormat.format"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Intl.DateTimeFormat.formatToParts"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "Intl.PluralRules.select"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "Intl.NumberFormatConstructor"
+
+[[neutral]]
+callee = "Intl.DateTimeFormatConstructor"
+
+[[neutral]]
+callee = "Intl.PluralRulesConstructor"
+
+[[neutral]]
+callee = "Intl.NumberFormat"
+
+[[neutral]]
+callee = "Intl.DateTimeFormat"
+
+[[neutral]]
+callee = "Intl.PluralRules"
+
+[[neutral]]
+callee = "Intl.Collator"
+
+[[neutral]]
+callee = "Intl.Segmenter"
+
+[[neutral]]
+callee = "Intl.DisplayNames"
+
+[[neutral]]
+callee = "Intl.ListFormat"
+
+[[neutral]]
+callee = "Intl.RelativeTimeFormat"
+
+# ---- the language: symbols, proxies, object statics ----
+
+[[neutral]]
+callee = "Symbol"
+
+[[neutral]]
+callee = "Object.toString"
+
+[[neutral]]
+callee = "Object.getOwnPropertyDescriptors"
+
+[[neutral]]
+callee = "globalThis.Intl"
+
+[[neutral]]
+callee = "Intl"
+
+[[summary]]
+callee = "Object.defineProperties"
+from = "Arg(1).?.<object#value>"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "Proxy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "RegExpStringIterator.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParamsIterator.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "DOMStringList.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+# ---- dom: most of it moves no data ----
+
+# removeEventListener stores nothing; addEventListener calls the handler but the event object carries no data of the page
+
+[[neutral]]
+callee = "document.removeEventListener"
+
+[[neutral]]
+callee = "Window.removeEventListener"
+
+[[neutral]]
+callee = "EventTarget.removeEventListener"
+
+[[neutral]]
+callee = "Element.removeEventListener"
+
+[[neutral]]
+callee = "HTMLElement.removeEventListener"
+
+[[neutral]]
+callee = "MediaQueryList.removeEventListener"
+
+[[neutral]]
+callee = "MessagePort.removeEventListener"
+
+[[neutral]]
+callee = "BroadcastChannel.removeEventListener"
+
+[[neutral]]
+callee = "AbortSignal.removeEventListener"
+
+[[neutral]]
+callee = "WebSocket.removeEventListener"
+
+[[neutral]]
+callee = "ServiceWorker.removeEventListener"
+
+[[neutral]]
+callee = "ServiceWorkerContainer.removeEventListener"
+
+[[neutral]]
+callee = "XMLHttpRequest.removeEventListener"
+
+[[neutral]]
+callee = "XMLHttpRequestUpload.removeEventListener"
+
+[[neutral]]
+callee = "ServiceWorkerGlobalScope.removeEventListener"
+
+[[neutral]]
+callee = "visualViewport.removeEventListener"
+
+[[neutral]]
+callee = "event.preventDefault"
+
+[[neutral]]
+callee = "event.stopPropagation"
+
+[[neutral]]
+callee = "event.composedPath"
+
+[[neutral]]
+callee = "Event.preventDefault"
+
+[[neutral]]
+callee = "Event.stopPropagation"
+
+[[neutral]]
+callee = "Event.composedPath"
+
+[[neutral]]
+callee = "EventTarget.dispatchEvent"
+
+[[neutral]]
+callee = "Element.getBoundingClientRect"
+
+[[neutral]]
+callee = "Element.scrollIntoView"
+
+[[neutral]]
+callee = "Element.scrollTo"
+
+[[neutral]]
+callee = "Element.closest"
+
+[[neutral]]
+callee = "Element.hasAttribute"
+
+[[neutral]]
+callee = "Element.getAttribute"
+
+[[neutral]]
+callee = "Node.contains"
+
+[[neutral]]
+callee = "ParentNode.append"
+
+[[neutral]]
+callee = "ChildNode.remove"
+
+[[neutral]]
+callee = "?.append"
+
+[[neutral]]
+callee = "?.remove"
+
+[[neutral]]
+callee = "HTMLElement.click"
+
+[[neutral]]
+callee = "HTMLOrSVGElement.focus"
+
+[[neutral]]
+callee = "HTMLTextAreaElement.setSelectionRange"
+
+[[neutral]]
+callee = "HTMLCanvasElement.getContext"
+
+[[neutral]]
+callee = "CSSStyleDeclaration.setProperty"
+
+[[neutral]]
+callee = "CSSStyleDeclaration.removeProperty"
+
+[[neutral]]
+callee = "CSSStyleDeclaration.getPropertyValue"
+
+[[neutral]]
+callee = "DOMTokenList.add"
+
+[[neutral]]
+callee = "DOMTokenList.remove"
+
+[[neutral]]
+callee = "DOMTokenList.contains"
+
+[[neutral]]
+callee = "getComputedStyle"
+
+[[neutral]]
+callee = "Window.scrollTo"
+
+[[neutral]]
+callee = "Window.close"
+
+[[neutral]]
+callee = "Window.matchMedia"
+
+[[neutral]]
+callee = "location.reload"
+
+[[neutral]]
+callee = "window.location.reload"
+
+[[neutral]]
+callee = "history.pushState"
+
+[[neutral]]
+callee = "history.replaceState"
+
+[[neutral]]
+callee = "history.back"
+
+[[neutral]]
+callee = "history.forward"
+
+[[neutral]]
+callee = "history.go"
+
+[[neutral]]
+callee = "History.pushState"
+
+[[neutral]]
+callee = "History.replaceState"
+
+[[neutral]]
+callee = "History.back"
+
+[[neutral]]
+callee = "History.forward"
+
+[[neutral]]
+callee = "History.go"
+
+[[neutral]]
+callee = "IDBDatabase.createObjectStore"
+
+[[neutral]]
+callee = "IDBDatabase.close"
+
+[[neutral]]
+callee = "IDBDatabase.deleteObjectStore"
+
+[[neutral]]
+callee = "IDBObjectStore.clear"
+
+[[neutral]]
+callee = "IDBFactory.databases"
+
+[[neutral]]
+callee = "IDBFactory.deleteDatabase"
+
+[[neutral]]
+callee = "IDBKeyRange.upperBound"
+
+[[neutral]]
+callee = "DOMStringList.contains"
+
+[[neutral]]
+callee = "BroadcastChannel"
+
+[[neutral]]
+callee = "broadcast-channel.BroadcastChannel"
+
+[[neutral]]
+callee = "MessageChannel"
+
+[[neutral]]
+callee = "MessagePort.close"
+
+[[neutral]]
+callee = "IntersectionObserver.observe"
+
+[[neutral]]
+callee = "IntersectionObserver.disconnect"
+
+[[neutral]]
+callee = "IntersectionObserver.unobserve"
+
+[[neutral]]
+callee = "ResizeObserver.observe"
+
+[[neutral]]
+callee = "ResizeObserver.disconnect"
+
+[[neutral]]
+callee = "MutationObserver.observe"
+
+[[neutral]]
+callee = "MutationObserver.disconnect"
+
+[[neutral]]
+callee = "Animation.cancel"
+
+[[neutral]]
+callee = "Animatable.animate"
+
+[[neutral]]
+callee = "Notification.requestPermission"
+
+[[neutral]]
+callee = "performance.mark"
+
+[[neutral]]
+callee = "performance.measure"
+
+[[neutral]]
+callee = "performance.getEntriesByName"
+
+[[neutral]]
+callee = "HRTime.bigint"
+
+[[neutral]]
+callee = "crypto.getRandomValues"
+
+[[neutral]]
+callee = "CompressionStream"
+
+[[neutral]]
+callee = "ReadableStream"
+
+[[neutral]]
+callee = "ReadableStream.cancel"
+
+[[neutral]]
+callee = "ReadableStream.pipeThrough"
+
+[[neutral]]
+callee = "ReadableStreamDefaultReader.releaseLock"
+
+[[neutral]]
+callee = "CanvasRenderingContext2D"
+
+[[neutral]]
+callee = "OffscreenCanvasRenderingContext2D"
+
+[[neutral]]
+callee = "AbortController"
+
+[[neutral]]
+callee = "AbortController.abort"
+
+[[neutral]]
+callee = "AbortSignal.timeout"
+
+[[neutral]]
+callee = "AbortSignal.throwIfAborted"
+
+[[neutral]]
+callee = "Event"
+
+# the cookie store keeps its values in the browser
+
+# the global cookieStore loses its receiver: the value is argument 1, or a part of argument 0
+
+[[sink]]
+callee = "CookieStore.set"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "cookieStore.set"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "CookieStore.set"
+arg = 0
+path = "<object#value>"
+class = "cache"
+
+[[sink]]
+callee = "cookieStore.set"
+arg = 0
+path = "<object#value>"
+class = "cache"
+
+[[sink]]
+callee = "CookieStore.set"
+arg = 0
+path = "<object#name>"
+class = "cache"
+
+[[sink]]
+callee = "cookieStore.set"
+arg = 0
+path = "<object#name>"
+class = "cache"
+
+[[sink]]
+callee = "CookieStore.set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "cookieStore.set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "CookieStore.set"
+arg = 1
+path = "<object#value>"
+class = "cache"
+
+[[sink]]
+callee = "cookieStore.set"
+arg = 1
+path = "<object#value>"
+class = "cache"
+
+[[sink]]
+callee = "CookieStore.set"
+arg = 1
+path = "<object#name>"
+class = "cache"
+
+[[sink]]
+callee = "cookieStore.set"
+arg = 1
+path = "<object#name>"
+class = "cache"
+
+[[neutral]]
+callee = "CookieStore.set"
+
+[[neutral]]
+callee = "cookieStore.set"
+
+[[neutral]]
+callee = "CookieStore.get"
+
+[[neutral]]
+callee = "cookieStore.get"
+
+# a service worker loads and runs its script; a push message and the share sheet send data out
+
+[[sink]]
+callee = "ServiceWorkerContainer.register"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "ServiceWorkerContainer.register"
+arg = 1
+path = "<object#url>"
+class = "exec"
+
+[[sink]]
+callee = "ServiceWorker.postMessage"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "MessagePort.postMessage"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "BroadcastChannel.postMessage"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "broadcast-channel.BroadcastChannel.postMessage"
+arg = 1
+class = "queue"
+
+[[neutral]]
+callee = "BroadcastChannel.close"
+
+[[neutral]]
+callee = "WebSocket.close"
+
+[[neutral]]
+callee = "MessagePort?.close"
+
+[[neutral]]
+callee = "ServiceWorkerContainer.getRegistration"
+
+[[neutral]]
+callee = "ServiceWorkerRegistration.update"
+
+[[neutral]]
+callee = "ServiceWorkerRegistration.unregister"
+
+[[neutral]]
+callee = "PushManager.getSubscription"
+
+[[neutral]]
+callee = "PushSubscription.unsubscribe"
+
+[[neutral]]
+callee = "ExtendableEvent.waitUntil"
+
+[[neutral]]
+callee = "Clients.claim"
+
+[[neutral]]
+callee = "Clients.matchAll"
+
+[[neutral]]
+callee = "CacheStorage.keys"
+
+# the address of the page that the worker shows goes to the browser
+
+[[sink]]
+callee = "navigator.share"
+arg = 0
+path = "<object#url>"
+class = "queue"
+
+[[sink]]
+callee = "navigator.share"
+arg = 0
+path = "<object#text>"
+class = "queue"
+
+[[sink]]
+callee = "navigator.share"
+arg = 0
+path = "<object#title>"
+class = "queue"
+
+[[sink]]
+callee = "navigator.share"
+arg = 1
+path = "<object#url>"
+class = "queue"
+
+[[sink]]
+callee = "navigator.share"
+arg = 1
+path = "<object#text>"
+class = "queue"
+
+[[sink]]
+callee = "navigator.share"
+arg = 1
+path = "<object#title>"
+class = "queue"
+
+[[neutral]]
+callee = "navigator.share"
+
+[[neutral]]
+callee = "navigator.canShare"
+
+[[sink]]
+callee = "WindowClient.navigate"
+arg = 1
+class = "redirect"
+
+[[sink]]
+callee = "?.navigate"
+arg = 1
+class = "redirect"
+
+[[summary]]
+callee = "PushSubscription.toJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# the library calls these functions of the program, but gives them no data from outside
+
+[[entry]]
+callee = "Window.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "EventTarget.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "Element.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "HTMLElement.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "MediaQueryList.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "MessagePort.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "BroadcastChannel.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "AbortSignal.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "WebSocket.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "ServiceWorker.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "ServiceWorkerContainer.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "XMLHttpRequest.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "XMLHttpRequestUpload.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "ServiceWorkerGlobalScope.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "visualViewport.addEventListener"
+handler = "Arg(2)"
+gives = ["Event"]
+
+[[entry]]
+callee = "document.addEventListener"
+handler = "Arg(1)"
+gives = ["Event"]
+
+[[neutral]]
+callee = "Window.addEventListener"
+
+[[neutral]]
+callee = "EventTarget.addEventListener"
+
+[[neutral]]
+callee = "Element.addEventListener"
+
+[[neutral]]
+callee = "HTMLElement.addEventListener"
+
+[[neutral]]
+callee = "MediaQueryList.addEventListener"
+
+[[neutral]]
+callee = "MessagePort.addEventListener"
+
+[[neutral]]
+callee = "BroadcastChannel.addEventListener"
+
+[[neutral]]
+callee = "AbortSignal.addEventListener"
+
+[[neutral]]
+callee = "WebSocket.addEventListener"
+
+[[neutral]]
+callee = "ServiceWorker.addEventListener"
+
+[[neutral]]
+callee = "ServiceWorkerContainer.addEventListener"
+
+[[neutral]]
+callee = "XMLHttpRequest.addEventListener"
+
+[[neutral]]
+callee = "XMLHttpRequestUpload.addEventListener"
+
+[[neutral]]
+callee = "ServiceWorkerGlobalScope.addEventListener"
+
+[[neutral]]
+callee = "visualViewport.addEventListener"
+
+[[neutral]]
+callee = "document.addEventListener"
+
+[[entry]]
+callee = "IntersectionObserver"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "ResizeObserver"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "MutationObserver"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "embla-carousel.EmblaCarouselType.on"
+handler = "Arg(2)"
+gives = [""]
+
+[[entry]]
+callee = "embla-carousel.EmblaCarouselType.off"
+handler = "Arg(2)"
+gives = [""]
+
+[[entry]]
+callee = "embla-carousel().on"
+handler = "Arg(2)"
+gives = [""]
+
+[[entry]]
+callee = "embla-carousel().off"
+handler = "Arg(2)"
+gives = [""]
+
+[[entry]]
+callee = "svelte.onMount"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "svelte.onDestroy"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "svelte.beforeUpdate"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "svelte.afterUpdate"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "svelte/reactivity.createSubscriber"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "onMounted"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "onUnmounted"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "onBeforeUnmount"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "onErrorCaptured"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "onBeforeMount"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "onUpdated"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "onActivated"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "onDeactivated"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "vue.onMounted"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "vue.onUnmounted"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "vue.onBeforeUnmount"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "vue.onErrorCaptured"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "@vue/runtime-core.CreateHook"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "@vue/runtime-core.onMounted"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "@vue/runtime-core.onUnmounted"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "@vue/runtime-core.onBeforeUnmount"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "@vue/runtime-core.onErrorCaptured"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "defineNitroPlugin"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "nitropack.defineNitroPlugin"
+handler = "Arg(0)"
+gives = [""]
+
+[[entry]]
+callee = "nitropack/runtime.defineNitroPlugin"
+handler = "Arg(0)"
+gives = [""]
+
+# the detail of a custom event is data of the program
+
+[[summary]]
+callee = "CustomEvent"
+from = "Arg(1).<object#detail>"
+to = "Return(0).<object#detail>"
+flow = "value"
+
+[[neutral]]
+callee = "CustomEvent.initCustomEvent"
+
+# ---- bytes, blobs and streams ----
+
+[[summary]]
+callee = "TextEncoder.encodeInto"
+from = "Arg(1)"
+to = "ArgOut(2).{}"
+flow = "value"
+
+[[neutral]]
+callee = "TextEncoder"
+
+[[neutral]]
+callee = "TextDecoder"
+
+[[summary]]
+callee = "Uint8Array.from"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Uint8Array.set"
+from = "Arg(1).{}"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Uint8Array.join"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Uint8Array.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Uint8Array.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[neutral]]
+callee = "Uint8Array"
+
+[[neutral]]
+callee = "ArrayBuffer"
+
+[[neutral]]
+callee = "SharedArrayBuffer"
+
+[[neutral]]
+callee = "DataView"
+
+[[summary]]
+callee = "Blob"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Blob.text"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Blob.arrayBuffer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "Blob.stream"
+
+[[summary]]
+callee = "URL.createObjectURL"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "URL.revokeObjectURL"
+
+# the chunks of a response body come from the stream
+
+[[summary]]
+callee = "ReadableStream.getReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ReadableStreamDefaultReader.read"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- web crypto ----
+
+# the key is made from the bytes that the program gives
+
+[[summary]]
+callee = "SubtleCrypto.importKey"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "SubtleCrypto.wrapKey"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+label = "content_free"
+
+[[neutral]]
+callee = "SubtleCrypto.exportKey"
+
+[[neutral]]
+callee = "SubtleCrypto.unwrapKey"
+
+[[neutral]]
+callee = "SubtleCrypto.deriveKey"
+
+[[neutral]]
+callee = "SubtleCrypto.deriveBits"
+
+[[neutral]]
+callee = "SubtleCrypto.sign"
+
+[[neutral]]
+callee = "SubtleCrypto.getRandomValues"
+
+# ---- svelte ----
+
+# transitions and easing only make numbers and styles for the animation
+
+[[neutral]]
+callee = "svelte/transition.fly"
+
+[[neutral]]
+callee = "svelte/transition.fade"
+
+[[neutral]]
+callee = "svelte/transition.slide"
+
+[[neutral]]
+callee = "svelte/transition.scale"
+
+[[neutral]]
+callee = "svelte/transition.blur"
+
+[[neutral]]
+callee = "svelte/transition.bounce"
+
+[[neutral]]
+callee = "svelte/transition.draw"
+
+[[summary]]
+callee = "svelte/easing.cubicInOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.cubicOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.circIn"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.circOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.quadInOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.quadOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.linear"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.backInOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.backOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.elasticInOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.elasticOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.quintInOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.quintOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.sineInOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.sineOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.expoInOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/easing.expoOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# a spring keeps its value under current
+
+[[summary]]
+callee = "svelte/motion.Spring"
+from = "Arg(0)"
+to = "Return(0).<object#current>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/motion.spring"
+from = "Arg(0)"
+to = "Return(0).<object#current>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/motion.Tween"
+from = "Arg(0)"
+to = "Return(0).<object#current>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/motion.tween"
+from = "Arg(0)"
+to = "Return(0).<object#current>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/motion.Spring.set"
+from = "Arg(1)"
+to = "ArgOut(0).<object#current>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/motion.spring.set"
+from = "Arg(1)"
+to = "ArgOut(0).<object#current>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/motion.Tween.set"
+from = "Arg(1)"
+to = "ArgOut(0).<object#current>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/motion.tween.set"
+from = "Arg(1)"
+to = "ArgOut(0).<object#current>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/reactivity.SvelteDate.getTime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/reactivity.SvelteDate.getDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "svelte/reactivity.SvelteMap.get"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+# the reactive wrappers of Date, Map and Set take the methods of the base
+
+[[summary]]
+callee = "svelte/reactivity.SvelteDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[summary]]
+callee = "svelte/reactivity.SvelteMap.set"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "svelte/reactivity.SvelteMap.set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "svelte/reactivity.SvelteSet.add"
+from = "Arg(1)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[neutral]]
+callee = "svelte/reactivity.SvelteMap"
+
+[[neutral]]
+callee = "svelte/reactivity.SvelteSet"
+
+[[neutral]]
+callee = "svelte/reactivity.SvelteSet.delete"
+
+[[neutral]]
+callee = "svelte/reactivity.MediaQuery"
+
+# untrack(fn) returns the value of fn; the lifecycle hooks store their function
+
+[[summary]]
+callee = "svelte.untrack"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "svelte.tick"
+
+[[neutral]]
+callee = "svelte.mount"
+
+[[neutral]]
+callee = "svelte.unmount"
+
+[[neutral]]
+callee = "svelte.hydrate"
+
+[[neutral]]
+callee = "svelte.setContext"
+
+[[neutral]]
+callee = "svelte.createContext"
+
+[[neutral]]
+callee = "svelte.getContext"
+
+[[neutral]]
+callee = "svelte.getAllContexts"
+
+[[neutral]]
+callee = "svelte.hasContext"
+
+[[neutral]]
+callee = "svelte/attachments.fromAction"
+
+[[neutral]]
+callee = "svelte/attachments.Attachment"
+
+[[neutral]]
+callee = "svelte.ComponentType"
+
+[[neutral]]
+callee = "svelte.SvelteComponent.$destroy"
+
+[[neutral]]
+callee = "svelte/internal/client.push"
+
+[[neutral]]
+callee = "svelte/internal/client.pop"
+
+[[neutral]]
+callee = "svelte/internal/client.template"
+
+[[neutral]]
+callee = "svelte/internal/client.append"
+
+[[neutral]]
+callee = "svelte/internal/client.untrack"
+
+[[neutral]]
+callee = "svelte/legacy.asClassComponent"
+
+# ---- vue ----
+
+# the auto-imports of vue have no package in the name; the same rules for both
+
+[[summary]]
+callee = "ref"
+from = "Arg(0)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "@vue/runtime-core.ref"
+from = "Arg(0)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "computed"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "@vue/runtime-core.computed"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "watch"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "watch"
+from = "Arg(0).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.watch"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.watch"
+from = "Arg(0).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "toValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "toValue"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "toValue"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/runtime-core.toValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/runtime-core.toValue"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/runtime-core.toValue"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "toRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.toRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.toRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readonly"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/runtime-core.readonly"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "markRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.markRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/runtime-core.markRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.markRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "defineComponent"
+
+[[neutral]]
+callee = "@vue/runtime-core.defineComponent"
+
+[[neutral]]
+callee = "vue.defineComponent"
+
+[[neutral]]
+callee = "nextTick"
+
+[[neutral]]
+callee = "@vue/runtime-core.nextTick"
+
+[[neutral]]
+callee = "vue.nextTick"
+
+# ---- sveltekit-superforms and the carousel ----
+
+# the form keeps the fields of the data under form
+
+[[summary]]
+callee = "sveltekit-superforms.superForm"
+from = "Arg(0).?"
+to = "Return(0).<object#form>.?"
+flow = "value"
+
+[[neutral]]
+callee = "sveltekit-superforms.zod"
+
+[[neutral]]
+callee = "sveltekit-superforms.yup"
+
+[[neutral]]
+callee = "sveltekit-superforms.valibot"
+
+[[neutral]]
+callee = "sveltekit-superforms.defaults"
+
+[[neutral]]
+callee = "sveltekit-superforms.SuperFormData.update"
+
+[[neutral]]
+callee = "sveltekit-superforms.SuperFormData.set"
+
+[[neutral]]
+callee = "sveltekit-superforms.SuperForm.destroy"
+
+# the enhance callback gets the data that the user submitted
+
+[[entry]]
+callee = "sveltekit-superforms.SuperForm.enhance"
+handler = "Arg(1)"
+kind = "http"
+gives = [""]
+request = [0]
+
+[[neutral]]
+callee = "sveltekit-superforms.SuperForm.enhance"
+
+[[neutral]]
+callee = "embla-carousel-svelte.emblaCarouselSvelte"
+
+[[neutral]]
+callee = "embla-carousel"
+
+[[neutral]]
+callee = "embla-carousel-autoplay"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarousel"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.scrollNext"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.scrollPrev"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.scrollTo"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.selectedScrollSnap"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.canScrollNext"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.canScrollPrev"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.containerNode"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.slideNodes"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.scrollSnapList"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.destroy"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.destroy()"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().location.set"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().location.get"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().location.to"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().location.toggleActive"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().location.reachedMax"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().location.reachedMin"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().location.useDuration"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().location.useFriction"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().location.distance"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().location.indexChanged"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().targetDistance.set"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().targetDistance.get"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().targetDistance.to"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().targetDistance.toggleActive"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().targetDistance.reachedMax"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().targetDistance.reachedMin"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().targetDistance.useDuration"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().targetDistance.useFriction"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().targetDistance.distance"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().targetDistance.indexChanged"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().translate.set"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().translate.get"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().translate.to"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().translate.toggleActive"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().translate.reachedMax"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().translate.reachedMin"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().translate.useDuration"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().translate.useFriction"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().translate.distance"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().translate.indexChanged"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().limit.set"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().limit.get"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().limit.to"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().limit.toggleActive"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().limit.reachedMax"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().limit.reachedMin"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().limit.useDuration"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().limit.useFriction"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().limit.distance"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().limit.indexChanged"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().scrollBody.set"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().scrollBody.get"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().scrollBody.to"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().scrollBody.toggleActive"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().scrollBody.reachedMax"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().scrollBody.reachedMin"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().scrollBody.useDuration"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().scrollBody.useFriction"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().scrollBody.distance"
+
+[[neutral]]
+callee = "embla-carousel.EmblaCarouselType.internalEngine().scrollBody.indexChanged"
+
+[[neutral]]
+callee = "embla-carousel().scrollNext"
+
+[[neutral]]
+callee = "embla-carousel().scrollPrev"
+
+[[neutral]]
+callee = "embla-carousel().scrollTo"
+
+[[neutral]]
+callee = "embla-carousel().selectedScrollSnap"
+
+[[neutral]]
+callee = "embla-carousel().canScrollNext"
+
+[[neutral]]
+callee = "embla-carousel().canScrollPrev"
+
+[[neutral]]
+callee = "embla-carousel().containerNode"
+
+[[neutral]]
+callee = "embla-carousel().slideNodes"
+
+[[neutral]]
+callee = "embla-carousel().scrollSnapList"
+
+[[neutral]]
+callee = "embla-carousel().destroy"
+
+[[neutral]]
+callee = "embla-carousel().internalEngine"
+
+[[entry]]
+callee = "?.enhance"
+handler = "Arg(1)"
+kind = "http"
+gives = [""]
+request = [0]
+
+[[neutral]]
+callee = "embla-carousel-autoplay.Autoplay"
+
+[[neutral]]
+callee = "embla-carousel-autoplay.Autoplay.play"
+
+[[neutral]]
+callee = "embla-carousel-autoplay.Autoplay.stop"
+
+# ---- pdf, metrics, masks, colors ----
+
+[[sink]]
+callee = "pdfjs-dist.getDocument"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "pdfjs-dist.getDocument"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[neutral]]
+callee = "pdfjs-dist.getDocument"
+
+[[neutral]]
+callee = "pdfjs-dist.PDFDocumentLoadingTask.destroy"
+
+[[neutral]]
+callee = "pdfjs-dist.PDFDocumentProxy.getPage"
+
+[[neutral]]
+callee = "pdfjs-dist.PDFDocumentProxy.cleanup"
+
+[[neutral]]
+callee = "pdfjs-dist.PDFPageProxy.getViewport"
+
+[[neutral]]
+callee = "pdfjs-dist.PDFPageProxy.render"
+
+[[neutral]]
+callee = "pdfjs-dist.PDFPageProxy.getTextContent"
+
+[[neutral]]
+callee = "pdfjs-dist.PDFPageProxy.streamTextContent"
+
+[[neutral]]
+callee = "pdfjs-dist.PDFPageProxy.getAnnotations"
+
+[[neutral]]
+callee = "pdfjs-dist.PDFPageProxy.cleanup"
+
+[[neutral]]
+callee = "pdfjs-dist.PDFPageProxy.streamTextContent()"
+
+[[neutral]]
+callee = "pdfjs-dist.TextLayer"
+
+[[neutral]]
+callee = "pdfjs-dist.TextLayer.render"
+
+[[neutral]]
+callee = "pdfjs-dist.AnnotationLayer"
+
+[[neutral]]
+callee = "pdfjs-dist.AnnotationLayer.render"
+
+[[neutral]]
+callee = "prom-client.Counter"
+
+[[neutral]]
+callee = "prom-client.Counter.labels"
+
+[[neutral]]
+callee = "prom-client.Counter.inc"
+
+[[neutral]]
+callee = "prom-client.Counter.Internal.inc"
+
+[[neutral]]
+callee = "prom-client.Gauge"
+
+[[neutral]]
+callee = "prom-client.Gauge.labels"
+
+[[neutral]]
+callee = "prom-client.Gauge.set"
+
+[[neutral]]
+callee = "prom-client.Gauge.Internal.set"
+
+[[neutral]]
+callee = "prom-client.Histogram"
+
+[[neutral]]
+callee = "prom-client.Histogram.labels"
+
+[[neutral]]
+callee = "prom-client.Histogram.observe"
+
+[[neutral]]
+callee = "prom-client.Histogram.Internal.observe"
+
+[[neutral]]
+callee = "prom-client.Summary"
+
+[[neutral]]
+callee = "prom-client.Summary.labels"
+
+[[neutral]]
+callee = "prom-client.Summary.observe"
+
+[[neutral]]
+callee = "prom-client.Summary.Internal.observe"
+
+[[neutral]]
+callee = "prom-client.Registry"
+
+[[neutral]]
+callee = "prom-client.Registry.metrics"
+
+[[neutral]]
+callee = "prom-client.register"
+
+[[neutral]]
+callee = "prom-client.collectDefaultMetrics"
+
+[[neutral]]
+callee = "prom-client.Counter.labels().inc"
+
+[[neutral]]
+callee = "prom-client.Counter.labels().Internal.inc"
+
+[[neutral]]
+callee = "prom-client.Gauge.labels().set"
+
+[[neutral]]
+callee = "prom-client.Gauge.labels().Internal.set"
+
+[[neutral]]
+callee = "prom-client.Histogram.labels().observe"
+
+[[neutral]]
+callee = "prom-client.Histogram.labels().Internal.observe"
+
+[[neutral]]
+callee = "prom-client.Summary.labels().observe"
+
+[[neutral]]
+callee = "prom-client.Summary.labels().Internal.observe"
+
+[[neutral]]
+callee = "imask.IMask"
+
+[[neutral]]
+callee = "imask"
+
+[[summary]]
+callee = "chalk.ChalkInstance.green"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.greenBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.whiteBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.red"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.redBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.blue"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.blueBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.yellow"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.yellowBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.cyan"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.cyanBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.magenta"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.magentaBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.black"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.blackBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.gray"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.grey"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.white"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.bold"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.italic"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.underline"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.strikethrough"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.inverse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.hidden"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.dim"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.reset"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.bgGreen"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.bgRed"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.bgBlue"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.bgYellow"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.bgWhite"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.bgBlack"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.green"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.greenBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.whiteBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.red"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.redBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.blue"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.blueBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.yellow"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.yellowBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.cyan"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.cyanBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.magenta"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.magentaBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.black"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.blackBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.gray"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.grey"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.white"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.bold"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.italic"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.underline"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.strikethrough"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.inverse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.hidden"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.dim"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.reset"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.bgGreen"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.bgRed"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.bgBlue"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.bgYellow"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.bgWhite"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.Chalk.bgBlack"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.green"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.greenBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.whiteBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.red"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.redBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.blue"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.blueBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.yellow"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.yellowBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.cyan"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.cyanBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.magenta"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.magentaBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.black"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.blackBright"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.gray"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.grey"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.white"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.bold"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.italic"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.underline"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.strikethrough"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.inverse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.hidden"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.dim"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.reset"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.bgGreen"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.bgRed"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.bgBlue"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.bgYellow"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.bgWhite"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.bgBlack"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.green"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.greenBright"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.whiteBright"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.red"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.redBright"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.blue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.blueBright"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.yellow"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.yellowBright"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.cyan"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.cyanBright"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.magenta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.magentaBright"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.black"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.blackBright"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.gray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.grey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.white"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.bold"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.italic"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.underline"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.strikethrough"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.inverse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.hidden"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.dim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.reset"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.red.bold"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.redBright.bold"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "chalk.ChalkInstance.text"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# uuid.parse and uuid.stringify have rows with the digest mark in utilities.toml
+
+[[neutral]]
+callee = "uuid.v4String"
+
+[[neutral]]
+callee = "uuid.NIL"
+
+[[neutral]]
+callee = "uuid.maxUUID"
+
+[[neutral]]
+callee = "utility-types/isNullish"
+
+[[neutral]]
+callee = "utility-types.isNullish"
+
+# ---- date-fns and es-toolkit, lodash-es ----
+
+[[summary]]
+callee = "date-fns.isToday"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isWeekend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isFuture"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isPast"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isTomorrow"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isYesterday"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isLeapYear"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameDay"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameDay"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameWeek"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameWeek"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameYear"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameYear"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameMonth"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameMonth"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameHour"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameHour"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameMinute"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameMinute"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameQuarter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameQuarter"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameSecond"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.isSameSecond"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.differenceInCalendarDays"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.differenceInCalendarDays"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.differenceInMilliseconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.differenceInMilliseconds"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.differenceInYears"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.differenceInYears"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.compareAsc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.compareAsc"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.compareDesc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.compareDesc"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.getDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.getYear"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.getMonth"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.getHours"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.getMinutes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.getSeconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.getMilliseconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.getDay"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.lastDayOfMonth"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.lastDayOfWeek"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.addSeconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.addMilliseconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.add"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.sub"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.startOfWeek"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.endOfWeek"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.addDays"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.subDays"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.intervalToDuration"
+from = "Arg(0).?"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.eachDayOfInterval"
+from = "Arg(0).?"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "date-fns.eachWeekOfInterval"
+from = "Arg(0).?"
+to = "Return(0).{}"
+flow = "taint"
+
+[[neutral]]
+callee = "date-fns.addDays()"
+
+[[summary]]
+callee = "es-toolkit.round"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.maxBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.maxBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.toMerged"
+from = "Arg(0).?"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.toMerged"
+from = "Arg(1).?"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.curry"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "es-toolkit.isEmpty"
+
+[[neutral]]
+callee = "es-toolkit.DebouncedFunction.cancel"
+
+[[neutral]]
+callee = "es-toolkit.DebouncedFunction.flush"
+
+[[neutral]]
+callee = "es-toolkit.ThrottledFunction.cancel"
+
+[[neutral]]
+callee = "es-toolkit.ThrottledFunction.flush"
+
+[[neutral]]
+callee = "es-toolkit.noop"
+
+[[neutral]]
+callee = "es-toolkit.debounce().cancel"
+
+[[neutral]]
+callee = "es-toolkit.debounce().flush"
+
+[[neutral]]
+callee = "es-toolkit.throttle().cancel"
+
+[[neutral]]
+callee = "es-toolkit.throttle().flush"
+
+[[summary]]
+callee = "lodash-es.partial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.partial"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+# ---- nitropack: a fetch that a plugin makes ----
+
+# $fetch(url, opts): the created fetch is a function value, so its arguments start at 0; as a method they start at 1
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.Base$Fetch"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "nitropack.$Fetch"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "h3.H3Event$Fetch"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[neutral]]
+callee = "nitropack.Base$Fetch"
+
+[[neutral]]
+callee = "nitropack.$Fetch"
+
+[[neutral]]
+callee = "h3.H3Event$Fetch"
+
+[[sink]]
+callee = "$fetch.create"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[neutral]]
+callee = "$fetch.create"
+
+[[sink]]
+callee = "nitropack.$Fetch.create"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "nitropack.$Fetch.create"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "nitropack.$Fetch.create"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[neutral]]
+callee = "nitropack.$Fetch.create"
+
+[[neutral]]
+callee = "nitropack.defineRequestMiddleware"
+
+[[neutral]]
+callee = "nitropack.defineResponseMiddleware"

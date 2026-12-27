@@ -39,8 +39,11 @@ use std::time::{Duration, Instant};
 /// The stack of a thread: a solve can go deep.
 const STACK: usize = 64 << 20;
 /// The memory for the records of results that wait until the run takes them, in
-/// bytes. All solves together can have this much in any case.
+/// bytes.
 const ROOM: usize = 1 << 30;
+/// All solves together can have this much for each thread in any case, in
+/// bytes. A program with small results can still have solves that need much.
+const ROOM_OF_A_THREAD: usize = 512 << 20;
 /// How often a thread that waits for memory looks again.
 const LOOK: Duration = Duration::from_millis(3);
 /// So many lines tell about components that the run did not take twice.
@@ -104,6 +107,7 @@ struct OfFunction<W> {
     found: Option<Found>,
     asked: BTreeSet<(u32, Path)>,
     bound_state: u8,
+    group_step: u8,
     writes_off: bool,
     writes_bound: u64,
     bound_default: Option<Summary<W>>,
@@ -180,10 +184,12 @@ struct Memory {
     heaviest: AtomicUsize,
     /// A line tells when more than this is in use.
     told: AtomicUsize,
+    /// What the solves can use in any case.
+    room: usize,
 }
 
 impl Memory {
-    fn new(before: &ThreadCounts) -> Memory {
+    fn new(before: &ThreadCounts, threads: usize) -> Memory {
         let now = crate::alloc::in_use().unwrap_or_else(|| crate::mem::peak_rss_bytes() as usize);
         Memory {
             before: now,
@@ -192,6 +198,7 @@ impl Memory {
             most_waiting: AtomicUsize::new(before.most_waiting as usize),
             heaviest: AtomicUsize::new(before.heaviest as usize),
             told: AtomicUsize::new((2 * now).max(4 << 30)),
+            room: ROOM.max(threads * ROOM_OF_A_THREAD),
         }
     }
 
@@ -211,7 +218,7 @@ impl Memory {
     /// for the same results, as far as it is known.
     fn is_full(&self) -> bool {
         let one = self.before + self.results.load(Relaxed) + self.heaviest.load(Relaxed);
-        crate::alloc::in_use().is_some_and(|now| now > ROOM.max(one / 2 * 5))
+        crate::alloc::in_use().is_some_and(|now| now > self.room.max(one / 2 * 5))
     }
 }
 
@@ -282,6 +289,7 @@ struct Before<'a, W> {
     summaries: &'a [Option<Summary<W>>],
     open: &'a [OpenSignatures],
     bound_state: &'a [u8],
+    group_step: &'a [u8],
     writes_off: &'a [bool],
     writes_bound: &'a [u64],
     bound_defaults: &'a [Option<Summary<W>>],
@@ -889,6 +897,7 @@ impl<'p, W: Weight> Solver<'p, W> {
         self.summaries = vec![None; comp.len()];
         self.open_signatures = each().map(|f| before.open[f].clone()).collect();
         self.bound_state = each().map(|f| before.bound_state[f]).collect();
+        self.group_step = each().map(|f| before.group_step[f]).collect();
         self.writes_off = each().map(|f| before.writes_off[f]).collect();
         self.writes_bound = each().map(|f| before.writes_bound[f]).collect();
         self.bound_default_summaries = each().map(|f| before.bound_defaults[f].clone()).collect();
@@ -969,6 +978,7 @@ impl<'p, W: Weight> Solver<'p, W> {
             found: self.places.told[i].then(|| std::mem::take(&mut self.places.found[i])),
             asked: std::mem::take(&mut self.places.asked[i]),
             bound_state: self.bound_state[i],
+            group_step: self.group_step[i],
             writes_off: self.writes_off[i],
             writes_bound: self.writes_bound[i],
             bound_default: self.bound_default_summaries[i].take(),
@@ -1078,6 +1088,7 @@ impl<'p, W: Weight> Solver<'p, W> {
                 summaries: &self.summaries,
                 open: &self.open_signatures,
                 bound_state: &self.bound_state,
+                group_step: &self.group_step,
                 writes_off: &self.writes_off,
                 writes_bound: &self.writes_bound,
                 bound_defaults: &self.bound_default_summaries,
@@ -1103,7 +1114,7 @@ impl<'p, W: Weight> Solver<'p, W> {
             work: Condvar::new(),
             has_next: Condvar::new(),
             taken: AtomicUsize::new(0),
-            memory: Memory::new(&self.thread_counts),
+            memory: Memory::new(&self.thread_counts, threads),
             // the last one is for a thread that solves alone
             solving: (0..=threads)
                 .map(|_| AtomicUsize::new(usize::MAX))
@@ -1199,6 +1210,7 @@ impl<'p, W: Weight> Solver<'p, W> {
                 self.summaries[f] = x.summary;
                 self.open_signatures[f] = x.open;
                 self.bound_state[f] = x.bound_state;
+                self.group_step[f] = x.group_step;
                 self.writes_off[f] = x.writes_off;
                 self.writes_bound[f] = x.writes_bound;
                 self.bound_default_summaries[f] = x.bound_default;

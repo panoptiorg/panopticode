@@ -10,6 +10,7 @@ mod places;
 mod shared_arena;
 mod signatures;
 mod walk;
+use crate::say;
 pub use frames::{Run, SinkFrame, SinkFrameKey, SinkMember, SinkMemberEntry};
 pub(crate) use local::package_of;
 use parallel::Plan;
@@ -23,7 +24,8 @@ use crate::catalog::Catalog;
 use crate::ir::{Callee, EndpointInfo, FieldInfo, Func, Program};
 use crate::proto::{BodyState, FlowFunction, NodeKind, Outcome, TypeClass};
 use std::cell::Cell;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::cmp::Reverse;
+use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet};
 use std::fmt;
 
 /// Why a row or a fact holds.
@@ -77,7 +79,13 @@ pub enum How {
     /// fired a sink. `step` is the index in the function's steps.
     Field { rule: Rule, func: u32, step: u32 },
     /// A parameter that the frontend declares as untrusted input.
-    Endpoint { rule: u32, func: u32, param: u32 },
+    /// `part`: which of the parts of the parameter that hold the request.
+    Endpoint {
+        rule: u32,
+        func: u32,
+        param: u32,
+        part: u32,
+    },
     /// The typed default: argument `i` reaches result `j`.
     Default { callee: u32, i: u32, j: u32 },
     /// The wider typed default: argument position `arg` is written into the
@@ -136,13 +144,6 @@ pub enum CutKind {
     RoundLimit,
     /// A component went over the work limit before its fixed point.
     WorkLimit,
-}
-
-/// Where the values of a source rule at an endpoint are: at the path `rule`
-/// of the request, which is at `request` in the parameter.
-pub(crate) fn source_path(request: &[Content], rule: &Path) -> Path {
-    let items: Vec<Content> = request.iter().chain(rule.items()).copied().collect();
-    Path::from_items(&items, rule.rest()).0
 }
 
 /// Does the access path `path` (the path from an endpoint parameter to the
@@ -695,6 +696,8 @@ pub struct Stats {
     pub scc_round_limit: u64,
     /// A strongly connected component did not settle within the work limit.
     pub scc_work_limit: u64,
+    /// How many times a component was solved again with smaller limits.
+    pub scc_coarse_steps: u64,
     /// Components that a limit closed (their pairs are widened).
     pub scc_widened_components: u64,
     /// (input port, output port) pairs that a limit of a component widened.
@@ -943,6 +946,7 @@ impl Stats {
             function_value_depth,
             scc_round_limit,
             scc_work_limit,
+            scc_coarse_steps,
             scc_widened_components,
             scc_widened_pairs,
             scc_rounds,
@@ -1030,6 +1034,7 @@ impl Stats {
             (&mut self.function_value_depth, function_value_depth),
             (&mut self.scc_round_limit, scc_round_limit),
             (&mut self.scc_work_limit, scc_work_limit),
+            (&mut self.scc_coarse_steps, scc_coarse_steps),
             (&mut self.scc_widened_components, scc_widened_components),
             (&mut self.scc_widened_pairs, scc_widened_pairs),
             (&mut self.scc_rounds, scc_rounds),
@@ -1525,6 +1530,16 @@ pub(crate) const COARSE_STEPS: [(usize, u32, usize, usize, bool); 4] = [
     (1, 4, 1, 256, true),
 ];
 
+/// The smaller limits for the functions of a component that needs too much
+/// work ([`Limits::scc_applies`]): paths of a node, paths of a pair, overflow
+/// rows of a pair, rows of a function.
+const GROUP_STEPS: [(usize, u32, usize, usize); 2] = [(16, 32, 8, 1024), (4, 8, 4, 256)];
+
+/// The work of a group of functions that call each other, in solves that need
+/// all of `Limits::work_per_solve`: with own code, and with library code only.
+const WORK_OF_GROUP: u64 = 10;
+const WORK_OF_LIBRARY_GROUP: u64 = 2;
+
 #[derive(Clone)]
 pub struct Limits {
     /// Follow function values that sit in a table or in a field: a step
@@ -1557,6 +1572,9 @@ pub struct Limits {
     /// object. With this mark a summary says it, and a write of the caller
     /// through one of them is seen through the other one.
     pub shared_results: bool,
+    /// The same for package variables: a function can put one object in two
+    /// places of a variable, or an object of one variable into another one.
+    pub shared_variables: bool,
     /// A call of a function value runs only a function with the parameters
     /// and the results of the call. For a language with exact function types.
     pub exact_signatures: bool,
@@ -1637,6 +1655,10 @@ pub struct Limits {
     pub scc_rounds: usize,
     /// The facts that the global step may hold.
     pub global_facts: usize,
+    /// The steps of the global step in a program where one call can reach many
+    /// functions. The cheapest ways come first, so the ways that are left out
+    /// need the most guesses. 0 = no bound.
+    pub global_steps: u64,
     /// The concrete sinks that one (source site, class) may list in the
     /// findings; the cheapest are kept.
     pub finding_cap: usize,
@@ -1656,10 +1678,24 @@ pub struct Limits {
     /// this number of bytes. 0 = no limit.
     pub max_rss_bytes: u64,
     /// The work (applies) that one component may spend over all its rounds.
-    /// A component over it is closed: its changed pairs are widened. The
-    /// default leaves room for the largest healthy component and stops only
-    /// one that cannot settle.
+    /// A component over it is solved again with smaller limits (see
+    /// `GROUP_STEPS`), and after the last of them it is closed: its changed
+    /// pairs are widened. The default leaves room for the largest healthy
+    /// component.
     pub scc_applies: u64,
+    /// The work of one function solve in a language with free arguments: the
+    /// applied constraints and the rows that it put together. There one call can
+    /// reach many functions, and the facts alone do not tell the work. A solve over it stops,
+    /// and the function is solved again with smaller limits (`COARSE_STEPS`).
+    /// The last of them has no such bound, so the work alone never takes the
+    /// body of a function away. 0 = no bound.
+    /// Functions that call each other may need this together for 10 solves, or
+    /// for 2 when all of them are library code; then `GROUP_STEPS` follow.
+    pub work_per_solve: u64,
+    /// The passes after the first one that give functions to the calls of a
+    /// field or a variable: a function that a place gives can put other
+    /// functions into other places. What changes in the last pass is a guess.
+    pub place_passes: usize,
     /// How deep the openings of function values may nest: the opening of a
     /// value whose body opens another value, and so on. Over the bound the
     /// call is not opened as a proven call; a finding through it carries the
@@ -1706,6 +1742,7 @@ impl Default for Limits {
             checked_places: false,
             complete_rows_once: false,
             shared_results: false,
+            shared_variables: false,
             exact_signatures: false,
             function_types: false,
             skip_covered: false,
@@ -1723,12 +1760,15 @@ impl Default for Limits {
             rows_per_function: 4096,
             scc_rounds: 64,
             global_facts: 2_000_000,
+            global_steps: 200_000,
             finding_cap: 1024,
             walks_alone: 512,
             guess_ways: 4,
             most_guesses: usize::MAX,
             max_rss_bytes: 0,
             scc_applies: 20_000_000,
+            work_per_solve: 300_000,
+            place_passes: 8,
             opening_depth: 32,
             open_ports_per_function: 64,
             facts_per_static: 256,
@@ -1752,7 +1792,8 @@ pub struct GlobalStats {
     pub chains: u64,
     /// Facts that were composed with the rows that read their variable.
     pub applies: u64,
-    /// A new fact was not taken because the step held `Limits::global_facts`.
+    /// A new fact was not taken because the step held `Limits::global_facts`,
+    /// or a way was left out after `Limits::global_steps`.
     pub fact_limit: u64,
     /// The bytes of the chains and of the fact table, counted while the
     /// step was alive.
@@ -2039,7 +2080,10 @@ struct GlobalStep<'a, W> {
     chains: Vec<GlobalChain<'a, W>>,
     /// For each fact, the derivations that say something new.
     facts: BTreeMap<RowKey, Ways<W, u32>>,
-    work: std::collections::VecDeque<u32>,
+    /// The derivations to go on with. The cheapest comes first, so a fact is
+    /// rarely applied again.
+    work: BinaryHeap<Reverse<(Price, u32)>>,
+    read: Read,
     stats: GlobalStats,
     max_facts: usize,
     limits: &'a Limits,
@@ -2048,7 +2092,7 @@ struct GlobalStep<'a, W> {
 impl<'a, W: Weight> GlobalStep<'a, W> {
     /// Take the derivation when it says something new about its fact.
     fn offer(&mut self, c: GlobalChain<'a, W>) {
-        if self.limits.has_too_many_guesses(&c.row.groups) {
+        if !self.read.meets(&c.row) || self.limits.has_too_many_guesses(&c.row.groups) {
             return;
         }
         let key = c.row.key();
@@ -2063,9 +2107,15 @@ impl<'a, W: Weight> GlobalStep<'a, W> {
             self.limits.guess_ways,
             || id,
         ) {
+            let prices = c
+                .row
+                .groups
+                .iter()
+                .map(|g| walk::price(&c.row.labels, &g.w));
+            self.work
+                .extend(prices.min().map(|price| Reverse((price, id))));
             self.chains.push(c);
             self.stats.chains += 1;
-            self.work.push_back(id);
         }
     }
 
@@ -2204,6 +2254,27 @@ struct Readers {
     tree: Vec<PathNode>,
 }
 
+/// The parts of the variables that some end reads.
+#[derive(Default)]
+struct Read {
+    parts: HashMap<Port, HashSet<Path>>,
+    known: std::cell::RefCell<HashMap<(Port, Path), bool>>,
+}
+
+impl Read {
+    /// Does an end read something of what the row gives to its variable?
+    fn meets<W>(&self, row: &Row<W>) -> bool {
+        let meets = || {
+            let parts = self.parts.get(&row.out_port);
+            parts.is_some_and(|parts| parts.iter().any(|p| row.out_path.meets(*p)))
+        };
+        let mut known = self.known.borrow_mut();
+        *known
+            .entry((row.out_port, row.out_path))
+            .or_insert_with(meets)
+    }
+}
+
 /// A path in the tree of the paths that read one variable.
 #[derive(Default)]
 struct PathNode {
@@ -2242,6 +2313,29 @@ impl Readers {
         if self.frames.insert((group, frame)) {
             self.rows[group as usize].push(top);
         }
+    }
+
+    /// The parts of the variables that these rows read, directly or after
+    /// copies.
+    fn with_copies<'a, W: 'a>(&self, copies: impl Iterator<Item = &'a Row<W>>) -> Read {
+        let mut into: HashMap<Port, Vec<&Row<W>>> = HashMap::new();
+        copies.for_each(|r| into.entry(r.out_port).or_default().push(r));
+        let mut read = Read::default();
+        let mut work: Vec<(Port, Path)> = self.group_at.keys().map(|k| (k.0, k.1)).collect();
+        while let Some((variable, path)) = work.pop() {
+            if !read.parts.entry(variable).or_default().insert(path) {
+                continue;
+            }
+            let copies = into.entry(variable).or_default();
+            copies.retain(|r| {
+                let is_read = r.out_path.meets(path);
+                if is_read {
+                    work.push((r.in_port, r.in_path));
+                }
+                !is_read
+            });
+        }
+        read
     }
 
     /// The groups that read the variable at the path, above it or below it,
@@ -2626,6 +2720,8 @@ pub struct PhaseTimes {
 #[derive(Clone, Debug, Default)]
 pub struct FnTime {
     pub func: u32,
+    /// The solve stopped at the bound of its work (`Limits::work_per_solve`).
+    pub over_work: bool,
     /// The round of the component fixpoint the solve ran in (1 for the first
     /// round; a component that settles in one round reports 1).
     pub rounds: usize,
@@ -3010,6 +3106,12 @@ pub struct Solver<'p, W: Weight> {
     /// only grow, so the decision is order-free: if the complete solve
     /// would pass the bound, every order crosses it at some point.
     pub bound_state: Vec<u8>,
+    /// The work of all solves of this solver, as `Limits::work_per_solve`
+    /// counts it.
+    work_done: u64,
+    /// The step of `GROUP_STEPS` that the component of each function has
+    /// reached; 0: none.
+    pub group_step: Vec<u8>,
     /// The functions that are solved without the object writes, because
     /// they make too many facts there (see `solve_with_less_writes`).
     pub writes_off: Vec<bool>,
@@ -3072,6 +3174,8 @@ impl<'p, W: Weight> Solver<'p, W> {
             fn_times: Vec::new(),
             trace: None,
             bound_state: vec![0; n],
+            work_done: 0,
+            group_step: vec![0; n],
             writes_off: vec![false; n],
             writes_bound: vec![0; n],
             coarse_steps: false,
@@ -3515,7 +3619,77 @@ impl<'p, W: Weight> Solver<'p, W> {
             .copied()
             .filter(|f| self.prog.funcs[*f as usize].flow.body() == BodyState::BodyAnalysed)
             .collect();
-        for f in &bodies {
+        self.times
+            .outside_ns
+            .set(self.times.outside_ns.get() + tout.elapsed().as_nanos() as u64);
+        let l = &self.limits;
+        let full = (
+            l.paths_per_node,
+            l.paths_per_pair,
+            l.overflow_rows_per_pair,
+            l.rows_per_function,
+        );
+        let mut step = bodies.first().map_or(0, |f| self.group_step[self.at(*f)]) as usize;
+        // Not for a language with exact types, like Go: there a group that goes
+        // over the limit can still settle in the same round, and then its result
+        // is complete.
+        let free = |f: &u32| self.prog.funcs[*f as usize].language.free_arguments;
+        let smaller = self.coarse_steps && bodies.iter().any(free);
+        let last = if smaller { GROUP_STEPS.len() } else { 0 };
+        loop {
+            let to = match step {
+                0 => full,
+                n => GROUP_STEPS[n - 1],
+            };
+            let l = &mut self.limits;
+            l.paths_per_node = to.0.min(full.0);
+            l.paths_per_pair = to.1.min(full.1);
+            l.overflow_rows_per_pair = to.2.min(full.2);
+            l.rows_per_function = to.3.min(full.3);
+            if self.settles(ci, total, &bodies, step == last) {
+                break;
+            }
+            step += 1;
+            self.stats.scc_coarse_steps += 1;
+            say!(
+                "flow: {} functions that call each other need too much work ({} is one of them): they are solved again with smaller limits, step {step}",
+                bodies.len(),
+                self.prog.funcs[bodies[0] as usize].name,
+            );
+            for f in &bodies {
+                let at = self.at(*f);
+                self.group_step[at] = step as u8;
+            }
+        }
+        let l = &mut self.limits;
+        (
+            l.paths_per_node,
+            l.paths_per_pair,
+            l.overflow_rows_per_pair,
+            l.rows_per_function,
+        ) = full;
+    }
+
+    /// The work that functions which call each other may need together. In a
+    /// language with free arguments the applied constraints do not tell it, see
+    /// [`Limits::work_per_solve`].
+    fn most_work_of_group(&self, bodies: &[u32]) -> u64 {
+        let of = |f: &u32| &self.prog.funcs[*f as usize];
+        let each = self.limits.work_per_solve;
+        if each == 0 || !bodies.iter().any(|f| of(f).language.free_arguments) {
+            return u64::MAX;
+        }
+        match bodies.iter().all(|f| of(f).is_library) {
+            true => each.saturating_mul(WORK_OF_LIBRARY_GROUP),
+            false => each.saturating_mul(WORK_OF_GROUP),
+        }
+    }
+
+    /// The rounds over a component. False: it needs too much work, and the
+    /// limits can still be smaller (not `is_last`).
+    fn settles(&mut self, ci: usize, total: usize, bodies: &[u32], is_last: bool) -> bool {
+        let tout = std::time::Instant::now();
+        for f in bodies {
             let at = self.at(*f);
             self.summaries[at] = Some(Summary {
                 rows: Vec::new(),
@@ -3530,6 +3704,8 @@ impl<'p, W: Weight> Solver<'p, W> {
             .set(self.times.outside_ns.get() + tout.elapsed().as_nanos() as u64);
         let mut rounds = 0;
         let comp_applies0 = self.stats.local_applies;
+        let work_before = self.work_done;
+        let most_work = self.most_work_of_group(bodies);
         loop {
             rounds += 1;
             self.stats.scc_rounds += 1;
@@ -3550,8 +3726,14 @@ impl<'p, W: Weight> Solver<'p, W> {
                 let f = &bodies[if backwards { bodies.len() - 1 - i } else { i }];
                 let at = self.at(*f);
                 let new = self.solve_function(*f, rounds);
+                let work = self.stats.local_applies - comp_applies0;
+                let is_over =
+                    work >= self.limits.scc_applies || self.work_done - work_before >= most_work;
+                if is_over && !is_last && bodies.len() > 1 {
+                    return false;
+                }
                 if self.others.as_ref().is_some_and(|o| o.is_missing()) {
-                    return;
+                    return true;
                 }
                 // the join with the summary of the round before is part
                 // of the export of this function solve
@@ -3627,12 +3809,14 @@ impl<'p, W: Weight> Solver<'p, W> {
                 // every summary of the component is behind the last
                 // change: a function that did not change in this round
                 // read the summaries of the round before
-                self.close_unsettled(&bodies, CutKind::RoundLimit);
+                self.close_unsettled(bodies, CutKind::RoundLimit);
                 break;
             }
-            if self.stats.local_applies - comp_applies0 >= self.limits.scc_applies {
+            if self.stats.local_applies - comp_applies0 >= self.limits.scc_applies
+                || self.work_done - work_before >= most_work
+            {
                 self.stats.scc_work_limit += 1;
-                self.close_unsettled(&bodies, CutKind::WorkLimit);
+                self.close_unsettled(bodies, CutKind::WorkLimit);
                 break;
             }
         }
@@ -3651,6 +3835,7 @@ impl<'p, W: Weight> Solver<'p, W> {
                 );
             }
         }
+        true
     }
 
     /// Close a component that a limit stopped before its fixed point: every
@@ -3863,11 +4048,26 @@ impl<'p, W: Weight> Solver<'p, W> {
         // for each fact and each kind, the cheapest derivation; a derivation
         // that is not cheaper than the one the fact has is dropped, so each
         // fact is applied again only when it got cheaper.
+        // A variable that no such row reads, also not after more copies, is
+        // left out: its facts make no finding.
         let t = std::time::Instant::now();
+        let read = readers.with_copies(copies.values().flatten().map(|(_, r)| *r));
+        copies
+            .values_mut()
+            .for_each(|rows| rows.retain(|(_, r)| read.meets(r)));
+        if self.progress.is_some() {
+            eprintln!(
+                "progress phase=findings variables_read={} parts_read={} rows_read_to_read={}",
+                read.parts.len(),
+                read.parts.values().map(HashSet::len).sum::<usize>(),
+                copies.values().map(Vec::len).sum::<usize>()
+            );
+        }
         let mut step: GlobalStep<W> = GlobalStep {
             chains: Vec::new(),
             facts: BTreeMap::new(),
-            work: std::collections::VecDeque::new(),
+            work: BinaryHeap::new(),
+            read,
             stats: GlobalStats::default(),
             max_facts: self.limits.global_facts,
             limits: &self.limits,
@@ -3879,9 +4079,22 @@ impl<'p, W: Weight> Solver<'p, W> {
                 last: (owner, row),
             });
         }
-        while let Some(id) = step.work.pop_front() {
+        let is_free = self.prog.funcs.iter().any(|f| f.language.free_arguments);
+        let most_steps = match self.limits.global_steps {
+            most if is_free && most > 0 => most,
+            _ => u64::MAX,
+        };
+        while let Some(Reverse((_, id))) = step.work.pop() {
             if !step.live(id) {
                 continue;
+            }
+            if step.stats.applies == most_steps {
+                step.stats.fact_limit += 1 + step.work.len() as u64;
+                eprintln!(
+                    "flow: {} ways through shared variables are left out, the ways with the fewest guesses came first",
+                    step.stats.fact_limit
+                );
+                break;
             }
             step.stats.applies += 1;
             if step.stats.applies.is_multiple_of(1024) && self.limits.over_memory() {
@@ -5537,7 +5750,12 @@ impl<'p, W: Weight> Solver<'p, W> {
                     h.rule = Some((what.into(), idx));
                     out.push(h);
                 }
-                How::Endpoint { rule, func, param } => {
+                How::Endpoint {
+                    rule,
+                    func,
+                    param,
+                    part,
+                } => {
                     let mut h = Hop::new(
                         HopKind::Model,
                         self.fname(*func),
@@ -5546,7 +5764,7 @@ impl<'p, W: Weight> Solver<'p, W> {
                         format!("endpoint parameter {param}"),
                     );
                     h.rule = Some(("endpoint".into(), *rule));
-                    h.arg_res = Some((*param, 0));
+                    h.arg_res = Some((*param, *part));
                     out.push(h);
                 }
                 How::Cut {

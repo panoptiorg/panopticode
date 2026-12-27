@@ -1,5 +1,6 @@
-//! The public rule files in `rules/`: they load, no row is there twice, and
-//! each name belongs to the standard library or to a listed public module.
+//! The public rule files in `rules/`, one set for each language: they load,
+//! no row is there twice, and each Go name belongs to the standard library or
+//! to a listed public module.
 
 use flow::catalog::{Catalog, RuleKind};
 use flow::ir::Program;
@@ -26,10 +27,21 @@ fn rule_files(folder: &Path) -> Vec<(String, String)> {
     files
 }
 
-fn all_files() -> Vec<(String, String)> {
-    let mut files = rule_files(&rules_folder());
-    assert!(!files.is_empty(), "there are no rule files");
-    files.extend(rule_files(&rules_folder().join("optional")));
+/// The folders of the languages. A program has the rules of one of them.
+const LANGUAGES: [&str; 2] = ["go", "typescript"];
+
+/// The files of a language, also those that a user switches on. A name has its
+/// folder: `go/starts.toml`.
+fn all_files(language: &str) -> Vec<(String, String)> {
+    let mut files = Vec::new();
+    for folder in [language.to_string(), format!("{language}/optional")] {
+        let path = rules_folder().join(&folder);
+        if path.is_dir() {
+            let found = rule_files(&path).into_iter();
+            files.extend(found.map(|(name, text)| (format!("{folder}/{name}"), text)));
+        }
+    }
+    assert!(!files.is_empty(), "there are no rule files for {language}");
     files
 }
 
@@ -54,7 +66,7 @@ fn text_of<'a>(row: &'a toml::Table, key: &str) -> Option<&'a str> {
 }
 
 fn public_modules() -> BTreeSet<String> {
-    let text = std::fs::read_to_string(rules_folder().join("modules.txt")).unwrap();
+    let text = std::fs::read_to_string(rules_folder().join("go/modules.txt")).unwrap();
     text.lines()
         .filter(|l| !l.is_empty() && !l.starts_with('#'))
         .map(str::to_string)
@@ -81,30 +93,37 @@ fn is_listed(name: &str, modules: &BTreeSet<String>) -> bool {
 
 #[test]
 fn each_file_loads_alone_and_all_load_together() {
-    let files = all_files();
-    for (name, text) in &files {
-        Catalog::parse(text, &mut Program::new()).unwrap_or_else(|e| panic!("{name}: {e}"));
+    for language in LANGUAGES {
+        let files = all_files(language);
+        for (name, text) in &files {
+            Catalog::parse(text, &mut Program::new()).unwrap_or_else(|e| panic!("{name}: {e}"));
+        }
+        let texts: Vec<&str> = files.iter().map(|(_, text)| text.as_str()).collect();
+        let all = Catalog::parse_many(&texts, &mut Program::new()).unwrap();
+        assert!(!all.sinks.is_empty(), "{language} has no ends");
+        if language == "go" {
+            assert!(!all.sources.is_empty() && !all.summaries.is_empty());
+        }
+        // one layer: a file of a user with `layer = 1` replaces each row here
+        assert!(
+            all.replaced.is_empty(),
+            "rows that never count: {:?}",
+            all.replaced
+        );
     }
-    let texts: Vec<&str> = files.iter().map(|(_, text)| text.as_str()).collect();
-    let all = Catalog::parse_many(&texts, &mut Program::new()).unwrap();
-    assert!(!all.sources.is_empty() && !all.sinks.is_empty() && !all.summaries.is_empty());
-    // one layer: a file of a user with `layer = 1` replaces each row here
-    assert!(
-        all.replaced.is_empty(),
-        "rows that never count: {:?}",
-        all.replaced
-    );
 }
 
 #[test]
 fn no_row_is_there_twice() {
-    let mut seen: BTreeMap<String, String> = BTreeMap::new();
-    for (name, text) in all_files() {
-        for (kind, row) in rows(&text) {
-            // the star of a receiver does not make another function
-            let key = format!("{kind} {row}").replace("(*", "(");
-            if let Some(other) = seen.insert(key.clone(), name.clone()) {
-                panic!("the same row is in {other} and in {name}:\n{key}");
+    for language in LANGUAGES {
+        let mut seen: BTreeMap<String, String> = BTreeMap::new();
+        for (name, text) in all_files(language) {
+            for (kind, row) in rows(&text) {
+                // the star of a receiver does not make another function
+                let key = format!("{kind} {row}").replace("(*", "(");
+                if let Some(other) = seen.insert(key.clone(), name.clone()) {
+                    panic!("the same row is in {other} and in {name}:\n{key}");
+                }
             }
         }
     }
@@ -112,9 +131,23 @@ fn no_row_is_there_twice() {
 
 #[test]
 fn each_name_can_match_a_function() {
-    for (file, text) in all_files() {
+    for (file, text) in LANGUAGES.into_iter().flat_map(all_files) {
         for (kind, row) in rows(&text) {
-            for key in ["callee", "value", "endpoint", "field_ctor", "name", "class"] {
+            for key in [
+                "callee",
+                "value",
+                "endpoint",
+                "field_ctor",
+                "name",
+                "class",
+                "type",
+                "decorator",
+                "under",
+            ] {
+                // the value of a message is a place, and not the name of a function
+                if kind == "client" && key == "value" {
+                    continue;
+                }
                 let Some(name) = text_of(&row, key) else {
                     continue;
                 };
@@ -128,7 +161,16 @@ fn each_name_can_match_a_function() {
                     "{file}: {name:?}: a star is only for the end of a name"
                 );
             }
-            let says_where = ["callee", "value", "endpoint", "field", "class", "name"];
+            let says_where = [
+                "callee",
+                "value",
+                "endpoint",
+                "field",
+                "class",
+                "name",
+                "type",
+                "decorator",
+            ];
             assert!(
                 says_where.iter().any(|key| row.contains_key(*key)),
                 "{file}: [[{kind}]] names nothing: {row}"
@@ -142,13 +184,13 @@ fn each_name_can_match_a_function() {
 fn each_name_belongs_to_a_public_module() {
     let modules = public_modules();
     let source_of_models = "github.com/github/codeql";
-    for (file, text) in all_files() {
+    for (file, text) in all_files("go") {
         for name in names_with_host(&text) {
             assert!(
                 name == source_of_models
                     || name.starts_with(&format!("{source_of_models}."))
                     || is_listed(name, &modules),
-                "{file}: {name} is in no module of rules/modules.txt"
+                "{file}: {name} is in no module of rules/go/modules.txt"
             );
         }
     }
@@ -156,7 +198,7 @@ fn each_name_belongs_to_a_public_module() {
 
 #[test]
 fn each_listed_module_has_a_row() {
-    let text: String = all_files().into_iter().map(|(_, text)| text).collect();
+    let text: String = all_files("go").into_iter().map(|(_, text)| text).collect();
     let used: Vec<&str> = names_with_host(&text).collect();
     for module in public_modules() {
         let one = BTreeSet::from([module.clone()]);
@@ -172,7 +214,7 @@ fn each_listed_module_has_a_row() {
 #[test]
 fn well_known_functions_have_a_rule() {
     let mut prog = Program::new();
-    let files = rule_files(&rules_folder());
+    let files = rule_files(&rules_folder().join("go"));
     let texts: Vec<&str> = files.iter().map(|(_, text)| text.as_str()).collect();
     let rules = Catalog::parse_many(&texts, &mut prog).unwrap();
     for (function, class) in [
@@ -283,18 +325,35 @@ fn well_known_functions_have_a_rule() {
     }
 }
 
+#[test]
+fn well_known_functions_of_typescript_have_a_rule() {
+    let files = rule_files(&rules_folder().join("typescript"));
+    let texts: Vec<&str> = files.iter().map(|(_, text)| text.as_str()).collect();
+    let rules = Catalog::parse_many(&texts, &mut Program::new()).unwrap();
+    for (function, class) in [("console.log", "log"), ("fetch", "http")] {
+        let found = rules.rule_named(RuleKind::Sink, function);
+        let of_class = |i: &u32| rules.sinks[*i as usize].class == class;
+        assert!(found.iter().any(of_class), "no end `{class}` at {function}");
+    }
+}
+
 /// The class of a sink decides which values are harmless: a class without an
 /// entry in classes.toml has no such list.
 #[test]
 fn each_class_is_declared() {
-    let files = all_files();
+    for language in LANGUAGES {
+        classes_are_declared(&all_files(language));
+    }
+}
+
+fn classes_are_declared(files: &[(String, String)]) {
     let classes: BTreeSet<String> = files
         .iter()
         .flat_map(|(_, text)| rows(text))
         .filter(|(kind, _)| kind == "class")
         .filter_map(|(_, row)| text_of(&row, "name").map(str::to_string))
         .collect();
-    for (file, text) in &files {
+    for (file, text) in files {
         for (kind, row) in rows(text) {
             if kind == "sink" {
                 let class = text_of(&row, "class").unwrap();
@@ -318,12 +377,10 @@ fn the_readme_has_the_number_of_rows() {
             let [_, file, _, count, _] = cells[..] else {
                 return None;
             };
-            let file = file.trim_matches('`');
-            let name = file.strip_prefix("optional/").unwrap_or(file);
-            Some((name, count.replace(',', "")))
+            Some((file.trim_matches('`'), count.replace(',', "")))
         })
         .collect();
-    for (name, text) in all_files() {
+    for (name, text) in LANGUAGES.into_iter().flat_map(all_files) {
         let rows = rows(&text).len().to_string();
         assert_eq!(
             counts.get(name.as_str()),

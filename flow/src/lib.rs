@@ -7,12 +7,15 @@
 
 pub mod algebra;
 pub mod alloc;
+pub mod argument_keys;
 pub mod captures;
 pub mod catalog;
 pub mod check;
 pub mod cli;
+pub mod contract;
 pub mod engine;
 pub mod format_verbs;
+pub mod frontend_rows;
 pub mod function_types;
 pub mod implementers;
 pub mod ir;

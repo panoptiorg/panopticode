@@ -1,7 +1,7 @@
 //! What a check tells of a value: a UUID check that passed, a comparison with
 //! a constant, the rules of a validator.
 //!
-//! `tests/data/checks` holds small Go programs, each with the facts that the
+//! `tests/data/checks` holds small programs, each with the facts that the
 //! frontend wrote for it. A comment on each logged value says what the program
 //! gives to the log: `text` is free text of the request, `value` is a value
 //! that passed a check. The engine must find both. Only the second one may have
@@ -59,6 +59,13 @@ fn a_check_counts_on_the_ways_where_it_passed() {
 #[test]
 fn a_check_ends_when_the_place_changes() {
     all_answers_are_right("changes", &[]);
+}
+
+/// In TypeScript an object is like a map: a write with an unknown name can change
+/// each field. Two objects that go into one object give it both of their values.
+#[test]
+fn a_check_ends_when_any_field_of_the_object_can_change() {
+    all_answers_are_right("objects", &[]);
 }
 
 /// A library function changes only the objects that it gets, and what hangs on

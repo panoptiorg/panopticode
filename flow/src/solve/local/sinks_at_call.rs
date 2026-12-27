@@ -56,7 +56,12 @@ fn is_text(class: TypeClass) -> bool {
 /// Can each node hold a text? No, when its type is known and is another one. An
 /// interface holds what the copies into it bring, when nothing else gives it a
 /// value.
-fn texts_of(flow: &crate::proto::FlowFunction) -> Vec<bool> {
+///
+/// `is_object`: the type of the node says that it is no text.
+fn texts_of(
+    flow: &crate::proto::FlowFunction,
+    is_object: impl Fn(&crate::proto::Node) -> bool,
+) -> Vec<bool> {
     let is_interface = |n: u32| flow.nodes[n as usize].type_class() == TypeClass::TypeInterface;
     let mut only_copies: Vec<bool> = flow
         .nodes
@@ -76,6 +81,7 @@ fn texts_of(flow: &crate::proto::FlowFunction) -> Vec<bool> {
     let known = flow.nodes.iter().zip(only_copies).zip(has_copy);
     let mut texts: Vec<bool> = known
         .map(|((node, only_copies), has_copy)| match node.type_class() {
+            _ if is_object(node) => false,
             TypeClass::TypeInterface => !(only_copies && has_copy),
             TypeClass::TypeOpaque => true,
             class => is_text(class),
@@ -105,7 +111,10 @@ impl<W: Weight> Local<'_, W> {
         sinks.retain(|&i| {
             let s = &self.cat.sinks[i as usize];
             (s.arg as usize) < args.len()
-                && (!s.text_only || self.can_be_text(args[s.arg as usize]))
+                && (!s.text_only
+                    || s.path != Path::EMPTY // the type of the argument says nothing about a part of it
+                    || self.can_be_text(args[s.arg as usize]))
+                && !self.has_no_field(&s.path, args[s.arg as usize])
                 && !crate::refuted::sink(&s.callee, iid, site, s.arg)
         });
         sinks
@@ -117,17 +126,40 @@ impl<W: Weight> Local<'_, W> {
     }
 
     fn can_be_text(&self, node: u32) -> bool {
-        let known = self.can_be_text.get_or_init(|| texts_of(&self.func.flow));
+        let known = self
+            .can_be_text
+            .get_or_init(|| texts_of(&self.func.flow, |n| self.is_object(n)));
         known.get(node as usize).copied().unwrap_or(true)
     }
 
-    /// Does the row of a callee end where only a text counts, and is the
-    /// argument something else, for example a struct or a map?
-    pub(super) fn is_no_text_for(&self, row: &Row<W>, argument: Port) -> bool {
+    /// An interface with a name is an object in some languages, and bytes are one there.
+    fn is_object(&self, node: &crate::proto::Node) -> bool {
+        self.func.language.named_interface_is_object
+            && match node.type_class() {
+                TypeClass::TypeInterface => !self.prog.types[node.r#type as usize].is_empty(),
+                other => other == TypeClass::TypeBytes,
+            }
+    }
+
+    /// Does the path start with a field, and is the node a text? A text has no
+    /// fields, so a function that takes an address or an object with an address
+    /// gets no headers with the address.
+    fn has_no_field(&self, path: &Path, node: u32) -> bool {
+        let first = path.items().first();
+        self.func.language.named_interface_is_object
+            && first.is_some_and(|c| c.kind() == ContentKind::Field)
+            && self.is_text(node)
+    }
+
+    /// Can the argument not be what the row of a callee reads? The row ends
+    /// where only a text counts, and the argument is a struct or a map; or it
+    /// reads a field, and the argument is a text.
+    pub(super) fn is_not_for(&self, row: &Row<W>, argument: Port) -> bool {
         let Port::Node(node) = argument else {
             return false;
         };
         row.labels.itself_only && row.in_path.len() == 0 && !self.can_be_text(node)
+            || self.has_no_field(&row.in_path, node)
     }
 
     /// Takes the rows out that end in a sink that `sinks`, the rules of the

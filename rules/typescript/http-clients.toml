@@ -1,0 +1,8473 @@
+# Rules for HTTP clients: fetch and its wrappers, axios, got, ky, undici, node-fetch, superagent, ofetch, GraphQL clients, ws and socket.io-client, and the http/https modules of Node.
+# The address of a request is `http`, the data it sends is `http_data`, what a socket sends is `queue`.
+
+# ---- platform: fetch, Request, beacons, XHR, WebSocket, EventSource ----
+
+[[neutral]]
+callee = "fetch"
+
+[[sink]]
+callee = "fetch"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "fetch"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[summary]]
+callee = "Request"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Request"
+from = "Arg(0)"
+to = "Return(0).<object#url>"
+flow = "value"
+
+[[summary]]
+callee = "Request"
+from = "Arg(1).<object#body>"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "Request"
+from = "Arg(1).<object#headers>"
+to = "Return(0).<object#headers>"
+flow = "value"
+
+[[summary]]
+callee = "Response"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "Response"
+from = "Arg(1).<object#headers>"
+to = "Return(0).<object#headers>"
+flow = "value"
+
+[[summary]]
+callee = "Response.json"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "Body.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Body.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Body.formData"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Body.arrayBuffer"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Body.blob"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Body.bytes"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Request.clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[summary]]
+callee = "Response.clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[neutral]]
+callee = "Response.error"
+
+[[neutral]]
+callee = "Response.redirect"
+
+[[sink]]
+callee = "Request"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "Request"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "navigator.sendBeacon"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "navigator.sendBeacon"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "XMLHttpRequest.open"
+arg = 2
+class = "http"
+
+[[sink]]
+callee = "XMLHttpRequest.setRequestHeader"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "XMLHttpRequest.send"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "WebSocket"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "WebSocket.send"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "EventSource"
+arg = 0
+class = "http"
+
+# ---- node http and https ----
+
+# request(url-or-options, callback): the address is a text, or the host and path of the options
+
+[[sink]]
+callee = "http.request"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "http.request"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "http.request"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "http.request"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "http.request"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[neutral]]
+callee = "http.request"
+
+[[sink]]
+callee = "http.get"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "http.get"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "http.get"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "http.get"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "http.get"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[neutral]]
+callee = "http.get"
+
+[[sink]]
+callee = "https.request"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "https.request"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "https.request"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "https.request"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "https.request"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[neutral]]
+callee = "https.request"
+
+[[sink]]
+callee = "https.get"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "https.get"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "https.get"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "https.get"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "https.get"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[neutral]]
+callee = "https.get"
+
+[[sink]]
+callee = "http.ClientRequest.write"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "http.ClientRequest.end"
+arg = 1
+class = "http_data"
+
+# ---- axios ----
+
+# get(url, config), post(url, data, config): the client answers with response data, not with the arguments
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.get"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.get"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.delete"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.delete"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.head"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.head"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.options"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.options"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.post"
+arg = 3
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.post"
+arg = 3
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.put"
+arg = 3
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.put"
+arg = 3
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.patch"
+arg = 3
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.patch"
+arg = 3
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#url>"
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#url>"
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.Axios.request"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.request"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+# axios(url-or-config): the address is a text or the url of the config
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.create"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "axios.AxiosInstance.create"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.create"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.create"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.create"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.create"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.create"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.create"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "axios.AxiosInstance.create"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[neutral]]
+callee = "axios.Axios.get"
+
+[[neutral]]
+callee = "axios.Axios.post"
+
+[[neutral]]
+callee = "axios.Axios.put"
+
+[[neutral]]
+callee = "axios.Axios.patch"
+
+[[neutral]]
+callee = "axios.Axios.delete"
+
+[[neutral]]
+callee = "axios.Axios.head"
+
+[[neutral]]
+callee = "axios.Axios.options"
+
+[[neutral]]
+callee = "axios.Axios.request"
+
+[[neutral]]
+callee = "axios.AxiosInstance.get"
+
+[[neutral]]
+callee = "axios.AxiosInstance.post"
+
+[[neutral]]
+callee = "axios.AxiosInstance.put"
+
+[[neutral]]
+callee = "axios.AxiosInstance.patch"
+
+[[neutral]]
+callee = "axios.AxiosInstance.delete"
+
+[[neutral]]
+callee = "axios.AxiosInstance.head"
+
+[[neutral]]
+callee = "axios.AxiosInstance.options"
+
+[[neutral]]
+callee = "axios.AxiosInstance.request"
+
+[[neutral]]
+callee = "axios.AxiosInstance"
+
+[[neutral]]
+callee = "axios.AxiosInstance.create"
+
+# ---- got ----
+
+# got(url, options), got.post(url, options), an instance made by got.extend
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "got"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "got.GotRequestFunction"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "got"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+# got.post(url-or-options): the address is a text or the url of the options
+
+[[sink]]
+callee = "got.post"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "got.post"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().get"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend().post"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+# the options of got.extend arrive as a list with one object; without types as the object itself
+
+[[sink]]
+callee = "got.Got.extend"
+arg = 1
+path = "[0].<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got.Got.extend"
+arg = 1
+path = "[0].<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got.Got.extend"
+arg = 1
+path = "[0].<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got.Got.extend"
+arg = 1
+path = "[0].<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got.Got.extend"
+arg = 1
+path = "[0].<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got.Got.extend"
+arg = 1
+path = "[0].<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got.Got.extend"
+arg = 1
+path = "[0].<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got.Got.extend"
+arg = 1
+path = "[0].<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.Got.extend"
+arg = 1
+path = "[0].<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "[0].<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "[0].<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "[0].<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "[0].<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "[0].<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "[0].<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "[0].<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "[0].<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "[0].<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.extend"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "got.Got.stream"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "got.stream"
+arg = 0
+class = "http"
+text_only = true
+
+[[neutral]]
+callee = "got"
+
+[[neutral]]
+callee = "got.extend"
+
+[[neutral]]
+callee = "got.stream"
+
+[[neutral]]
+callee = "got.GotRequestFunction"
+
+[[neutral]]
+callee = "got.post"
+
+[[neutral]]
+callee = "got.Got.stream"
+
+[[neutral]]
+callee = "got.extend().get"
+
+[[neutral]]
+callee = "got.extend().post"
+
+# ---- ky ----
+
+# ky(url, options) and the methods of an instance made by ky.create
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.get"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.post"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.put"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.patch"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.head"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.delete"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+# a method of an instance has the instance in Arg(0)
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.create().get"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.get"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().get"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().get"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.create().post"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.post"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().post"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().post"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.create().put"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.put"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().put"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().put"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.patch"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().patch"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().patch"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.create().head"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.head"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().head"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().head"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.delete"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.create().delete"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend().delete"
+arg = 2
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.create"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.extend"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.KyInstance.create"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.extend"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.create"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.extend"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.create"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.extend"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.create"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.extend"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.create"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.extend"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.create"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.extend"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.create"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.extend"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.create"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.KyInstance.extend"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.extend"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ky.create"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.create"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ky.extend"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[neutral]]
+callee = "ky.KyInstance.create"
+
+[[neutral]]
+callee = "ky.KyInstance.extend"
+
+[[neutral]]
+callee = "ky.KyInstance.get"
+
+[[neutral]]
+callee = "ky.KyInstance.post"
+
+[[neutral]]
+callee = "ky.KyInstance.put"
+
+[[neutral]]
+callee = "ky.KyInstance.patch"
+
+[[neutral]]
+callee = "ky.KyInstance.head"
+
+[[neutral]]
+callee = "ky.KyInstance.delete"
+
+[[neutral]]
+callee = "ky.KyInstance"
+
+[[neutral]]
+callee = "ky"
+
+[[neutral]]
+callee = "ky.create"
+
+[[neutral]]
+callee = "ky.extend"
+
+[[neutral]]
+callee = "ky.get"
+
+[[neutral]]
+callee = "ky.create().get"
+
+[[neutral]]
+callee = "ky.extend().get"
+
+[[neutral]]
+callee = "ky.post"
+
+[[neutral]]
+callee = "ky.create().post"
+
+[[neutral]]
+callee = "ky.extend().post"
+
+[[neutral]]
+callee = "ky.put"
+
+[[neutral]]
+callee = "ky.create().put"
+
+[[neutral]]
+callee = "ky.extend().put"
+
+[[neutral]]
+callee = "ky.patch"
+
+[[neutral]]
+callee = "ky.create().patch"
+
+[[neutral]]
+callee = "ky.extend().patch"
+
+[[neutral]]
+callee = "ky.head"
+
+[[neutral]]
+callee = "ky.create().head"
+
+[[neutral]]
+callee = "ky.extend().head"
+
+[[neutral]]
+callee = "ky.delete"
+
+[[neutral]]
+callee = "ky.create().delete"
+
+[[neutral]]
+callee = "ky.extend().delete"
+
+# ---- undici ----
+
+# request(url-or-options): the address is a text or the path of the options
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 0
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "undici.request"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "undici.fetch"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "undici.fetch"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.fetch"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.fetch"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.fetch"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.fetch"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.fetch"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.fetch"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "undici.fetch"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "undici.Client"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "undici.Pool"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "undici.Dispatcher.request"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "undici.Client.request"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "undici.Pool.request"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "undici.Dispatcher.request"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.Client.request"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.Pool.request"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.Dispatcher.request"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.Client.request"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "undici.Pool.request"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[neutral]]
+callee = "undici.request"
+
+[[neutral]]
+callee = "undici.fetch"
+
+[[neutral]]
+callee = "undici.Dispatcher.request"
+
+[[neutral]]
+callee = "undici.Client.request"
+
+[[neutral]]
+callee = "undici.Pool.request"
+
+# ---- node-fetch ----
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "node-fetch"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch.fetch"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "node-fetch"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[neutral]]
+callee = "node-fetch.fetch"
+
+[[neutral]]
+callee = "node-fetch"
+
+# ---- superagent ----
+
+# get(url), post(url), the chain .send .set .query, an agent made by superagent.agent
+
+[[sink]]
+callee = "superagent.get"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "superagent.post"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "superagent.agent().get"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "superagent"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "superagent.get().send"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "superagent.post().send"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "superagent.get().set"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "superagent.get().set"
+arg = 1
+path = "?"
+class = "http_data"
+
+[[sink]]
+callee = "superagent.get().query"
+arg = 1
+class = "http_data"
+
+[[neutral]]
+callee = "superagent"
+
+[[neutral]]
+callee = "superagent.get"
+
+[[neutral]]
+callee = "superagent.post"
+
+[[neutral]]
+callee = "superagent.agent"
+
+[[neutral]]
+callee = "superagent.agent().get"
+
+[[neutral]]
+callee = "superagent.get().set().then"
+
+# ---- ofetch ----
+
+# $fetch(url, options); the calls through an instance of ofetch.create are lost by the frontend
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#prefixUrl>"
+class = "http"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#path>"
+class = "http"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#host>"
+class = "http"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#hostname>"
+class = "http"
+
+[[sink]]
+callee = "ofetch.$Fetch"
+arg = 1
+path = "<object#href>"
+class = "http"
+
+[[sink]]
+callee = "ofetch.$Fetch.create"
+arg = 1
+path = "<object#baseURL>"
+class = "http"
+
+[[sink]]
+callee = "ofetch.$Fetch.create"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch.create"
+arg = 1
+path = "<object#body>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch.create"
+arg = 1
+path = "<object#json>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch.create"
+arg = 1
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch.create"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch.create"
+arg = 1
+path = "<object#searchParams>"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch.create"
+arg = 1
+path = "<object#params>.?"
+class = "http_data"
+
+[[sink]]
+callee = "ofetch.$Fetch.create"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[neutral]]
+callee = "ofetch.$Fetch"
+
+[[neutral]]
+callee = "ofetch.$Fetch.create"
+
+# ---- GraphQL clients ----
+
+# the endpoint is the address; the query text and the variables are the body
+
+[[sink]]
+callee = "graphql-request.GraphQLClient"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "graphql-request.GraphQLClient"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "graphql-request.GraphQLClient.request"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "graphql-request.GraphQLClient.request"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "graphql-request.GraphQLClient.batchRequests"
+arg = 1
+path = "{}.<object#query>"
+class = "http_data"
+
+[[sink]]
+callee = "graphql-request.GraphQLClient.batchRequests"
+arg = 1
+path = "{}.<object#variables>"
+class = "http_data"
+
+[[neutral]]
+callee = "graphql-request.GraphQLClient"
+
+[[neutral]]
+callee = "graphql-request.GraphQLClient.request"
+
+[[neutral]]
+callee = "graphql-request.GraphQLClient.batchRequests"
+
+[[sink]]
+callee = "@apollo/client.HttpLink"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[sink]]
+callee = "@apollo/client.ApolloClient"
+arg = 0
+path = "<object#uri>"
+class = "http"
+
+[[neutral]]
+callee = "@apollo/client.ApolloClient"
+
+[[neutral]]
+callee = "@apollo/client.HttpLink"
+
+[[neutral]]
+callee = "graphql-tag.gql"
+
+[[sink]]
+callee = "@apollo/client.ApolloClient.query"
+arg = 1
+path = "<object#query>"
+class = "http_data"
+
+[[sink]]
+callee = "@apollo/client.ApolloClient.query"
+arg = 1
+path = "<object#variables>"
+class = "http_data"
+
+[[neutral]]
+callee = "@apollo/client.ApolloClient.query"
+
+[[sink]]
+callee = "@apollo/client.ApolloClient.mutate"
+arg = 1
+path = "<object#query>"
+class = "http_data"
+
+[[sink]]
+callee = "@apollo/client.ApolloClient.mutate"
+arg = 1
+path = "<object#variables>"
+class = "http_data"
+
+[[neutral]]
+callee = "@apollo/client.ApolloClient.mutate"
+
+[[sink]]
+callee = "@urql/core.Client"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "@urql/core.Client"
+arg = 0
+path = "<object#fetchOptions>"
+class = "http_data"
+
+[[neutral]]
+callee = "@urql/core.Client"
+
+[[sink]]
+callee = "@urql/core.Client.query"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "@urql/core.Client.query"
+arg = 2
+class = "http_data"
+
+[[neutral]]
+callee = "@urql/core.Client.query"
+
+[[sink]]
+callee = "@urql/core.Client.mutation"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "@urql/core.Client.mutation"
+arg = 2
+class = "http_data"
+
+[[neutral]]
+callee = "@urql/core.Client.mutation"
+
+# ---- ws and socket.io-client ----
+
+[[sink]]
+callee = "ws.WebSocket"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "ws"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "ws.WebSocket.send"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "ws.send"
+arg = 1
+class = "queue"
+
+[[neutral]]
+callee = "ws.WebSocket"
+
+[[neutral]]
+callee = "ws"
+
+[[neutral]]
+callee = "ws.send"
+
+[[neutral]]
+callee = "ws.Server"
+
+# io(url, options): the auth and query options go into the request
+
+[[sink]]
+callee = "socket.io-client.lookup"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "socket.io-client.io"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "socket.io-client.lookup"
+arg = 1
+path = "<object#auth>.?"
+class = "http_data"
+
+[[sink]]
+callee = "socket.io-client.io"
+arg = 1
+path = "<object#auth>.?"
+class = "http_data"
+
+[[sink]]
+callee = "socket.io-client.lookup"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "socket.io-client.io"
+arg = 1
+path = "<object#query>.?"
+class = "http_data"
+
+[[sink]]
+callee = "socket.io-client.Socket.emit"
+arg = 2
+path = "{}"
+class = "queue"
+
+[[sink]]
+callee = "socket.io-client.io().emit"
+arg = 2
+path = "{}"
+class = "queue"
+
+[[neutral]]
+callee = "socket.io-client.lookup"
+
+[[neutral]]
+callee = "socket.io-client.Socket.emit"
+
+[[neutral]]
+callee = "@socket.io/component-emitter.Emitter.on"
+
+[[neutral]]
+callee = "socket.io-client.io"
+
+[[neutral]]
+callee = "socket.io-client.io().emit"
+
+[[neutral]]
+callee = "socket.io-client.io().on"
+
+# ---- without the installed packages: the ways to reach a client have its type ----
+
+# A way has one type, so the other clients, whose calls have different owners, have both names in their rows.
+
+[[is]]
+name = "axios"
+type = "axios.AxiosInstance"
+
+[[is]]
+name = "axios.AxiosInstance.create()"
+type = "axios.AxiosInstance"
+
+[[is]]
+name = "ofetch.$fetch"
+type = "ofetch.$Fetch"
+
+[[is]]
+name = "ofetch.ofetch"
+type = "ofetch.$Fetch"
+
+[[is]]
+name = "ofetch.$Fetch.create()"
+type = "ofetch.$Fetch"
+
+[[neutral]]
+callee = "@apollo/client.gql"

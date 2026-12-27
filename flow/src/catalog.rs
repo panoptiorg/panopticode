@@ -50,8 +50,10 @@
 //! than `arg`; the argument has its own place in the call.
 //!
 //! A path is a list of contents separated by dots: a field name, `[]` for an
-//! element, `{}` for a map value, `{"key"}` for a map value under a constant
+//! element, `{}` for a map value, `["key"]` for a map value under a constant
 //! key, `{key}` for a map key, `^` for a dereference, `?` for any content.
+//! `{"key"}` is a named part of a modeled value: no key of the program reaches
+//! it.
 //!
 //! In the path of a summary place, `{Arg(i)}` is a map value under the key
 //! that argument `i` of the call holds (positions as in `Arg(n)`: the receiver
@@ -82,6 +84,7 @@
 //! neutral, barrier, guard and prints rows.
 
 use crate::algebra::{Content, KindSet, Labels, Path};
+use crate::frontend_rows;
 use crate::ir::Program;
 use crate::keys::{KeyText, KeyTexts};
 use crate::like::Like;
@@ -125,6 +128,21 @@ struct Raw {
     profile: Vec<RawProfile>,
     #[serde(default)]
     like: Vec<Like>,
+    /// These rows are for the frontend.
+    #[serde(default)]
+    entry: Vec<frontend_rows::Entry>,
+    #[serde(default)]
+    is: Vec<frontend_rows::Is>,
+    #[serde(default)]
+    parameter: Vec<frontend_rows::Parameter>,
+    #[serde(default)]
+    message: Vec<frontend_rows::Message>,
+    #[serde(default)]
+    client: Vec<frontend_rows::Client>,
+    #[serde(default)]
+    answer: Vec<frontend_rows::Answer>,
+    #[serde(default)]
+    mount: Vec<frontend_rows::Mount>,
 }
 
 impl Raw {
@@ -478,6 +496,8 @@ pub struct Place {
     /// Where the function value of `CallParam` and `CallReturn` sits in the
     /// argument. Empty: the argument is the function value.
     pub func: Path,
+    /// Items of `func` that are a map value under the key of a call argument.
+    pub func_keyed: Vec<Keyed>,
     pub path: Path,
     /// Items of `path` that are a map value under the key of a call
     /// argument. The item in `path` is `{}`; the call site replaces it.
@@ -1003,6 +1023,9 @@ impl RuleIndex {
     fn lookup<F: FnMut(u32)>(&self, name: &str, f: &mut F) {
         let norm = without_receiver_star(name);
         if self.names.lookup(norm.as_ref(), f) {
+            if let Some(function) = function_of_request(&norm) {
+                self.lookup(function, f);
+            }
             return;
         }
         let of_every_method = without_method(&norm);
@@ -1084,10 +1107,16 @@ fn without_receiver_star(name: &str) -> std::borrow::Cow<'_, str> {
     }
 }
 
-/// The name of a call that sends a message into a stream, without the method of the other service (see
-/// `load::callee_name`).
+/// The name of a call that sends a message to another service, without the contract (see `load::callee_name`).
 fn without_method(name: &str) -> &str {
-    name.rfind(" to /").map_or(name, |end| &name[..end])
+    crate::contract::split(name).0
+}
+
+/// The function of a call that sends a request of HTTP, GraphQL or Kafka. The rows for one contract come on top of the
+/// rows for the function: these say what the library does, and the others where the request goes.
+fn function_of_request(name: &str) -> Option<&str> {
+    let (function, contract) = crate::contract::split(name);
+    contract.and_then(crate::contract::kind).map(|_| function)
 }
 
 /// The name without its `[...]` type-argument lists (balanced brackets):
@@ -1224,6 +1253,16 @@ impl Catalog {
             let of_file = |e: &dyn std::fmt::Display| format!("catalog file {}: {e}", i + 1);
             let mut part: Raw = toml::from_str(text).map_err(|e| of_file(&e))?;
             part.mark_versions().map_err(|e| of_file(&e))?;
+            let for_frontend = frontend_rows::Rows {
+                entry: std::mem::take(&mut part.entry),
+                is: std::mem::take(&mut part.is),
+                parameter: std::mem::take(&mut part.parameter),
+                message: std::mem::take(&mut part.message),
+                client: std::mem::take(&mut part.client),
+                answer: std::mem::take(&mut part.answer),
+                mount: std::mem::take(&mut part.mount),
+            };
+            for_frontend.check().map_err(|e| of_file(&e))?;
             if !part.kinds.is_empty() {
                 if raw.kinds.is_empty() {
                     raw.kinds = part.kinds.clone();
@@ -1379,6 +1418,7 @@ impl Catalog {
                     out: Place {
                         slot: Slot::Return(0),
                         func: Path::EMPTY,
+                        func_keyed: Vec::new(),
                         path: parse_path(&s.path, prog)?.with_rest(),
                         keyed: Vec::new(),
                     },
@@ -1402,6 +1442,7 @@ impl Catalog {
                     let place = Place {
                         slot: Slot::Return(0),
                         func: Path::EMPTY,
+                        func_keyed: Vec::new(),
                         path: parse_path(&s.path, prog)?,
                         keyed: Vec::new(),
                     };
@@ -1600,7 +1641,8 @@ impl Catalog {
         let keyed = c
             .summaries
             .iter()
-            .flat_map(|s| s.from.keyed.iter().chain(&s.to.keyed));
+            .flat_map(|s| [&s.from, &s.to])
+            .flat_map(|p| p.keyed.iter().chain(&p.func_keyed));
         let forms = keyed.map(|k| k.text).collect();
         c.key_texts = KeyTexts::new(prog, &forms);
         c.neutrals = neutrals
@@ -2144,6 +2186,12 @@ fn parse_keyed_path(parts: &[String], prog: &mut Program) -> Result<(Path, Vec<K
                 // key must not match it
                 Content::part(prog.constant(&p[2..p.len() - 2]))
             }
+            p if constant_key(p).is_some() => {
+                Content::map_value_at(prog.constant(constant_key(p).unwrap_or_default()))
+            }
+            p if p.starts_with('[') => {
+                return Err(format!("{p} is no key: write [1] or [\"name\"]"))
+            }
             p => {
                 let spec = p
                     .strip_prefix('<')
@@ -2160,17 +2208,27 @@ fn parse_keyed_path(parts: &[String], prog: &mut Program) -> Result<(Path, Vec<K
     Ok((Path::of(&items), keyed))
 }
 
+/// `["name"]`: the value under this key. `[1]`: the second element of a list,
+/// in a language where a function gives lists like `[key, value]`.
+fn constant_key(part: &str) -> Option<&str> {
+    let key = part.strip_prefix('[')?.strip_suffix(']')?;
+    if let Some(text) = key.strip_prefix('"').and_then(|k| k.strip_suffix('"')) {
+        return (!text.is_empty()).then_some(text);
+    }
+    (!key.is_empty() && key.bytes().all(|b| b.is_ascii_digit())).then_some(key)
+}
+
 fn split_path(text: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut cur = String::new();
     let mut in_braces = false;
     for ch in text.chars() {
         match ch {
-            '{' | '<' => {
+            '{' | '<' | '[' => {
                 in_braces = true;
                 cur.push(ch);
             }
-            '}' | '>' => {
+            '}' | '>' | ']' => {
                 in_braces = false;
                 cur.push(ch);
             }
@@ -2225,13 +2283,8 @@ fn parse_place(text: &str, prog: &mut Program, keyed_ok: bool) -> Result<Place, 
         return Err(format!("bad place {text}"));
     };
     let (func, func_keyed) = parse_keyed_path(func, prog)?;
-    if !func_keyed.is_empty() {
-        return Err(format!(
-            "place {text}: `{{Arg(i)}}` before a call of the function value"
-        ));
-    }
     let (path, keyed) = parse_keyed_path(path, prog)?;
-    if !keyed.is_empty() && !keyed_ok {
+    if !(keyed.is_empty() && func_keyed.is_empty()) && !keyed_ok {
         return Err(format!("place {text}: `{{Arg(i)}}` is only for a summary"));
     }
     if matches!(slot, Slot::CallParam(..) | Slot::CallReturn(..)) && !keyed_ok {
@@ -2242,6 +2295,7 @@ fn parse_place(text: &str, prog: &mut Program, keyed_ok: bool) -> Result<Place, 
     Ok(Place {
         slot,
         func,
+        func_keyed,
         path,
         keyed,
     })

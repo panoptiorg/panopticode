@@ -22,7 +22,7 @@ mod query;
 mod cli;
 mod phase;
 mod shard;
-mod go;
+mod scan;
 
 // The allocator of musl is slow with many small blocks and gives no memory back.
 #[cfg(target_env = "musl")]

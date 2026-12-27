@@ -8,3 +8,5 @@ The packages of the standard library are left out, and the full path of a file o
 |---|---|
 | `httpapi/` | `fixtures/httpapi` of panoptife-go |
 | `orders/`, `billing/` | `examples/shop` of this repository |
+| `requests/web`, `notes`, `orders`, `mailer` | the packages of `internal/emit/testdata/requests` of panoptife-go, each one as a module of its own with a function `main` |
+| `requests/users` | `fixtures/gqlenum` of panoptife-go |

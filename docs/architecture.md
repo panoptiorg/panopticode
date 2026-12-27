@@ -2,7 +2,7 @@
 
 This page is about `taint`, the analysis over CGF for all languages, and the
 commands that use it (`impact`, `summary`, `graph-dump`, `query`). The analysis
-for Go services, `scan`, is in [how-it-works.md](how-it-works.md).
+of `scan` is in [how-it-works.md](how-it-works.md).
 
 ## Components
 

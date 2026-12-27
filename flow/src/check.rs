@@ -23,7 +23,8 @@
 //! output port that the call hop takes. An output port that the call site has
 //! no value for is a failure, not glue.
 
-use crate::algebra::{Cont, Content, ContentKind, Labels, Port};
+use crate::algebra::{Cont, Content, ContentKind, Labels, Path, Port};
+use crate::argument_keys;
 use crate::catalog::{type_class_name, Catalog, Place, Slot};
 use crate::cli::{JFinding, JHop};
 use crate::ir::{content_of, Callee, Program};
@@ -509,6 +510,13 @@ impl<'a> Checker<'a> {
                 }
             }
         }
+        // a constant says nothing about the other values
+        let is_constant = |x: &u32| func.flow.nodes[*x as usize].kind() == NodeKind::NodeConst;
+        for from in &mut origins {
+            if !from.iter().all(is_constant) {
+                from.retain(|x| !is_constant(x));
+            }
+        }
         let mut classes: Vec<Vec<TypeClass>> = (0..n)
             .map(|i| {
                 if written[i] || origins[i].is_empty() {
@@ -574,7 +582,9 @@ impl<'a> Checker<'a> {
             });
         let mut names: std::collections::BTreeSet<String> = Default::default();
         if !self.cat.barrier_names.is_empty() {
-            for c in classes.get(node as usize).into_iter().flatten() {
+            // one of several values can be of another class
+            let classes = classes.get(node as usize).filter(|all| all.len() == 1);
+            for c in classes.into_iter().flatten() {
                 let name = type_class_name(*c);
                 if self.cat.barrier_names.contains(name) {
                     names.insert(name.to_string());
@@ -1700,8 +1710,11 @@ impl<'a> Checker<'a> {
                 .copied()
                 .ok_or("the parameter has no node")?;
             w.cur = Some((f, node));
-            let at = crate::solve::source_path(entry.request_in(param), &rule.out.path);
-            w.path = VPath::of(at.items());
+            let starts = entry.starts(param, &rule.out.path);
+            let start = starts
+                .get(h.result as usize)
+                .ok_or("the entry has no such part of the request")?;
+            w.path = VPath::of(start.at.items());
             // A whole-parameter rule keeps the value at the parameter: the
             // flows below it decide the closed-set seed mark by their
             // input path at the parameter (tracked from here on). A rule
@@ -1714,7 +1727,7 @@ impl<'a> Checker<'a> {
                     param,
                     kind: kind.clone(),
                 });
-                w.flow_in = Vec::new();
+                w.flow_in = start.input.items().to_vec();
             } else {
                 w.seed = None;
             }
@@ -1853,16 +1866,20 @@ impl<'a> Checker<'a> {
                     Slot::ArgOut(n) => Port::out_at_position(ctx.has_receiver, n),
                     Slot::Return(j) => Port::Return(j),
                     Slot::CallParam(n, k) => {
-                        Port::call_at_position(ctx.has_receiver, n, p.func, Cont::Parameter(k))
+                        let func = self.called_place(gsite, p);
+                        Port::call_at_position(ctx.has_receiver, n, func, Cont::Parameter(k))
                     }
                     Slot::CallReturn(n, j) => {
-                        Port::call_at_position(ctx.has_receiver, n, p.func, Cont::result(j))
+                        let func = self.called_place(gsite, p);
+                        Port::call_at_position(ctx.has_receiver, n, func, Cont::result(j))
                     }
                 };
-                let (row_in, row_out) = (place_port(&r.from), place_port(&r.to));
-                if format!("{row_in:?}") != ctx.input || format!("{row_out:?}") != ctx.output {
+                // the call hop has the names of the fields and keys
+                let name = |p: &Place| crate::solve::port_token(self.prog, &place_port(p));
+                let (row_in, row_out) = (name(&r.from), name(&r.to));
+                if row_in != ctx.input || row_out != ctx.output {
                     return Err(format!(
-                        "the row goes from {row_in:?} to {row_out:?}, the call hop from {} to {}",
+                        "the row goes from {row_in} to {row_out}, the call hop from {} to {}",
                         ctx.input, ctx.output
                     ));
                 }
@@ -1875,6 +1892,23 @@ impl<'a> Checker<'a> {
             }
             other => Err(format!("unknown rule kind {other}")),
         }
+    }
+
+    /// Where the function sits that a library function calls, with the keys
+    /// that the arguments of the call give.
+    fn called_place(&self, gsite: u32, p: &Place) -> Path {
+        if p.func_keyed.is_empty() {
+            return p.func;
+        }
+        let (f, site) = self.prog.site_of_gid(gsite);
+        let flow = &self.prog.funcs[f as usize].flow;
+        let (origins, args) = (
+            argument_keys::origins(flow),
+            &flow.sites[site as usize].args,
+        );
+        argument_keys::at_call(self.cat, p.func, &p.func_keyed, |arg| {
+            argument_keys::key_of(self.prog, flow, &origins, *args.get(arg as usize)?)
+        })
     }
 
     /// A field (property) hop: the LOAD/STORE step of a property row. The

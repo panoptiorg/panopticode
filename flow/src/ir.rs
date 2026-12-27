@@ -1,7 +1,7 @@
 //! The program the solver reads: Flow IR functions with their call targets,
 //! and a builder for graphs made by hand.
 
-use crate::algebra::Content;
+use crate::algebra::{Content, Path};
 use crate::proto::{
     self, BodyState, DeriveHow, Dispatch, NodeKind, Op, Outcome, SiteKind, TypeClass,
 };
@@ -60,9 +60,12 @@ pub struct SiteInfo {
     /// `via`): a call of the argument's own method that the loader added
     /// to the function, and the result node that the sink reads.
     pub renders: Vec<Render>,
-    /// No target of the call is known, but its types fit a `[[like]]` row: the
-    /// name of the rows that count for it (see `like`).
+    /// The name of one more function whose rows count for this call (see `like`).
     pub like: Option<String>,
+    /// For a call of a function value that a library made: the name that a rule
+    /// can have for it, for example `ofetch.$Fetch`. When no rule has this name,
+    /// it is a call of a value like any other.
+    pub value_name: Option<String>,
 }
 
 /// A rendering of a sink argument: the sink rows of `method` and `result`
@@ -90,8 +93,9 @@ pub struct EndpointInfo {
     /// part's path gets the `closed_set` mark. Absent when the frontend
     /// states no closed parts.
     pub closed: Vec<ParamPart>,
-    /// The parameters that hold the request in a part of them: the messages
-    /// of a gRPC stream. Every other parameter is the request.
+    /// The parameters that hold the request in parts of them: the messages of a
+    /// gRPC stream, the body and the headers of an HTTP request. Every other
+    /// parameter is the request.
     pub requests: Vec<ParamPart>,
     /// The part of a parameter that gets the answer: the messages that the
     /// function sends through a stream. `None`: the first result.
@@ -99,10 +103,68 @@ pub struct EndpointInfo {
 }
 
 impl EndpointInfo {
-    /// Where the request is in this parameter: the path from its value.
-    pub fn request_in(&self, param: u32) -> &[Content] {
-        let part = self.requests.iter().find(|r| r.param == param);
-        part.map_or(&[], |r| &r.path)
+    /// The parts of this parameter that are the request: their paths from its
+    /// value. The empty path is the whole parameter.
+    pub fn requests_in(&self, param: u32) -> Vec<&[Content]> {
+        let parts = self.requests.iter().filter(|r| r.param == param);
+        let mut paths: Vec<&[Content]> = parts.map(|r| &r.path[..]).collect();
+        if paths.is_empty() {
+            paths.push(&[]);
+        }
+        paths
+    }
+
+    /// Does the frontend say where the answer is? gRPC has one answer. A handler of another kind that gives it to a
+    /// library has an answer without a place.
+    pub fn says_answer(&self) -> bool {
+        let is_unknown = self.answer.as_ref().is_some_and(|a| !a.placed);
+        !is_unknown || crate::contract::kind(&self.contract).is_none()
+    }
+
+    /// Does this entry say where the parts of its request are on the wire?
+    pub fn is_placed(&self) -> bool {
+        self.requests.iter().any(|r| r.placed)
+    }
+
+    /// Where the values of a source rule with the path `rule` begin at this parameter.
+    pub fn starts(&self, param: u32, rule: &Path) -> Vec<Start> {
+        let path = |items: &[Content], rest: bool| Path::from_items(items, rest).0;
+        if !self.is_placed() {
+            let below = |request: &[Content]| [request, rule.items()].concat();
+            let requests = self.requests_in(param).into_iter();
+            return requests
+                .map(|request| Start {
+                    input: Path::EMPTY,
+                    at: path(&below(request), rule.rest()),
+                })
+                .collect();
+        }
+        // the path of the rule begins at the parameter, as the paths of the parts do
+        let wanted = rule.items();
+        let mut out: Vec<Start> = Vec::new();
+        for request in self.requests_in(param) {
+            let same = request.iter().zip(wanted).all(|(a, b)| a.matches(*b));
+            let at = match request.len() > wanted.len() {
+                _ if !same => continue,
+                true => path(request, false),
+                false => *rule,
+            };
+            if out.iter().all(|s| s.at != at) {
+                out.push(Start { input: at, at });
+            }
+        }
+        // a part inside of another part has its own entry only for its name
+        let all = out.clone();
+        let inside = |a: &Path, b: &Path| a != b && a.items().starts_with(b.items());
+        out.retain(|s| !all.iter().any(|other| inside(&s.at, &other.at)));
+        if out.is_empty() {
+            // a rule for a part that the facts do not name
+            out.push(Start {
+                input: *rule,
+                at: *rule,
+            });
+        }
+        out
     }
 }
 
@@ -112,6 +174,20 @@ impl EndpointInfo {
 pub struct ParamPart {
     pub param: u32,
     pub path: Vec<Content>,
+    /// The facts say where this part of the request is on the wire. Then the path of a finding begins at the
+    /// parameter, and not at the part: it says which part the value is from.
+    pub placed: bool,
+    /// Only for an answer: the part is in the first result, and `param` says nothing.
+    pub in_result: bool,
+}
+
+/// Where the values of a source rule begin at a parameter of an entry.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Start {
+    /// The path of the input, for the reader of a finding
+    pub input: Path,
+    /// The place of the values, from the parameter on
+    pub at: Path,
 }
 
 /// A field of a type, as the frontends name it.
@@ -125,6 +201,8 @@ pub struct FieldInfo {
     /// The facts have the field with more than one identity: two types have the
     /// same name.
     pub many_wires: bool,
+    /// The value can lead back to an object that has the field.
+    pub loops: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -154,6 +232,21 @@ pub struct Func {
     /// Number of captured variables.
     pub ncap: u32,
     pub sites: Vec<SiteInfo>,
+    pub language: Language,
+    /// The code of an installed library (`Language.library_folders`).
+    pub is_library: bool,
+}
+
+/// What the language of a function allows, as its frontend states it.
+#[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
+pub struct Language {
+    /// A call can give more or fewer arguments than the function declares.
+    pub free_arguments: bool,
+    /// Two types with the same parts are the same type.
+    pub types_by_shape: bool,
+    /// A value whose type is an interface with a name is an object, never a
+    /// text.
+    pub named_interface_is_object: bool,
 }
 
 impl Func {
@@ -284,6 +377,8 @@ pub struct Program {
     /// fact is absent: then no type is text-free and the engine marks
     /// nothing.
     pub text_free_types: std::collections::BTreeSet<u32>,
+    /// The language of the functions that the program declares from now on.
+    pub language: Language,
     /// The index of each name in `symbols`.
     symbol_ids: std::collections::HashMap<String, u32>,
     /// The functions in the order of their iids, computed in `seal()`.
@@ -335,6 +430,12 @@ impl Program {
         self.repos.get(i as usize).map(|s| s.as_str()).unwrap_or("")
     }
 
+    /// All functions, also those that come later, have this language.
+    pub fn set_language(&mut self, language: Language) {
+        self.language = language;
+        self.funcs.iter_mut().for_each(|f| f.language = language);
+    }
+
     /// Reserve a function id, so that calls can name it before its body exists.
     pub fn declare(&mut self, name: &str) -> u32 {
         self.funcs.push(Func {
@@ -353,6 +454,8 @@ impl Program {
             ndecl: 0,
             ncap: 0,
             sites: Vec::new(),
+            language: self.language,
+            is_library: false,
         });
         (self.funcs.len() - 1) as u32
     }
@@ -380,6 +483,7 @@ impl Program {
             name: name.to_string(),
             wire: String::new(),
             many_wires: false,
+            loops: false,
         });
         Content::field((self.fields.len() - 1) as u32)
     }
@@ -403,6 +507,7 @@ impl Program {
             name: name.to_string(),
             wire: wire.to_string(),
             many_wires: false,
+            loops: false,
         });
         Content::field((self.fields.len() - 1) as u32)
     }
@@ -755,14 +860,31 @@ impl FuncBuilder {
     pub fn request_part(&mut self, param: u32, path: &[Content]) {
         let path = path.to_vec();
         let entry = self.endpoints.last_mut().expect("an entry");
-        entry.requests.push(ParamPart { param, path });
+        entry.requests.push(ParamPart {
+            param,
+            path,
+            placed: false,
+            in_result: false,
+        });
+    }
+
+    /// The same, and the facts say where the part is on the wire.
+    pub fn placed_part(&mut self, param: u32, path: &[Content]) {
+        self.request_part(param, path);
+        let entry = self.endpoints.last_mut().expect("an entry");
+        entry.requests.last_mut().expect("a part").placed = true;
     }
 
     /// The entry added last writes its answer into this part of the parameter.
     pub fn answer_part(&mut self, param: u32, path: &[Content]) {
         let path = path.to_vec();
         let entry = self.endpoints.last_mut().expect("an entry");
-        entry.answer = Some(ParamPart { param, path });
+        entry.answer = Some(ParamPart {
+            param,
+            path,
+            placed: false,
+            in_result: false,
+        });
     }
 
     /// The same entry with closed parts: `(param, path)` pairs, the path
@@ -783,6 +905,8 @@ impl FuncBuilder {
                 .map(|(p, path)| ParamPart {
                     param: *p,
                     path: path.to_vec(),
+                    placed: false,
+                    in_result: false,
                 })
                 .collect(),
             requests: Vec::new(),
@@ -1023,6 +1147,7 @@ impl FuncBuilder {
             remote: false,
             renders: Vec::new(),
             like: None,
+            value_name: None,
         });
         (site, res)
     }

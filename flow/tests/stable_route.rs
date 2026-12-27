@@ -57,6 +57,7 @@ fn route_pkg() -> proto::FlowPackage {
     let h2file = t.s("helper2/f.go");
     proto::FlowPackage {
         manifest: Some(proto::Manifest {
+            language: None,
             schema_version: 1,
             frontend: "test".into(),
             frontend_version: "0".into(),

@@ -79,19 +79,19 @@ impl Like {
             Slot::CallParam(n, k) => Slot::CallParam(at(n)?, k),
             Slot::CallReturn(n, k) => Slot::CallReturn(at(n)?, k),
         };
-        let keyed = place
-            .keyed
-            .iter()
-            .map(|k| {
+        let moved = |keyed: &[Keyed]| {
+            let one = |k: &Keyed| {
                 Some(Keyed {
                     arg: at(k.arg)?,
                     ..*k
                 })
-            })
-            .collect::<Option<_>>()?;
+            };
+            keyed.iter().map(one).collect::<Option<Vec<_>>>()
+        };
         Some(Place {
             slot,
-            keyed,
+            keyed: moved(&place.keyed)?,
+            func_keyed: moved(&place.func_keyed)?,
             ..place.clone()
         })
     }
@@ -192,11 +192,11 @@ pub fn mark_calls(prog: &mut Program, cat: &Catalog) -> u64 {
     let mut todo: Vec<(usize, usize, String)> = Vec::new();
     for (fi, f) in prog.funcs.iter().enumerate() {
         for (si, site) in f.sites.iter().enumerate() {
-            let Some((like, position)) = cat
+            let found = cat
                 .likes
                 .iter()
-                .find_map(|l| Some((l, l.position(prog, f, si)?)))
-            else {
+                .find_map(|l| Some((l, l.position(prog, f, si)?)));
+            let Some((like, position)) = found.filter(|_| site.like.is_none()) else {
                 continue;
             };
             let known = |c: &Candidate| {
@@ -219,6 +219,8 @@ pub fn mark_calls(prog: &mut Program, cat: &Catalog) -> u64 {
         }
     }
     let n = todo.len() as u64;
+    name_values(prog, cat);
+    mark_methods(prog, cat);
     for (fi, si, name) in todo {
         let site = &prog.funcs[fi].sites[si];
         // no type of the program is a target of the closed call: the rows need a callee to apply to
@@ -239,4 +241,67 @@ pub fn mark_calls(prog: &mut Program, cat: &Catalog) -> u64 {
         site.like = Some(name);
     }
     n
+}
+
+/// A function value that a library made, called under a name that a rule has, is
+/// a library function like any other.
+fn name_values(prog: &mut Program, cat: &Catalog) {
+    for fi in 0..prog.funcs.len() {
+        for si in 0..prog.funcs[fi].sites.len() {
+            let name = prog.funcs[fi].sites[si].value_name.take();
+            let Some(name) = name.filter(|n| cat.models(n)) else {
+                continue;
+            };
+            let callee = prog.extern_callee(&name);
+            let f = &mut prog.funcs[fi];
+            f.flow.sites[si].set_dispatch(Dispatch::Static);
+            f.flow.sites[si].func_value = 0;
+            f.sites[si].candidates = vec![Candidate {
+                callee,
+                recv_type: 0,
+            }];
+        }
+    }
+}
+
+/// More rows for the call of a method of a library:
+/// - `http.ClientRequest.write`, for a method that the type of the object takes
+///   from another type (`stream.Writable.write`);
+/// - `?.trim`, a method by its name alone, when the facts know no type of the
+///   object and no row names the function.
+fn mark_methods(prog: &mut Program, cat: &Catalog) {
+    let mut todo: Vec<(usize, usize, String)> = Vec::new();
+    for (fi, f) in prog.funcs.iter().enumerate() {
+        for (si, site) in f.sites.iter().enumerate() {
+            let call = &f.flow.sites[si];
+            let [target] = &site.candidates[..] else {
+                continue;
+            };
+            let Some(&object) = call.args.first().filter(|_| call.has_receiver) else {
+                continue;
+            };
+            if matches!(target.callee, Callee::Func(g) if prog.funcs[g as usize].has_body()) {
+                continue;
+            }
+            let name = prog.callee_name(target.callee);
+            // the address of a request has points too: `stream.Writable.write to http:GET /a at shop.example`
+            let function = crate::contract::split(name).0;
+            let Some((owner, method)) = function.rsplit_once('.') else {
+                continue;
+            };
+            let known = f.flow.nodes[object as usize].r#type;
+            let of = if known == 0 {
+                "?"
+            } else {
+                &prog.types[known as usize]
+            };
+            let row = format!("{of}.{method}");
+            if of != owner && (known != 0 || !cat.names_callee(name)) && cat.names_callee(&row) {
+                todo.push((fi, si, row));
+            }
+        }
+    }
+    for (fi, si, row) in todo {
+        prog.funcs[fi].sites[si].like.get_or_insert(row);
+    }
 }

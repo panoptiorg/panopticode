@@ -215,6 +215,17 @@ pub struct JFinding {
     pub alternatives: Vec<JAlt>,
 }
 
+/// Does the call have the contract of another service or of a topic in its name?
+fn has_contract(prog: &Program, gid: u32) -> bool {
+    if prog.step_of_gid(gid).is_some() {
+        return false;
+    }
+    let (fi, si) = prog.site_of_gid(gid);
+    let site = &prog.funcs[fi as usize].sites[si as usize];
+    let mut names = site.candidates.iter().map(|c| prog.callee_name(c.callee));
+    names.any(|name| crate::contract::split(name).1.is_some())
+}
+
 fn site_pos(prog: &Program, gid: u32) -> (String, u32, String) {
     // a step gid: the position of a field (property) source or sink is
     // the LOAD/STORE step's own line, with the node's line as the fallback
@@ -246,7 +257,7 @@ fn write_answers<W: Weight>(prog: &Program, sv: &Solver<W>, file: &str) -> Resul
     let mut n = 0;
     for (i, f) in prog.funcs.iter().enumerate() {
         let Some(s) = &sv.summaries[i] else { continue };
-        for e in &f.endpoints {
+        for e in f.endpoints.iter().filter(|e| e.says_answer()) {
             // a handler without a row is also an answer: nothing of the request comes back
             out.push_str(
                 &serde_json::json!({"contract": e.contract, "function": f.name}).to_string(),
@@ -257,12 +268,26 @@ fn write_answers<W: Weight>(prog: &Program, sv: &Solver<W>, file: &str) -> Resul
                 if !e.params.contains(&p) {
                     continue;
                 }
-                let Some(input) = below(&r.in_path, e.request_in(p), r.keeps) else {
+                // with the places of the parts, the reader needs the path from the parameter on
+                let input = match e.is_placed() {
+                    true => Some(r.in_path),
+                    false => {
+                        let parts = e.requests_in(p);
+                        parts.iter().find_map(|x| below(&r.in_path, x, r.keeps))
+                    }
+                };
+                let Some(input) = input else {
                     continue;
                 };
                 let (result, output) = match (r.out_port, &e.answer) {
                     (Port::Return(j), None) => (j, r.out_path),
-                    (Port::ArgOut(q), Some(sent)) if q == sent.param => {
+                    (Port::ArgOut(q), Some(sent)) if !sent.in_result && q == sent.param => {
+                        match below(&r.out_path, &sent.path, r.keeps) {
+                            Some(output) => (0, output),
+                            None => continue,
+                        }
+                    }
+                    (Port::Return(0), Some(sent)) if sent.in_result => {
                         match below(&r.out_path, &sent.path, r.keeps) {
                             Some(output) => (0, output),
                             None => continue,
@@ -596,11 +621,28 @@ fn finding_without_hops(prog: &Program, cat: &Catalog, f: &Finding) -> JFinding 
         None => crate::like::row_name(prog, &cat.sinks[f.sink_rule as usize].callee, f.sink_site)
             .to_string(),
     };
-    let part = crate::ports::path_of(f.source_param);
+    let mut part = crate::ports::path_of(f.source_param);
+    let source_rule = &cat.sources[f.source_rule as usize];
+    if crate::ports::on() && endpoint {
+        let param = crate::ports::param_of(f.source_param);
+        let entries = &prog.funcs[f.source_site as usize].endpoints;
+        let of_rule = |e: &&crate::ir::EndpointInfo| Some(&e.kind) == source_rule.endpoint.as_ref();
+        if entries.iter().filter(of_rule).any(|e| e.is_placed()) {
+            // two parameters can be two parts of the request
+            let below = if part.is_empty() { "" } else { "." };
+            part = format!("p{param}{below}{part}");
+        }
+    }
+    if !endpoint && has_contract(prog, f.source_site) {
+        // the rows of one function can stand for more than one part of a message
+        let above = crate::solve::path_token(prog, &source_rule.out.path);
+        let is_split = !above.is_empty() && !part.is_empty();
+        part = format!("{above}{}{part}", if is_split { "." } else { "" });
+    }
     let source = JSource {
         rule: match part.is_empty() {
-            true => cat.sources[f.source_rule as usize].label(),
-            false => format!("{} @ {part}", cat.sources[f.source_rule as usize].label()),
+            true => source_rule.label(),
+            false => format!("{} @ {part}", source_rule.label()),
         },
         file: sfile,
         line: sline,

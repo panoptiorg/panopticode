@@ -1,0 +1,3676 @@
+# The calls between services: what a client library sends and where, where a server gets each part of a request,
+# and how a handler answers. `scan` joins a request with the handler of the service that gets it.
+
+# ---- HTTP clients ----
+
+# fetch(address, options)
+
+[[client]]
+callee = "fetch"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "node-fetch"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "node-fetch.fetch"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "undici.fetch"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+# $fetch(address, options) of ofetch, Nuxt and Nitro: the result is the body
+
+[[client]]
+callee = "ofetch.$Fetch"
+address = "Arg(0)"
+base = "Arg(1).<object#baseURL>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+query = ["Arg(1).<object#query>", "Arg(1).<object#params>"]
+headers = "Arg(1).<object#headers>"
+answer = "Return(0)"
+
+[[client]]
+callee = "$fetch"
+address = "Arg(0)"
+base = "Arg(1).<object#baseURL>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+query = ["Arg(1).<object#query>", "Arg(1).<object#params>"]
+headers = "Arg(1).<object#headers>"
+answer = "Return(0)"
+
+[[client]]
+callee = "useFetch"
+address = "Arg(0)"
+base = "Arg(1).<object#baseURL>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+query = ["Arg(1).<object#query>", "Arg(1).<object#params>"]
+headers = "Arg(1).<object#headers>"
+answer = "Return(0)"
+
+[[client]]
+callee = "nitropack.$Fetch"
+address = "Arg(0)"
+base = "Arg(1).<object#baseURL>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+query = ["Arg(1).<object#query>", "Arg(1).<object#params>"]
+headers = "Arg(1).<object#headers>"
+answer = "Return(0)"
+
+[[client]]
+callee = "h3.H3Event$Fetch"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+query = "Arg(1).<object#query>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0)"
+
+[[client]]
+callee = "ofetch.$Fetch.create"
+base = "Arg(1).<object#baseURL>"
+
+# axios: the address, the body for some methods, then the options
+
+[[client]]
+callee = "axios.Axios.get"
+address = "Arg(1)"
+base = "Arg(2).<object#baseURL>"
+method = "GET"
+body = "Arg(2).<object#data>"
+query = "Arg(2).<object#params>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.Axios.delete"
+address = "Arg(1)"
+base = "Arg(2).<object#baseURL>"
+method = "DELETE"
+body = "Arg(2).<object#data>"
+query = "Arg(2).<object#params>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.Axios.head"
+address = "Arg(1)"
+base = "Arg(2).<object#baseURL>"
+method = "HEAD"
+body = "Arg(2).<object#data>"
+query = "Arg(2).<object#params>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.Axios.options"
+address = "Arg(1)"
+base = "Arg(2).<object#baseURL>"
+method = "OPTIONS"
+body = "Arg(2).<object#data>"
+query = "Arg(2).<object#params>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.Axios.post"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "POST"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.Axios.put"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "PUT"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.Axios.patch"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "PATCH"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.Axios.postForm"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "POST"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.Axios.putForm"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "PUT"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.Axios.patchForm"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "PATCH"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.Axios.request"
+address = "Arg(1).<object#url>"
+base = "Arg(1).<object#baseURL>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#data>"
+query = "Arg(1).<object#params>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.get"
+address = "Arg(1)"
+base = "Arg(2).<object#baseURL>"
+method = "GET"
+body = "Arg(2).<object#data>"
+query = "Arg(2).<object#params>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.delete"
+address = "Arg(1)"
+base = "Arg(2).<object#baseURL>"
+method = "DELETE"
+body = "Arg(2).<object#data>"
+query = "Arg(2).<object#params>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.head"
+address = "Arg(1)"
+base = "Arg(2).<object#baseURL>"
+method = "HEAD"
+body = "Arg(2).<object#data>"
+query = "Arg(2).<object#params>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.options"
+address = "Arg(1)"
+base = "Arg(2).<object#baseURL>"
+method = "OPTIONS"
+body = "Arg(2).<object#data>"
+query = "Arg(2).<object#params>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.post"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "POST"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.put"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "PUT"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.patch"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "PATCH"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.postForm"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "POST"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.putForm"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "PUT"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.patchForm"
+address = "Arg(1)"
+base = "Arg(3).<object#baseURL>"
+method = "PATCH"
+body = "Arg(2)"
+query = "Arg(3).<object#params>"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.request"
+address = "Arg(1).<object#url>"
+base = "Arg(1).<object#baseURL>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#data>"
+query = "Arg(1).<object#params>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance"
+address = "Arg(0)"
+base = "Arg(1).<object#baseURL>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#data>"
+query = "Arg(1).<object#params>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance"
+address = "Arg(0).<object#url>"
+base = "Arg(0).<object#baseURL>"
+method = "Arg(0).<object#method>"
+body = "Arg(0).<object#data>"
+query = "Arg(0).<object#params>"
+headers = "Arg(0).<object#headers>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "axios.AxiosInstance.create"
+base = "Arg(1).<object#baseURL>"
+
+# ky and got: the address, then the options
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.KyInstance"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.create()"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.extend()"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.get"
+address = "Arg(0)"
+method = "GET"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.post"
+address = "Arg(0)"
+method = "POST"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.put"
+address = "Arg(0)"
+method = "PUT"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.patch"
+address = "Arg(0)"
+method = "PATCH"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.head"
+address = "Arg(0)"
+method = "HEAD"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.delete"
+address = "Arg(0)"
+method = "DELETE"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.KyInstance.get"
+address = "Arg(1)"
+method = "GET"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.KyInstance.post"
+address = "Arg(1)"
+method = "POST"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.KyInstance.put"
+address = "Arg(1)"
+method = "PUT"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.KyInstance.patch"
+address = "Arg(1)"
+method = "PATCH"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.KyInstance.head"
+address = "Arg(1)"
+method = "HEAD"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.KyInstance.delete"
+address = "Arg(1)"
+method = "DELETE"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.create().get"
+address = "Arg(1)"
+method = "GET"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.create().post"
+address = "Arg(1)"
+method = "POST"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.create().put"
+address = "Arg(1)"
+method = "PUT"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.create().patch"
+address = "Arg(1)"
+method = "PATCH"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.create().head"
+address = "Arg(1)"
+method = "HEAD"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.create().delete"
+address = "Arg(1)"
+method = "DELETE"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.extend().get"
+address = "Arg(1)"
+method = "GET"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.extend().post"
+address = "Arg(1)"
+method = "POST"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.extend().put"
+address = "Arg(1)"
+method = "PUT"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.extend().patch"
+address = "Arg(1)"
+method = "PATCH"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.extend().head"
+address = "Arg(1)"
+method = "HEAD"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "ky.extend().delete"
+address = "Arg(1)"
+method = "DELETE"
+
+[[client]]
+callee = "ky.create"
+base = "Arg(0).<object#prefixUrl>"
+
+[[client]]
+callee = "ky.create"
+base = "Arg(0).<object#prefix>"
+
+[[client]]
+callee = "ky.create"
+base = "Arg(0).<object#baseUrl>"
+
+[[client]]
+callee = "ky.extend"
+base = "Arg(0).<object#prefixUrl>"
+
+[[client]]
+callee = "ky.extend"
+base = "Arg(0).<object#prefix>"
+
+[[client]]
+callee = "ky.extend"
+base = "Arg(0).<object#baseUrl>"
+
+[[client]]
+callee = "ky.KyInstance.create"
+base = "Arg(1).<object#prefixUrl>"
+
+[[client]]
+callee = "ky.KyInstance.create"
+base = "Arg(1).<object#prefix>"
+
+[[client]]
+callee = "ky.KyInstance.create"
+base = "Arg(1).<object#baseUrl>"
+
+[[client]]
+callee = "ky.KyInstance.extend"
+base = "Arg(1).<object#prefixUrl>"
+
+[[client]]
+callee = "ky.KyInstance.extend"
+base = "Arg(1).<object#prefix>"
+
+[[client]]
+callee = "ky.KyInstance.extend"
+base = "Arg(1).<object#baseUrl>"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>", "Arg(1).<object#form>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+
+[[client]]
+base = "Arg(0).<object#prefixUrl>"
+body = ["Arg(0).<object#json>", "Arg(0).<object#body>", "Arg(0).<object#form>"]
+query = "Arg(0).<object#searchParams>"
+headers = "Arg(0).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got"
+address = "Arg(0).<object#url>"
+method = "Arg(0).<object#method>"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>", "Arg(1).<object#form>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.GotRequestFunction"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+
+[[client]]
+base = "Arg(0).<object#prefixUrl>"
+body = ["Arg(0).<object#json>", "Arg(0).<object#body>", "Arg(0).<object#form>"]
+query = "Arg(0).<object#searchParams>"
+headers = "Arg(0).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.GotRequestFunction"
+address = "Arg(0).<object#url>"
+method = "Arg(0).<object#method>"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>", "Arg(1).<object#form>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.Got"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+
+[[client]]
+base = "Arg(0).<object#prefixUrl>"
+body = ["Arg(0).<object#json>", "Arg(0).<object#body>", "Arg(0).<object#form>"]
+query = "Arg(0).<object#searchParams>"
+headers = "Arg(0).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.Got"
+address = "Arg(0).<object#url>"
+method = "Arg(0).<object#method>"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>", "Arg(1).<object#form>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.extend()"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+
+[[client]]
+base = "Arg(0).<object#prefixUrl>"
+body = ["Arg(0).<object#json>", "Arg(0).<object#body>", "Arg(0).<object#form>"]
+query = "Arg(0).<object#searchParams>"
+headers = "Arg(0).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.extend()"
+address = "Arg(0).<object#url>"
+method = "Arg(0).<object#method>"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>", "Arg(1).<object#form>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.get"
+address = "Arg(0)"
+method = "GET"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>", "Arg(1).<object#form>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.post"
+address = "Arg(0)"
+method = "POST"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>", "Arg(1).<object#form>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.put"
+address = "Arg(0)"
+method = "PUT"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>", "Arg(1).<object#form>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.patch"
+address = "Arg(0)"
+method = "PATCH"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>", "Arg(1).<object#form>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.head"
+address = "Arg(0)"
+method = "HEAD"
+
+[[client]]
+base = "Arg(1).<object#prefixUrl>"
+body = ["Arg(1).<object#json>", "Arg(1).<object#body>", "Arg(1).<object#form>"]
+query = "Arg(1).<object#searchParams>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.delete"
+address = "Arg(0)"
+method = "DELETE"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.Got.get"
+address = "Arg(1)"
+method = "GET"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.Got.post"
+address = "Arg(1)"
+method = "POST"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.Got.put"
+address = "Arg(1)"
+method = "PUT"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.Got.patch"
+address = "Arg(1)"
+method = "PATCH"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.Got.head"
+address = "Arg(1)"
+method = "HEAD"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.Got.delete"
+address = "Arg(1)"
+method = "DELETE"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.extend().get"
+address = "Arg(1)"
+method = "GET"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.extend().post"
+address = "Arg(1)"
+method = "POST"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.extend().put"
+address = "Arg(1)"
+method = "PUT"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.extend().patch"
+address = "Arg(1)"
+method = "PATCH"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.extend().head"
+address = "Arg(1)"
+method = "HEAD"
+
+[[client]]
+base = "Arg(2).<object#prefixUrl>"
+body = ["Arg(2).<object#json>", "Arg(2).<object#body>", "Arg(2).<object#form>"]
+query = "Arg(2).<object#searchParams>"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+callee = "got.extend().delete"
+address = "Arg(1)"
+method = "DELETE"
+
+[[client]]
+callee = "got.extend"
+base = "Arg(0).<object#prefixUrl>"
+
+[[client]]
+callee = "got.Got.extend"
+base = "Arg(1).<object#prefixUrl>"
+
+# undici: request(address, options), and a client for one host
+
+[[client]]
+callee = "undici.request"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+query = "Arg(1).<object#query>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "undici.request"
+address = "Arg(0).<object#path>"
+base = "Arg(0).<object#origin>"
+method = "Arg(0).<object#method>"
+body = "Arg(0).<object#body>"
+query = "Arg(0).<object#query>"
+headers = "Arg(0).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "undici.Dispatcher.request"
+address = "Arg(1).<object#path>"
+base = "Arg(1).<object#origin>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+query = "Arg(1).<object#query>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "undici.Client.request"
+address = "Arg(1).<object#path>"
+base = "Arg(1).<object#origin>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+query = "Arg(1).<object#query>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "undici.Pool.request"
+address = "Arg(1).<object#path>"
+base = "Arg(1).<object#origin>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+query = "Arg(1).<object#query>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "undici.Agent.request"
+address = "Arg(1).<object#path>"
+base = "Arg(1).<object#origin>"
+method = "Arg(1).<object#method>"
+body = "Arg(1).<object#body>"
+query = "Arg(1).<object#query>"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "undici.Client"
+base = "Arg(0)"
+
+[[client]]
+callee = "undici.Pool"
+base = "Arg(0)"
+
+# http.request(options) and http.request(address, options): the body goes into the object that comes back
+
+[[client]]
+callee = "http.request"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+headers = "Arg(1).<object#headers>"
+
+[[client]]
+callee = "http.request"
+address = "Arg(0).<object#path>"
+host = ["Arg(0).<object#hostname>", "Arg(0).<object#host>"]
+method = "Arg(0).<object#method>"
+headers = "Arg(0).<object#headers>"
+
+[[client]]
+callee = "http.get"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+headers = "Arg(1).<object#headers>"
+
+[[client]]
+callee = "http.get"
+address = "Arg(0).<object#path>"
+host = ["Arg(0).<object#hostname>", "Arg(0).<object#host>"]
+method = "Arg(0).<object#method>"
+headers = "Arg(0).<object#headers>"
+
+[[client]]
+callee = "https.request"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+headers = "Arg(1).<object#headers>"
+
+[[client]]
+callee = "https.request"
+address = "Arg(0).<object#path>"
+host = ["Arg(0).<object#hostname>", "Arg(0).<object#host>"]
+method = "Arg(0).<object#method>"
+headers = "Arg(0).<object#headers>"
+
+[[client]]
+callee = "https.get"
+address = "Arg(0)"
+method = "Arg(1).<object#method>"
+headers = "Arg(1).<object#headers>"
+
+[[client]]
+callee = "https.get"
+address = "Arg(0).<object#path>"
+host = ["Arg(0).<object#hostname>", "Arg(0).<object#host>"]
+method = "Arg(0).<object#method>"
+headers = "Arg(0).<object#headers>"
+
+[[client]]
+callee = "http.ClientRequest.write"
+request = "Arg(0)"
+body = "Arg(1)"
+
+[[client]]
+callee = "http.OutgoingMessage.write"
+request = "Arg(0)"
+body = "Arg(1)"
+
+[[client]]
+callee = "stream.Writable.write"
+request = "Arg(0)"
+body = "Arg(1)"
+
+[[client]]
+callee = "http.request().write"
+request = "Arg(0)"
+body = "Arg(1)"
+
+[[client]]
+callee = "https.request().write"
+request = "Arg(0)"
+body = "Arg(1)"
+
+[[client]]
+callee = "http.ClientRequest.end"
+request = "Arg(0)"
+body = "Arg(1)"
+
+[[client]]
+callee = "http.OutgoingMessage.end"
+request = "Arg(0)"
+body = "Arg(1)"
+
+[[client]]
+callee = "stream.Writable.end"
+request = "Arg(0)"
+body = "Arg(1)"
+
+[[client]]
+callee = "http.request().end"
+request = "Arg(0)"
+body = "Arg(1)"
+
+[[client]]
+callee = "https.request().end"
+request = "Arg(0)"
+body = "Arg(1)"
+
+[[client]]
+callee = "http.ClientRequest.setHeader"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+
+# superagent: each call adds something to the request in front of it
+
+[[client]]
+callee = "superagent.get"
+address = "Arg(0)"
+method = "GET"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.get().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.get().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.get().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.get().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.get().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.get().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.post"
+address = "Arg(0)"
+method = "POST"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.post().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.post().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.post().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.post().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.post().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.post().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.put"
+address = "Arg(0)"
+method = "PUT"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.put().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.put().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.put().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.put().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.put().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.put().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.patch"
+address = "Arg(0)"
+method = "PATCH"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.patch().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.patch().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.patch().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.patch().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.patch().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.patch().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.delete"
+address = "Arg(0)"
+method = "DELETE"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.delete().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.delete().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.delete().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.delete().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.delete().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.delete().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.del"
+address = "Arg(0)"
+method = "DELETE"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.del().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.del().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.del().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.del().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.del().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.del().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.head"
+address = "Arg(0)"
+method = "HEAD"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.head().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.head().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.head().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.head().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.head().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.head().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.agent().get"
+address = "Arg(1)"
+method = "GET"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().get().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().get().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().get().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.agent().get().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().get().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().get().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.agent().post"
+address = "Arg(1)"
+method = "POST"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().post().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().post().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().post().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.agent().post().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().post().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().post().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.agent().put"
+address = "Arg(1)"
+method = "PUT"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().put().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().put().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().put().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.agent().put().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().put().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().put().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.agent().patch"
+address = "Arg(1)"
+method = "PATCH"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().patch().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().patch().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().patch().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.agent().patch().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().patch().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().patch().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.agent().delete"
+address = "Arg(1)"
+method = "DELETE"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().delete().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().delete().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().delete().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.agent().delete().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().delete().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().delete().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.agent().del"
+address = "Arg(1)"
+method = "DELETE"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().del().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().del().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().del().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.agent().del().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().del().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().del().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent.agent().head"
+address = "Arg(1)"
+method = "HEAD"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().head().send"
+request = "Arg(0)"
+body = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().head().query"
+request = "Arg(0)"
+query = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "superagent.agent().head().set"
+request = "Arg(0)"
+headers = "Arg(2)"
+name = "Arg(1)"
+answer = "Return(0).<object#body>"
+
+[[summary]]
+callee = "superagent.agent().head().send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().head().query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "superagent.agent().head().set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[client]]
+callee = "superagent"
+address = "Arg(1)"
+method = "Arg(0)"
+answer = "Return(0).<object#body>"
+
+# needle: the address, the data, the options
+
+[[client]]
+callee = "needle"
+address = "Arg(1)"
+method = "Arg(0)"
+body = "Arg(2)"
+headers = "Arg(3).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "needle.get"
+address = "Arg(0)"
+method = "GET"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "needle.head"
+address = "Arg(0)"
+method = "HEAD"
+headers = "Arg(1).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "needle.post"
+address = "Arg(0)"
+method = "POST"
+body = "Arg(1)"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "needle.put"
+address = "Arg(0)"
+method = "PUT"
+body = "Arg(1)"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "needle.patch"
+address = "Arg(0)"
+method = "PATCH"
+body = "Arg(1)"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+
+[[client]]
+callee = "needle.delete"
+address = "Arg(0)"
+method = "DELETE"
+body = "Arg(1)"
+headers = "Arg(2).<object#headers>"
+answer = "Return(0).<object#body>"
+
+# GraphQL clients: the document says the fields, and the variables are their arguments
+
+[[client]]
+callee = "@apollo/client.ApolloClient.query"
+document = "Arg(1).<object#query>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client.ApolloClient.mutate"
+document = "Arg(1).<object#mutation>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client.ApolloClient.watchQuery"
+document = "Arg(1).<object#query>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client.ApolloClient.subscribe"
+document = "Arg(1).<object#query>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client/core.ApolloClient.query"
+document = "Arg(1).<object#query>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client/core.ApolloClient.query"
+
+[[client]]
+callee = "@apollo/client/core.ApolloClient.mutate"
+document = "Arg(1).<object#mutation>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client/core.ApolloClient.mutate"
+
+[[client]]
+callee = "@apollo/client/core.ApolloClient.watchQuery"
+document = "Arg(1).<object#query>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client/core.ApolloClient.watchQuery"
+
+[[client]]
+callee = "@apollo/client/core.ApolloClient.subscribe"
+document = "Arg(1).<object#query>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client/core.ApolloClient.subscribe"
+
+[[client]]
+callee = "apollo-client.ApolloClient.query"
+document = "Arg(1).<object#query>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "apollo-client.ApolloClient.query"
+
+[[client]]
+callee = "apollo-client.ApolloClient.mutate"
+document = "Arg(1).<object#mutation>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "apollo-client.ApolloClient.mutate"
+
+[[client]]
+callee = "apollo-client.ApolloClient.watchQuery"
+document = "Arg(1).<object#query>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "apollo-client.ApolloClient.watchQuery"
+
+[[client]]
+callee = "apollo-client.ApolloClient.subscribe"
+document = "Arg(1).<object#query>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "apollo-client.ApolloClient.subscribe"
+
+[[client]]
+callee = "@apollo/client.useQuery"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client.useQuery"
+
+[[client]]
+callee = "@apollo/client.useQuery.Signatures.Classic"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client.useQuery.Signatures.Classic"
+
+[[client]]
+callee = "@apollo/client.useQuery.Signatures.Modern"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client.useQuery.Signatures.Modern"
+
+[[client]]
+callee = "@apollo/client.useSuspenseQuery"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client.useSuspenseQuery"
+
+[[client]]
+callee = "@apollo/client.useSuspenseQuery.Signatures.Classic"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client.useSuspenseQuery.Signatures.Classic"
+
+[[client]]
+callee = "@apollo/client.useSuspenseQuery.Signatures.Modern"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client.useSuspenseQuery.Signatures.Modern"
+
+[[client]]
+callee = "@apollo/client.useSubscription"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client.useSubscription"
+
+[[client]]
+callee = "@apollo/client.useSubscription.Signatures.Classic"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client.useSubscription.Signatures.Classic"
+
+[[client]]
+callee = "@apollo/client.useSubscription.Signatures.Modern"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client.useSubscription.Signatures.Modern"
+
+[[client]]
+callee = "@apollo/client.useMutation"
+document = "Arg(0)"
+sends = 'Return(0)["0"]'
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client.useMutation"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = 'Return(0)["1"].<object#data>'
+
+[[neutral]]
+callee = "@apollo/client.useMutation"
+
+[[client]]
+callee = "@apollo/client.useMutation.Signatures.Classic"
+document = "Arg(0)"
+sends = 'Return(0)["0"]'
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client.useMutation.Signatures.Classic"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = 'Return(0)["1"].<object#data>'
+
+[[neutral]]
+callee = "@apollo/client.useMutation.Signatures.Classic"
+
+[[client]]
+callee = "@apollo/client.useMutation.Signatures.Modern"
+document = "Arg(0)"
+sends = 'Return(0)["0"]'
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client.useMutation.Signatures.Modern"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = 'Return(0)["1"].<object#data>'
+
+[[neutral]]
+callee = "@apollo/client.useMutation.Signatures.Modern"
+
+[[client]]
+callee = "@apollo/client.useLazyQuery"
+document = "Arg(0)"
+sends = 'Return(0)["0"]'
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client.useLazyQuery"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = 'Return(0)["1"].<object#data>'
+
+[[neutral]]
+callee = "@apollo/client.useLazyQuery"
+
+[[client]]
+callee = "@apollo/client.useLazyQuery.Signatures.Classic"
+document = "Arg(0)"
+sends = 'Return(0)["0"]'
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client.useLazyQuery.Signatures.Classic"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = 'Return(0)["1"].<object#data>'
+
+[[neutral]]
+callee = "@apollo/client.useLazyQuery.Signatures.Classic"
+
+[[client]]
+callee = "@apollo/client.useLazyQuery.Signatures.Modern"
+document = "Arg(0)"
+sends = 'Return(0)["0"]'
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client.useLazyQuery.Signatures.Modern"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = 'Return(0)["1"].<object#data>'
+
+[[neutral]]
+callee = "@apollo/client.useLazyQuery.Signatures.Modern"
+
+[[client]]
+callee = "@apollo/client/react.useQuery"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client/react.useQuery"
+
+[[client]]
+callee = "@apollo/client/react.useSuspenseQuery"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client/react.useSuspenseQuery"
+
+[[client]]
+callee = "@apollo/client/react.useSubscription"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/client/react.useSubscription"
+
+[[client]]
+callee = "@apollo/client/react.useMutation"
+document = "Arg(0)"
+sends = 'Return(0)["0"]'
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client/react.useMutation"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = 'Return(0)["1"].<object#data>'
+
+[[neutral]]
+callee = "@apollo/client/react.useMutation"
+
+[[client]]
+callee = "@apollo/client/react.useLazyQuery"
+document = "Arg(0)"
+sends = 'Return(0)["0"]'
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/client/react.useLazyQuery"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = 'Return(0)["1"].<object#data>'
+
+[[neutral]]
+callee = "@apollo/client/react.useLazyQuery"
+
+[[client]]
+callee = "@apollo/react-hooks.useQuery"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/react-hooks.useQuery"
+
+[[client]]
+callee = "@apollo/react-hooks.useSuspenseQuery"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/react-hooks.useSuspenseQuery"
+
+[[client]]
+callee = "@apollo/react-hooks.useSubscription"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@apollo/react-hooks.useSubscription"
+
+[[client]]
+callee = "@apollo/react-hooks.useMutation"
+document = "Arg(0)"
+sends = 'Return(0)["0"]'
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/react-hooks.useMutation"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = 'Return(0)["1"].<object#data>'
+
+[[neutral]]
+callee = "@apollo/react-hooks.useMutation"
+
+[[client]]
+callee = "@apollo/react-hooks.useLazyQuery"
+document = "Arg(0)"
+sends = 'Return(0)["0"]'
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@apollo/react-hooks.useLazyQuery"
+document = "Arg(0)"
+variables = "Arg(1).<object#variables>"
+answer = 'Return(0)["1"].<object#data>'
+
+[[neutral]]
+callee = "@apollo/react-hooks.useLazyQuery"
+
+[[neutral]]
+callee = "@apollo/client.useMutation.MutationFunction"
+
+[[neutral]]
+callee = "@apollo/client.useLazyQuery.ExecFunction"
+
+[[client]]
+callee = "@urql/core.Client.query"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/core.Client.mutation"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/core.Client.subscription"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/core.useQuery"
+document = "Arg(0).<object#query>"
+variables = "Arg(0).<object#variables>"
+answer = 'Return(0)["0"].<object#data>'
+
+[[client]]
+callee = "@urql/core.useMutation"
+document = "Arg(0)"
+sends = 'Return(0)["1"]'
+variables = "Arg(0)"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@urql/core.useQuery"
+
+[[neutral]]
+callee = "@urql/core.useMutation"
+
+[[client]]
+callee = "@urql/core.queryStore"
+document = "Arg(0).<object#query>"
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "urql.Client.query"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "urql.Client.mutation"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "urql.Client.subscription"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "urql.useQuery"
+document = "Arg(0).<object#query>"
+variables = "Arg(0).<object#variables>"
+answer = 'Return(0)["0"].<object#data>'
+
+[[client]]
+callee = "urql.useMutation"
+document = "Arg(0)"
+sends = 'Return(0)["1"]'
+variables = "Arg(0)"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "urql.useQuery"
+
+[[neutral]]
+callee = "urql.useMutation"
+
+[[client]]
+callee = "urql.queryStore"
+document = "Arg(0).<object#query>"
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/svelte.Client.query"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/svelte.Client.mutation"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/svelte.Client.subscription"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/svelte.useQuery"
+document = "Arg(0).<object#query>"
+variables = "Arg(0).<object#variables>"
+answer = 'Return(0)["0"].<object#data>'
+
+[[client]]
+callee = "@urql/svelte.useMutation"
+document = "Arg(0)"
+sends = 'Return(0)["1"]'
+variables = "Arg(0)"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@urql/svelte.useQuery"
+
+[[neutral]]
+callee = "@urql/svelte.useMutation"
+
+[[client]]
+callee = "@urql/svelte.queryStore"
+document = "Arg(0).<object#query>"
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/vue.Client.query"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/vue.Client.mutation"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/vue.Client.subscription"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "@urql/vue.useQuery"
+document = "Arg(0).<object#query>"
+variables = "Arg(0).<object#variables>"
+answer = 'Return(0)["0"].<object#data>'
+
+[[client]]
+callee = "@urql/vue.useMutation"
+document = "Arg(0)"
+sends = 'Return(0)["1"]'
+variables = "Arg(0)"
+answer = "Return(0).<object#data>"
+
+[[neutral]]
+callee = "@urql/vue.useQuery"
+
+[[neutral]]
+callee = "@urql/vue.useMutation"
+
+[[client]]
+callee = "@urql/vue.queryStore"
+document = "Arg(0).<object#query>"
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "graphql-request.GraphQLClient.request"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0)"
+
+[[client]]
+callee = "graphql-request.GraphQLClient.request"
+document = "Arg(1).<object#document>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0)"
+
+[[client]]
+callee = "graphql-request.request"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0)"
+
+[[client]]
+callee = "graphql-request.request"
+document = "Arg(0).<object#document>"
+variables = "Arg(0).<object#variables>"
+answer = "Return(0)"
+
+[[client]]
+callee = "graphql-request.GraphQLClient.rawRequest"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "graphql-request.GraphQLClient.rawRequest"
+document = "Arg(1).<object#document>"
+variables = "Arg(1).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "graphql-request.rawRequest"
+document = "Arg(1)"
+variables = "Arg(2)"
+answer = "Return(0).<object#data>"
+
+[[client]]
+callee = "graphql-request.rawRequest"
+document = "Arg(0).<object#document>"
+variables = "Arg(0).<object#variables>"
+answer = "Return(0).<object#data>"
+
+[[summary]]
+callee = "@urql/core.OperationResultSource.toPromise"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "@urql/core.Client.query().toPromise"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "@urql/core.Client.mutation().toPromise"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "@urql/core.Client.subscription().toPromise"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[neutral]]
+callee = "graphql-request.request"
+
+[[neutral]]
+callee = "graphql-request.rawRequest"
+
+[[neutral]]
+callee = "graphql-request.GraphQLClient.rawRequest"
+
+# ---- messages of Kafka: each message has a value, a key and headers ----
+
+[[client]]
+callee = "kafkajs.Sender.send"
+topic = "Arg(1).<object#topic>"
+value = "Arg(1).<object#messages>.{}.<object#value>"
+key = "Arg(1).<object#messages>.{}.<object#key>"
+headers = "Arg(1).<object#messages>.{}.<object#headers>"
+
+[[client]]
+callee = "kafkajs.Sender.sendBatch"
+topic = "Arg(1).<object#topicMessages>.{}.<object#topic>"
+value = "Arg(1).<object#topicMessages>.{}.<object#messages>.{}.<object#value>"
+key = "Arg(1).<object#topicMessages>.{}.<object#messages>.{}.<object#key>"
+headers = "Arg(1).<object#topicMessages>.{}.<object#messages>.{}.<object#headers>"
+
+[[client]]
+callee = "@confluentinc/kafka-javascript.KafkaJS.Sender.send"
+topic = "Arg(1).<object#topic>"
+value = "Arg(1).<object#messages>.{}.<object#value>"
+key = "Arg(1).<object#messages>.{}.<object#key>"
+headers = "Arg(1).<object#messages>.{}.<object#headers>"
+
+[[client]]
+callee = "@confluentinc/kafka-javascript.KafkaJS.Sender.sendBatch"
+topic = "Arg(1).<object#topicMessages>.{}.<object#topic>"
+value = "Arg(1).<object#topicMessages>.{}.<object#messages>.{}.<object#value>"
+key = "Arg(1).<object#topicMessages>.{}.<object#messages>.{}.<object#key>"
+headers = "Arg(1).<object#topicMessages>.{}.<object#messages>.{}.<object#headers>"
+
+[[client]]
+callee = "node-rdkafka.Producer.produce"
+topic = "Arg(1)"
+value = "Arg(3)"
+key = "Arg(4)"
+
+[[client]]
+callee = "@nestjs/microservices.ClientKafka.emit"
+topic = "Arg(1)"
+value = "Arg(2).<object#value>"
+key = "Arg(2).<object#key>"
+headers = "Arg(2).<object#headers>"
+
+[[client]]
+callee = "@nestjs/microservices.ClientKafka.emit"
+topic = "Arg(1)"
+value = "Arg(2)"
+
+[[client]]
+callee = "@nestjs/microservices.ClientKafka.send"
+topic = "Arg(1)"
+value = "Arg(2).<object#value>"
+key = "Arg(2).<object#key>"
+headers = "Arg(2).<object#headers>"
+
+[[client]]
+callee = "@nestjs/microservices.ClientKafka.send"
+topic = "Arg(1)"
+value = "Arg(2)"
+
+[[client]]
+callee = "@nestjs/microservices.ClientKafkaProxy.emit"
+topic = "Arg(1)"
+value = "Arg(2).<object#value>"
+key = "Arg(2).<object#key>"
+headers = "Arg(2).<object#headers>"
+
+[[client]]
+callee = "@nestjs/microservices.ClientKafkaProxy.emit"
+topic = "Arg(1)"
+value = "Arg(2)"
+
+[[client]]
+callee = "@nestjs/microservices.ClientKafkaProxy.send"
+topic = "Arg(1)"
+value = "Arg(2).<object#value>"
+key = "Arg(2).<object#key>"
+headers = "Arg(2).<object#headers>"
+
+[[client]]
+callee = "@nestjs/microservices.ClientKafkaProxy.send"
+topic = "Arg(1)"
+value = "Arg(2)"
+
+# The request that a function of the program sends for its caller. Its own code says what happens to the data
+
+[[neutral]]
+callee = "<request>:*"
+
+# ---- the text and the data of an answer ----
+
+[[summary]]
+callee = "got.RequestPromiseShape.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.RequestPromiseShape.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.CancelableRequest.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.CancelableRequest.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.RequestPromise.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.RequestPromise.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.ResponsePromise.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.ResponsePromise.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.GotRequestFunction().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.GotRequestFunction().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.get().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.get().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.post().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.post().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.put().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.put().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.patch().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.patch().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.delete().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.delete().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.extend().get().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.extend().get().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.extend().post().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.extend().post().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.extend().put().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.extend().put().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.extend().patch().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.extend().patch().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.extend().delete().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.extend().delete().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.Got.get().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.Got.get().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.Got.post().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.Got.post().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.Got.put().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.Got.put().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.Got.patch().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.Got.patch().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "got.Got.delete().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "got.Got.delete().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.KyResponse.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.KyResponse.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.ResponsePromise.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.ResponsePromise.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.KyInstance().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.KyInstance().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.get().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.get().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.post().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.post().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.put().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.put().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.patch().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.patch().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.delete().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.delete().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.create().get().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.create().get().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.create().post().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.create().post().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.create().put().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.create().put().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.create().patch().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.create().patch().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.create().delete().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.create().delete().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.extend().get().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.extend().get().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.extend().post().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.extend().post().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.extend().put().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.extend().put().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.extend().patch().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.extend().patch().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.extend().delete().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.extend().delete().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.KyInstance.get().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.KyInstance.get().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.KyInstance.post().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.KyInstance.post().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.KyInstance.put().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.KyInstance.put().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.KyInstance.patch().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.KyInstance.patch().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ky.KyInstance.delete().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ky.KyInstance.delete().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "undici.BodyReadable.json"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "undici.BodyReadable.text"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "undici.request().body.json"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "undici.request().body.text"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "undici.Client.request().body.json"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "undici.Client.request().body.text"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "undici.Pool.request().body.json"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "undici.Pool.request().body.text"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "node-fetch().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "node-fetch().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "node-fetch.fetch().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "node-fetch.fetch().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "undici.fetch().json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "undici.fetch().text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "node-fetch.BodyMixin.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "node-fetch.BodyMixin.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "undici.BodyMixin.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "undici.BodyMixin.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+# ---- how a handler answers ----
+
+[[answer]]
+type = "express-serve-static-core.Response"
+part = "<object#body>"
+
+[[answer]]
+type = "http.ServerResponse"
+part = "<object#body>"
+
+[[answer]]
+type = "next.NextApiResponse"
+part = "<object#body>"
+
+[[answer]]
+type = "koa.Context"
+part = "<object#body>"
+
+[[answer]]
+type = "koa.Response"
+part = "<object#body>"
+
+[[answer]]
+type = "fastify.FastifyReply"
+part = "<object#body>"
+result = true
+
+[[answer]]
+type = "Response"
+part = "<object#body>"
+
+[[answer]]
+type = "next/server.NextResponse"
+part = "<object#body>"
+
+[[answer]]
+type = "next.NextResponse"
+part = "<object#body>"
+
+[[answer]]
+type = "node-fetch.Response"
+part = "<object#body>"
+
+[[answer]]
+type = "react-router.TypedResponse"
+part = "<object#body>"
+
+[[answer]]
+type = "@remix-run/server-runtime.TypedResponse"
+part = "<object#body>"
+
+[[answer]]
+type = "@remix-run/router.TypedResponse"
+part = "<object#body>"
+
+[[answer]]
+callee = "Response"
+part = "<object#body>"
+
+[[answer]]
+callee = "Response.json"
+part = "<object#body>"
+
+[[answer]]
+callee = "@sveltejs/kit.json"
+part = "<object#body>"
+
+[[answer]]
+callee = "@sveltejs/kit.text"
+part = "<object#body>"
+
+[[answer]]
+callee = "next/server.NextResponse"
+part = "<object#body>"
+
+[[answer]]
+callee = "next/server.NextResponse.json"
+part = "<object#body>"
+
+[[answer]]
+callee = "next.NextResponse.json"
+part = "<object#body>"
+
+[[answer]]
+callee = "react-router.json"
+part = "<object#body>"
+
+[[answer]]
+callee = "@remix-run/node.json"
+part = "<object#body>"
+
+[[answer]]
+callee = "@remix-run/cloudflare.json"
+part = "<object#body>"
+
+[[answer]]
+callee = "@remix-run/deno.json"
+part = "<object#body>"
+
+[[answer]]
+callee = "@remix-run/server-runtime.json"
+part = "<object#body>"
+
+[[answer]]
+callee = "hono.Context.json"
+part = "<object#body>"
+
+[[answer]]
+callee = "hono.Context.text"
+part = "<object#body>"
+
+[[answer]]
+callee = "hono.Context.html"
+part = "<object#body>"
+
+[[answer]]
+callee = "hono.Context.body"
+part = "<object#body>"
+
+# What a handler puts into the object for its answer
+
+[[summary]]
+callee = "express-serve-static-core.Response.json"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "express-serve-static-core.Response.send"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "express-serve-static-core.Response.jsonp"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "express-serve-static-core.Response.end"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "express-serve-static-core.Response.write"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "express-serve-static-core.Response.json"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[is]]
+name = "express-serve-static-core.Response.json()"
+type = "express-serve-static-core.Response"
+
+[[summary]]
+callee = "express-serve-static-core.Response.send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[is]]
+name = "express-serve-static-core.Response.send()"
+type = "express-serve-static-core.Response"
+
+[[summary]]
+callee = "express-serve-static-core.Response.jsonp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[is]]
+name = "express-serve-static-core.Response.jsonp()"
+type = "express-serve-static-core.Response"
+
+[[summary]]
+callee = "express-serve-static-core.Response.status"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "express-serve-static-core.Response.set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "express-serve-static-core.Response.header"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "express-serve-static-core.Response.type"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "express-serve-static-core.Response.contentType"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "express-serve-static-core.Response.cookie"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "express-serve-static-core.Response.clearCookie"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[is]]
+name = "express-serve-static-core.Response.clearCookie()"
+type = "express-serve-static-core.Response"
+
+[[summary]]
+callee = "express-serve-static-core.Response.vary"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "express-serve-static-core.Response.append"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[is]]
+name = "express-serve-static-core.Response.append()"
+type = "express-serve-static-core.Response"
+
+[[summary]]
+callee = "express-serve-static-core.Response.links"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[is]]
+name = "express-serve-static-core.Response.links()"
+type = "express-serve-static-core.Response"
+
+[[summary]]
+callee = "express-serve-static-core.Response.location"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[is]]
+name = "express-serve-static-core.Response.location()"
+type = "express-serve-static-core.Response"
+
+[[summary]]
+callee = "next.NextApiResponse.json"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "next.NextApiResponse.send"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "next.NextApiResponse.end"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "next.NextApiResponse.write"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "next.NextApiResponse.status"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[is]]
+name = "next.NextApiResponse.status()"
+type = "next.NextApiResponse"
+
+[[summary]]
+callee = "next.NextApiResponse.setHeader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[is]]
+name = "next.NextApiResponse.setHeader()"
+type = "next.NextApiResponse"
+
+[[summary]]
+callee = "fastify.FastifyReply.send"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "fastify.FastifyReply.send"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[is]]
+name = "fastify.FastifyReply.send()"
+type = "fastify.FastifyReply"
+
+[[summary]]
+callee = "fastify.FastifyReply.code"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "fastify.FastifyReply.status"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "fastify.FastifyReply.header"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "fastify.FastifyReply.headers"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "fastify.FastifyReply.type"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "http.ServerResponse.end"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "http.ServerResponse.write"
+from = "Arg(1)"
+to = "ArgOut(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "hono.Context.json"
+from = "Arg(1)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "hono.Context.text"
+from = "Arg(1)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "hono.Context.html"
+from = "Arg(1)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "hono.Context.body"
+from = "Arg(1)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+# ---- where a server gets the parts of a request ----
+#
+# These rows add the places to the rows of the same type in the other files.
+
+[[message]]
+type = "http.IncomingMessage"
+parts = ["<object#headers>"]
+places = { headers = "<object#headers>" }
+
+[[message]]
+type = "express-serve-static-core.Request"
+parts = ["<object#body>", "<object#query>", "<object#params>", "<object#headers>"]
+places = { body = "<object#body>", query = "<object#query>", path = "<object#params>", headers = "<object#headers>" }
+
+[[message]]
+type = "koa.Context"
+parts = ["<object#request>.<object#body>", "<object#query>", "<object#request>.<object#query>", "<object#params>", "<object#headers>", "<object#header>", "<object#request>.<object#headers>", "<object#request>.<object#header>"]
+places = { body = "<object#request>.<object#body>", query = ["<object#query>", "<object#request>.<object#query>"], path = "<object#params>", headers = ["<object#headers>", "<object#header>", "<object#request>.<object#headers>", "<object#request>.<object#header>"] }
+
+[[message]]
+type = "fastify.FastifyRequest"
+parts = ["<object#body>", "<object#query>", "<object#params>", "<object#headers>"]
+places = { body = "<object#body>", query = "<object#query>", path = "<object#params>", headers = "<object#headers>" }
+
+[[message]]
+type = "hono.Context"
+parts = ["<object#req>.<object#body>", "<object#req>.<object#query>", "<object#req>.<object#params>", "<object#req>.<object#headers>"]
+places = { body = "<object#req>.<object#body>", query = "<object#req>.<object#query>", path = "<object#req>.<object#params>", headers = "<object#req>.<object#headers>" }
+
+[[message]]
+type = "@hapi/hapi.Request"
+parts = ["<object#payload>", "<object#query>", "<object#params>", "<object#headers>"]
+places = { body = "<object#payload>", query = "<object#query>", path = "<object#params>", headers = "<object#headers>" }
+
+[[message]]
+type = "h3.H3Event"
+parts = ["<object#request>.<object#query>", "<object#request>.<object#params>", "<object#request>.<object#body>", "<object#request>.<object#headers>"]
+places = { query = "<object#request>.<object#query>", path = "<object#request>.<object#params>", body = "<object#request>.<object#body>", headers = "<object#request>.<object#headers>" }
+
+[[message]]
+type = "aws-lambda.APIGatewayProxyEvent"
+parts = ["<object#body>", "<object#queryStringParameters>", "<object#pathParameters>", "<object#headers>"]
+places = { body = "<object#body>", query = "<object#queryStringParameters>", path = "<object#pathParameters>", headers = "<object#headers>" }
+
+[[message]]
+type = "Request"
+parts = ["<object#body>", "<object#headers>"]
+places = { body = "<object#body>", headers = "<object#headers>" }
+
+[[message]]
+type = "@sveltejs/kit.RequestEvent"
+parts = ["<object#url>.<object#searchParams>", "<object#params>", "<object#request>.<object#body>", "<object#request>.<object#headers>"]
+places = { query = "<object#url>.<object#searchParams>", path = "<object#params>", body = "<object#request>.<object#body>", headers = "<object#request>.<object#headers>" }
+
+[[message]]
+type = "@sveltejs/kit.LoadEvent"
+parts = ["<object#url>.<object#searchParams>", "<object#params>"]
+places = { query = "<object#url>.<object#searchParams>", path = "<object#params>" }
+
+[[message]]
+type = "next.NextRequest"
+parts = ["<object#body>", "<object#nextUrl>.<object#searchParams>", "<object#headers>"]
+places = { body = "<object#body>", query = "<object#nextUrl>.<object#searchParams>", headers = "<object#headers>" }
+
+[[message]]
+type = "next.RouteContext"
+parts = ["<object#params>"]
+places = { path = "<object#params>" }
+
+[[message]]
+type = "next.NextApiRequest"
+parts = ["<object#body>", "<object#query>", "<object#headers>"]
+places = { body = "<object#body>", query = "<object#query>", headers = "<object#headers>" }
+
+[[message]]
+type = "react-router.LoaderFunctionArgs"
+parts = ["<object#params>", "<object#request>.<object#body>", "<object#request>.<object#headers>"]
+places = { path = "<object#params>", body = "<object#request>.<object#body>", headers = "<object#request>.<object#headers>" }
+
+[[message]]
+type = "astro.APIContext"
+parts = ["<object#url>.<object#searchParams>", "<object#params>", "<object#request>.<object#body>", "<object#request>.<object#headers>"]
+places = { query = "<object#url>.<object#searchParams>", path = "<object#params>", body = "<object#request>.<object#body>", headers = "<object#request>.<object#headers>" }
+
+[[parameter]]
+decorator = "@nestjs/common.Body"
+request = true
+place = "body"
+
+[[parameter]]
+decorator = "@nestjs/common.RawBody"
+request = true
+place = "body"
+
+[[parameter]]
+decorator = "@nestjs/common.Query"
+request = true
+place = "query"
+
+[[parameter]]
+decorator = "@nestjs/common.Param"
+request = true
+place = "path"
+
+[[parameter]]
+decorator = "@nestjs/common.Headers"
+request = true
+place = "headers"
+
+[[parameter]]
+decorator = "@nestjs/graphql.Args"
+request = true
+place = "args"

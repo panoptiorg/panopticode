@@ -66,6 +66,7 @@ pub const SWITCHES: &[Switch] = &[
     switch!("function-tables", limits.function_tables, "Follow function values that sit in a table or in a field."),
     switch!("wrapped-errors", limits.wrapped_errors, "An unknown function that gets an error can give this error back."),
     switch!("shared-results", limits.shared_results, "Two results of a call, or a result and an argument, can be the same object."),
+    switch!("shared-variables", limits.shared_variables, "Two places of package variables can be the same object."),
     switch!("own-captures", own_captures, "Each captured variable has a place of its own."),
     switch!("overwrites", limits.overwrites, "A store replaces the old value of a place."),
     switch!("silent-services", limits.silent_services, "A call of another service without a rule gives nothing back."),
@@ -110,6 +111,10 @@ pub const LIMITS: &[Limit] = &[
     limit!(open_ports_per_function),
     limit!(opening_depth),
     limit!(facts_per_static),
+    limit!(scc_applies),
+    limit!(work_per_solve),
+    limit!(place_passes),
+    limit!(global_steps),
 ];
 
 /// The first switch works only together with the second one.
@@ -141,6 +146,7 @@ impl Settings {
         s.limits.function_tables = true;
         s.limits.wrapped_errors = true;
         s.limits.shared_results = true;
+        s.limits.shared_variables = true;
         s.own_captures = true;
         s.limits.overwrites = true;
         s.limits.silent_services = true;

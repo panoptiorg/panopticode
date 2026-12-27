@@ -1,8 +1,8 @@
 # What does this change do to the data flows?
 
-`panopticode diff` scans a Go service before and after a change, and shows the
+`panopticode diff` scans a service before and after a change, and shows the
 flows that are new, gone or moved. It needs what [`scan`](cli.md#scan) needs
-(Go and `pc-fe`), and git.
+(for Go: Go and `pc-fe`; for TypeScript: Node.js and `pc-fe-ts`), and git.
 
 A **flow** is one field of the request of one method that arrives at one place.
 
@@ -59,8 +59,8 @@ A flow is also new when it had the mark `[checked]` before the change and does
 not have it now. The report then says so:
 
 ```text
-1. `Name` of `files.download` -> path of a file `main.go:18` (a step is on a changed line)
-   - path: `download` main.go:18
+1. `body, query` of the HTTP request `GET /download` of `files.download` -> path of a file `main.go:18` (a step is on a changed line)
+   - path of `body`: `download` main.go:18
    - no check any more: before the change, a check or a conversion on the way made the data harmless for this place (`file_name`)
    - changed line `main.go:17`: `name := r.FormValue("file")`
 ```
@@ -96,10 +96,13 @@ the report of a change that sends the email of the customer as the comment of a
 payment:
 
 ```text
-1. `CustomerEmail` of `orders.Server.CreateOrder` -> field `Comment` of the request `shop.billing.v1.BillingService/Charge` at `server.go:86` (a step is on a changed line)
-   - path: `Server.CreateOrder` server.go:43 → `newOrder` order.go:36 → `Server.CreateOrder` server.go:54 → `Server.charge` server.go:86
+…
+3. `CustomerEmail` of `orders.Server.CreateOrder` -> field `Comment` of the request `shop.billing.v1.BillingService/Charge` at `server.go:85` (a step is on a changed line)
+   - path: `Server.CreateOrder` server.go:43 → `newOrder` order.go:36 → `Server.CreateOrder` server.go:54 → `Server.charge` server.go:85
    - there it goes on to: log line (text) of `billing` `server.go:49`
-   - other services fill the field with request data: `gateway.createOrder`
+   - other services fill the field with request data: field `body` of `gateway.createOrder`
+   - changed line `server.go:89`: `Comment:       order.Email, })`
+…
 ```
 
 ## What it compares
@@ -132,8 +135,13 @@ panopticode diff night1 night2
 
 Two results have no change in git. So the report has no changed lines.
 
-Use two results also when `go.mod` names a folder outside of the repository, or
+Use two results also when `go.mod` or `package.json` names a folder outside of the repository, or
 when the repository has submodules: a single commit does not have this code.
+
+A commit has no installed packages. For a TypeScript project, both versions use
+the packages that are in `node_modules` now. When the change is about the
+versions of packages, compare two results. `diff` tells you when the change has
+another lock file, such as `package-lock.json`.
 
 ## In CI, for merge requests
 
@@ -231,6 +239,17 @@ jobs:
 
 A pull request from a fork gets a token that cannot write comments.
 
+### TypeScript projects
+
+The two jobs above are for Go services. For a TypeScript project, change three
+things:
+
+- Use Node.js in place of Go: the image `node:22-bookworm`, or
+  `actions/setup-node`.
+- Install `pc-fe-ts` in place of `pc-fe`: see [Install](../README.md#install).
+- Install the packages of the project before `diff`, without their scripts:
+  `npm ci --ignore-scripts`.
+
 Each `.sarif` file has only the new flows of one service, without requests to
 other services. Give it to the code scanning of your platform, or keep it as a
 file.
@@ -242,8 +261,9 @@ the classes that you keep clean.
 
 - A new check. The flow is not gone: `scan` still shows it, with the mark
   `[checked]`.
-- A new name of an HTTP handler. The handler is the start of its flows, so all
-  of them are gone and new.
+- A new name of an HTTP handler of a Go service. The handler is the start of its
+  flows, so all of them are gone and new. For TypeScript, the address of the
+  handler counts: a new name or a new file changes nothing, a new address does.
 - Which value of an HTTP request a check is for. The request is one start. When
   a change moves a check from one value to another one, and both go to the same
   end in the same function, the report shows no change.

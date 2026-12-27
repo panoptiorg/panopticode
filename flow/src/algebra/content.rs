@@ -2,11 +2,12 @@
 
 use super::left_out::{self, Elements, Printer, Without};
 use crate::probe::{tally, Tally};
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::cmp::Ordering;
 use std::collections::BTreeSet;
 use std::fmt;
 use std::rc::Rc;
+use std::sync::Arc;
 
 /// Longest concrete path. A longer path is cut and flagged.
 pub const K: usize = 8;
@@ -18,6 +19,51 @@ const SHORT: usize = 4;
 
 thread_local! {
     static LONGEST: Cell<usize> = const { Cell::new(SHORT) };
+    static LOOPING: RefCell<Arc<[u64]>> = RefCell::new(Arc::new([]));
+}
+
+/// The fields that can lead back to an object that has them: `node.parent`,
+/// `block.next`. Objects that hold each other have very many paths, and many of
+/// them lead to one place. So a path has at most one such field, and it ends
+/// before the second one: `node.parent.name`, but `node.parent.*` for
+/// `node.parent.parent.name`. The setting is for the thread, and it comes before
+/// the first path of the solver.
+pub fn set_loops(fields: impl Iterator<Item = bool>) {
+    let mut bits = Vec::new();
+    for (i, loops) in fields.enumerate() {
+        if i % 64 == 0 {
+            bits.push(0);
+        }
+        bits[i / 64] |= (loops as u64) << (i % 64);
+    }
+    if bits.iter().all(|b| *b == 0) {
+        bits.clear();
+    }
+    LOOPING.set(bits.into());
+}
+
+pub(super) fn looping() -> Arc<[u64]> {
+    LOOPING.with_borrow(Arc::clone)
+}
+
+pub(super) fn set_looping(fields: Arc<[u64]>) {
+    LOOPING.set(fields);
+}
+
+/// The number of items before the second field that loops.
+fn before_loops(items: &[Content]) -> usize {
+    LOOPING.with_borrow(|bits| {
+        if bits.is_empty() {
+            return items.len();
+        }
+        let loops = |c: &Content| {
+            let i = c.payload() as usize;
+            c.kind() == ContentKind::Field
+                && bits.get(i / 64).is_some_and(|b| b >> (i % 64) & 1 == 1)
+        };
+        let second = items.iter().zip(0..).filter(|(c, _)| loops(c)).nth(1);
+        second.map_or(items.len(), |(_, i)| i)
+    })
 }
 
 /// Without long paths each path has at most `SHORT` contents. The setting is
@@ -43,6 +89,7 @@ pub(super) fn set_longest(n: usize) {
 /// a path that was cut decides if another path meets it: no path that fits goes
 /// on below the cut.
 pub fn fitting(items: &[Content]) -> usize {
+    let items = &items[..before_loops(items)];
     if items.len() <= SHORT {
         return items.len();
     }
@@ -465,10 +512,13 @@ impl Path {
         (p, cut)
     }
 
-    /// Build a path from items that must fit.
+    /// Build a path from one item, or from items of another path: they fit.
     pub fn of(items: &[Content]) -> Path {
-        let (p, cut) = Path::from_items(items, false);
-        assert!(!cut, "the path is too long");
+        assert!(items.len() <= K, "the path is too long");
+        let mut p = Path::EMPTY;
+        p.items[..items.len()].copy_from_slice(items);
+        p.set_len(items.len());
+        p.set_rest(false);
         p
     }
 
@@ -597,5 +647,21 @@ impl fmt::Debug for Path {
             }
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_path_from_before_the_setting_still_fits() {
+        let (messages, headers) = (Content::field(0), Content::field(1));
+        let (path, _) = Path::from_items(&[messages, headers], false);
+        set_loops([true, true].into_iter());
+        assert_eq!(Path::of(path.items()), path);
+        let (short, was_cut) = Path::from_items(path.items(), false);
+        assert_eq!((short.items(), was_cut), (&[messages][..], true));
+        set_loops(std::iter::empty());
     }
 }

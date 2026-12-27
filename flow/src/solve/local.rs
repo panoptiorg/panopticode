@@ -5,6 +5,7 @@
 
 use super::*;
 use crate::algebra::Fast;
+use crate::argument_keys;
 use crate::ir::{content_of, Candidate, Func};
 use crate::proto::{ConstTestKind, DeriveHow, Dispatch, Op, TypeClass};
 use crate::say;
@@ -359,13 +360,18 @@ enum Writes {
     /// The parameter is a context: no function changes it, but the caller sees
     /// a write into an object that it holds.
     Context,
+    /// The parameter is a function value: the caller sees a write into a
+    /// variable that the function captured.
+    Captured,
 }
 
 impl Writes {
-    /// `bytes`: a slice of bytes is a reference, as each other list is.
-    fn of(c: TypeClass, bytes: bool) -> Writes {
+    /// `objects`: also the parts of a list of bytes and of a function value
+    /// are places that others can see.
+    fn of(c: TypeClass, objects: bool) -> Writes {
         match c {
-            TypeClass::TypeBytes if bytes => Writes::Reference,
+            TypeClass::TypeBytes if objects => Writes::Reference,
+            TypeClass::TypeFunction if objects => Writes::Captured,
             TypeClass::TypeStruct => Writes::OwnFields,
             TypeClass::TypeContext => Writes::Context,
             c if reference_like(c) => Writes::Reference,
@@ -378,6 +384,10 @@ impl Writes {
         match self {
             Writes::Local | Writes::Context => false,
             Writes::Reference => true,
+            Writes::Captured => match path.items().first() {
+                Some(c) => c.kind() == ContentKind::Capture,
+                None => path.rest(),
+            },
             // one field of the struct, closed: a write on the copy
             Writes::OwnFields => {
                 path.len() >= 2
@@ -418,6 +428,9 @@ struct Need {
     from: BTreeSet<Place>,
     /// The signature of the calls. The outer `None`: no call yet.
     call: Option<signatures::Call>,
+    /// A rule names the place. Its field is a name of the rules that objects
+    /// of all kinds have, so the field alone does not tell the object.
+    of_rule: bool,
 }
 
 impl Need {
@@ -448,13 +461,15 @@ pub(super) fn last_field(path: &Path) -> Option<Content> {
 
 /// The function values that a function calls and its caller gives.
 fn open_values<W: Weight>(s: &Summary<W>) -> BTreeSet<(Base, Path)> {
-    let ports = s.rows.iter().flat_map(|r| [r.in_port, r.out_port]);
-    ports
-        .filter_map(|p| match p {
-            Port::Fn(b, path, _) if !path.rest() => Some((b, path)),
-            _ => None,
-        })
-        .collect()
+    s.rows.iter().flat_map(open_ends).collect()
+}
+
+/// The function values that a row calls, by the place where they come in.
+fn open_ends<W: Weight>(r: &Row<W>) -> impl Iterator<Item = (Base, Path)> {
+    [r.in_port, r.out_port].into_iter().filter_map(|p| match p {
+        Port::Fn(b, path, _) if !path.rest() => Some((b, path)),
+        _ => None,
+    })
 }
 
 /// The prefix head of a path at width `k`: the first `k` items plus `.*`.
@@ -762,7 +777,7 @@ pub(super) struct Local<'a, W: Weight> {
     can_be_text: std::cell::OnceCell<Vec<bool>>,
     /// For each node, the nodes that a copy step reads into it, and whether
     /// another kind of step writes it. Built when a keyed row needs it.
-    copy_origins: Option<Vec<(Vec<u32>, bool)>>,
+    copy_origins: Option<argument_keys::Origins>,
     /// For each node, the classes of the values it can hold: the node's own
     /// class, or — when only copy steps write it — the classes of its copy
     /// origins (an implicit conversion to an interface holds the value that
@@ -788,6 +803,9 @@ pub(super) struct Local<'a, W: Weight> {
     bound: u64,
     /// Set once when the facts cross the bound; the run loop stops.
     bound_hit: bool,
+    /// The work of this solve and its bound (`Limits::work_per_solve`).
+    work: u64,
+    work_bound: u64,
     /// Set once when the memory limit is crossed in this function; the run
     /// loop stops like at the bound. The flag is per function: the next
     /// function solves from its own state.
@@ -841,6 +859,12 @@ fn facts_bound(limits: &Limits, size: u64, rows: u64) -> u64 {
     }
 }
 
+/// The limits for the functions of an installed library: paths of a node, paths of a pair, overflow
+/// rows of a pair, rows of a function. The program needs to know where a value
+/// goes in a library, but not each place in its inner objects, and all rows of
+/// a library function come back at each of its calls.
+const LIBRARY_LIMITS: (usize, u32, usize, usize) = (16, 32, 8, 1024);
+
 /// The memory is checked once in this number of steps of the solves.
 pub(super) const MEMORY_CHECK: u64 = 4096;
 
@@ -861,8 +885,30 @@ impl<'p, W: Weight> Solver<'p, W> {
         let writes = self.limits.object_writes;
         self.limits.object_writes = writes && !self.writes_off[self.at(f)];
         self.limits.object_facts = self.writes_bound[self.at(f)];
+        let l = &self.limits;
+        let full = (
+            l.paths_per_node,
+            l.paths_per_pair,
+            l.overflow_rows_per_pair,
+            l.rows_per_function,
+        );
+        if self.prog.funcs[f as usize].is_library {
+            let (node, pair, overflow, rows) = LIBRARY_LIMITS;
+            let l = &mut self.limits;
+            l.paths_per_node = node.min(full.0);
+            l.paths_per_pair = pair.min(full.1);
+            l.overflow_rows_per_pair = overflow.min(full.2);
+            l.rows_per_function = rows.min(full.3);
+        }
         let out = self.solve_bounded(f, rounds);
-        self.limits.object_writes = writes;
+        let l = &mut self.limits;
+        (
+            l.paths_per_node,
+            l.paths_per_pair,
+            l.overflow_rows_per_pair,
+            l.rows_per_function,
+        ) = full;
+        l.object_writes = writes;
         out
     }
 
@@ -936,6 +982,10 @@ impl<'p, W: Weight> Solver<'p, W> {
         if !crossed {
             self.fn_times.push(ft);
             return summary;
+        }
+        if ft.over_work && self.coarse_steps {
+            // Without the object writes it would lose more than with short paths.
+            return self.bound_crossed_again(f, rounds, ft);
         }
         if self.limits.object_writes {
             return self.solve_with_less_writes(f, rounds);
@@ -1095,6 +1145,7 @@ impl<'p, W: Weight> Solver<'p, W> {
             trace,
             places,
             setup,
+            bound_state,
             ..
         } = self;
         let others = others.as_deref();
@@ -1153,8 +1204,15 @@ impl<'p, W: Weight> Solver<'p, W> {
         l.bound = facts_bound(l.limits, size, rows);
         l.nodes_made0 = l.nodes_made;
         l.fn_static_nodes = l.nodes;
+        let last_step = 2 + super::COARSE_STEPS.len();
+        let free = prog.funcs[f as usize].language.free_arguments;
+        if free && limits.work_per_solve > 0 && (bound_state[at] as usize) < last_step {
+            l.work_bound = limits.work_per_solve;
+        }
         let setup_ns = t0.elapsed().as_nanos() as u64;
         l.run();
+        let over_work = l.work > l.work_bound;
+        self.work_done += l.work;
         let work_ns = t0.elapsed().as_nanos() as u64;
         let crossed = l.bound_hit;
         let memory_hit = l.memory_hit;
@@ -1166,6 +1224,7 @@ impl<'p, W: Weight> Solver<'p, W> {
         }
         let mut ft = l.pre_export();
         ft.setup_state_ns = state_ns;
+        ft.over_work = over_work;
         ft.setup_ns = setup_ns;
         ft.work_ns = work_ns - setup_ns;
         ft.rounds = rounds;
@@ -2078,6 +2137,8 @@ impl<'a, W: Weight> Local<'a, W> {
             fn_static_nodes: 0,
             bound: facts_bound(limits, static_size(func), 0),
             bound_hit: false,
+            work: 0,
+            work_bound: u64::MAX,
             memory_hit: false,
             openings_off: false,
         }
@@ -2211,6 +2272,14 @@ impl<'a, W: Weight> Local<'a, W> {
                     } else {
                         written[to] = true;
                     }
+                }
+            }
+            // a constant says nothing about the other values
+            let is_constant =
+                |x: &u32| self.func.flow.nodes[*x as usize].kind() == NodeKind::NodeConst;
+            for from in &mut origins {
+                if !from.iter().all(is_constant) {
+                    from.retain(|x| !is_constant(x));
                 }
             }
             // a copy-only node starts empty: it holds what was copied into
@@ -3805,6 +3874,18 @@ impl<'a, W: Weight> Local<'a, W> {
                 }
             }
         }
+        // a rule says that the library calls a function in one of its arguments
+        for i in self.insts.iter().filter(|i| i.kind == InstKind::Model) {
+            for (b, path) in i.rows.iter().flat_map(open_ends) {
+                let pos =
+                    Self::base_pos(base_port(b)) + (i.has_receiver && b != Base::Receiver) as u32;
+                if let Some(n) = i.args.get(pos as usize) {
+                    let need = needs.entry(*n).or_default().entry(path).or_default();
+                    need.of_rule = true;
+                    need.note(None);
+                }
+            }
+        }
         // the fields where a caller sees what a parameter gives to them
         let visible: BTreeSet<(Port, Path, Content)> = summary
             .rows
@@ -3898,7 +3979,10 @@ impl<'a, W: Weight> Local<'a, W> {
         for (n, paths) in needs {
             for (path, mut need) in paths {
                 let asked = self.asked.contains(&(n, path));
-                if n < body && (asked || (need.funcs == 0 && !need.open && need.from.is_empty())) {
+                if n < body
+                    && !need.of_rule
+                    && (asked || (need.funcs == 0 && !need.open && need.from.is_empty()))
+                {
                     let objects = objects.get_or_insert_with(|| self.unknown_objects());
                     let places = self.places_of_unknown(n, path, objects);
                     need.unknown = !places.is_empty();
@@ -3916,6 +4000,7 @@ impl<'a, W: Weight> Local<'a, W> {
                         path,
                         from: need.from,
                         call,
+                        of_rule: need.of_rule,
                     });
                     continue;
                 }
@@ -3936,6 +4021,7 @@ impl<'a, W: Weight> Local<'a, W> {
                                 path,
                                 from,
                                 call: call.clone(),
+                                of_rule: need.of_rule,
                             });
                         }
                     }
@@ -4076,20 +4162,22 @@ impl<'a, W: Weight> Local<'a, W> {
                             .find(|e| e.kind == *kind && e.params.contains(&n.index));
                         let Some(entry) = entered else { continue };
                         let port = Port::Endpoint(ri as u32, self.fid, n.index);
-                        let proof = self.arena.alloc(
-                            How::Endpoint {
-                                rule: ri as u32,
-                                func: self.fid,
-                                param: n.index,
-                            },
-                            DerivId::NONE,
-                        );
-                        let g = Group {
-                            mask: rule.kinds,
-                            w: W::one(),
-                            proof,
-                            via: DerivId::NONE,
-                        };
+                        // A closed part of this parameter: a source row
+                        // that reads one (the rule's path starts with it)
+                        // carries the closed-set mark — the part can only
+                        // hold one of a set of constants or the zero value.
+                        // A whole-parameter rule reads a larger part and
+                        // gets no stamp here; its flows below a closed part
+                        // are marked at the finding seed, by their input
+                        // path. The stamp rides the labels to the sink.
+                        let closed = func
+                            .endpoints
+                            .iter()
+                            .filter(|e| e.kind == *kind)
+                            .flat_map(|e| e.closed.iter())
+                            .any(|cp| {
+                                cp.param == n.index && path_starts_closed(&rule.out.path, &cp.path)
+                            });
                         // A whole-parameter rule (no path) keeps the path:
                         // the request is at the node or in a part of it, and
                         // a read below it composes to the input path at the
@@ -4102,33 +4190,34 @@ impl<'a, W: Weight> Local<'a, W> {
                         // the rule's path, so the flows below the part keep
                         // their reach.
                         let whole = rule.out.path.items().is_empty() && !rule.out.path.rest();
-                        let at = super::source_path(entry.request_in(n.index), &rule.out.path);
-                        let mut row =
-                            Row::new(port, Path::EMPTY, Port::Node(r), at, whole, vec![g]);
-                        if rule.position != 0 {
-                            row.labels = Labels::position(rule.position);
+                        let starts = entry.starts(n.index, &rule.out.path);
+                        for (part, start) in starts.into_iter().enumerate() {
+                            let proof = self.arena.alloc(
+                                How::Endpoint {
+                                    rule: ri as u32,
+                                    func: self.fid,
+                                    param: n.index,
+                                    part: part as u32,
+                                },
+                                DerivId::NONE,
+                            );
+                            let g = Group {
+                                mask: rule.kinds,
+                                w: W::one(),
+                                proof,
+                                via: DerivId::NONE,
+                            };
+                            let to = Port::Node(r);
+                            let mut row = Row::new(port, start.input, to, start.at, whole, vec![g]);
+                            if rule.position != 0 {
+                                row.labels = Labels::position(rule.position);
+                            }
+                            if closed {
+                                row.labels = row.labels.then(&closed_set_label());
+                            }
+                            self.brings_data();
+                            self.insert_at(row, Write::default(), Some(Moment::Start), None);
                         }
-                        // A closed part of this parameter: a source row
-                        // that reads one (the rule's path starts with it)
-                        // carries the closed-set mark — the part can only
-                        // hold one of a set of constants or the zero value.
-                        // A whole-parameter rule reads a larger part and
-                        // gets no stamp here; its flows below a closed part
-                        // are marked at the finding seed, by their input
-                        // path. The stamp rides the labels to the sink.
-                        if func
-                            .endpoints
-                            .iter()
-                            .filter(|e| e.kind == *kind)
-                            .flat_map(|e| e.closed.iter())
-                            .any(|cp| {
-                                cp.param == n.index && path_starts_closed(&rule.out.path, &cp.path)
-                            })
-                        {
-                            row.labels = row.labels.then(&closed_set_label());
-                        }
-                        self.brings_data();
-                        self.insert_at(row, Write::default(), Some(Moment::Start), None);
                     }
                     let c = Writes::of(n.type_class(), self.limits.object_writes);
                     self.roles
@@ -4164,6 +4253,9 @@ impl<'a, W: Weight> Local<'a, W> {
         }
         if self.limits.shared_results {
             self.seed_results();
+        }
+        if self.limits.shared_variables {
+            self.seed_variables();
         }
     }
 
@@ -4927,75 +5019,18 @@ impl<'a, W: Weight> Local<'a, W> {
         out.into_keys().collect()
     }
 
-    /// The path of a catalog place at the call site `gsite`: each item that is
-    /// keyed by an argument becomes the map value under that argument's key,
-    /// or the map value under any key when the key is not one identified key.
-    fn keyed_path(&mut self, gsite: u32, place: &crate::catalog::Place) -> Path {
-        if place.keyed.is_empty() {
-            return place.path;
+    /// The path of a catalog place at the call site `gsite`, with the keys that
+    /// the arguments of the call give.
+    fn keyed_path(&mut self, gsite: u32, path: Path, keyed: &[crate::catalog::Keyed]) -> Path {
+        if keyed.is_empty() {
+            return path;
         }
-        let (_, si) = self.prog.site_of_gid(gsite);
-        let mut items: Vec<Content> = place.path.items().to_vec();
-        for k in &place.keyed {
-            let node = self.func.flow.sites[si as usize]
-                .args
-                .get(k.arg as usize)
-                .copied();
-            if let Some(key) = node.and_then(|n| self.key_of(n)) {
-                items[k.item] = Content::map_value_at(self.cat.key_texts.of(k.text, key));
-            }
-        }
-        Path::from_items(&items, place.path.rest()).0
-    }
-
-    /// The key that a node stands for: its constant, its global, or the one
-    /// key that each of its copy origins stands for. `None` when the value
-    /// can be any key.
-    fn key_of(&mut self, node: u32) -> Option<u32> {
-        if self.copy_origins.is_none() {
-            let mut v: Vec<(Vec<u32>, bool)> =
-                vec![(Vec::new(), false); self.func.flow.nodes.len()];
-            for st in &self.func.flow.steps {
-                let e = &mut v[st.to as usize];
-                if st.op() == Op::Copy {
-                    e.0.push(st.from);
-                } else {
-                    e.1 = true;
-                }
-            }
-            self.copy_origins = Some(v);
-        }
-        let mut seen = BTreeSet::new();
-        self.key_walk(node, &mut seen)
-    }
-
-    fn key_walk(&self, node: u32, seen: &mut BTreeSet<u32>) -> Option<u32> {
-        let n = &self.func.flow.nodes[node as usize];
-        match n.kind() {
-            NodeKind::NodeConst => return Some(n.const_text),
-            NodeKind::NodeGlobal => return self.prog.global_key(&n.symbol),
-            _ => {}
-        }
-        if !seen.insert(node) {
-            // a cycle of copies adds no origin of its own
-            return None;
-        }
-        let (from, other) = &self.copy_origins.as_ref()?[node as usize];
-        if *other || from.is_empty() {
-            return None;
-        }
-        let mut key: Option<u32> = None;
-        for f in from {
-            let k = if seen.contains(f) {
-                continue;
-            } else {
-                self.key_walk(*f, seen)?
-            };
-            if *key.get_or_insert(k) != k {
-                return None;
-            }
-        }
-        key
+        let flow = &self.func.flow;
+        let origins = (self.copy_origins).get_or_insert_with(|| argument_keys::origins(flow));
+        let args = &flow.sites[self.prog.site_of_gid(gsite).1 as usize].args;
+        let key =
+            |arg: u32| argument_keys::key_of(self.prog, flow, origins, *args.get(arg as usize)?);
+        argument_keys::at_call(self.cat, path, keyed, key)
     }
 
     /// The rows that a callee without a body gives: catalog summary rows if
@@ -5018,7 +5053,8 @@ impl<'a, W: Weight> Local<'a, W> {
     fn typed_value_stamp(&self, classes: &[TypeClass], type_idx: u32, path_ok: bool) -> Labels {
         let mut names: std::collections::BTreeSet<String> = Default::default();
         if !self.cat.barrier_names.is_empty() {
-            for c in classes {
+            // one of several values can be of another class
+            for c in classes.iter().filter(|_| classes.len() == 1) {
                 let name = crate::catalog::type_class_name(*c);
                 if self.cat.barrier_names.contains(name) {
                     names.insert(name.to_string());
@@ -5132,17 +5168,19 @@ impl<'a, W: Weight> Local<'a, W> {
         for i in self.cat.rules_named(RuleKind::Summary, names) {
             let s = &self.cat.summaries[i as usize];
             modeled = true;
-            let place_port = |p: &crate::catalog::Place| {
+            let mut place_port = |p: &crate::catalog::Place| {
                 use crate::catalog::Slot;
                 match p.slot {
                     Slot::Arg(n) => Self::pos_port(has_recv, n),
                     Slot::ArgOut(n) => Self::arg_out_port(has_recv, n),
                     Slot::Return(j) => Port::Return(j),
                     Slot::CallParam(n, k) => {
-                        Port::call_at_position(has_recv, n, p.func, Cont::Parameter(k))
+                        let func = self.keyed_path(gsite, p.func, &p.func_keyed);
+                        Port::call_at_position(has_recv, n, func, Cont::Parameter(k))
                     }
                     Slot::CallReturn(n, j) => {
-                        Port::call_at_position(has_recv, n, p.func, Cont::result(j))
+                        let func = self.keyed_path(gsite, p.func, &p.func_keyed);
+                        Port::call_at_position(has_recv, n, func, Cont::result(j))
                     }
                 }
             };
@@ -5177,13 +5215,13 @@ impl<'a, W: Weight> Local<'a, W> {
                 proof,
                 via: DerivId::NONE,
             };
-            let mut from_path = self.keyed_path(gsite, &s.from);
+            let mut from_path = self.keyed_path(gsite, s.from.path, &s.from.keyed);
             if let Some(p) =
                 printer.filter(|_| !s.keeps_value && crate::prints::is_text(&s.from, &s.to))
             {
                 from_path = from_path.printed_by(p);
             }
-            let to_path = self.keyed_path(gsite, &s.to);
+            let to_path = self.keyed_path(gsite, s.to.path, &s.to.keyed);
             let mut row = Row::new(pi, from_path, po, to_path, s.keeps_value, vec![g]);
             // the label the row puts on the value it moves (a URL position
             // or a barrier label like `digest`)
@@ -5846,6 +5884,16 @@ impl<'a, W: Weight> Local<'a, W> {
         self.limits.complete_rows_once && matches!(out, Port::Global(_) | Port::SinkClass(_))
     }
 
+    /// Does the call of this instance stand for the caller outside? The framework
+    /// makes it, or code that got the entry as a function value and does not know
+    /// which entry it is: `wrap(handler)` calls the handler for the framework. The
+    /// call can stand in another function: a library that runs the handlers of a list.
+    fn is_for_outside(&self, inst: usize) -> bool {
+        let (f, site) = self.prog.site_of_gid(self.insts[inst].site);
+        let site = &self.prog.funcs[f as usize].flow.sites[site as usize];
+        site.by_framework || site.dispatch() == Dispatch::FuncValue
+    }
+
     /// Apply a callee row that has no input port that this function supplies:
     /// a source inside the callee, or a function value that the callee returns.
     fn apply_free(&mut self, inst: usize, r: &Row<W>) {
@@ -5855,6 +5903,7 @@ impl<'a, W: Weight> Local<'a, W> {
         // The caller of an entry is outside: the findings of the request are complete in the entry itself, and its data does
         // not come back to a caller inside. A global is shared by all, so it stays.
         if crate::ports::outside()
+            && !self.is_for_outside(inst)
             && matches!(r.in_port, Port::Endpoint(..))
             && !matches!(r.out_port, Port::Global(_))
         {
@@ -5900,7 +5949,7 @@ impl<'a, W: Weight> Local<'a, W> {
         let row = self.finish_call(inst, row, None, r.out_port, r.in_path);
         if let Some(row) = row {
             let depth = self.row_write_depth(inst, r.in_port, r, None);
-            let at = self.call_moment(self.insts[inst].site);
+            let at = self.moment_of(inst);
             let arrives = self.arrives_at(self.insts[inst].site, row.out_port);
             self.data_of_call(self.insts[inst].site, row.out_port, None);
             self.insert_at(row, Write::new(depth, at), arrives, None);
@@ -5970,6 +6019,7 @@ impl<'a, W: Weight> Local<'a, W> {
             // the facts bound: the solve stops, its facts are dropped and
             // the function is solved again without the openings. The memory
             // limit breaks the same loop; its function is defaulted.
+            self.bound_hit |= self.work > self.work_bound;
             if self.bound_hit || self.memory_hit || self.callees.is_missing() {
                 break;
             }
@@ -6086,6 +6136,7 @@ impl<'a, W: Weight> Local<'a, W> {
             }
         };
         self.stats.local_applies += 1;
+        self.work += 1;
         if self.stats.local_applies.is_multiple_of(MEMORY_CHECK) {
             self.report();
             self.check_memory();
@@ -6142,6 +6193,7 @@ impl<'a, W: Weight> Local<'a, W> {
                 if let Some(l) = checked {
                     f.labels = f.labels.then(&l);
                 }
+                self.work += 1;
                 let t = crate::probe::Timer::begin(crate::probe::Event::Compose);
                 let composed = compose_traced(&f, &row);
                 t.end();
@@ -6268,7 +6320,7 @@ impl<'a, W: Weight> Local<'a, W> {
             }
         }
         let rows = Rc::clone(&self.insts[inst].rows);
-        let (key, at) = (f.key(), self.call_moment(self.insts[inst].site));
+        let (key, at) = (f.key(), self.moment_of(inst));
         let late = self.reads_later(self.insts[inst].site, key.out_port);
         let since = self.since_from(&key);
         let checked = self.checked_at(self.insts[inst].site, &key);
@@ -6287,7 +6339,7 @@ impl<'a, W: Weight> Local<'a, W> {
             if self.comes_too_late(&key, inst, rr, at) {
                 continue;
             }
-            if self.is_no_text_for(rr, f.out_port) {
+            if self.is_not_for(rr, f.out_port) {
                 continue;
             }
             let less;
@@ -6321,6 +6373,7 @@ impl<'a, W: Weight> Local<'a, W> {
                     &marked
                 }
             };
+            self.work += 1;
             let t = crate::probe::Timer::begin(crate::probe::Event::Compose);
             let composed = compose_joined(f, rr);
             t.end();
@@ -6913,6 +6966,7 @@ impl<'a, W: Weight> Local<'a, W> {
             let exact = self.limits.exact_callbacks;
             let bound = (self.limits.function_tables || exact)
                 .then(|| self.open_bound(inst, f, Port::Fn(at, rloc, conts)));
+            self.work += 1;
             let t = crate::probe::Timer::begin(crate::probe::Event::Compose);
             let composed = compose_joined(bound.as_ref().unwrap_or(f), rr);
             t.end();
@@ -6978,7 +7032,7 @@ impl<'a, W: Weight> Local<'a, W> {
             let depth = self.row_write_depth(inst, rr.in_port, rr, None);
             let r = self.finish_call(inst, r, Some(callee_in), callee_out, rr.in_path);
             if let Some(r) = r {
-                let at = self.call_moment(self.insts[inst].site);
+                let at = self.moment_of(inst);
                 let arrives = self.arrives_at(self.insts[inst].site, r.out_port);
                 self.data_of_call(self.insts[inst].site, r.out_port, Some((&f.key(), None)));
                 self.insert_at(r, Write::new(depth, at), arrives, self.since_from(&f.key()));
@@ -7962,6 +8016,11 @@ impl<'a, W: Weight> Local<'a, W> {
             // of a call — they bind to nothing).
             let mut a: Vec<u32> = args.into_iter().take(ndecl as usize).collect();
             self.stats.call_args_dropped += (args_len.saturating_sub(ndecl as usize)) as u64;
+            // A call can also give fewer arguments than the function declares.
+            // These parameters hold nothing.
+            while a.len() < ndecl as usize {
+                a.push(self.new_node());
+            }
             for k in 0..ncap {
                 a.push(self.capture_node(fv, g, k, si));
             }
@@ -8013,6 +8072,7 @@ impl<'a, W: Weight> Local<'a, W> {
                 .map(|s| s.candidates.len())
                 .sum::<usize>();
         super::FnTime {
+            over_work: false,
             fn_static_size: self.func.flow.nodes.len() + self.func.sites.len() + static_values,
             fn_nodes_made: made,
             fn_pairs_widened: self.pair_overflowed.len(),
@@ -8182,6 +8242,12 @@ impl<'a, W: Weight> Local<'a, W> {
         let left = self.left_at_end();
         let put_back = self.put_back();
         for row in self.facts.in_order() {
+            if let Some(s) = objects::variable_of(row.in_port) {
+                self.names_in_variables(s, row)
+                    .into_iter()
+                    .for_each(&mut put);
+                continue;
+            }
             match row.out_port {
                 Port::Node(n) => {
                     let Some(roles) = self.roles.get(&n) else {

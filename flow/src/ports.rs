@@ -49,6 +49,11 @@ pub fn tag(param: u32, path: &str) -> u32 {
     param | (n as u32 + 1) << BITS
 }
 
+/// The parameter itself of a tagged parameter.
+pub fn param_of(param: u32) -> u32 {
+    param & ((1 << BITS) - 1)
+}
+
 /// The input path of a tagged parameter; empty for the whole value.
 pub fn path_of(param: u32) -> String {
     match param >> BITS {

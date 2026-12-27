@@ -27,6 +27,25 @@ arg = 0
 class = "log_data"
 accepts = ["grpc_request"]
 
+# The same for the TypeScript program.
+
+[[source]]
+callee = "src/api.ts:getRequest"
+out = "Return(0)"
+kind = "grpc_request"
+
+[[sink]]
+callee = "src/api.ts:log"
+arg = 0
+class = "log"
+accepts = ["grpc_request"]
+
+[[sink]]
+callee = "src/api.ts:log"
+arg = 0
+class = "log_data"
+accepts = ["grpc_request"]
+
 [[neutral]]
 callee = "fmt.Println"
 

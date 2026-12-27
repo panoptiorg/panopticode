@@ -7,7 +7,7 @@ in `core/target/`.
 
 | folder | content |
 |---|---|
-| [`core/`](core/) | the program `panopticode`: all commands, and the analysis `taint`. The commands for Go services are in `core/src/go/` |
+| [`core/`](core/) | the program `panopticode`: all commands, and the analysis `taint`. The commands `scan`, `links`, `ask` and `diff` are in `core/src/scan/`, and all that depends on a language is in `core/src/scan/language/` |
 | [`flow/`](flow/) | the engine of `scan`, over Flow IR. Its binary `flow` is for tests and for work on the engine |
 | [`rules/`](rules/) | the rule files of `scan`. The build puts them into the program |
 | [`proto/`](proto/) | the formats that the frontends write and the engine reads |
@@ -73,10 +73,11 @@ how to see the lost and the false pairs, and how to add a program.
 The built-in rules of `scan` are in [`rules/`](rules/README.md). Only public
 libraries belong there.
 
-1. Put the row into the file for its topic. [docs/rules.md](docs/rules.md)
+1. Put the row into the file for its topic, in the folder of its language. [docs/rules.md](docs/rules.md)
    describes the keys.
-2. If the row names a new public module, add the module to `rules/modules.txt`.
-3. Test the row on a small Go module: run `scan` without and with the row, and
+2. If a row for Go names a new public module, add the module to
+   `rules/go/modules.txt`.
+3. Test the row on a small service: run `scan` without and with the row, and
    compare the routes.
 4. Add a test in `flow/tests/`. [`sink_at_call.rs`](flow/tests/sink_at_call.rs)
    shows the form: build a small program, give it the row, and check the

@@ -1,4 +1,4 @@
-//! Small Go programs with their facts, for the tests that need whole programs:
+//! Small programs in Go and TypeScript with their facts, for the tests that need whole programs:
 //! `tests/data/checks`. A comment on each logged value says what comes to the
 //! log.
 
@@ -95,11 +95,13 @@ pub fn findings(program: &str, more: &[&str], limits: &str) -> Vec<Found> {
 /// The logged values of a program with the expected answer: the line, does
 /// free text come?
 pub fn expected(program: &str) -> Vec<(u32, bool)> {
-    let file = Path::new(env!("CARGO_MANIFEST_DIR"))
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("tests/data/checks")
-        .join(program)
-        .join("main.go.txt");
-    let text = std::fs::read_to_string(file).expect("the program");
+        .join(program);
+    let read = |file| std::fs::read_to_string(folder.join(file));
+    let text = read("main.go.txt")
+        .or_else(|_| read("main.ts.txt"))
+        .expect("the program");
     let mut out = Vec::new();
     for (i, line) in text.lines().enumerate() {
         let Some((code, says)) = line.split_once(" // ") else {
@@ -108,7 +110,7 @@ pub fn expected(program: &str) -> Vec<(u32, bool)> {
         let Some((n, says)) = says.split_once(": ") else {
             continue;
         };
-        if code.contains("Log(") && n.parse::<usize>().is_ok() {
+        if (code.contains("Log(") || code.contains(" log(")) && n.parse::<usize>().is_ok() {
             assert_eq!(
                 n,
                 (i + 1).to_string(),

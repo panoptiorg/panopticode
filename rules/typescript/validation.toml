@@ -1,0 +1,11347 @@
+# Rules for validation, template, HTML and mail libraries.
+# A schema gives the same data back; an escaping function marks its result html_safe.
+
+# A schema keeps the functions of the program under `calls`, the schemas of the fields under `shape` and that of the elements under `item`.
+
+# The functions run when data goes through the schema.
+
+# ---- zod ----
+
+[[summary]]
+callee = "zod.ZodType.parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.parse"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.parseAsync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.parseAsync"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.encode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.encodeAsync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.encodeAsync"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.decode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.decodeAsync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.decodeAsync"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.parse"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.parseAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.encode"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.encodeAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.decode"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.decodeAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.parse"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.parseAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.encode"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.encodeAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.decode"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.decodeAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.parse"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.parseAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.encode"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.encodeAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.decode"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.decodeAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.parse"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.parseAsync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.parseAsync"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.encode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.encodeAsync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.encodeAsync"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.decode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.decodeAsync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.decodeAsync"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "zod.parse"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.parseAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.encode"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.encodeAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.decode"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.decodeAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.parse"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.parseAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.encode"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.encodeAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.decode"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.decodeAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.parse"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.parseAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.encode"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.encodeAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.decode"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.decodeAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeParse"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeParse"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.safeParseAsync"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeParseAsync"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.safeEncode"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeEncode"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.safeEncodeAsync"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeEncodeAsync"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.safeDecode"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeDecode"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.safeDecodeAsync"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeDecodeAsync"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.spa"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.spa"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.ZodType.safeParse"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeParseAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeEncode"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeEncodeAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeDecode"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeDecodeAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.spa"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeParse"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeParseAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeEncode"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeEncodeAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeDecode"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeDecodeAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.spa"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeParse"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeParseAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeEncode"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeEncodeAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeDecode"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeDecodeAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.spa"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeParse"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeParse"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.safeParseAsync"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeParseAsync"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.safeEncode"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeEncode"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.safeEncodeAsync"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeEncodeAsync"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.safeDecode"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeDecode"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.safeDecodeAsync"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeDecodeAsync"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "zod.safeParse"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeParseAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeEncode"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeEncodeAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeDecode"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeDecodeAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeParse"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeParseAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeEncode"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeEncodeAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeDecode"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeDecodeAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeParse"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeParseAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeEncode"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeEncodeAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeDecode"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.safeDecodeAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[neutral]]
+callee = "zod.string"
+
+[[neutral]]
+callee = "zod.number"
+
+[[neutral]]
+callee = "zod.boolean"
+
+[[neutral]]
+callee = "zod.date"
+
+[[neutral]]
+callee = "zod.any"
+
+[[neutral]]
+callee = "zod.unknown"
+
+[[neutral]]
+callee = "zod.enum"
+
+[[neutral]]
+callee = "zod.literal"
+
+[[neutral]]
+callee = "zod.record"
+
+[[neutral]]
+callee = "zod.tuple"
+
+[[neutral]]
+callee = "zod.email"
+
+[[neutral]]
+callee = "zod.uuid"
+
+[[neutral]]
+callee = "zod.url"
+
+[[neutral]]
+callee = "zod.bigint"
+
+[[neutral]]
+callee = "zod.null"
+
+[[neutral]]
+callee = "zod.undefined"
+
+[[neutral]]
+callee = "zod.void"
+
+[[neutral]]
+callee = "zod.never"
+
+[[neutral]]
+callee = "zod.nan"
+
+[[neutral]]
+callee = "zod.symbol"
+
+[[neutral]]
+callee = "zod.map"
+
+[[neutral]]
+callee = "zod.set"
+
+[[neutral]]
+callee = "zod.function"
+
+[[neutral]]
+callee = "zod.nativeEnum"
+
+[[neutral]]
+callee = "zod.int"
+
+[[neutral]]
+callee = "zod.coerce.string"
+
+[[neutral]]
+callee = "zod.coerce.number"
+
+[[neutral]]
+callee = "zod.coerce.boolean"
+
+[[neutral]]
+callee = "zod.coerce.date"
+
+[[neutral]]
+callee = "zod.iso.date"
+
+[[neutral]]
+callee = "zod.iso.datetime"
+
+[[neutral]]
+callee = "zod.iso.time"
+
+[[summary]]
+callee = "zod.object"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "zod.strictObject"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "zod.looseObject"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "zod.array"
+from = "Arg(0)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "zod.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.nullish"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.readonly"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.union"
+from = "Arg(0).{}.<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.intersection"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.intersection"
+from = "Arg(1).{}.<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.discriminatedUnion"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.discriminatedUnion"
+from = "Arg(1).{}.<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.lazy"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.preprocess"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.custom"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.preprocess"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[is]]
+name = "zod.string()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.number()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.boolean()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.date()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.any()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.unknown()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.enum()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.literal()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.record()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.tuple()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.email()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.uuid()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.url()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.bigint()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.null()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.undefined()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.void()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.never()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.nan()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.symbol()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.map()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.set()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.function()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.nativeEnum()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.int()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.coerce.string()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.coerce.number()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.coerce.boolean()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.coerce.date()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.iso.date()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.iso.datetime()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.iso.time()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.object()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.strictObject()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.looseObject()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.array()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.optional()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.nullable()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.nullish()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.union()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.intersection()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.discriminatedUnion()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.preprocess()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.custom()"
+type = "zod.ZodType"
+
+[[neutral]]
+callee = "zod.z.string"
+
+[[neutral]]
+callee = "zod.z.number"
+
+[[neutral]]
+callee = "zod.z.boolean"
+
+[[neutral]]
+callee = "zod.z.date"
+
+[[neutral]]
+callee = "zod.z.any"
+
+[[neutral]]
+callee = "zod.z.unknown"
+
+[[neutral]]
+callee = "zod.z.enum"
+
+[[neutral]]
+callee = "zod.z.literal"
+
+[[neutral]]
+callee = "zod.z.record"
+
+[[neutral]]
+callee = "zod.z.tuple"
+
+[[neutral]]
+callee = "zod.z.email"
+
+[[neutral]]
+callee = "zod.z.uuid"
+
+[[neutral]]
+callee = "zod.z.url"
+
+[[neutral]]
+callee = "zod.z.bigint"
+
+[[neutral]]
+callee = "zod.z.null"
+
+[[neutral]]
+callee = "zod.z.undefined"
+
+[[neutral]]
+callee = "zod.z.void"
+
+[[neutral]]
+callee = "zod.z.never"
+
+[[neutral]]
+callee = "zod.z.nan"
+
+[[neutral]]
+callee = "zod.z.symbol"
+
+[[neutral]]
+callee = "zod.z.map"
+
+[[neutral]]
+callee = "zod.z.set"
+
+[[neutral]]
+callee = "zod.z.function"
+
+[[neutral]]
+callee = "zod.z.nativeEnum"
+
+[[neutral]]
+callee = "zod.z.int"
+
+[[neutral]]
+callee = "zod.z.coerce.string"
+
+[[neutral]]
+callee = "zod.z.coerce.number"
+
+[[neutral]]
+callee = "zod.z.coerce.boolean"
+
+[[neutral]]
+callee = "zod.z.coerce.date"
+
+[[neutral]]
+callee = "zod.z.iso.date"
+
+[[neutral]]
+callee = "zod.z.iso.datetime"
+
+[[neutral]]
+callee = "zod.z.iso.time"
+
+[[summary]]
+callee = "zod.z.object"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.strictObject"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.looseObject"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.array"
+from = "Arg(0)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.nullish"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.readonly"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.union"
+from = "Arg(0).{}.<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.intersection"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.intersection"
+from = "Arg(1).{}.<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.discriminatedUnion"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.discriminatedUnion"
+from = "Arg(1).{}.<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.lazy"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.preprocess"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.custom"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.z.preprocess"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[is]]
+name = "zod.z.string()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.number()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.boolean()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.date()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.any()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.unknown()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.enum()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.literal()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.record()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.tuple()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.email()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.uuid()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.url()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.bigint()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.null()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.undefined()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.void()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.never()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.nan()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.symbol()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.map()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.set()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.function()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.nativeEnum()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.int()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.coerce.string()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.coerce.number()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.coerce.boolean()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.coerce.date()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.iso.date()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.iso.datetime()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.iso.time()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.object()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.strictObject()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.looseObject()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.array()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.optional()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.nullable()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.nullish()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.union()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.intersection()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.discriminatedUnion()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.preprocess()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.z.custom()"
+type = "zod.ZodType"
+
+[[neutral]]
+callee = "zod.default.string"
+
+[[neutral]]
+callee = "zod.default.number"
+
+[[neutral]]
+callee = "zod.default.boolean"
+
+[[neutral]]
+callee = "zod.default.date"
+
+[[neutral]]
+callee = "zod.default.any"
+
+[[neutral]]
+callee = "zod.default.unknown"
+
+[[neutral]]
+callee = "zod.default.enum"
+
+[[neutral]]
+callee = "zod.default.literal"
+
+[[neutral]]
+callee = "zod.default.record"
+
+[[neutral]]
+callee = "zod.default.tuple"
+
+[[neutral]]
+callee = "zod.default.email"
+
+[[neutral]]
+callee = "zod.default.uuid"
+
+[[neutral]]
+callee = "zod.default.url"
+
+[[neutral]]
+callee = "zod.default.bigint"
+
+[[neutral]]
+callee = "zod.default.null"
+
+[[neutral]]
+callee = "zod.default.undefined"
+
+[[neutral]]
+callee = "zod.default.void"
+
+[[neutral]]
+callee = "zod.default.never"
+
+[[neutral]]
+callee = "zod.default.nan"
+
+[[neutral]]
+callee = "zod.default.symbol"
+
+[[neutral]]
+callee = "zod.default.map"
+
+[[neutral]]
+callee = "zod.default.set"
+
+[[neutral]]
+callee = "zod.default.function"
+
+[[neutral]]
+callee = "zod.default.nativeEnum"
+
+[[neutral]]
+callee = "zod.default.int"
+
+[[neutral]]
+callee = "zod.default.coerce.string"
+
+[[neutral]]
+callee = "zod.default.coerce.number"
+
+[[neutral]]
+callee = "zod.default.coerce.boolean"
+
+[[neutral]]
+callee = "zod.default.coerce.date"
+
+[[neutral]]
+callee = "zod.default.iso.date"
+
+[[neutral]]
+callee = "zod.default.iso.datetime"
+
+[[neutral]]
+callee = "zod.default.iso.time"
+
+[[summary]]
+callee = "zod.default.object"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.strictObject"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.looseObject"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.array"
+from = "Arg(0)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.nullish"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.readonly"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.union"
+from = "Arg(0).{}.<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.intersection"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.intersection"
+from = "Arg(1).{}.<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.discriminatedUnion"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.discriminatedUnion"
+from = "Arg(1).{}.<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.lazy"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.preprocess"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.custom"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.default.preprocess"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[is]]
+name = "zod.default.string()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.number()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.boolean()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.date()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.any()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.unknown()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.enum()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.literal()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.record()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.tuple()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.email()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.uuid()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.url()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.bigint()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.null()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.undefined()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.void()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.never()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.nan()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.symbol()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.map()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.set()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.function()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.nativeEnum()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.int()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.coerce.string()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.coerce.number()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.coerce.boolean()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.coerce.date()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.iso.date()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.iso.datetime()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.iso.time()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.object()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.strictObject()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.looseObject()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.array()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.optional()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.nullable()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.nullish()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.union()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.intersection()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.discriminatedUnion()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.preprocess()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.default.custom()"
+type = "zod.ZodType"
+
+[[neutral]]
+callee = "zod._enum"
+
+[[summary]]
+callee = "zod.ZodType.refine"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.superRefine"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.transform"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.check"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.overwrite"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.nullish"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.pipe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.and"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.or"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.describe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.catch"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.brand"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.readonly"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.meta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.prefault"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.email"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.url"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.uuid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.regex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.toLowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.toUpperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.nonempty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.includes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.startsWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.endsWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.datetime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.date"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.time"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.cuid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.cuid2"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.ulid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.nanoid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.normalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.lowercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.uppercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.base64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.jwt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.ip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.finite"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.positive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.negative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.int"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.multipleOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.gt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.gte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.lt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.lte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.nonnegative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.nonpositive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.step"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.extend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeExtend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.partial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.deepPartial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.passthrough"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.strip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.loose"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.nonstrict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.catchall"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.email"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.url"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.uuid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.regex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.toLowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.toUpperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.nonempty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.includes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.startsWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.endsWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.datetime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.date"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.time"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.cuid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.cuid2"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.ulid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.nanoid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.normalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.lowercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.uppercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.base64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.jwt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodString.ip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.email"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.url"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.uuid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.regex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.toLowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.toUpperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.nonempty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.includes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.startsWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.endsWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.datetime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.date"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.time"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.cuid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.cuid2"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.ulid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.nanoid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.normalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.lowercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.uppercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.base64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.jwt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodString.ip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.finite"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.positive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.negative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.int"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.safe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.multipleOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.gt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.gte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.lt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.lte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.nonnegative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.nonpositive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodNumber.step"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.finite"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.positive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.negative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.int"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.safe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.multipleOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.gt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.gte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.lt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.lte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.nonnegative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.nonpositive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodNumber.step"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.finite"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.positive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.negative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.int"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.safe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.multipleOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.gt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.gte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.lt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.lte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.nonnegative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.nonpositive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodBigInt.step"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodArray.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodArray.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodArray.nonempty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodArray.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodDate.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodDate.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodDate.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod._ZodDate.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.extend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.safeExtend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.partial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.deepPartial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.passthrough"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.strip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.loose"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.nonstrict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.catchall"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.refine"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.superRefine"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.transform"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.check"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.overwrite"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.pipe"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.and"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.or"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.array"
+from = "Arg(0)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.extend"
+from = "Arg(1).?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.safeExtend"
+from = "Arg(1).?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.extend"
+from = "Arg(1).?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.safeExtend"
+from = "Arg(1).?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodType.merge"
+from = "Arg(1).<object#shape>.?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "zod.ZodObject.merge"
+from = "Arg(1).<object#shape>.?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[neutral]]
+callee = "zod.ZodType.isOptional"
+
+[[neutral]]
+callee = "zod.ZodType.isNullable"
+
+[[neutral]]
+callee = "zod.$RefinementCtx.addIssue"
+
+[[neutral]]
+callee = "zod.RefinementCtx.addIssue"
+
+[[is]]
+name = "zod.ZodType.refine()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.superRefine()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.transform()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.check()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.overwrite()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.optional()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.nullable()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.nullish()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.pipe()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.and()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.or()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.describe()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.default()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.catch()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.brand()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.readonly()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.meta()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.prefault()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.trim()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.min()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.max()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.email()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.url()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.uuid()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.regex()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.toLowerCase()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.toUpperCase()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.nonempty()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.length()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.includes()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.startsWith()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.endsWith()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.datetime()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.date()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.time()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.cuid()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.cuid2()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.ulid()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.nanoid()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.normalize()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.lowercase()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.uppercase()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.base64()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.jwt()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.ip()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.finite()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.positive()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.negative()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.int()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.safe()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.multipleOf()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.gt()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.gte()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.lt()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.lte()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.nonnegative()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.nonpositive()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.step()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.extend()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.safeExtend()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.merge()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.pick()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.omit()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.partial()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.deepPartial()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.passthrough()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.strict()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.strip()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.loose()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.nonstrict()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.catchall()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.required()"
+type = "zod.ZodType"
+
+[[is]]
+name = "zod.ZodType.array()"
+type = "zod.ZodType"
+
+# ---- yup ----
+
+[[summary]]
+callee = "yup.Schema.validate"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validate"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "yup.Schema.validateSync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateSync"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "yup.Schema.cast"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.cast"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "yup.Schema.validate"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateSync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.cast"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.isValid"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.isValidSync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validate"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateSync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.cast"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.isValid"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.isValidSync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validate"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateSync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.cast"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.isValid"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.isValidSync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateAt"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateAt"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "yup.Schema.validateSyncAt"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateSyncAt"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "yup.Schema.validateAt"
+from = "Arg(2)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateSyncAt"
+from = "Arg(2)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateAt"
+from = "Arg(2).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateSyncAt"
+from = "Arg(2).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateAt"
+from = "Arg(2).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.validateSyncAt"
+from = "Arg(2).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[neutral]]
+callee = "yup.string"
+
+[[neutral]]
+callee = "yup.number"
+
+[[neutral]]
+callee = "yup.mixed"
+
+[[neutral]]
+callee = "yup.boolean"
+
+[[neutral]]
+callee = "yup.bool"
+
+[[neutral]]
+callee = "yup.date"
+
+[[neutral]]
+callee = "yup.tuple"
+
+[[summary]]
+callee = "yup.object"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "yup.array"
+from = "Arg(0)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "yup.lazy"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[is]]
+name = "yup.string()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.number()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.mixed()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.boolean()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.bool()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.date()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.tuple()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.object()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.array()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.lazy()"
+type = "yup.Schema"
+
+[[neutral]]
+callee = "yup.default.string"
+
+[[neutral]]
+callee = "yup.default.number"
+
+[[neutral]]
+callee = "yup.default.mixed"
+
+[[neutral]]
+callee = "yup.default.boolean"
+
+[[neutral]]
+callee = "yup.default.bool"
+
+[[neutral]]
+callee = "yup.default.date"
+
+[[neutral]]
+callee = "yup.default.tuple"
+
+[[summary]]
+callee = "yup.default.object"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "yup.default.array"
+from = "Arg(0)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "yup.default.lazy"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[is]]
+name = "yup.default.string()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.default.number()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.default.mixed()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.default.boolean()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.default.bool()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.default.date()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.default.tuple()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.default.object()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.default.array()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.default.lazy()"
+type = "yup.Schema"
+
+[[neutral]]
+callee = "yup.reach"
+
+[[neutral]]
+callee = "yup.isSchema"
+
+[[neutral]]
+callee = "yup.setLocale"
+
+[[neutral]]
+callee = "yup.addMethod"
+
+[[neutral]]
+callee = "yup.ValidationError"
+
+[[neutral]]
+callee = "yup.TestContext.createError"
+
+[[summary]]
+callee = "yup.Schema.camelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.datetime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.deepPartial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.defined"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.email"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.ensure"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.from"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.integer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.isFalse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.isTrue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.label"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.lessThan"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.lowercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.matches"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.meta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.moreThan"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.negative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.noUnknown"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.nonNullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.notOneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.notRequired"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.of"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.oneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.partial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.positive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.round"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.shape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.strip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.test"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.transform"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.truncate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.typeError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.uppercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.url"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.uuid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.when"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.nonNullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.defined"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.notRequired"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.oneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.notOneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.when"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.strip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.label"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.meta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.typeError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.test"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.transform"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.email"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.url"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.uuid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.datetime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.matches"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.lowercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.uppercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.ensure"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.nonNullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.defined"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.notRequired"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.oneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.notOneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.when"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.strip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.label"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.meta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.typeError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.test"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.transform"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.integer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.positive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.negative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.moreThan"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.lessThan"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.truncate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.round"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.nonNullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.defined"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.notRequired"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.oneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.notOneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.when"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.strip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.label"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.meta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.typeError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.test"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.transform"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.of"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.ensure"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.nonNullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.defined"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.notRequired"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.oneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.notOneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.when"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.strip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.label"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.meta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.typeError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.test"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.transform"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.shape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.from"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.noUnknown"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.partial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.deepPartial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.camelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.nonNullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.defined"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.notRequired"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.oneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.notOneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.when"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.strip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.label"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.meta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.typeError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.test"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.transform"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.nonNullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.defined"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.notRequired"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.oneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.notOneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.when"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.strip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.label"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.meta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.typeError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.test"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.transform"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.isTrue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.isFalse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.nonNullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.defined"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.notRequired"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.oneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.notOneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.when"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.strip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.label"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.meta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.typeError"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.test"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.transform"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.test"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.test"
+from = "Arg(2)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.test"
+from = "Arg(3)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.test"
+from = "Arg(1).<object#test>"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.test"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.test"
+from = "Arg(2)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.test"
+from = "Arg(3)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.test"
+from = "Arg(1).<object#test>"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.test"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.test"
+from = "Arg(2)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.test"
+from = "Arg(3)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.test"
+from = "Arg(1).<object#test>"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.test"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.test"
+from = "Arg(2)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.test"
+from = "Arg(3)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.test"
+from = "Arg(1).<object#test>"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.test"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.test"
+from = "Arg(2)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.test"
+from = "Arg(3)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.test"
+from = "Arg(1).<object#test>"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.test"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.test"
+from = "Arg(2)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.test"
+from = "Arg(3)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.test"
+from = "Arg(1).<object#test>"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.test"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.test"
+from = "Arg(2)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.test"
+from = "Arg(3)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.test"
+from = "Arg(1).<object#test>"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.test"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.test"
+from = "Arg(2)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.test"
+from = "Arg(3)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.test"
+from = "Arg(1).<object#test>"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.transform"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.StringSchema.transform"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.NumberSchema.transform"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.transform"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.transform"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.DateSchema.transform"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.BooleanSchema.transform"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.MixedSchema.transform"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.shape"
+from = "Arg(1).?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "yup.ObjectSchema.shape"
+from = "Arg(1).?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "yup.Schema.of"
+from = "Arg(1)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "yup.ArraySchema.of"
+from = "Arg(1)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[is]]
+name = "yup.Schema.camelCase()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.compact()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.concat()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.datetime()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.deepPartial()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.default()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.defined()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.email()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.ensure()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.from()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.integer()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.isFalse()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.isTrue()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.label()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.length()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.lessThan()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.lowercase()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.matches()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.max()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.meta()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.min()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.moreThan()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.negative()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.noUnknown()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.nonNullable()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.notOneOf()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.notRequired()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.nullable()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.of()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.omit()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.oneOf()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.optional()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.partial()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.pick()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.positive()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.required()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.round()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.shape()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.strict()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.strip()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.test()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.transform()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.trim()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.truncate()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.typeError()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.uppercase()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.url()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.uuid()"
+type = "yup.Schema"
+
+[[is]]
+name = "yup.Schema.when()"
+type = "yup.Schema"
+
+# ---- joi ----
+
+[[summary]]
+callee = "joi.AnySchema.validate"
+from = "Arg(1)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.validate"
+from = "Arg(1)"
+to = "Return(0).<object#error>"
+flow = "taint"
+
+[[summary]]
+callee = "joi.AnySchema.validate"
+from = "Arg(1)"
+to = "Return(0).<object#warning>"
+flow = "taint"
+
+[[summary]]
+callee = "joi.AnySchema.validateAsync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.validateAsync"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "joi.AnySchema.validate"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.validateAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.validate"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.validateAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.validate"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.validateAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.attempt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.attempt"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "joi.assert"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "joi.attempt"
+from = "Arg(0)"
+to = "Arg(1).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.assert"
+from = "Arg(0)"
+to = "Arg(1).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.attempt"
+from = "Arg(0).?"
+to = "Arg(1).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.assert"
+from = "Arg(0).?"
+to = "Arg(1).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.attempt"
+from = "Arg(0).{}"
+to = "Arg(1).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.assert"
+from = "Arg(0).{}"
+to = "Arg(1).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[neutral]]
+callee = "joi.string"
+
+[[neutral]]
+callee = "joi.number"
+
+[[neutral]]
+callee = "joi.any"
+
+[[neutral]]
+callee = "joi.alternatives"
+
+[[neutral]]
+callee = "joi.boolean"
+
+[[neutral]]
+callee = "joi.date"
+
+[[neutral]]
+callee = "joi.binary"
+
+[[neutral]]
+callee = "joi.symbol"
+
+[[neutral]]
+callee = "joi.link"
+
+[[summary]]
+callee = "joi.object"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[neutral]]
+callee = "joi.array"
+
+[[is]]
+name = "joi.string()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.number()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.any()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.alternatives()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.boolean()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.date()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.binary()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.symbol()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.link()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.object()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.array()"
+type = "joi.AnySchema"
+
+[[neutral]]
+callee = "joi.default.string"
+
+[[neutral]]
+callee = "joi.default.number"
+
+[[neutral]]
+callee = "joi.default.any"
+
+[[neutral]]
+callee = "joi.default.alternatives"
+
+[[neutral]]
+callee = "joi.default.boolean"
+
+[[neutral]]
+callee = "joi.default.date"
+
+[[neutral]]
+callee = "joi.default.binary"
+
+[[neutral]]
+callee = "joi.default.symbol"
+
+[[neutral]]
+callee = "joi.default.link"
+
+[[summary]]
+callee = "joi.default.object"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[neutral]]
+callee = "joi.default.array"
+
+[[is]]
+name = "joi.default.string()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.default.number()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.default.any()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.default.alternatives()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.default.boolean()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.default.date()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.default.binary()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.default.symbol()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.default.link()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.default.object()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.default.array()"
+type = "joi.AnySchema"
+
+[[summary]]
+callee = "joi.AnySchema.allow"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.alphanum"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.and"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.append"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.base64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.conditional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.custom"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.description"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.disallow"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.domain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.email"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.empty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.equal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.external"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.failover"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.falsy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.forbidden"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.greater"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.guid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.has"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.hex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.hostname"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.integer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.invalid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.ip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.iso"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.isoDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.items"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.keys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.label"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.less"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.lowercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.match"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.message"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.messages"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.multiple"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.nand"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.negative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.note"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.options"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.or"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.ordered"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.pattern"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.port"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.positive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.precision"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.preferences"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.prefs"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.regex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.rename"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.sensitive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.single"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.sparse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.strict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.tag"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.timestamp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.token"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.truthy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.try"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.unique"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.unknown"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.uppercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.uri"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.uuid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.valid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.when"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.with"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.without"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.xor"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.lowercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.uppercase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.email"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.uri"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.guid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.uuid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.pattern"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.regex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.alphanum"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.token"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.hex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.base64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.isoDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.ip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.hostname"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.domain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.StringSchema.replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.NumberSchema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.NumberSchema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.NumberSchema.integer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.NumberSchema.positive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.NumberSchema.negative"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.NumberSchema.precision"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.NumberSchema.multiple"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.NumberSchema.greater"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.NumberSchema.less"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.NumberSchema.port"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.keys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.append"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.unknown"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.and"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.or"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.xor"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.nand"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.with"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.without"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.rename"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.pattern"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.items"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.length"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.unique"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.single"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.sparse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.has"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.ordered"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.DateSchema.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.DateSchema.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.DateSchema.iso"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.DateSchema.greater"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.DateSchema.less"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.DateSchema.timestamp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.BooleanSchema.truthy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.BooleanSchema.falsy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.BooleanSchema.sensitive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AlternativesSchema.try"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AlternativesSchema.conditional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AlternativesSchema.match"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.custom"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.external"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.keys"
+from = "Arg(1).?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.append"
+from = "Arg(1).?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.keys"
+from = "Arg(1).?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "joi.ObjectSchema.append"
+from = "Arg(1).?"
+to = "Return(0).<object#shape>.?"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.items"
+from = "Arg(1)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "joi.AnySchema.items"
+from = "Arg(1).{}"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.items"
+from = "Arg(1)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "joi.ArraySchema.items"
+from = "Arg(1).{}"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[is]]
+name = "joi.AnySchema.allow()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.alphanum()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.and()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.append()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.base64()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.concat()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.conditional()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.custom()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.default()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.description()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.disallow()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.domain()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.email()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.empty()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.equal()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.error()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.external()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.failover()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.falsy()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.forbidden()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.greater()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.guid()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.has()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.hex()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.hostname()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.integer()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.invalid()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.ip()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.iso()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.isoDate()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.items()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.keys()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.label()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.length()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.less()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.lowercase()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.match()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.max()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.message()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.messages()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.min()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.multiple()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.nand()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.negative()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.note()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.optional()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.options()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.or()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.ordered()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.pattern()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.port()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.positive()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.precision()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.preferences()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.prefs()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.raw()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.regex()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.rename()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.replace()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.required()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.sensitive()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.single()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.sparse()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.strict()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.tag()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.timestamp()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.token()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.trim()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.truthy()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.try()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.unique()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.unknown()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.uppercase()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.uri()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.uuid()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.valid()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.when()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.with()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.without()"
+type = "joi.AnySchema"
+
+[[is]]
+name = "joi.AnySchema.xor()"
+type = "joi.AnySchema"
+
+# ---- ajv ----
+
+# ajv makes code from a schema: a schema from outside can run code
+
+[[sink]]
+callee = "ajv.Ajv.compile"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "ajv.Ajv.compileAsync"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "ajv.Ajv.validate"
+arg = 1
+class = "exec"
+
+# validate keeps the errors, with parts of the data, in the object
+
+[[summary]]
+callee = "ajv.Ajv.validate"
+from = "Arg(2)"
+to = "ArgOut(0).<object#errors>"
+flow = "taint"
+
+[[summary]]
+callee = "ajv.Ajv.errorsText"
+from = "Arg(0).<object#errors>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ajv.Ajv.errorsText"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "ajv.Ajv.compile"
+
+[[neutral]]
+callee = "ajv.Ajv.compileAsync"
+
+[[sink]]
+callee = "ajv.compile"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "ajv.compileAsync"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "ajv.validate"
+arg = 1
+class = "exec"
+
+# validate keeps the errors, with parts of the data, in the object
+
+[[summary]]
+callee = "ajv.validate"
+from = "Arg(2)"
+to = "ArgOut(0).<object#errors>"
+flow = "taint"
+
+[[summary]]
+callee = "ajv.errorsText"
+from = "Arg(0).<object#errors>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ajv.errorsText"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "ajv.compile"
+
+[[neutral]]
+callee = "ajv.compileAsync"
+
+[[neutral]]
+callee = "ajv.ValidateFunction"
+
+[[is]]
+name = "ajv()"
+type = "ajv.Ajv"
+
+[[is]]
+name = "ajv.default()"
+type = "ajv.Ajv"
+
+# ---- class-validator ----
+
+[[summary]]
+callee = "class-validator.validate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "class-validator.validateSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "class-validator.validateOrReject"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "class-validator.Validator.validate"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "class-validator.Validator.validateSync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "class-validator.Validator.validateOrReject"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+# isUUID: the value has a fixed form after a true answer
+
+[[guard]]
+callee = "class-validator.isUUID"
+arg = 0
+outcome = "true"
+label = "digest"
+
+# isMongoId: the value has a fixed form after a true answer
+
+[[guard]]
+callee = "class-validator.isMongoId"
+arg = 0
+outcome = "true"
+label = "digest"
+
+# isInt: the value has a fixed form after a true answer
+
+[[guard]]
+callee = "class-validator.isInt"
+arg = 0
+outcome = "true"
+label = "number"
+
+# isNumber: the value has a fixed form after a true answer
+
+[[guard]]
+callee = "class-validator.isNumber"
+arg = 0
+outcome = "true"
+label = "number"
+
+# isIn: the value has a fixed form after a true answer
+
+[[guard]]
+callee = "class-validator.isIn"
+arg = 0
+outcome = "true"
+label = "closed_set"
+
+[[neutral]]
+callee = "class-validator.isUUID"
+
+[[neutral]]
+callee = "class-validator.isMongoId"
+
+[[neutral]]
+callee = "class-validator.isInt"
+
+[[neutral]]
+callee = "class-validator.isNumber"
+
+[[neutral]]
+callee = "class-validator.isIn"
+
+[[neutral]]
+callee = "class-validator.isEmail"
+
+# ---- class-transformer ----
+
+[[summary]]
+callee = "class-transformer.plainToInstance"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "class-transformer.plainToInstance"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.plainToClass"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "class-transformer.plainToClass"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.ClassTransformer.plainToInstance"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "class-transformer.ClassTransformer.plainToInstance"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.ClassTransformer.plainToClass"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "class-transformer.ClassTransformer.plainToClass"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.plainToClassFromExist"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "class-transformer.plainToClassFromExist"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "class-transformer.instanceToPlain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "class-transformer.instanceToPlain"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.classToPlain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "class-transformer.classToPlain"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.instanceToInstance"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "class-transformer.instanceToInstance"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.classToClass"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "class-transformer.classToClass"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.serialize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.deserialize"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.deserialize"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.deserializeArray"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "class-transformer.deserializeArray"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- valibot ----
+
+[[summary]]
+callee = "valibot.parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.parse"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "valibot.parseAsync"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.parseAsync"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "valibot.safeParse"
+from = "Arg(1)"
+to = "Return(0).<object#output>"
+flow = "value"
+
+[[summary]]
+callee = "valibot.safeParse"
+from = "Arg(1)"
+to = "Return(0).<object#issues>"
+flow = "taint"
+
+[[summary]]
+callee = "valibot.safeParseAsync"
+from = "Arg(1)"
+to = "Return(0).<object#output>"
+flow = "value"
+
+[[summary]]
+callee = "valibot.safeParseAsync"
+from = "Arg(1)"
+to = "Return(0).<object#issues>"
+flow = "taint"
+
+[[summary]]
+callee = "valibot.assert"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "valibot.parse"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.parseAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.safeParse"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.safeParseAsync"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.is"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.assert"
+from = "Arg(1)"
+to = "Arg(0).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.parse"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.parseAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.safeParse"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.safeParseAsync"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.is"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.assert"
+from = "Arg(1).?"
+to = "Arg(0).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.parse"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.parseAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.safeParse"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.safeParseAsync"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.is"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.assert"
+from = "Arg(1).{}"
+to = "Arg(0).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.object"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "valibot.objectAsync"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "valibot.looseObject"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "valibot.strictObject"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "valibot.array"
+from = "Arg(0)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "valibot.arrayAsync"
+from = "Arg(0)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "valibot.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.nullish"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.undefinedable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.exactOptional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.nonOptional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.nonNullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.nonNullish"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.fallback"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.partial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.required"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.config"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.check"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.checkAsync"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.transform"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.transformAsync"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.custom"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.customAsync"
+from = "Arg(0)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+# pipe(schema, action, …): the functions of all of them
+
+[[summary]]
+callee = "valibot.pipe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipeAsync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipe"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipe"
+from = "Arg(2).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipe"
+from = "Arg(3).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipe"
+from = "Arg(4).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipe"
+from = "Arg(5).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipe"
+from = "Arg(6).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipe"
+from = "Arg(7).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipe"
+from = "Arg(8).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipeAsync"
+from = "Arg(1).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipeAsync"
+from = "Arg(2).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipeAsync"
+from = "Arg(3).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipeAsync"
+from = "Arg(4).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipeAsync"
+from = "Arg(5).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipeAsync"
+from = "Arg(6).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipeAsync"
+from = "Arg(7).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "valibot.pipeAsync"
+from = "Arg(8).<object#calls>.{}"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[neutral]]
+callee = "valibot.string"
+
+[[neutral]]
+callee = "valibot.number"
+
+[[neutral]]
+callee = "valibot.boolean"
+
+[[neutral]]
+callee = "valibot.record"
+
+[[neutral]]
+callee = "valibot.unknown"
+
+[[neutral]]
+callee = "valibot.null"
+
+[[neutral]]
+callee = "valibot.null_"
+
+[[neutral]]
+callee = "valibot.undefined"
+
+[[neutral]]
+callee = "valibot.undefined_"
+
+[[neutral]]
+callee = "valibot.any"
+
+[[neutral]]
+callee = "valibot.literal"
+
+[[neutral]]
+callee = "valibot.enum"
+
+[[neutral]]
+callee = "valibot.enum_"
+
+[[neutral]]
+callee = "valibot.picklist"
+
+[[neutral]]
+callee = "valibot.union"
+
+[[neutral]]
+callee = "valibot.variant"
+
+[[neutral]]
+callee = "valibot.intersect"
+
+[[neutral]]
+callee = "valibot.tuple"
+
+[[neutral]]
+callee = "valibot.nonEmpty"
+
+[[neutral]]
+callee = "valibot.isoTimestamp"
+
+[[neutral]]
+callee = "valibot.isoDate"
+
+[[neutral]]
+callee = "valibot.isoTime"
+
+[[neutral]]
+callee = "valibot.isoDateTime"
+
+[[neutral]]
+callee = "valibot.email"
+
+[[neutral]]
+callee = "valibot.url"
+
+[[neutral]]
+callee = "valibot.uuid"
+
+[[neutral]]
+callee = "valibot.minLength"
+
+[[neutral]]
+callee = "valibot.maxLength"
+
+[[neutral]]
+callee = "valibot.length"
+
+[[neutral]]
+callee = "valibot.trim"
+
+[[neutral]]
+callee = "valibot.toLowerCase"
+
+[[neutral]]
+callee = "valibot.toUpperCase"
+
+[[neutral]]
+callee = "valibot.regex"
+
+[[neutral]]
+callee = "valibot.integer"
+
+[[neutral]]
+callee = "valibot.multipleOf"
+
+[[neutral]]
+callee = "valibot.minValue"
+
+[[neutral]]
+callee = "valibot.maxValue"
+
+[[neutral]]
+callee = "valibot.lazy"
+
+[[neutral]]
+callee = "valibot.file"
+
+[[neutral]]
+callee = "valibot.blob"
+
+[[neutral]]
+callee = "valibot.date"
+
+[[neutral]]
+callee = "valibot.instance"
+
+[[neutral]]
+callee = "valibot.readonly"
+
+[[neutral]]
+callee = "valibot.metadata"
+
+[[neutral]]
+callee = "valibot.description"
+
+[[neutral]]
+callee = "valibot.title"
+
+[[neutral]]
+callee = "valibot.brand"
+
+[[neutral]]
+callee = "valibot.bigint"
+
+[[neutral]]
+callee = "valibot.nan"
+
+[[neutral]]
+callee = "valibot.never"
+
+[[neutral]]
+callee = "valibot.void"
+
+[[neutral]]
+callee = "valibot.void_"
+
+[[neutral]]
+callee = "valibot.symbol"
+
+[[neutral]]
+callee = "valibot.map"
+
+[[neutral]]
+callee = "valibot.set"
+
+# ---- superstruct ----
+
+[[summary]]
+callee = "superstruct.create"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.create"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "superstruct.mask"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.mask"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# validate gives [error, value]
+
+[[summary]]
+callee = "superstruct.validate"
+from = "Arg(0)"
+to = "Return(0).[1]"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.validate"
+from = "Arg(0)"
+to = "Return(0).[0]"
+flow = "taint"
+
+[[summary]]
+callee = "superstruct.assert"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "superstruct.create"
+from = "Arg(0)"
+to = "Arg(1).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.mask"
+from = "Arg(0)"
+to = "Arg(1).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.validate"
+from = "Arg(0)"
+to = "Arg(1).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.assert"
+from = "Arg(0)"
+to = "Arg(1).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.is"
+from = "Arg(0)"
+to = "Arg(1).<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.create"
+from = "Arg(0).?"
+to = "Arg(1).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.mask"
+from = "Arg(0).?"
+to = "Arg(1).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.validate"
+from = "Arg(0).?"
+to = "Arg(1).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.assert"
+from = "Arg(0).?"
+to = "Arg(1).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.is"
+from = "Arg(0).?"
+to = "Arg(1).<object#shape>.?.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.create"
+from = "Arg(0).{}"
+to = "Arg(1).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.mask"
+from = "Arg(0).{}"
+to = "Arg(1).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.validate"
+from = "Arg(0).{}"
+to = "Arg(1).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.assert"
+from = "Arg(0).{}"
+to = "Arg(1).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.is"
+from = "Arg(0).{}"
+to = "Arg(1).<object#item>.<object#calls>.{}.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.object"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.type"
+from = "Arg(0)"
+to = "Return(0).<object#shape>"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.array"
+from = "Arg(0)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.set"
+from = "Arg(0)"
+to = "Return(0).<object#item>"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.refine"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.coerce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.defaulted"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.optional"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.nullable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.partial"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.trimmed"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.masked"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.deprecated"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.size"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.nonempty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.pattern"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.empty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.refine"
+from = "Arg(2)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.coerce"
+from = "Arg(2)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[summary]]
+callee = "superstruct.define"
+from = "Arg(1)"
+to = "Return(0).<object#calls>.{}"
+flow = "value"
+
+[[neutral]]
+callee = "superstruct.string"
+
+[[neutral]]
+callee = "superstruct.number"
+
+[[neutral]]
+callee = "superstruct.boolean"
+
+[[neutral]]
+callee = "superstruct.date"
+
+[[neutral]]
+callee = "superstruct.any"
+
+[[neutral]]
+callee = "superstruct.unknown"
+
+[[neutral]]
+callee = "superstruct.never"
+
+[[neutral]]
+callee = "superstruct.integer"
+
+[[neutral]]
+callee = "superstruct.bigint"
+
+[[neutral]]
+callee = "superstruct.enums"
+
+[[neutral]]
+callee = "superstruct.literal"
+
+[[neutral]]
+callee = "superstruct.union"
+
+[[neutral]]
+callee = "superstruct.intersection"
+
+[[neutral]]
+callee = "superstruct.record"
+
+[[neutral]]
+callee = "superstruct.map"
+
+[[neutral]]
+callee = "superstruct.tuple"
+
+[[neutral]]
+callee = "superstruct.instance"
+
+[[neutral]]
+callee = "superstruct.func"
+
+[[neutral]]
+callee = "superstruct.regexp"
+
+[[neutral]]
+callee = "superstruct.assign"
+
+[[neutral]]
+callee = "superstruct.lazy"
+
+[[neutral]]
+callee = "superstruct.dynamic"
+
+# ---- io-ts ----
+
+# decode gives Either: the value under right, the errors under left
+
+[[summary]]
+callee = "io-ts.Type.decode"
+from = "Arg(1)"
+to = "Return(0).<object#right>"
+flow = "value"
+
+[[summary]]
+callee = "io-ts.Type.decode"
+from = "Arg(1)"
+to = "Return(0).<object#left>"
+flow = "taint"
+
+[[summary]]
+callee = "io-ts.Type.encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "io-ts.Type.is"
+
+[[summary]]
+callee = "io-ts.Reporter.report"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "io-ts/PathReporter.PathReporter.report"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[is]]
+name = "io-ts.type()"
+type = "io-ts.Type"
+
+[[is]]
+name = "io-ts.partial()"
+type = "io-ts.Type"
+
+[[is]]
+name = "io-ts.array()"
+type = "io-ts.Type"
+
+[[is]]
+name = "io-ts.intersection()"
+type = "io-ts.Type"
+
+[[is]]
+name = "io-ts.union()"
+type = "io-ts.Type"
+
+[[is]]
+name = "io-ts.string"
+type = "io-ts.Type"
+
+[[is]]
+name = "io-ts.number"
+type = "io-ts.Type"
+
+# ---- validator ----
+
+[[summary]]
+callee = "validator.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.default.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator/lib/trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.ltrim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.default.ltrim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator/lib/ltrim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.rtrim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.default.rtrim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator/lib/rtrim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.default.unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator/lib/unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.blacklist"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.default.blacklist"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator/lib/blacklist"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.whitelist"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.default.whitelist"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator/lib/whitelist"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.stripLow"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.default.stripLow"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator/lib/stripLow"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.normalizeEmail"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.default.normalizeEmail"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator/lib/normalizeEmail"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.default.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator/lib/toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.toDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.default.toDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator/lib/toDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "validator.toInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "validator.default.toInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "validator/lib/toInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "validator.toFloat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "validator.default.toFloat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "validator/lib/toFloat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "validator.toBoolean"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "bool"
+
+[[summary]]
+callee = "validator.default.toBoolean"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "bool"
+
+[[summary]]
+callee = "validator/lib/toBoolean"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "bool"
+
+[[summary]]
+callee = "validator.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "validator.default.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "validator/lib/escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+# a true answer proves the form; digest stands here for a fixed form such as a UUID
+
+[[guard]]
+callee = "validator.isUUID"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[guard]]
+callee = "validator.default.isUUID"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[guard]]
+callee = "validator/lib/isUUID"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[neutral]]
+callee = "validator.isUUID"
+
+[[neutral]]
+callee = "validator.default.isUUID"
+
+[[neutral]]
+callee = "validator/lib/isUUID"
+
+[[guard]]
+callee = "validator.isMongoId"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[guard]]
+callee = "validator.default.isMongoId"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[guard]]
+callee = "validator/lib/isMongoId"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[neutral]]
+callee = "validator.isMongoId"
+
+[[neutral]]
+callee = "validator.default.isMongoId"
+
+[[neutral]]
+callee = "validator/lib/isMongoId"
+
+[[guard]]
+callee = "validator.isMD5"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[guard]]
+callee = "validator.default.isMD5"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[guard]]
+callee = "validator/lib/isMD5"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[neutral]]
+callee = "validator.isMD5"
+
+[[neutral]]
+callee = "validator.default.isMD5"
+
+[[neutral]]
+callee = "validator/lib/isMD5"
+
+[[guard]]
+callee = "validator.isHash"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[guard]]
+callee = "validator.default.isHash"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[guard]]
+callee = "validator/lib/isHash"
+arg = 0
+outcome = "true"
+label = "digest"
+
+[[neutral]]
+callee = "validator.isHash"
+
+[[neutral]]
+callee = "validator.default.isHash"
+
+[[neutral]]
+callee = "validator/lib/isHash"
+
+[[guard]]
+callee = "validator.isInt"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "validator.default.isInt"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "validator/lib/isInt"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[neutral]]
+callee = "validator.isInt"
+
+[[neutral]]
+callee = "validator.default.isInt"
+
+[[neutral]]
+callee = "validator/lib/isInt"
+
+[[guard]]
+callee = "validator.isFloat"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "validator.default.isFloat"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "validator/lib/isFloat"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[neutral]]
+callee = "validator.isFloat"
+
+[[neutral]]
+callee = "validator.default.isFloat"
+
+[[neutral]]
+callee = "validator/lib/isFloat"
+
+[[guard]]
+callee = "validator.isNumeric"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "validator.default.isNumeric"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "validator/lib/isNumeric"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[neutral]]
+callee = "validator.isNumeric"
+
+[[neutral]]
+callee = "validator.default.isNumeric"
+
+[[neutral]]
+callee = "validator/lib/isNumeric"
+
+[[guard]]
+callee = "validator.isDecimal"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "validator.default.isDecimal"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "validator/lib/isDecimal"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[neutral]]
+callee = "validator.isDecimal"
+
+[[neutral]]
+callee = "validator.default.isDecimal"
+
+[[neutral]]
+callee = "validator/lib/isDecimal"
+
+[[guard]]
+callee = "validator.isPort"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "validator.default.isPort"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "validator/lib/isPort"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[neutral]]
+callee = "validator.isPort"
+
+[[neutral]]
+callee = "validator.default.isPort"
+
+[[neutral]]
+callee = "validator/lib/isPort"
+
+[[guard]]
+callee = "validator.isBoolean"
+arg = 0
+outcome = "true"
+label = "bool"
+
+[[guard]]
+callee = "validator.default.isBoolean"
+arg = 0
+outcome = "true"
+label = "bool"
+
+[[guard]]
+callee = "validator/lib/isBoolean"
+arg = 0
+outcome = "true"
+label = "bool"
+
+[[neutral]]
+callee = "validator.isBoolean"
+
+[[neutral]]
+callee = "validator.default.isBoolean"
+
+[[neutral]]
+callee = "validator/lib/isBoolean"
+
+[[guard]]
+callee = "validator.isIn"
+arg = 0
+outcome = "true"
+label = "closed_set"
+
+[[guard]]
+callee = "validator.default.isIn"
+arg = 0
+outcome = "true"
+label = "closed_set"
+
+[[guard]]
+callee = "validator/lib/isIn"
+arg = 0
+outcome = "true"
+label = "closed_set"
+
+[[neutral]]
+callee = "validator.isIn"
+
+[[neutral]]
+callee = "validator.default.isIn"
+
+[[neutral]]
+callee = "validator/lib/isIn"
+
+[[neutral]]
+callee = "validator.isEmail"
+
+[[neutral]]
+callee = "validator.default.isEmail"
+
+[[neutral]]
+callee = "validator/lib/isEmail"
+
+[[neutral]]
+callee = "validator.isLength"
+
+[[neutral]]
+callee = "validator.default.isLength"
+
+[[neutral]]
+callee = "validator/lib/isLength"
+
+[[neutral]]
+callee = "validator.isURL"
+
+[[neutral]]
+callee = "validator.default.isURL"
+
+[[neutral]]
+callee = "validator/lib/isURL"
+
+[[neutral]]
+callee = "validator.isAlpha"
+
+[[neutral]]
+callee = "validator.default.isAlpha"
+
+[[neutral]]
+callee = "validator/lib/isAlpha"
+
+[[neutral]]
+callee = "validator.isAlphanumeric"
+
+[[neutral]]
+callee = "validator.default.isAlphanumeric"
+
+[[neutral]]
+callee = "validator/lib/isAlphanumeric"
+
+[[neutral]]
+callee = "validator.isEmpty"
+
+[[neutral]]
+callee = "validator.default.isEmpty"
+
+[[neutral]]
+callee = "validator/lib/isEmpty"
+
+[[neutral]]
+callee = "validator.contains"
+
+[[neutral]]
+callee = "validator.default.contains"
+
+[[neutral]]
+callee = "validator/lib/contains"
+
+[[neutral]]
+callee = "validator.equals"
+
+[[neutral]]
+callee = "validator.default.equals"
+
+[[neutral]]
+callee = "validator/lib/equals"
+
+[[neutral]]
+callee = "validator.matches"
+
+[[neutral]]
+callee = "validator.default.matches"
+
+[[neutral]]
+callee = "validator/lib/matches"
+
+[[neutral]]
+callee = "validator.isDate"
+
+[[neutral]]
+callee = "validator.default.isDate"
+
+[[neutral]]
+callee = "validator/lib/isDate"
+
+[[neutral]]
+callee = "validator.isJSON"
+
+[[neutral]]
+callee = "validator.default.isJSON"
+
+[[neutral]]
+callee = "validator/lib/isJSON"
+
+[[neutral]]
+callee = "validator.isJWT"
+
+[[neutral]]
+callee = "validator.default.isJWT"
+
+[[neutral]]
+callee = "validator/lib/isJWT"
+
+[[neutral]]
+callee = "validator.isSlug"
+
+[[neutral]]
+callee = "validator.default.isSlug"
+
+[[neutral]]
+callee = "validator/lib/isSlug"
+
+# ---- typebox ----
+
+[[summary]]
+callee = "@sinclair/typebox.Decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox.Decode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox.Encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox.Encode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox.Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox.Parse"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox.Convert"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox.Clean"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox.Default"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox.Cast"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox.Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox.Errors"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[neutral]]
+callee = "@sinclair/typebox.Check"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Decode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Encode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Parse"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Convert"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Clean"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Default"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Cast"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox/value.Value.Errors"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[neutral]]
+callee = "@sinclair/typebox/value.Value.Check"
+
+[[summary]]
+callee = "@sinclair/typebox.TypeCheck.Decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox.TypeCheck.Decode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox.TypeCheck.Encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox.TypeCheck.Encode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox.TypeCheck.Errors"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "@sinclair/typebox.TypeCheck.Check"
+
+[[summary]]
+callee = "@sinclair/typebox/compiler.TypeCompiler.Compile().Decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox/compiler.TypeCompiler.Compile().Decode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox/compiler.TypeCompiler.Compile().Encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sinclair/typebox/compiler.TypeCompiler.Compile().Encode"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox/compiler.TypeCompiler.Compile().Errors"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "@sinclair/typebox/compiler.TypeCompiler.Compile().Check"
+
+[[summary]]
+callee = "@sinclair/typebox.ValueErrorIterator.First"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox/compiler.TypeCompiler.Compile().Errors().First"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "@sinclair/typebox.ValueErrorIterator.[Symbol.iterator]"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+# ---- express-validator ----
+
+# matchedData and the errors of validationResult hold values of the request
+
+[[source]]
+callee = "express-validator.matchedData"
+out = "Return(0)"
+request = true
+
+[[summary]]
+callee = "express-validator.matchedData"
+from = "Arg(0).<object#body>.?"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "express-validator.matchedData"
+from = "Arg(0).<object#query>.?"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "express-validator.matchedData"
+from = "Arg(0).<object#params>.?"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "express-validator.ResultFactory"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "express-validator.validationResult"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[source]]
+callee = "express-validator.Result.array"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "express-validator.Result.mapped"
+out = "Return(0)"
+request = true
+
+[[summary]]
+callee = "express-validator.Result.array"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "express-validator.Result.mapped"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "express-validator.Result.throw"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[neutral]]
+callee = "express-validator.Result.isEmpty"
+
+[[source]]
+callee = "express-validator.validationResult().array"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "express-validator.validationResult().mapped"
+out = "Return(0)"
+request = true
+
+[[summary]]
+callee = "express-validator.validationResult().array"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "express-validator.validationResult().mapped"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "express-validator.validationResult().throw"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[neutral]]
+callee = "express-validator.validationResult().isEmpty"
+
+# the library calls a custom validator or sanitizer with a value of the request
+
+[[entry]]
+callee = "express-validator.Validators.custom"
+handler = "Arg(1)"
+kind = "http"
+request = [0]
+
+[[entry]]
+callee = "express-validator.Sanitizers.customSanitizer"
+handler = "Arg(1)"
+kind = "http"
+request = [0]
+
+[[entry]]
+callee = "express-validator.ValidationChain.custom"
+handler = "Arg(1)"
+kind = "http"
+request = [0]
+
+[[entry]]
+callee = "express-validator.ValidationChain.customSanitizer"
+handler = "Arg(1)"
+kind = "http"
+request = [0]
+
+[[summary]]
+callee = "express-validator.ContextRunner.run"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "express-validator.ValidationChain.run"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[is]]
+name = "express-validator.body()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.check()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.query()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.param()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.isString()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.isInt()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.isEmail()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.isUUID()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.trim()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.notEmpty()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.isLength()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.escape()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.toInt()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.optional()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.custom()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.customSanitizer()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.withMessage()"
+type = "express-validator.ValidationChain"
+
+[[is]]
+name = "express-validator.ValidationChain.exists()"
+type = "express-validator.ValidationChain"
+
+# ---- ejs ----
+
+[[sink]]
+callee = "ejs.render"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "ejs.compile"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "ejs.render"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.compile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "ejs.renderFile"
+arg = 0
+class = "file"
+
+[[summary]]
+callee = "ejs.renderFile"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.renderFile"
+from = "Arg(1)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.renderFile"
+from = "Arg(1)"
+to = "Arg(3).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.escapeXML"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[sink]]
+callee = "ejs.default.render"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "ejs.default.compile"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "ejs.default.render"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.default.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.default.compile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "ejs.default.renderFile"
+arg = 0
+class = "file"
+
+[[summary]]
+callee = "ejs.default.renderFile"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.default.renderFile"
+from = "Arg(1)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.default.renderFile"
+from = "Arg(1)"
+to = "Arg(3).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.default.escapeXML"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+# ---- handlebars ----
+
+[[sink]]
+callee = "Handlebars.compile"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "Handlebars.precompile"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "Handlebars.compile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Handlebars.precompile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "Handlebars.registerPartial"
+arg = 1
+class = "exec"
+
+[[neutral]]
+callee = "Handlebars.registerPartial"
+
+[[neutral]]
+callee = "Handlebars.registerHelper"
+
+[[neutral]]
+callee = "Handlebars.create"
+
+[[sink]]
+callee = "handlebars.compile"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "handlebars.precompile"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "handlebars.compile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "handlebars.precompile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "handlebars.registerPartial"
+arg = 1
+class = "exec"
+
+[[neutral]]
+callee = "handlebars.registerPartial"
+
+[[neutral]]
+callee = "handlebars.registerHelper"
+
+[[neutral]]
+callee = "handlebars.create"
+
+[[sink]]
+callee = "handlebars.default.compile"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "handlebars.default.precompile"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "handlebars.default.compile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "handlebars.default.precompile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "handlebars.default.registerPartial"
+arg = 1
+class = "exec"
+
+[[neutral]]
+callee = "handlebars.default.registerPartial"
+
+[[neutral]]
+callee = "handlebars.default.registerHelper"
+
+[[neutral]]
+callee = "handlebars.default.create"
+
+[[sink]]
+callee = "handlebars.create().compile"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "handlebars.create().precompile"
+arg = 1
+class = "exec"
+
+[[summary]]
+callee = "handlebars.create().compile"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "handlebars.create().precompile"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "handlebars.create().registerPartial"
+arg = 2
+class = "exec"
+
+[[neutral]]
+callee = "handlebars.create().registerPartial"
+
+[[neutral]]
+callee = "handlebars.create().registerHelper"
+
+[[neutral]]
+callee = "handlebars.create().create"
+
+[[is]]
+name = "Handlebars.create()"
+type = "Handlebars"
+
+[[is]]
+name = "handlebars.default.create()"
+type = "Handlebars"
+
+[[summary]]
+callee = "Handlebars.Utils.escapeExpression"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "handlebars.escapeExpression"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "handlebars.Utils.escapeExpression"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+# SafeString tells the template not to escape the text
+
+[[sink]]
+callee = "Handlebars.SafeString"
+arg = 0
+class = "html"
+
+[[sink]]
+callee = "handlebars.SafeString"
+arg = 0
+class = "html"
+
+[[summary]]
+callee = "Handlebars.SafeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "handlebars.SafeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Handlebars.SafeString.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "handlebars.SafeString.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- mustache ----
+
+[[sink]]
+callee = "mustache.render"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "mustache.parse"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "mustache.render"
+arg = 2
+path = "?"
+class = "exec"
+
+[[summary]]
+callee = "mustache.render"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mustache.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mustache.render"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mustache.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mustache.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[sink]]
+callee = "mustache.default.render"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "mustache.default.parse"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "mustache.default.render"
+arg = 2
+path = "?"
+class = "exec"
+
+[[summary]]
+callee = "mustache.default.render"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mustache.default.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mustache.default.render"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mustache.default.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mustache.default.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+# ---- pug ----
+
+[[sink]]
+callee = "pug.compile"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "pug.compile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "pug.render"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "pug.render"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "pug.compileClient"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "pug.compileClient"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "pug.compileClientWithDependenciesTracked"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "pug.compileClientWithDependenciesTracked"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "pug.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "pug.compileFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "pug.renderFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "pug.compileFileClient"
+arg = 0
+class = "file"
+
+[[summary]]
+callee = "pug.renderFile"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "pug.compileFile"
+
+[[neutral]]
+callee = "pug.compileFileClient"
+
+[[sink]]
+callee = "pug.default.compile"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "pug.default.compile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "pug.default.render"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "pug.default.render"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "pug.default.compileClient"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "pug.default.compileClient"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "pug.default.compileClientWithDependenciesTracked"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "pug.default.compileClientWithDependenciesTracked"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "pug.default.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "pug.default.compileFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "pug.default.renderFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "pug.default.compileFileClient"
+arg = 0
+class = "file"
+
+[[summary]]
+callee = "pug.default.renderFile"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "pug.default.compileFile"
+
+[[neutral]]
+callee = "pug.default.compileFileClient"
+
+# ---- nunjucks ----
+
+# render(name, context): the name picks a template file
+
+[[sink]]
+callee = "nunjucks.renderString"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "nunjucks.renderString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.renderString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.renderString"
+from = "Arg(1)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[sink]]
+callee = "nunjucks.render"
+arg = 0
+class = "file"
+
+[[summary]]
+callee = "nunjucks.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.render"
+from = "Arg(1)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[sink]]
+callee = "nunjucks.default.renderString"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "nunjucks.default.renderString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.default.renderString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.default.renderString"
+from = "Arg(1)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[sink]]
+callee = "nunjucks.default.render"
+arg = 0
+class = "file"
+
+[[summary]]
+callee = "nunjucks.default.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.default.render"
+from = "Arg(1)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[sink]]
+callee = "nunjucks.Environment.renderString"
+arg = 1
+class = "exec"
+
+[[summary]]
+callee = "nunjucks.Environment.renderString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.Environment.renderString"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.Environment.renderString"
+from = "Arg(2)"
+to = "Arg(3).Parameter(1)"
+flow = "taint"
+
+[[sink]]
+callee = "nunjucks.Environment.render"
+arg = 1
+class = "file"
+
+[[summary]]
+callee = "nunjucks.Environment.render"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.Environment.render"
+from = "Arg(2)"
+to = "Arg(3).Parameter(1)"
+flow = "taint"
+
+[[sink]]
+callee = "nunjucks.configure().renderString"
+arg = 1
+class = "exec"
+
+[[summary]]
+callee = "nunjucks.configure().renderString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.configure().renderString"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.configure().renderString"
+from = "Arg(2)"
+to = "Arg(3).Parameter(1)"
+flow = "taint"
+
+[[sink]]
+callee = "nunjucks.configure().render"
+arg = 1
+class = "file"
+
+[[summary]]
+callee = "nunjucks.configure().render"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.configure().render"
+from = "Arg(2)"
+to = "Arg(3).Parameter(1)"
+flow = "taint"
+
+[[sink]]
+callee = "nunjucks.compile"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "nunjucks.precompileString"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "nunjucks.precompile"
+arg = 0
+class = "file"
+
+[[summary]]
+callee = "nunjucks.precompileString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "nunjucks.compile"
+
+[[neutral]]
+callee = "nunjucks.configure"
+
+[[sink]]
+callee = "nunjucks.default.compile"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "nunjucks.default.precompileString"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "nunjucks.default.precompile"
+arg = 0
+class = "file"
+
+[[summary]]
+callee = "nunjucks.default.precompileString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "nunjucks.default.compile"
+
+[[neutral]]
+callee = "nunjucks.default.configure"
+
+[[sink]]
+callee = "nunjucks.Template"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "nunjucks.Template"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.Template.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nunjucks.Template.render"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- calls of a compiled template or parser ----
+
+# the only argument of these names is the data: they are calls of a function value
+
+[[summary]]
+callee = "ejs.TemplateFunction"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "pug.compileTemplate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Handlebars.TemplateDelegate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ejs.compile()()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "pug.compile()()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "pug.compileFile()()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "handlebars.compile()()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "handlebars.create().compile()()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "ajv.compile()()"
+
+[[summary]]
+callee = "valibot.parser()()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.parser()()"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "valibot.Parser"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "valibot.Parser"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- marked, markdown-it, showdown ----
+
+# the HTML of the Markdown text stays in the result: no label
+
+[[summary]]
+callee = "marked.marked"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.parseInline"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.parseInlineMarkdown"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.lexer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.marked.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.marked.parseInline"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.marked.lexer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.marked.parser"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.parser"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked._Lexer.lex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked._Parser.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.Marked.parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "marked.Marked.parseInline"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it.MarkdownIt.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it.MarkdownIt.renderInline"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it.MarkdownIt.parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it.MarkdownIt.parseInline"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it.render"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it.renderInline"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it.parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it.parseInline"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it().renderInline"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[is]]
+name = "markdown-it()"
+type = "markdown-it.MarkdownIt"
+
+[[is]]
+name = "markdown-it.default()"
+type = "markdown-it.MarkdownIt"
+
+[[summary]]
+callee = "markdown-it.MarkdownIt"
+from = "Arg(0)"
+to = "Return(0).<object#options>"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it.MarkdownItCallable"
+from = "Arg(0)"
+to = "Return(0).<object#options>"
+flow = "taint"
+
+[[summary]]
+callee = "markdown-it.escapeHtml"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "markdown-it.utils.escapeHtml"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "markdown-it.MarkdownIt.utils.escapeHtml"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "showdown.Converter.makeHtml"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "showdown.Converter.makeMarkdown"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "showdown.Converter.makeMd"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- sanitizers and escaping ----
+
+[[summary]]
+callee = "dompurify.DOMPurify.sanitize"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "isomorphic-dompurify.DOMPurify.sanitize"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "dompurify.sanitize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "dompurify.default.sanitize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "isomorphic-dompurify.sanitize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "isomorphic-dompurify.default.sanitize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[neutral]]
+callee = "dompurify.DOMPurify.addHook"
+
+[[neutral]]
+callee = "dompurify.addHook"
+
+[[summary]]
+callee = "sanitize-html"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "xss"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "xss.xss"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "xss.filterXSS"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "xss.escapeHtml"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "XSS.EscapeHandler"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "escape-html"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "he.encode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "he.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "xss.FilterXSS.process"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[summary]]
+callee = "he.decode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "he.unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "xss.FilterXSS"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- cheerio ----
+
+[[summary]]
+callee = "cheerio.load"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "cheerio.fromURL"
+arg = 0
+class = "http"
+
+[[summary]]
+callee = "cheerio.text"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.html"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.attr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.val"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.data"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.prop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.find"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.first"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.last"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.eq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.parent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.children"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.closest"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.prev"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.siblings"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.toArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.each"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.each"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.text"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.html"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.attr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.val"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.data"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.prop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.find"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.first"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.last"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.eq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.parent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.children"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.closest"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.prev"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.siblings"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.toArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.each"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.Cheerio.each"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "cheerio.text"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.html"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.attr"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.val"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.data"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.prop"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.append"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.prepend"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.replaceWith"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.after"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.before"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.text"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.html"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.attr"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.val"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.data"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.prop"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.append"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.prepend"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.replaceWith"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.after"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.Cheerio.before"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[is]]
+name = "cheerio.load()"
+type = "cheerio.CheerioAPI"
+
+[[is]]
+name = "cheerio.load()()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.find()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.first()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.last()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.eq()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.parent()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.children()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.closest()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.filter()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.map()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.next()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.prev()"
+type = "cheerio.Cheerio"
+
+[[is]]
+name = "cheerio.Cheerio.siblings()"
+type = "cheerio.Cheerio"
+
+# without types: methods of the loaded document itself
+
+[[summary]]
+callee = "cheerio.load().html"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.load().text"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cheerio.load().xml"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- linkify ----
+
+[[summary]]
+callee = "linkifyjs.find"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "linkifyjs.tokenize"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "linkify-html"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# linkify-string escapes the text and makes only the links into HTML
+
+[[summary]]
+callee = "linkify-string"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "html_safe"
+
+[[neutral]]
+callee = "linkifyjs.test"
+
+# ---- nodemailer ----
+
+[[sink]]
+callee = "nodemailer.Mail.sendMail"
+arg = 1
+path = "<object#html>"
+class = "html"
+
+[[sink]]
+callee = "nodemailer.Mail.sendMail"
+arg = 1
+path = "<object#attachments>.{}.<object#path>"
+class = "file"
+
+[[neutral]]
+callee = "nodemailer.Mail.sendMail"
+
+[[neutral]]
+callee = "nodemailer.Mail.verify"
+
+[[sink]]
+callee = "nodemailer.createTransport().sendMail"
+arg = 1
+path = "<object#html>"
+class = "html"
+
+[[sink]]
+callee = "nodemailer.createTransport().sendMail"
+arg = 1
+path = "<object#attachments>.{}.<object#path>"
+class = "file"
+
+[[neutral]]
+callee = "nodemailer.createTransport().sendMail"
+
+[[neutral]]
+callee = "nodemailer.createTransport().verify"
+
+[[neutral]]
+callee = "nodemailer.createTransport"

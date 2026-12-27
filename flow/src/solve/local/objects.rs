@@ -14,6 +14,22 @@ use super::super::order::{Change, Moment, Order};
 use super::*;
 use crate::proto::SiteKind;
 
+/// The names of objects in package variables start here (see
+/// `seed_variables`). A function has fewer results than this.
+const VARIABLES: u32 = 1 << 24;
+
+/// The start of the facts that say where the object of a variable is, too.
+fn name_in_variable(s: u32) -> Port {
+    Port::Return(VARIABLES + s)
+}
+
+pub(super) fn variable_of(start: Port) -> Option<u32> {
+    match start {
+        Port::Return(j) => j.checked_sub(VARIABLES),
+        _ => None,
+    }
+}
+
 /// How many moments one fact knows.
 const MOMENTS: usize = 4;
 
@@ -480,6 +496,13 @@ impl<'a, W: Weight> Local<'a, W> {
         call.then_some(Moment::Call(si))
     }
 
+    /// The moment when the called code of the instance runs. A function value
+    /// that a callee calls runs during the call of this callee.
+    pub(super) fn moment_of(&self, inst: usize) -> Option<Moment> {
+        let i = &self.insts[inst];
+        self.call_moment(i.open_root.map_or(i.site, |(root, _)| root))
+    }
+
     /// The write after one step, for the fact under `key`. A store writes one
     /// place. A struct value that goes into an object writes the fields of the
     /// object. The value that a load reads holds the place that was written
@@ -560,6 +583,8 @@ impl<'a, W: Weight> Local<'a, W> {
             Writes::OwnFields | Writes::Context if self.limits.object_writes && depth > 0 => {
                 path.rest() && depth as usize > path.len() || self.behind_reference(*path, 0, depth)
             }
+            // what is written below a function value lies in its captures
+            Writes::Captured if path.items().is_empty() => path.rest() || depth > 0,
             _ => w.exports(path),
         }
     }
@@ -1024,36 +1049,96 @@ impl<'a, W: Weight> Local<'a, W> {
                     || matches!(class, TypeClass::TypeFunction | TypeClass::TypeBytes)
             })
             .collect();
+        let at_end = self.at_end();
+        for (n, j) in results {
+            self.seed_name(Port::Return(j), Port::Return(j), n, at_end.clone());
+        }
+    }
+
+    /// The write that a caller makes after the function ended.
+    fn at_end(&self) -> Write {
         let ends = self
             .objects
             .order
             .as_ref()
             .and_then(|o| o.ends())
             .unwrap_or_default();
-        let at_end = match ends.is_empty() {
+        match ends.is_empty() {
             true => Write::new(1, None),
             false => ends
                 .iter()
                 .fold(Write::default(), |w, m| w.join(Write::new(1, Some(*m)))),
-        };
-        for (n, j) in results {
-            let proof = self.arena.alloc(How::Seed(Port::Return(j)), DerivId::NONE);
-            let g = Group {
-                mask: self.all,
-                w: W::one(),
-                proof,
-                via: DerivId::NONE,
-            };
-            let row = Row::new(
-                Port::Return(j),
-                Path::EMPTY,
-                Port::Node(n),
-                Path::EMPTY,
-                true,
-                vec![g],
-            );
-            self.insert_written(row, at_end);
         }
+    }
+
+    /// `name` is a name of the object in the node. `of`: where it is.
+    fn seed_name(&mut self, name: Port, of: Port, node: u32, at: Write) {
+        let proof = self.arena.alloc(How::Seed(of), DerivId::NONE);
+        let g = Group {
+            mask: self.all,
+            w: W::one(),
+            proof,
+            via: DerivId::NONE,
+        };
+        let row = Row::new(
+            name,
+            Path::EMPTY,
+            Port::Node(node),
+            Path::EMPTY,
+            true,
+            vec![g],
+        );
+        self.insert_written(row, at);
+    }
+
+    /// The same for the package variables that the function puts an object
+    /// into: other functions change the object there, and it is still the
+    /// object of each other place that has it.
+    pub(super) fn seed_variables(&mut self) {
+        let mut stored: BTreeSet<u32> = BTreeSet::new();
+        for st in &self.func.flow.steps {
+            let class = self.class_of(st.from);
+            if st.op() == Op::Store
+                && (reference_like(class) || matches!(class, TypeClass::TypeFunction))
+            {
+                stored.insert(self.find(st.to));
+            }
+        }
+        let variables: Vec<(u32, u32)> = self
+            .roles
+            .iter()
+            .filter(|(n, _)| stored.contains(n))
+            .flat_map(|(n, roles)| roles.iter().map(|r| (*n, r)))
+            .filter_map(|(n, r)| match r {
+                Role::Global(s) => Some((n, *s)),
+                _ => None,
+            })
+            .collect();
+        let at_end = self.at_end();
+        for (n, s) in variables {
+            self.seed_name(name_in_variable(s), Port::Global(s), n, at_end.clone());
+        }
+    }
+
+    /// The fact says that a place of the variable `s` is an object that
+    /// another place has too. The rows for the other functions.
+    pub(super) fn names_in_variables(&self, s: u32, r: &Row<W>) -> Vec<Row<W>> {
+        let Port::Node(n) = r.out_port else {
+            return Vec::new();
+        };
+        let mut out = Vec::new();
+        for role in self.roles.get(&n).into_iter().flatten() {
+            let to = match role {
+                Role::Global(t) if *t == s && r.in_path == r.out_path => continue,
+                Role::Global(t) => Port::Global(*t),
+                Role::Return(j) => Port::Return(*j),
+                _ => continue,
+            };
+            let mut row = r.clone();
+            (row.in_port, row.out_port) = (Port::Global(s), to);
+            out.push(row);
+        }
+        out
     }
 
     /// Does the fact, which starts at a result, tell where the object of the

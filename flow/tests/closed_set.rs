@@ -406,6 +406,7 @@ fn temp_dir(tag: &str) -> std::path::PathBuf {
 
 fn manifest(facts: Vec<i32>) -> proto::Manifest {
     proto::Manifest {
+        language: None,
         schema_version: 1,
         frontend: "test".into(),
         frontend_version: "0".into(),
@@ -584,6 +585,7 @@ fn a_closed_sources_package_loads() {
         r#type: 0,
         name: "Label".into(),
         wire: String::new(),
+        loops: false,
     });
     let ep = pkg.functions.last_mut().unwrap();
     ep.endpoints[0].closed.push(proto::ClosedPath {

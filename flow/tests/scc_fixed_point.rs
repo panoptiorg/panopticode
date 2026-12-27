@@ -149,8 +149,22 @@ fn run(
     tune: impl FnOnce(&mut flow::solve::Limits),
     record: bool,
 ) -> Run {
+    run_in(Language::default(), order, deep, tune, record)
+}
+
+fn run_in(
+    language: Language,
+    order: &[&str],
+    deep: bool,
+    tune: impl FnOnce(&mut flow::solve::Limits),
+    record: bool,
+) -> Run {
     let mut p = Program::new();
+    p.set_language(language);
     component(&mut p, order, deep);
+    // the limit for library code is the smallest one
+    let is_library = language.free_arguments;
+    p.funcs.iter_mut().for_each(|f| f.is_library = is_library);
     p.seal();
     let cat = Catalog::parse(CAT, &mut p).expect("catalog");
     let mut s = Solver::<MinSets>::new(&p, &cat);
@@ -484,4 +498,30 @@ fn the_guard_closes_an_unsettled_component() {
     assert_eq!(w.findings[0].tier, 2, "{:#?}", w.findings);
     let fails = w.route_failures();
     assert!(fails.is_empty(), "{fails:?}");
+}
+
+/// In a language with free arguments the work of a component has a limit too:
+/// its last step closes the component. A Go program has no such limit.
+#[test]
+fn the_work_of_a_component_has_a_limit_in_a_language_with_free_arguments() {
+    let free = Language {
+        free_arguments: true,
+        ..Default::default()
+    };
+    let with = |language, work| {
+        let limits = |l: &mut flow::solve::Limits| l.work_per_solve = work;
+        run_in(language, &["f", "g", "h"], false, limits, false)
+    };
+    // enough work for one function alone, and not for the three functions together
+    let closed = with(free, 10);
+    assert_eq!(closed.stats.scc_work_limit, 1, "{:#?}", closed.stats);
+    assert_eq!(closed.findings.len(), 1, "{:#?}", closed.findings);
+    assert_eq!(closed.findings[0].tier, 2, "{:#?}", closed.findings);
+    let fails = closed.route_failures();
+    assert!(fails.is_empty(), "{fails:?}");
+    for (language, work) in [(free, 0), (free, 300_000), (Language::default(), 10)] {
+        let open = with(language, work);
+        assert_eq!(open.stats.scc_work_limit, 0, "{:#?}", open.stats);
+        assert_eq!(open.findings[0].tier, 1, "{:#?}", open.findings);
+    }
 }

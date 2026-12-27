@@ -126,6 +126,7 @@ pub fn solve<'p>(
 ) -> Result<Solved<'p>, String> {
     settings.check()?;
     set_process_modes(settings);
+    crate::algebra::set_loops(prog.fields.iter().map(|f| f.loops));
     let mut times = SolvedTimes::default();
     let t = Instant::now();
     let prepared = prepare(prog, cat, settings)?;

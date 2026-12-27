@@ -294,6 +294,7 @@ fn all_facts() -> Vec<i32> {
 
 fn manifest(facts: Vec<i32>) -> proto::Manifest {
     proto::Manifest {
+        language: None,
         schema_version: 1,
         frontend: "test".into(),
         frontend_version: "0".into(),

@@ -1,0 +1,4364 @@
+# Rules for the browser and for front-end libraries.
+# A text that becomes HTML is `html`, an address to which the browser goes is `redirect`, code is `exec`,
+# what the page saves in the browser is `cache`. The address of the page, messages from other windows and
+# the input of the user are outside data.
+
+# ---- properties of the page ----
+
+# a text that the browser reads as HTML
+
+[[sink]]
+field = "Element#innerHTML"
+class = "html"
+
+[[sink]]
+field = "Element#outerHTML"
+class = "html"
+
+[[sink]]
+field = "ShadowRoot#innerHTML"
+class = "html"
+
+[[sink]]
+field = "InnerHTML#innerHTML"
+class = "html"
+
+[[sink]]
+field = "HTMLIFrameElement#srcdoc"
+class = "html"
+
+# an address to which the browser goes; a javascript: address also runs code
+
+[[sink]]
+field = "Location#href"
+class = "redirect"
+
+[[sink]]
+field = "Window#location"
+class = "redirect"
+
+[[sink]]
+field = "Document#location"
+class = "redirect"
+
+[[sink]]
+field = "HTMLHyperlinkElementUtils#href"
+class = "redirect"
+
+[[sink]]
+field = "HTMLFormElement#action"
+class = "redirect"
+
+[[sink]]
+field = "HTMLIFrameElement#src"
+class = "redirect"
+
+# a script element loads or holds code
+
+[[sink]]
+field = "HTMLScriptElement#src"
+class = "exec"
+
+[[sink]]
+field = "HTMLScriptElement#text"
+class = "exec"
+
+[[sink]]
+field = "Document#cookie"
+class = "cache"
+
+# ---- navigation ----
+
+[[sink]]
+callee = "location.assign"
+arg = 0
+class = "redirect"
+
+[[neutral]]
+callee = "location.assign"
+
+[[sink]]
+callee = "location.replace"
+arg = 0
+class = "redirect"
+
+[[neutral]]
+callee = "location.replace"
+
+[[sink]]
+callee = "Location.assign"
+arg = 1
+class = "redirect"
+
+[[neutral]]
+callee = "Location.assign"
+
+[[sink]]
+callee = "Location.replace"
+arg = 1
+class = "redirect"
+
+[[neutral]]
+callee = "Location.replace"
+
+[[sink]]
+callee = "open"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "window.open"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "Window.open"
+arg = 1
+class = "redirect"
+
+[[neutral]]
+callee = "open"
+
+[[neutral]]
+callee = "window.open"
+
+[[neutral]]
+callee = "Window.open"
+
+# ---- HTML from a text ----
+
+[[sink]]
+callee = "document.write"
+arg = 0
+path = "{}"
+class = "html"
+
+[[neutral]]
+callee = "document.write"
+
+[[sink]]
+callee = "document.writeln"
+arg = 0
+path = "{}"
+class = "html"
+
+[[neutral]]
+callee = "document.writeln"
+
+[[sink]]
+callee = "Document.write"
+arg = 1
+path = "{}"
+class = "html"
+
+[[neutral]]
+callee = "Document.write"
+
+[[sink]]
+callee = "Document.writeln"
+arg = 1
+path = "{}"
+class = "html"
+
+[[neutral]]
+callee = "Document.writeln"
+
+[[sink]]
+callee = "Element.insertAdjacentHTML"
+arg = 2
+class = "html"
+
+[[sink]]
+callee = "Element.setHTMLUnsafe"
+arg = 1
+class = "html"
+
+[[sink]]
+callee = "ShadowRoot.setHTMLUnsafe"
+arg = 1
+class = "html"
+
+[[sink]]
+callee = "Range.createContextualFragment"
+arg = 1
+class = "html"
+
+[[sink]]
+callee = "Document.parseHTMLUnsafe"
+arg = 0
+class = "html"
+
+[[sink]]
+callee = "DOMParser.parseFromString"
+arg = 1
+class = "html"
+
+[[neutral]]
+callee = "Element.insertAdjacentHTML"
+
+[[neutral]]
+callee = "Element.insertAdjacentText"
+
+[[neutral]]
+callee = "Element.setHTMLUnsafe"
+
+[[neutral]]
+callee = "ShadowRoot.setHTMLUnsafe"
+
+# the parsed document holds the text
+
+[[summary]]
+callee = "Range.createContextualFragment"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "DOMParser.parseFromString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Document.parseHTMLUnsafe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "DOMParser"
+
+[[neutral]]
+callee = "document.createRange"
+
+[[neutral]]
+callee = "Document.createRange"
+
+# ---- code from a text ----
+
+[[sink]]
+callee = "eval"
+arg = 0
+class = "exec"
+barrier_types = ["script_safe"]
+
+# new Function(a, b, body): each argument is source code
+
+[[sink]]
+callee = "Function"
+arg = 0
+path = "{}"
+class = "exec"
+
+[[summary]]
+callee = "Function"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "setTimeout"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "setInterval"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "WindowOrWorkerGlobalScope.setTimeout"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "WindowOrWorkerGlobalScope.setInterval"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "Window.setTimeout"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "Window.setInterval"
+arg = 1
+class = "exec"
+text_only = true
+
+# ---- storage in the browser ----
+
+# Storage is localStorage and sessionStorage
+
+[[sink]]
+callee = "Storage.setItem"
+arg = 2
+class = "cache"
+
+[[neutral]]
+callee = "Storage.setItem"
+
+[[neutral]]
+callee = "Storage.getItem"
+
+[[neutral]]
+callee = "Storage.removeItem"
+
+[[neutral]]
+callee = "Storage.clear"
+
+[[neutral]]
+callee = "Storage.key"
+
+[[sink]]
+callee = "Cache.put"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "Cache.add"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "Cache.addAll"
+arg = 1
+path = "{}"
+class = "http"
+
+[[neutral]]
+callee = "Cache.put"
+
+[[neutral]]
+callee = "Cache.add"
+
+[[neutral]]
+callee = "Cache.addAll"
+
+[[neutral]]
+callee = "Cache.match"
+
+[[neutral]]
+callee = "Cache.matchAll"
+
+[[neutral]]
+callee = "Cache.delete"
+
+[[neutral]]
+callee = "Cache.keys"
+
+[[neutral]]
+callee = "CacheStorage.open"
+
+[[neutral]]
+callee = "CacheStorage.match"
+
+[[neutral]]
+callee = "CacheStorage.delete"
+
+[[sink]]
+callee = "IDBObjectStore.put"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "IDBObjectStore.add"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "IDBCursor.update"
+arg = 1
+class = "cache"
+
+[[neutral]]
+callee = "IDBObjectStore.put"
+
+[[neutral]]
+callee = "IDBObjectStore.add"
+
+[[neutral]]
+callee = "IDBCursor.update"
+
+[[neutral]]
+callee = "IDBObjectStore.get"
+
+[[neutral]]
+callee = "IDBObjectStore.getAll"
+
+[[neutral]]
+callee = "IDBObjectStore.delete"
+
+[[neutral]]
+callee = "IDBIndex.get"
+
+[[neutral]]
+callee = "IDBIndex.getAll"
+
+[[neutral]]
+callee = "IDBDatabase.transaction"
+
+[[neutral]]
+callee = "IDBTransaction.objectStore"
+
+[[neutral]]
+callee = "IDBFactory.open"
+
+[[neutral]]
+callee = "indexedDB.open"
+
+# ---- the page: elements and helpers ----
+
+# a text node shows its text as it is
+
+[[summary]]
+callee = "document.createTextNode"
+from = "Arg(0)"
+to = "Return(0).<object#textContent>"
+flow = "value"
+
+[[summary]]
+callee = "Document.createTextNode"
+from = "Arg(1)"
+to = "Return(0).<object#textContent>"
+flow = "value"
+
+[[neutral]]
+callee = "document.getElementById"
+
+[[neutral]]
+callee = "document.querySelector"
+
+[[neutral]]
+callee = "document.querySelectorAll"
+
+[[neutral]]
+callee = "document.createElement"
+
+[[neutral]]
+callee = "Document.getElementById"
+
+[[neutral]]
+callee = "Document.querySelector"
+
+[[neutral]]
+callee = "Document.querySelectorAll"
+
+[[neutral]]
+callee = "Document.createElement"
+
+[[neutral]]
+callee = "ParentNode.querySelector"
+
+[[neutral]]
+callee = "ParentNode.querySelectorAll"
+
+[[neutral]]
+callee = "Element.querySelector"
+
+[[neutral]]
+callee = "Element.querySelectorAll"
+
+[[neutral]]
+callee = "Node.appendChild"
+
+[[neutral]]
+callee = "Node.insertBefore"
+
+[[neutral]]
+callee = "Node.removeChild"
+
+[[neutral]]
+callee = "Node.replaceChild"
+
+[[neutral]]
+callee = "Element.setAttribute"
+
+[[neutral]]
+callee = "Element.removeAttribute"
+
+[[neutral]]
+callee = "Clipboard.writeText"
+
+[[neutral]]
+callee = "XMLHttpRequest"
+
+[[summary]]
+callee = "Response"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- data that somebody else can choose ----
+
+# the address of the page, the name of the window and the page before
+
+[[source]]
+field = "Location#hash"
+request = true
+
+[[source]]
+field = "Location#search"
+request = true
+
+[[source]]
+field = "Location#href"
+request = true
+
+[[source]]
+field = "Location#pathname"
+request = true
+
+[[source]]
+field = "Document#URL"
+request = true
+
+[[source]]
+field = "Document#documentURI"
+request = true
+
+[[source]]
+field = "Document#referrer"
+request = true
+
+[[source]]
+field = "Window#name"
+request = true
+
+# a message from another window; the same event type also brings the messages of a socket
+
+[[source]]
+field = "MessageEvent#data"
+request = true
+
+[[source]]
+field = "History#state"
+request = true
+
+[[source]]
+field = "PopStateEvent#state"
+request = true
+
+# what the user of the page types, drops or selects
+
+[[source]]
+field = "HTMLInputElement#value"
+request = true
+
+[[source]]
+field = "HTMLTextAreaElement#value"
+request = true
+
+[[source]]
+field = "File#name"
+request = true
+
+[[source]]
+field = "FileReader#result"
+request = true
+
+[[source]]
+callee = "Clipboard.readText"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "DataTransfer.getData"
+out = "Return(0)"
+request = true
+
+# only a File: a Blob can also be the answer of a service
+
+[[source]]
+callee = "File.text"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "File.arrayBuffer"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "File.stream"
+out = "Return(0)"
+request = true
+
+[[summary]]
+callee = "File.slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "FileReader"
+
+[[neutral]]
+callee = "FileReader.readAsText"
+
+[[neutral]]
+callee = "FileReader.readAsDataURL"
+
+[[neutral]]
+callee = "FileReader.readAsArrayBuffer"
+
+# ---- js-cookie ----
+
+# set(name, value): the value is saved in a cookie; without types the import has no object argument
+
+[[sink]]
+callee = "js-cookie.CookiesStatic.set"
+arg = 2
+class = "cache"
+
+[[neutral]]
+callee = "js-cookie.CookiesStatic.set"
+
+[[neutral]]
+callee = "js-cookie.CookiesStatic.get"
+
+[[neutral]]
+callee = "js-cookie.CookiesStatic.remove"
+
+[[neutral]]
+callee = "js-cookie.CookiesStatic.withAttributes"
+
+[[neutral]]
+callee = "js-cookie.CookiesStatic.withConverter"
+
+[[sink]]
+callee = "js-cookie.set"
+arg = 1
+class = "cache"
+
+[[neutral]]
+callee = "js-cookie.set"
+
+[[neutral]]
+callee = "js-cookie.get"
+
+[[neutral]]
+callee = "js-cookie.remove"
+
+[[neutral]]
+callee = "js-cookie.withAttributes"
+
+[[neutral]]
+callee = "js-cookie.withConverter"
+
+[[is]]
+name = "js-cookie.withAttributes()"
+type = "js-cookie.CookiesStatic"
+
+[[is]]
+name = "js-cookie.withConverter()"
+type = "js-cookie.CookiesStatic"
+
+# ---- idb-keyval ----
+
+[[sink]]
+callee = "idb-keyval.set"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "idb-keyval.setMany"
+arg = 0
+path = "{}.[1]"
+class = "cache"
+
+[[neutral]]
+callee = "idb-keyval.set"
+
+[[neutral]]
+callee = "idb-keyval.setMany"
+
+[[neutral]]
+callee = "idb-keyval.update"
+
+[[neutral]]
+callee = "idb-keyval.get"
+
+[[neutral]]
+callee = "idb-keyval.getMany"
+
+[[neutral]]
+callee = "idb-keyval.del"
+
+[[neutral]]
+callee = "idb-keyval.delMany"
+
+[[neutral]]
+callee = "idb-keyval.clear"
+
+[[neutral]]
+callee = "idb-keyval.keys"
+
+[[neutral]]
+callee = "idb-keyval.values"
+
+[[neutral]]
+callee = "idb-keyval.entries"
+
+[[neutral]]
+callee = "idb-keyval.createStore"
+
+# ---- localforage ----
+
+[[sink]]
+callee = "LocalForage.setItem"
+arg = 2
+class = "cache"
+
+# setItem gives the saved value to the promise and to the callback
+
+[[summary]]
+callee = "LocalForage.setItem"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "LocalForage.setItem"
+from = "Arg(2)"
+to = "Arg(3).Parameter(1)"
+flow = "value"
+
+[[neutral]]
+callee = "LocalForage.getItem"
+
+[[neutral]]
+callee = "LocalForage.removeItem"
+
+[[neutral]]
+callee = "LocalForage.clear"
+
+[[neutral]]
+callee = "LocalForage.keys"
+
+[[neutral]]
+callee = "LocalForage.length"
+
+[[neutral]]
+callee = "LocalForage.key"
+
+[[neutral]]
+callee = "LocalForage.createInstance"
+
+[[neutral]]
+callee = "LocalForage.config"
+
+[[sink]]
+callee = "LocalForageDbMethodsCore.setItem"
+arg = 2
+class = "cache"
+
+# setItem gives the saved value to the promise and to the callback
+
+[[summary]]
+callee = "LocalForageDbMethodsCore.setItem"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "LocalForageDbMethodsCore.setItem"
+from = "Arg(2)"
+to = "Arg(3).Parameter(1)"
+flow = "value"
+
+[[neutral]]
+callee = "LocalForageDbMethodsCore.getItem"
+
+[[neutral]]
+callee = "LocalForageDbMethodsCore.removeItem"
+
+[[neutral]]
+callee = "LocalForageDbMethodsCore.clear"
+
+[[neutral]]
+callee = "LocalForageDbMethodsCore.keys"
+
+[[neutral]]
+callee = "LocalForageDbMethodsCore.length"
+
+[[neutral]]
+callee = "LocalForageDbMethodsCore.key"
+
+[[neutral]]
+callee = "LocalForageDbMethodsCore.createInstance"
+
+[[neutral]]
+callee = "LocalForageDbMethodsCore.config"
+
+[[sink]]
+callee = "localforage.setItem"
+arg = 1
+class = "cache"
+
+# setItem gives the saved value to the promise and to the callback
+
+[[summary]]
+callee = "localforage.setItem"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "localforage.setItem"
+from = "Arg(1)"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[neutral]]
+callee = "localforage.getItem"
+
+[[neutral]]
+callee = "localforage.removeItem"
+
+[[neutral]]
+callee = "localforage.clear"
+
+[[neutral]]
+callee = "localforage.keys"
+
+[[neutral]]
+callee = "localforage.length"
+
+[[neutral]]
+callee = "localforage.key"
+
+[[neutral]]
+callee = "localforage.createInstance"
+
+[[neutral]]
+callee = "localforage.config"
+
+[[is]]
+name = "localforage.createInstance()"
+type = "LocalForage"
+
+# ---- @tanstack/query-core and svelte-query ----
+
+[[summary]]
+callee = "@tanstack/query-core.QueryClient.fetchQuery"
+from = "Arg(1).<object#queryFn>.ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/query-core.QueryClient.ensureQueryData"
+from = "Arg(1).<object#queryFn>.ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/query-core.QueryClient.fetchInfiniteQuery"
+from = "Arg(1).<object#queryFn>.ReturnValue"
+to = "Return(0).<object#pages>.{}"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/query-core.QueryClient.ensureInfiniteQueryData"
+from = "Arg(1).<object#queryFn>.ReturnValue"
+to = "Return(0).<object#pages>.{}"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/query-core.QueryClient.setQueryData"
+from = "Arg(2)"
+to = "ArgOut(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/query-core.QueryClient.getQueryData"
+from = "Arg(0).<object#data>"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "@tanstack/query-core.QueryClient.prefetchQuery"
+
+[[neutral]]
+callee = "@tanstack/query-core.QueryClient.invalidateQueries"
+
+[[neutral]]
+callee = "@tanstack/query-core.QueryClient.refetchQueries"
+
+[[neutral]]
+callee = "@tanstack/query-core.QueryClient.cancelQueries"
+
+[[neutral]]
+callee = "@tanstack/query-core.QueryClient.removeQueries"
+
+[[neutral]]
+callee = "@tanstack/query-core.QueryClient.resetQueries"
+
+[[neutral]]
+callee = "@tanstack/query-core.QueryClient.clear"
+
+[[summary]]
+callee = "@tanstack/svelte-query.QueryClient.fetchQuery"
+from = "Arg(1).<object#queryFn>.ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/svelte-query.QueryClient.ensureQueryData"
+from = "Arg(1).<object#queryFn>.ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/svelte-query.QueryClient.fetchInfiniteQuery"
+from = "Arg(1).<object#queryFn>.ReturnValue"
+to = "Return(0).<object#pages>.{}"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/svelte-query.QueryClient.ensureInfiniteQueryData"
+from = "Arg(1).<object#queryFn>.ReturnValue"
+to = "Return(0).<object#pages>.{}"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/svelte-query.QueryClient.setQueryData"
+from = "Arg(2)"
+to = "ArgOut(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/svelte-query.QueryClient.getQueryData"
+from = "Arg(0).<object#data>"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "@tanstack/svelte-query.QueryClient.prefetchQuery"
+
+[[neutral]]
+callee = "@tanstack/svelte-query.QueryClient.invalidateQueries"
+
+[[neutral]]
+callee = "@tanstack/svelte-query.QueryClient.refetchQueries"
+
+[[neutral]]
+callee = "@tanstack/svelte-query.QueryClient.cancelQueries"
+
+[[neutral]]
+callee = "@tanstack/svelte-query.QueryClient.removeQueries"
+
+[[neutral]]
+callee = "@tanstack/svelte-query.QueryClient.resetQueries"
+
+[[neutral]]
+callee = "@tanstack/svelte-query.QueryClient.clear"
+
+# an observer keeps the functions of its options
+
+[[summary]]
+callee = "@tanstack/query-core.QueryObserver"
+from = "Arg(1).<object#queryFn>.ReturnValue"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/query-core.QueryObserver.getCurrentResult"
+from = "Arg(0).<object#data>"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/query-core.QueryObserver.subscribe"
+from = "Arg(0).<object#data>"
+to = "Arg(1).Parameter(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/query-core.MutationObserver"
+from = "Arg(1).<object#mutationFn>"
+to = "Return(0).<object#mutationFn>"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/query-core.MutationObserver.mutate"
+from = "Arg(1)"
+to = "Arg(0).<object#mutationFn>.Parameter(0)"
+flow = "value"
+
+# createMutation(() => options): the result keeps the function that mutate calls
+
+[[summary]]
+callee = "@tanstack/svelte-query.createMutation"
+from = "Arg(0).ReturnValue.<object#mutationFn>"
+to = "Return(0).<object#mutationFn>"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/query-core.MutationObserverBaseResult.mutate"
+from = "Arg(1)"
+to = "Arg(0).<object#mutationFn>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/svelte-query.CreateBaseMutationResult.mutate"
+from = "Arg(1)"
+to = "Arg(0).<object#mutationFn>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "@tanstack/svelte-query.createMutation().mutate"
+from = "Arg(1)"
+to = "Arg(0).<object#mutationFn>.Parameter(0)"
+flow = "value"
+
+# ---- swr ----
+
+# useSWR(key, fetcher, config): the fetcher gets the key, data is what it gives back
+
+[[summary]]
+callee = "swr.SWRHook"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "swr.SWRHook"
+from = "Arg(1).ReturnValue"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "swr.SWRHook"
+from = "Arg(2).<object#fallbackData>"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "swr.SWRHook"
+from = "Arg(1).ReturnValue"
+to = "Arg(2).<object#onSuccess>.Parameter(0)"
+flow = "value"
+
+# useSWR(key, fetcher, config): the fetcher gets the key, data is what it gives back
+
+[[summary]]
+callee = "swr"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "swr"
+from = "Arg(1).ReturnValue"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "swr"
+from = "Arg(2).<object#fallbackData>"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "swr"
+from = "Arg(1).ReturnValue"
+to = "Arg(2).<object#onSuccess>.Parameter(0)"
+flow = "value"
+
+# useSWR(key, fetcher, config): the fetcher gets the key, data is what it gives back
+
+[[summary]]
+callee = "swr/immutable"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "swr/immutable"
+from = "Arg(1).ReturnValue"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "swr/immutable"
+from = "Arg(2).<object#fallbackData>"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "swr/immutable"
+from = "Arg(1).ReturnValue"
+to = "Arg(2).<object#onSuccess>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "swr.SWRMutationHook"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "swr.SWRMutationHook"
+from = "Arg(1)"
+to = "Return(0).<object#fetcher>"
+flow = "value"
+
+[[summary]]
+callee = "swr/mutation"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "swr/mutation"
+from = "Arg(1)"
+to = "Return(0).<object#fetcher>"
+flow = "value"
+
+[[summary]]
+callee = "swr.SWRMutationResponse.trigger"
+from = "Arg(1)"
+to = "Arg(0).<object#fetcher>.Parameter(1).<object#arg>"
+flow = "value"
+
+[[summary]]
+callee = "swr/mutation().trigger"
+from = "Arg(1)"
+to = "Arg(0).<object#fetcher>.Parameter(1).<object#arg>"
+flow = "value"
+
+[[neutral]]
+callee = "swr.ScopedMutator"
+
+[[neutral]]
+callee = "swr.mutate"
+
+# ---- react hooks ----
+
+[[summary]]
+callee = "react.useState"
+from = "Arg(0)"
+to = "Return(0).[0]"
+flow = "value"
+
+[[summary]]
+callee = "react.useState"
+from = "Arg(0).ReturnValue"
+to = "Return(0).[0]"
+flow = "value"
+
+[[summary]]
+callee = "react.useRef"
+from = "Arg(0)"
+to = "Return(0).<object#current>"
+flow = "value"
+
+[[summary]]
+callee = "react.useMemo"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "react.useCallback"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# useReducer(reducer, first, init)
+
+[[summary]]
+callee = "react.useReducer"
+from = "Arg(1)"
+to = "Return(0).[0]"
+flow = "value"
+
+[[summary]]
+callee = "react.useReducer"
+from = "Arg(0).ReturnValue"
+to = "Return(0).[0]"
+flow = "value"
+
+[[summary]]
+callee = "react.useReducer"
+from = "Arg(2).ReturnValue"
+to = "Return(0).[0]"
+flow = "value"
+
+[[summary]]
+callee = "react.useReducer"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "react.useReducer"
+from = "Arg(1)"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "react.createContext"
+from = "Arg(0)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "react.useContext"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+# the library calls the function; what it gives back stays in the library
+
+[[summary]]
+callee = "react.useEffect"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#cleanup>"
+flow = "value"
+
+[[summary]]
+callee = "react.useLayoutEffect"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#cleanup>"
+flow = "value"
+
+# ---- react-router: hooks ----
+
+# the parts of the address of the page are outside data
+
+[[source]]
+callee = "react-router.useParams"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "react-router.useSearchParams"
+out = "Return(0).[0]"
+request = true
+
+[[source]]
+callee = "react-router.useLocation"
+out = "Return(0).<object#pathname>"
+request = true
+
+[[source]]
+callee = "react-router.useLocation"
+out = "Return(0).<object#search>"
+request = true
+
+[[source]]
+callee = "react-router.useLocation"
+out = "Return(0).<object#hash>"
+request = true
+
+[[source]]
+callee = "react-router.useLocation"
+out = "Return(0).<object#state>"
+request = true
+
+[[sink]]
+callee = "react-router.NavigateFunction"
+arg = 0
+class = "redirect"
+text_only = true
+
+[[sink]]
+callee = "react-router.NavigateFunction"
+arg = 0
+path = "<object#pathname>"
+class = "redirect"
+
+[[neutral]]
+callee = "react-router.NavigateFunction"
+
+[[sink]]
+callee = "react-router.useNavigate()()"
+arg = 0
+class = "redirect"
+text_only = true
+
+[[sink]]
+callee = "react-router.useNavigate()()"
+arg = 0
+path = "<object#pathname>"
+class = "redirect"
+
+[[neutral]]
+callee = "react-router.useNavigate()()"
+
+[[sink]]
+callee = "react-router.RedirectFunction"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "react-router.redirect"
+arg = 0
+class = "redirect"
+
+[[neutral]]
+callee = "react-router.useLoaderData"
+
+[[neutral]]
+callee = "react-router.useSearchParams"
+
+[[neutral]]
+callee = "react-router.useNavigate"
+
+# the parts of the address of the page are outside data
+
+[[source]]
+callee = "react-router-dom.useParams"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "react-router-dom.useSearchParams"
+out = "Return(0).[0]"
+request = true
+
+[[source]]
+callee = "react-router-dom.useLocation"
+out = "Return(0).<object#pathname>"
+request = true
+
+[[source]]
+callee = "react-router-dom.useLocation"
+out = "Return(0).<object#search>"
+request = true
+
+[[source]]
+callee = "react-router-dom.useLocation"
+out = "Return(0).<object#hash>"
+request = true
+
+[[source]]
+callee = "react-router-dom.useLocation"
+out = "Return(0).<object#state>"
+request = true
+
+[[sink]]
+callee = "react-router-dom.NavigateFunction"
+arg = 0
+class = "redirect"
+text_only = true
+
+[[sink]]
+callee = "react-router-dom.NavigateFunction"
+arg = 0
+path = "<object#pathname>"
+class = "redirect"
+
+[[neutral]]
+callee = "react-router-dom.NavigateFunction"
+
+[[sink]]
+callee = "react-router-dom.useNavigate()()"
+arg = 0
+class = "redirect"
+text_only = true
+
+[[sink]]
+callee = "react-router-dom.useNavigate()()"
+arg = 0
+path = "<object#pathname>"
+class = "redirect"
+
+[[neutral]]
+callee = "react-router-dom.useNavigate()()"
+
+[[sink]]
+callee = "react-router-dom.RedirectFunction"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "react-router-dom.redirect"
+arg = 0
+class = "redirect"
+
+[[neutral]]
+callee = "react-router-dom.useLoaderData"
+
+[[neutral]]
+callee = "react-router-dom.useSearchParams"
+
+[[neutral]]
+callee = "react-router-dom.useNavigate"
+
+# ---- next/navigation: hooks ----
+
+[[source]]
+callee = "next.useSearchParams"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "next.useParams"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "next.usePathname"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "next.redirect"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "next.permanentRedirect"
+arg = 0
+class = "redirect"
+
+[[neutral]]
+callee = "next.redirect"
+
+[[neutral]]
+callee = "next.permanentRedirect"
+
+[[neutral]]
+callee = "next.useRouter"
+
+[[source]]
+callee = "next/navigation.useSearchParams"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "next/navigation.useParams"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "next/navigation.usePathname"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "next/navigation.redirect"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "next/navigation.permanentRedirect"
+arg = 0
+class = "redirect"
+
+[[neutral]]
+callee = "next/navigation.redirect"
+
+[[neutral]]
+callee = "next/navigation.permanentRedirect"
+
+[[neutral]]
+callee = "next/navigation.useRouter"
+
+[[sink]]
+callee = "next.AppRouterInstance.push"
+arg = 1
+class = "redirect"
+
+[[sink]]
+callee = "next.AppRouterInstance.replace"
+arg = 1
+class = "redirect"
+
+[[neutral]]
+callee = "next.AppRouterInstance.push"
+
+[[neutral]]
+callee = "next.AppRouterInstance.replace"
+
+[[neutral]]
+callee = "next.AppRouterInstance.prefetch"
+
+[[neutral]]
+callee = "next.AppRouterInstance.back"
+
+[[neutral]]
+callee = "next.AppRouterInstance.forward"
+
+[[neutral]]
+callee = "next.AppRouterInstance.refresh"
+
+[[sink]]
+callee = "next/navigation.useRouter().push"
+arg = 1
+class = "redirect"
+
+[[sink]]
+callee = "next/navigation.useRouter().replace"
+arg = 1
+class = "redirect"
+
+[[neutral]]
+callee = "next/navigation.useRouter().push"
+
+[[neutral]]
+callee = "next/navigation.useRouter().replace"
+
+[[neutral]]
+callee = "next/navigation.useRouter().prefetch"
+
+[[neutral]]
+callee = "next/navigation.useRouter().back"
+
+[[neutral]]
+callee = "next/navigation.useRouter().forward"
+
+[[neutral]]
+callee = "next/navigation.useRouter().refresh"
+
+[[is]]
+name = "next/navigation.useSearchParams()"
+type = "URLSearchParams"
+
+# ---- svelte/store ----
+
+[[summary]]
+callee = "svelte/store.writable"
+from = "Arg(0)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.readable"
+from = "Arg(0)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.Writable.set"
+from = "Arg(1)"
+to = "ArgOut(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.Writable.update"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.Writable.update"
+from = "Arg(1).ReturnValue"
+to = "ArgOut(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.writable().set"
+from = "Arg(1)"
+to = "ArgOut(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.writable().update"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.writable().update"
+from = "Arg(1).ReturnValue"
+to = "ArgOut(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.Readable.subscribe"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.writable().subscribe"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.readable().subscribe"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.derived().subscribe"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.get"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+# derived(store or list of stores, f)
+
+[[summary]]
+callee = "svelte/store.derived"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.derived"
+from = "Arg(0).{}.<object#value>"
+to = "Arg(1).Parameter(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "svelte/store.derived"
+from = "Arg(1).ReturnValue"
+to = "Return(0).<object#value>"
+flow = "value"
+
+# ---- jotai ----
+
+# atom(first) or atom(read)
+
+[[summary]]
+callee = "jotai.atom"
+from = "Arg(0)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "jotai.atom"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "jotai.useAtomValue"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "jotai.Getter"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "jotai.useAtom"
+from = "Arg(0).<object#value>"
+to = "Return(0).[0]"
+flow = "value"
+
+# without types the store is argument 0 of set and get
+
+[[summary]]
+callee = "jotai.createStore().set"
+from = "Arg(2)"
+to = "ArgOut(1).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "jotai.createStore().get"
+from = "Arg(1).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "jotai.useSetAtom"
+
+[[neutral]]
+callee = "jotai.Store.sub"
+
+[[neutral]]
+callee = "jotai.createStore().sub"
+
+# ---- redux and @reduxjs/toolkit ----
+
+# createStore(reducer, preloaded state)
+
+[[summary]]
+callee = "redux.createStore"
+from = "Arg(1)"
+to = "Return(0).<object#state>"
+flow = "value"
+
+[[summary]]
+callee = "redux.createStore"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#state>"
+flow = "value"
+
+[[summary]]
+callee = "redux.legacy_createStore"
+from = "Arg(1)"
+to = "Return(0).<object#state>"
+flow = "value"
+
+[[summary]]
+callee = "redux.legacy_createStore"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#state>"
+flow = "value"
+
+[[summary]]
+callee = "@reduxjs/toolkit.configureStore"
+from = "Arg(0).<object#preloadedState>"
+to = "Return(0).<object#state>"
+flow = "value"
+
+[[summary]]
+callee = "@reduxjs/toolkit.configureStore"
+from = "Arg(0).<object#reducer>.ReturnValue"
+to = "Return(0).<object#state>"
+flow = "value"
+
+[[summary]]
+callee = "redux.Store.getState"
+from = "Arg(0).<object#state>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "redux.createStore().getState"
+from = "Arg(0).<object#state>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@reduxjs/toolkit.configureStore().getState"
+from = "Arg(0).<object#state>"
+to = "Return(0)"
+flow = "value"
+
+# an action creator puts its argument into payload
+
+[[summary]]
+callee = "@reduxjs/toolkit.ActionCreatorWithPayload"
+from = "Arg(0)"
+to = "Return(0).<object#payload>"
+flow = "value"
+
+[[summary]]
+callee = "@reduxjs/toolkit.ActionCreatorWithOptionalPayload"
+from = "Arg(0)"
+to = "Return(0).<object#payload>"
+flow = "value"
+
+[[summary]]
+callee = "@reduxjs/toolkit.createAction()()"
+from = "Arg(0)"
+to = "Return(0).<object#payload>"
+flow = "value"
+
+[[neutral]]
+callee = "@reduxjs/toolkit.createAction"
+
+# ---- mobx ----
+
+[[summary]]
+callee = "mobx.IObservableFactory"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.observable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.toJS"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.IObservableFactory.box"
+from = "Arg(1)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "mobx.observable.box"
+from = "Arg(1)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "mobx.IObservableValue.set"
+from = "Arg(1)"
+to = "ArgOut(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "mobx.IObservableValue.get"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.observable.box().set"
+from = "Arg(1)"
+to = "ArgOut(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "mobx.observable.box().get"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.IComputedFactory"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "mobx.computed"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "mobx.IComputedValue.get"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.computed().get"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.reaction"
+from = "Arg(0).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.runInAction"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.IActionFactory"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.action"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "mobx.autorun"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#result>"
+flow = "value"
+
+[[neutral]]
+callee = "mobx.makeAutoObservable"
+
+[[neutral]]
+callee = "mobx.makeObservable"
+
+# ---- vue: ref, reactive, computed, watch ----
+
+[[summary]]
+callee = "@vue/reactivity.ref"
+from = "Arg(0)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.shallowRef"
+from = "Arg(0)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.reactive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.shallowReactive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.readonly"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.computed"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.unref"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.unref"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.toValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.toValue"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.toValue"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/reactivity.toRefs"
+from = "Arg(0).?"
+to = "Return(0).?.<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "vue.ref"
+from = "Arg(0)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "vue.shallowRef"
+from = "Arg(0)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "vue.reactive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.shallowReactive"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.readonly"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.computed"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "vue.unref"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.unref"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.toValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.toValue"
+from = "Arg(0).<object#value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.toValue"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.toRefs"
+from = "Arg(0).?"
+to = "Return(0).?.<object#value>"
+flow = "value"
+
+# watch(source, callback): the callback gets the new value of the source
+
+[[summary]]
+callee = "@vue/runtime-core.watch"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/runtime-core.watch"
+from = "Arg(0).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "@vue/runtime-core.watchEffect"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#result>"
+flow = "value"
+
+# watch(source, callback): the callback gets the new value of the source
+
+[[summary]]
+callee = "vue.watch"
+from = "Arg(0).<object#value>"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.watch"
+from = "Arg(0).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "vue.watchEffect"
+from = "Arg(0).ReturnValue"
+to = "Return(0).<object#result>"
+flow = "value"
+
+# ---- jquery ----
+
+# without types a chain has the name of each step
+
+[[is]]
+name = "jquery()"
+type = "JQuery"
+
+[[sink]]
+callee = "JQuery.html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "JQuery.html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "JQuery.append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "JQuery.append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "JQuery.prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "JQuery.prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "JQuery.after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "JQuery.after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "JQuery.before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "JQuery.before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "JQuery.replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "JQuery.replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "JQuery.wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "JQuery.wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "JQuery.wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "JQuery.wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "JQuery.wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "JQuery.wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "JQuery.load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "JQuery.text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "JQuery.val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().addClass().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().addClass().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().addClass().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().addClass().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().addClass().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().addClass().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().addClass().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().addClass().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().addClass().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().addClass().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().addClass().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().addClass().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().addClass().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().addClass().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().addClass().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().addClass().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().addClass().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().addClass().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().addClass().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().addClass().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().addClass().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().removeClass().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().removeClass().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().removeClass().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().removeClass().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().removeClass().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().removeClass().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().removeClass().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().removeClass().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().removeClass().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().removeClass().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().removeClass().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().removeClass().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().removeClass().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().removeClass().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().removeClass().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().removeClass().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().removeClass().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().removeClass().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().removeClass().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().removeClass().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().removeClass().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().attr().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().attr().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().attr().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().attr().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().attr().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().attr().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().attr().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().attr().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().attr().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().attr().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().attr().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().attr().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().attr().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().attr().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().attr().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().attr().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().attr().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().attr().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().attr().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().attr().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().attr().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().prop().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().prop().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().prop().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().prop().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().prop().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().prop().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().prop().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().prop().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().prop().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().prop().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().prop().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().prop().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().prop().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().prop().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().prop().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().prop().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().prop().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().prop().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().prop().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().prop().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().prop().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().css().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().css().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().css().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().css().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().css().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().css().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().css().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().css().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().css().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().css().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().css().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().css().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().css().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().css().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().css().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().css().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().css().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().css().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().css().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().css().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().css().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().find().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().find().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().find().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().find().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().find().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().find().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().find().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().find().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().find().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().find().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().find().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().find().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().find().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().find().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().find().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().find().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().find().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().find().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().find().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().find().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().find().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().parent().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().parent().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().parent().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().parent().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().parent().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().parent().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().parent().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().parent().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().parent().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().parent().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().parent().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().parent().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().parent().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().parent().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().parent().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().parent().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().parent().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().parent().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().parent().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().parent().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().parent().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().children().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().children().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().children().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().children().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().children().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().children().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().children().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().children().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().children().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().children().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().children().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().children().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().children().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().children().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().children().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().children().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().children().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().children().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().children().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().children().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().children().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().eq().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().eq().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().eq().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().eq().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().eq().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().eq().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().eq().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().eq().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().eq().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().eq().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().eq().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().eq().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().eq().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().eq().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().eq().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().eq().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().eq().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().eq().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().eq().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().eq().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().eq().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().first().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().first().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().first().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().first().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().first().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().first().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().first().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().first().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().first().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().first().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().first().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().first().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().first().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().first().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().first().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().first().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().first().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().first().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().first().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().first().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().first().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().filter().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().filter().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().filter().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().filter().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().filter().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().filter().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().filter().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().filter().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().filter().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().filter().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().filter().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().filter().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().filter().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().filter().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().filter().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().filter().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().filter().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().filter().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().filter().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().filter().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().filter().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().show().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().show().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().show().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().show().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().show().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().show().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().show().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().show().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().show().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().show().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().show().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().show().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().show().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().show().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().show().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().show().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().show().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().show().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().show().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().show().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().show().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().hide().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().hide().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().hide().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().hide().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().hide().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().hide().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().hide().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().hide().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().hide().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().hide().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().hide().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().hide().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().hide().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().hide().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().hide().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().hide().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().hide().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().hide().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().hide().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().hide().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().hide().val"
+out = "Return(0)"
+request = true
+
+[[sink]]
+callee = "jquery().on().html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().on().html"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().on().append"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().on().append"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().on().prepend"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().on().prepend"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().on().after"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().on().after"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().on().before"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().on().before"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().on().replaceWith"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().on().replaceWith"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().on().wrap"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().on().wrap"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().on().wrapAll"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().on().wrapAll"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().on().wrapInner"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "jquery().on().wrapInner"
+arg = 1
+path = "{}"
+class = "html"
+
+[[sink]]
+callee = "jquery().on().load"
+arg = 1
+class = "http"
+
+[[neutral]]
+callee = "jquery().on().text"
+
+# val() is the text of an input
+
+[[source]]
+callee = "jquery().on().val"
+out = "Return(0)"
+request = true
+
+# the static functions: with types the object is argument 0, without types the import has none
+
+[[sink]]
+callee = "JQueryStatic.parseHTML"
+arg = 1
+class = "html"
+
+[[sink]]
+callee = "JQueryStatic.globalEval"
+arg = 1
+class = "exec"
+
+# ajax(url, settings) or ajax(settings)
+
+[[sink]]
+callee = "JQueryStatic.ajax"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "JQueryStatic.ajax"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.ajax"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.ajax"
+arg = 2
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "JQueryStatic.ajax"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.ajax"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.get"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "JQueryStatic.get"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.get"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.post"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "JQueryStatic.post"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.post"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.getJSON"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "JQueryStatic.getJSON"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.getJSON"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.getScript"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "JQueryStatic.getScript"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.getScript"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.ajax"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "JQueryStatic.get"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "JQueryStatic.post"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "JQueryStatic.getJSON"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "JQueryStatic.getScript"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "JQueryStatic.get"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.post"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "JQueryStatic.getJSON"
+arg = 2
+class = "http_data"
+
+[[neutral]]
+callee = "JQueryStatic.ajax"
+
+[[neutral]]
+callee = "JQueryStatic.get"
+
+[[neutral]]
+callee = "JQueryStatic.post"
+
+[[neutral]]
+callee = "JQueryStatic.getJSON"
+
+[[neutral]]
+callee = "JQueryStatic.getScript"
+
+[[neutral]]
+callee = "JQueryStatic.parseHTML"
+
+[[neutral]]
+callee = "JQueryStatic.globalEval"
+
+[[summary]]
+callee = "JQueryStatic.each"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "JQueryStatic.map"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "JQueryStatic.map"
+from = "Arg(2).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "JQueryStatic.extend"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "JQueryStatic.extend"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[sink]]
+callee = "jquery.parseHTML"
+arg = 0
+class = "html"
+
+[[sink]]
+callee = "jquery.globalEval"
+arg = 0
+class = "exec"
+
+# ajax(url, settings) or ajax(settings)
+
+[[sink]]
+callee = "jquery.ajax"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "jquery.ajax"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.ajax"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.ajax"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "jquery.ajax"
+arg = 1
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.ajax"
+arg = 1
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.get"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "jquery.get"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.get"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.post"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "jquery.post"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.post"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.getJSON"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "jquery.getJSON"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.getJSON"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.getScript"
+arg = 0
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "jquery.getScript"
+arg = 0
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.getScript"
+arg = 0
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "jquery.ajax"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "jquery.get"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "jquery.post"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "jquery.getJSON"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "jquery.getScript"
+arg = 0
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "jquery.get"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "jquery.post"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "jquery.getJSON"
+arg = 1
+class = "http_data"
+
+[[neutral]]
+callee = "jquery.ajax"
+
+[[neutral]]
+callee = "jquery.get"
+
+[[neutral]]
+callee = "jquery.post"
+
+[[neutral]]
+callee = "jquery.getJSON"
+
+[[neutral]]
+callee = "jquery.getScript"
+
+[[neutral]]
+callee = "jquery.parseHTML"
+
+[[neutral]]
+callee = "jquery.globalEval"
+
+[[summary]]
+callee = "jquery.each"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "jquery.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "jquery.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "jquery.extend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "jquery.extend"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "jquery.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "JQueryStatic.trim"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"

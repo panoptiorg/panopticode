@@ -8,7 +8,7 @@ mod row;
 mod shared;
 mod weight;
 
-pub use content::{fitting, long_paths, set_long_paths, Content, ContentKind, Path, K};
+pub use content::{fitting, long_paths, set_long_paths, set_loops, Content, ContentKind, Path, K};
 pub use labels::{
     position_by_name, position_names, Labels, LabelsState, Look, Names, POS_AFTER, POS_FRAGMENT,
     POS_QUERY, POS_START,

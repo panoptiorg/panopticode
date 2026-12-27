@@ -8,17 +8,19 @@ fn main() {
     let mut cfg = prost_build::Config::new();
     cfg.compile_protos(&["../proto/cgf.proto", "../proto/summary.proto"], &["../proto"])
         .expect("compile protos");
-    build_in_rules(Path::new("../rules"));
+    for language in ["go", "typescript"] {
+        build_in_rules(&Path::new("../rules").join(language), language);
+    }
 }
 
-/// Writes the list of the files in `rules/` with their text: the program needs no files beside it.
-fn build_in_rules(folder: &Path) {
+/// Writes the list of the rule files of a language with their text: the program needs no files beside it.
+fn build_in_rules(folder: &Path, language: &str) {
     println!("cargo:rerun-if-changed={}", folder.display());
     let mut names: Vec<String> = fs::read_dir(folder)
         .expect("read the folder rules")
         .map(|entry| entry.expect("read the folder rules").file_name())
         .map(|name| name.into_string().expect("a rule file has a readable name"))
-        .filter(|name| name.ends_with(".toml") || name.ends_with(".txt"))
+        .filter(|name| name.ends_with(".toml"))
         .collect();
     names.sort();
     let mut list = String::from("&[\n");
@@ -29,5 +31,6 @@ fn build_in_rules(folder: &Path) {
     }
     list += "]\n";
     let out = env::var_os("OUT_DIR").expect("cargo sets OUT_DIR");
-    fs::write(Path::new(&out).join("rules.rs"), list).expect("write the list of the rules");
+    let file = Path::new(&out).join(format!("rules-{language}.rs"));
+    fs::write(file, list).expect("write the list of the rules");
 }

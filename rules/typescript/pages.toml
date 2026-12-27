@@ -1,0 +1,128 @@
+# Rules for the elements of web pages, in JSX and in Svelte templates.
+# The frontend writes an element as a call: `jsx.` and the name of the tag, with one object that holds the attributes.
+# The rules of `jsx.element` count for each element, and those of `jsx.component` for each component of a library.
+
+# ---- elements of a page (`<input>` is the call `jsx.input` with an object that holds the attributes) ----
+
+[[neutral]]
+callee = "jsx.element"
+
+[[neutral]]
+callee = "jsx.component"
+
+# What a person types: `event.target.value`, `bind:value={name}`.
+
+[[source]]
+callee = "jsx.input"
+out = "Return(0).<object#value>"
+request = true
+
+[[source]]
+callee = "jsx.textarea"
+out = "Return(0).<object#value>"
+request = true
+
+[[source]]
+callee = "jsx.input"
+out = "Return(0).<object#files>"
+request = true
+
+# A component of a library that gives a value back shows a field where a person types.
+
+[[source]]
+callee = "jsx.component"
+out = "Return(0).<object#value>"
+request = true
+
+# `{@html text}`, `dangerouslySetInnerHTML={{ __html: text }}`
+
+[[sink]]
+callee = "jsx.innerHTML"
+arg = 0
+class = "html"
+
+# ---- attributes that hold an address or a page ----
+
+[[sink]]
+callee = "jsx.a"
+arg = 0
+path = "<object#href>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.area"
+arg = 0
+path = "<object#href>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.form"
+arg = 0
+path = "<object#action>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.button"
+arg = 0
+path = "<object#formaction>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.input"
+arg = 0
+path = "<object#formaction>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.button"
+arg = 0
+path = "<object#formAction>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.input"
+arg = 0
+path = "<object#formAction>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.iframe"
+arg = 0
+path = "<object#src>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.frame"
+arg = 0
+path = "<object#src>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.embed"
+arg = 0
+path = "<object#src>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.object"
+arg = 0
+path = "<object#data>"
+class = "redirect"
+
+[[sink]]
+callee = "jsx.iframe"
+arg = 0
+path = "<object#srcdoc>"
+class = "html"
+
+[[sink]]
+callee = "jsx.iframe"
+arg = 0
+path = "<object#srcDoc>"
+class = "html"
+
+[[sink]]
+callee = "jsx.script"
+arg = 0
+path = "<object#src>"
+class = "exec"

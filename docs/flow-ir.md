@@ -1,4 +1,4 @@
-# Flow IR: the facts for the Go analysis
+# Flow IR: the facts for the analysis
 
 This page explains the file format that `panopticode scan` reads. It is for you
 if you write a frontend or want to read the facts. The other analysis, `taint`,
@@ -119,6 +119,24 @@ The engine refuses a file:
 
 The error names the file and the kind.
 
+### What the language allows
+
+Some rules are not the same in each language. The frontend states them one time, in
+`Manifest.language`. A statement that is absent is false, which is right for Go.
+
+| field | true when | what the engine does |
+|---|---|---|
+| `free_arguments` | a call can give more or fewer arguments than the function declares | It compares only the arguments that both sides have, and the first result. It also puts a limit on the work of one function, and of a group of functions that call each other, because one call can reach many functions. Over the limit, it solves them again with shorter paths. |
+| `types_by_shape` | two types with the same parts are the same type | Another type name does not make a call impossible. It has an effect only together with `free_arguments`. |
+| `named_interface_is_object` | a value whose type is an interface with a name is an object, never a text | Such a value is no text for a rule with `text_only`, and bytes are none too. A text has no fields: a rule for a field of an argument does not count when the argument is a text. |
+| `library_folders` | the file also has the code of installed libraries | The symbols of these functions start with one of the folders. The engine uses smaller limits for them. |
+
+The engine follows these statements for each function. So one program can have files of
+several languages.
+
+If the code at one place shows a fact, the frontend states it. If the fact needs the whole
+program, the engine finds it.
+
 ### What each frontend must give
 
 All names start with `FACT_`.
@@ -137,6 +155,45 @@ All names start with `FACT_`.
 
 List a kind also when the code has no such fact. "Analysed, and there is none"
 is a true statement.
+
+### Requests between services
+
+With `FACT_REQUESTS` a file says where services meet. Both sides write the same
+contract: `http:POST /users/{}`, `graphql:Mutation.createUser`, `kafka:orders`.
+
+- `Site.rpc` is the contract of a call. `Site.request` has the parts of the
+  arguments that go out, and `Site.response` the parts of the results that come
+  back. A Kafka call with a response and without a request gets a message.
+- `Site.host` is the host that the code says: `orders:8080`, or `/` for an
+  address without a host. `{ORDERS_URL}` is only a name for the host: the one of
+  the setting or of the variable that has it.
+- When a function of the project sends the request for its caller, the call of this
+  function has the address. Then the facts have one more site at this call, with the
+  callee `<request>:` and the name of the function. Its arguments are the values of
+  the caller that go out. The function itself keeps its own site.
+- `Endpoint.contract` is the contract of a handler. `Endpoint.requests` has the
+  parts of the request in its parameters. `Endpoint.answer` is the part with the
+  answer: in a parameter (`res.json(x)`), or with `result` in the first result.
+- `MessagePart.place` is the place on the wire: `body`, `query`, `path`,
+  `headers`, `args` (GraphQL), `data` (the answer of GraphQL), `value` and `key`
+  (Kafka). `names` are the names below it.
+- `FieldDef.wire` is the name of a field on the wire: `json:note`.
+- `Site.by_framework` marks a call that the framework makes, not the program. What
+  the entry gives back comes to this call. Each other caller of an entry gets
+  nothing of the request.
+
+For `http.Post(url, "application/json", bytes.NewReader(body))` with
+`body, _ := json.Marshal(NewNote{Text: text})`:
+
+```text
+site 3 cgf=3 CALL STATIC args=[13 14 12 9] results=[5 6] rpc=http:POST /post callee=net/http.Post
+  request 2  in body
+  request 3 example.com/web.NewNote in body
+  response 0.field(net/http.Response.Body)  in body
+```
+
+The call has three arguments. The text in argument 2 has no fields, so the
+frontend adds the value behind it as argument 3.
 
 ### What each optional kind adds
 
@@ -172,6 +229,15 @@ is a true statement.
   frontends of both services must write the same text. For a gRPC method it is
   the full name, `/shop.orders.v1.OrdersService/ListOrders`. A call of this
   method has the same name in `Site.rpc`.
+
+- `Site.like` is a second name for the function of a call. The rules of both names
+  count: an element of a page has the name of its tag, and the name for each
+  element.
+- The callee of a call of a function value can have a name too. It counts only when
+  a rule has this name. Without such a rule, the call is the call of the value.
+- `FieldDef.loops` marks a field that leads back to the type of its object, as
+  `next` in a list. A path goes through one such field and ends before the second
+  one.
 
 ## Streams
 

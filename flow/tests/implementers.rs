@@ -201,6 +201,7 @@ fn program(named: &[&str], load_too: bool) -> proto::FlowPackage {
     ];
     proto::FlowPackage {
         manifest: Some(proto::Manifest {
+            language: None,
             schema_version: 1,
             frontend: "test".into(),
             frontend_version: "0".into(),

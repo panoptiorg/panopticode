@@ -1,0 +1,57 @@
+# What a check tells about a value.
+# [[guard]]: after a call of `callee` that ended with `outcome`, the argument `arg` has the label.
+# A check marks a route. It does not delete the route.
+# `x === 'asc'` and `ROLES.includes(x)` with a list of constants need no row: the facts say what they tell.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- numbers ----
+
+[[guard]]
+callee = "Number.isInteger"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "Number.isSafeInteger"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "Number.isFinite"
+arg = 0
+outcome = "true"
+label = "number"
+
+# a text such as "12" passes too
+[[guard]]
+callee = "isFinite"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "isNaN"
+arg = 0
+outcome = "false"
+label = "number"
+
+# `typeof x.limit === 'number'`: the frontend writes the test as a call
+[[guard]]
+callee = "typeof.number"
+arg = 0
+outcome = "true"
+label = "number"
+
+[[guard]]
+callee = "typeof.boolean"
+arg = 0
+outcome = "true"
+label = "bool"
+
+[[neutral]]
+callee = "typeof.number"
+
+[[neutral]]
+callee = "typeof.boolean"

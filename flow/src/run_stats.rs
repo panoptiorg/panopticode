@@ -777,6 +777,7 @@ fn solver_events(sv: &Solver<MinSets>, events: &mut Events) {
     }
     events.insert("scc_round_limit".to_string(), st.scc_round_limit);
     events.insert("scc_work_limit".to_string(), st.scc_work_limit);
+    events.insert("scc_coarse_steps".to_string(), st.scc_coarse_steps);
     events.insert("scc_rounds".to_string(), st.scc_rounds);
     events.insert("scc_max_rounds".to_string(), st.scc_max_rounds);
     events.insert(
@@ -1711,6 +1712,7 @@ fn events_of_the_solver(events: &Events) -> Events {
         "guess_set_collapsed",
         "scc_round_limit",
         "scc_work_limit",
+        "scc_coarse_steps",
         "scc_rounds",
         "scc_max_rounds",
         "scc_components_over_two",
