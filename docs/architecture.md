@@ -1,4 +1,10 @@
-# Architecture
+# Architecture of `taint`
+
+This page is about `taint`, the analysis over CGF for all languages, and the
+commands that use it (`impact`, `summary`, `graph-dump`, `query`). The analysis
+of `scan` is in [how-it-works.md](how-it-works.md).
+
+`taint` is the older analysis. Version 2.0.0 will remove it.
 
 ## Components
 
@@ -6,12 +12,12 @@
 |---|---|---|
 | `pc-fe` | panoptife-go | loads a Go module, builds SSA and a dispatch call graph (VTA or CHA), writes CGF, one file per package |
 | `pc-fe-ts` | panoptife-ts | walks a TypeScript/Svelte repo with the TypeScript compiler API, writes the same CGF, one file per directory |
-| `panopticode` | this repo | loads any number of CGF directories into one program, computes summaries, composes across contracts, reconstructs routes, prints chains |
+| `panopticode taint` | this repo | loads any number of CGF directories into one program, computes summaries, composes across contracts, reconstructs routes, prints chains |
 
 The frontends make no security decisions. Every source, sink, sanitizer and
-propagator comes from the [catalog](catalog.md), which only the
-core reads. CGF files on disk are the only interface between the programs;
-the format is described in [cgf.md](cgf.md).
+propagator of `taint` comes from the [catalog](catalog.md), which only the
+core reads. CGF files on disk are the only interface between the frontends and
+`taint`; the format is described in [cgf.md](cgf.md).
 
 ## The rule everything rests on
 

@@ -1,0 +1,3314 @@
+# SQL text (class `sql`).
+# Only the text of a statement is an end. A bound value is not: it cannot change the statement.
+# A query builder has two places: `{"sql_text"}` for the text and `{"sql_args"}` for the bound values. The end reads the first one.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- database/sql ----
+
+[[sink]]
+callee = "(*database/sql.DB).ExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.DB).QueryContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.DB).QueryRowContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Tx).ExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Tx).QueryContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Tx).QueryRowContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Conn).ExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Conn).QueryContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Conn).QueryRowContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.DB).Exec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.DB).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.DB).QueryRow"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Tx).Exec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Tx).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Tx).QueryRow"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.DB).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.DB).PrepareContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Tx).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Tx).PrepareContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*database/sql.Conn).PrepareContext"
+arg = 2
+class = "sql"
+
+# ---- entgo.io/ent/dialect ----
+
+[[sink]]
+callee = "(entgo.io/ent/dialect.ExecQuerier).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(entgo.io/ent/dialect.ExecQuerier).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(entgo.io/ent/dialect.Driver).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(entgo.io/ent/dialect.Driver).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(entgo.io/ent/dialect.Tx).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(entgo.io/ent/dialect.Tx).Query"
+arg = 2
+class = "sql"
+
+# ---- entgo.io/ent/dialect/sql ----
+
+[[sink]]
+callee = "entgo.io/ent/dialect/sql.Raw"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "entgo.io/ent/dialect/sql.Expr"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "entgo.io/ent/dialect/sql.ExprP"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "(entgo.io/ent/dialect/sql.Conn).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(entgo.io/ent/dialect/sql.Conn).Query"
+arg = 2
+class = "sql"
+
+# ---- github.com/ClickHouse/clickhouse-go/v2/lib/driver ----
+
+[[sink]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).Select"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).PrepareBatch"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/ClickHouse/clickhouse-go/v2/lib/driver.Conn).AsyncInsert"
+arg = 2
+class = "sql"
+
+# ---- github.com/Masterminds/squirrel ----
+
+# ToSql renders the builder: the {"sql_text"} content is the query text (a
+# sql sink), the {"sql_args"} content is the bound parameters.
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).ToSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).ToSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).ToSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).ToSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).MustSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).MustSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).MustSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).MustSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.Expr"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.Select"
+arg = 0
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.CaseBuilder).MustSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.CaseBuilder).ToSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.ExecContextWith"
+arg = 2
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.ExecWith"
+arg = 1
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.QueryContextWith"
+arg = 2
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.QueryRowContextWith"
+arg = 2
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.QueryRowWith"
+arg = 1
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "github.com/Masterminds/squirrel.QueryWith"
+arg = 1
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Exec"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Query"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).QueryRow"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).Scan"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).ExecContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).QueryContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).QueryRowContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.SelectBuilder).ScanContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Exec"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Query"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).QueryRow"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).Scan"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).ExecContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).QueryContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).QueryRowContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.UpdateBuilder).ScanContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Exec"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Query"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).QueryRow"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).Scan"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).ExecContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).QueryContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).QueryRowContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.InsertBuilder).ScanContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Exec"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).Query"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).ExecContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/Masterminds/squirrel.DeleteBuilder).QueryContext"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+# ---- github.com/aarondl/sqlboiler/v4/queries ----
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.Raw"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.RawG"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendWhere"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendHaving"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendIn"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendNotIn"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendInnerJoin"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendLeftOuterJoin"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendRightOuterJoin"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendFullOuterJoin"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendOrderBy"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendGroupBy"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendWith"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendFrom"
+arg = 1
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries.AppendSelect"
+arg = 1
+path = "[]"
+class = "sql"
+
+# ---- github.com/aarondl/sqlboiler/v4/queries/qm ----
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.SQL"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.Where"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.And"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.Or"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.WhereIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.AndIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.OrIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.WhereNotIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.AndNotIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.OrNotIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.Having"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.OrderBy"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.GroupBy"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.From"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.InnerJoin"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.LeftOuterJoin"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.RightOuterJoin"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.FullOuterJoin"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.Distinct"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.For"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.With"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/aarondl/sqlboiler/v4/queries/qm.Select"
+arg = 0
+path = "[]"
+class = "sql"
+
+# ---- github.com/apache/cassandra-gocql-driver/v2 ----
+
+[[sink]]
+callee = "(*github.com/apache/cassandra-gocql-driver/v2.Session).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/apache/cassandra-gocql-driver/v2.Batch).Query"
+arg = 1
+class = "sql"
+
+# ---- github.com/beego/beego/v2/client/orm ----
+
+[[sink]]
+callee = "(github.com/beego/beego/v2/client/orm.DML).RawWithCtx"
+arg = 2
+class = "sql"
+
+# ---- github.com/doug-martin/goqu/v9 ----
+
+[[sink]]
+callee = "github.com/doug-martin/goqu/v9.L"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/doug-martin/goqu/v9.Literal"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).Exec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).QueryRow"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).QueryContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).QueryRowContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).PrepareContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanStructs"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanStruct"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanVals"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanVal"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanStructsContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanStructContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanValsContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.Database).ScanValContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).Exec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).QueryRow"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).QueryContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).QueryRowContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).PrepareContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanStructs"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanStruct"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanVals"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanVal"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanStructsContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanStructContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanValsContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).ScanValContext"
+arg = 3
+class = "sql"
+
+# ---- github.com/georgysavva/scany/pgxscan ----
+
+[[sink]]
+callee = "github.com/georgysavva/scany/pgxscan.Get"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/pgxscan.Select"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).Get"
+arg = 4
+class = "sql"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/pgxscan.API).Select"
+arg = 4
+class = "sql"
+
+# ---- github.com/georgysavva/scany/sqlscan ----
+
+[[sink]]
+callee = "github.com/georgysavva/scany/sqlscan.Get"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/sqlscan.Select"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).Get"
+arg = 4
+class = "sql"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/sqlscan.API).Select"
+arg = 4
+class = "sql"
+
+# ---- github.com/georgysavva/scany/v2/pgxscan ----
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.Querier).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.Get"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/v2/pgxscan.Select"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).Get"
+arg = 4
+class = "sql"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/v2/pgxscan.API).Select"
+arg = 4
+class = "sql"
+
+# ---- github.com/georgysavva/scany/v2/sqlscan ----
+
+[[sink]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.Get"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "github.com/georgysavva/scany/v2/sqlscan.Select"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).Get"
+arg = 4
+class = "sql"
+
+[[sink]]
+callee = "(github.com/georgysavva/scany/v2/sqlscan.API).Select"
+arg = 4
+class = "sql"
+
+# ---- github.com/go-jet/jet/v2/postgres ----
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.Statement).Sql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.Statement).ToSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.Statement).DebugSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.SelectStatement).Sql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.SelectStatement).ToSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.SelectStatement).DebugSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.InsertStatement).Sql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.InsertStatement).ToSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.InsertStatement).DebugSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.UpdateStatement).Sql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.UpdateStatement).ToSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.UpdateStatement).DebugSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.DeleteStatement).Sql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.DeleteStatement).ToSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-jet/jet/v2/postgres.DeleteStatement).DebugSql"
+arg = 0
+path = '{"sql_text"}'
+class = "sql"
+
+# ---- github.com/go-pg/pg/v10 ----
+# `DB` and `Conn` have the methods of `baseDB`.
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).Exec"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).ExecContext"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).ExecOne"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).ExecOneContext"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).Query"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).QueryContext"
+arg = 3
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).QueryOne"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).QueryOneContext"
+arg = 3
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.baseDB).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.Tx).Exec"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.Tx).ExecContext"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.Tx).ExecOne"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.Tx).ExecOneContext"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.Tx).Query"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.Tx).QueryContext"
+arg = 3
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.Tx).QueryOne"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.Tx).QueryOneContext"
+arg = 3
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10.Tx).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10.DBI).Exec"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10.DBI).ExecContext"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10.DBI).ExecOne"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10.DBI).ExecOneContext"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10.DBI).Query"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10.DBI).QueryContext"
+arg = 3
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10.DBI).QueryOne"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10.DBI).QueryOneContext"
+arg = 3
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "github.com/go-pg/pg/v10.SafeQuery"
+arg = 0
+class = "sql"
+
+# ---- github.com/go-pg/pg/v10/orm ----
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).Exec"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).ExecContext"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).ExecOne"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).ExecOneContext"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).Query"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).QueryContext"
+arg = 3
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).QueryOne"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.DB).QueryOneContext"
+arg = 3
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).ColumnExpr"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).DistinctOn"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).For"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).GroupExpr"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).Having"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).Join"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).JoinOn"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).JoinOnOr"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).OrderExpr"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).Set"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).TableExpr"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).Where"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).WhereIn"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).WhereInMulti"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).WhereInOr"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/go-pg/pg/v10/orm.Query).WhereOr"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/go-pg/pg/v10/orm.SafeQuery"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.Query).Returning"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.Query).OnConflict"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/go-pg/pg/v10/orm.Query).Value"
+arg = 2
+class = "sql"
+
+# ---- github.com/go-xorm/builder ----
+
+[[sink]]
+callee = "github.com/go-xorm/builder.Expr"
+arg = 0
+class = "sql"
+
+# ---- github.com/go-xorm/xorm ----
+
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).SetExpr"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).SetExpr"
+arg = 2
+class = "sql"
+text_only = true
+
+# ---- github.com/gocql/gocql ----
+
+[[sink]]
+callee = "(*github.com/gocql/gocql.Session).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gocql/gocql.Session).Bind"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gocql/gocql.Batch).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gocql/gocql.Batch).Bind"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocql/gocql.Session).ExecuteBatch"
+arg = 1
+path = "<github.com/gocql/gocql.Batch#Entries>.[].<github.com/gocql/gocql.BatchEntry#Stmt>"
+class = "sql"
+
+# ---- github.com/gocraft/dbr ----
+
+[[sink]]
+callee = "github.com/gocraft/dbr.SelectBySql"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/gocraft/dbr.InsertBySql"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/gocraft/dbr.UpdateBySql"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/gocraft/dbr.DeleteBySql"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/gocraft/dbr.Expr"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.Session).SelectBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.Session).InsertBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.Session).UpdateBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.Session).DeleteBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.Tx).SelectBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.Tx).InsertBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.Tx).UpdateBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.Tx).DeleteBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.SelectStmt).Where"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.SelectStmt).Having"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.SelectStmt).OrderBy"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.SelectStmt).OrderAsc"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.SelectStmt).OrderDesc"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.SelectStmt).OrderDir"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.SelectStmt).Suffix"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.UpdateStmt).Where"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.DeleteStmt).Where"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr.SelectStmt).GroupBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+# ---- github.com/gocraft/dbr/v2 ----
+
+[[sink]]
+callee = "github.com/gocraft/dbr/v2.SelectBySql"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/gocraft/dbr/v2.InsertBySql"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/gocraft/dbr/v2.UpdateBySql"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/gocraft/dbr/v2.DeleteBySql"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/gocraft/dbr/v2.Expr"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.Session).SelectBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.Session).InsertBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.Session).UpdateBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.Session).DeleteBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.Tx).SelectBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.Tx).InsertBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.Tx).UpdateBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.Tx).DeleteBySql"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.SelectStmt).Where"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.SelectStmt).Having"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.SelectStmt).OrderBy"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.SelectStmt).OrderAsc"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.SelectStmt).OrderDesc"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.SelectStmt).OrderDir"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.SelectStmt).Suffix"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.UpdateStmt).Where"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.DeleteStmt).Where"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gocraft/dbr/v2.SelectStmt).GroupBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+# ---- github.com/gogf/gf/v2/database/gdb ----
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetAll"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetArray"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetCount"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetOne"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetValue"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).Prepare"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).GetScan"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).Raw"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).DoExec"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).DoQuery"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/gogf/gf/v2/database/gdb.Core).DoPrepare"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetAll"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetArray"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetCount"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetOne"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetValue"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).Prepare"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).GetScan"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).Raw"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).DoExec"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).DoQuery"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.DB).DoPrepare"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).Exec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetAll"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetCount"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetOne"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetValue"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).Raw"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetScan"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetStruct"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/gogf/gf/v2/database/gdb.TX).GetStructs"
+arg = 2
+class = "sql"
+
+# ---- github.com/huandu/go-sqlbuilder ----
+
+[[sink]]
+callee = "github.com/huandu/go-sqlbuilder.Build"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/huandu/go-sqlbuilder.Buildf"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/huandu/go-sqlbuilder.BuildNamed"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/huandu/go-sqlbuilder.Raw"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).SQL"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.InsertBuilder).SQL"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.UpdateBuilder).SQL"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.DeleteBuilder).SQL"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).OrderByDesc"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.UpdateBuilder).OrderByDesc"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.DeleteBuilder).OrderByDesc"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).Where"
+arg = 1
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.UpdateBuilder).Where"
+arg = 1
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.DeleteBuilder).Where"
+arg = 1
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).Having"
+arg = 1
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).OrderBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.UpdateBuilder).OrderBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.DeleteBuilder).OrderBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "(github.com/huandu/go-sqlbuilder.SelectBuilder).GroupBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+# ---- github.com/jackc/pgconn ----
+
+[[sink]]
+callee = "(github.com/jackc/pgconn.PgConn).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgconn.PgConn).ExecParams"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgconn.PgConn).Prepare"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgconn.PgConn).CopyFrom"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgconn.PgConn).CopyTo"
+arg = 3
+class = "sql"
+
+# ---- github.com/jackc/pgx/v4 ----
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4.Conn).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4.Conn).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4.Conn).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4.Conn).QueryFunc"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4.Conn).Prepare"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v4.Tx).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v4.Tx).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v4.Tx).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v4.Tx).QueryFunc"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v4.Tx).Prepare"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4.Batch).Queue"
+arg = 1
+class = "sql"
+
+# ---- github.com/jackc/pgx/v4/pgxpool ----
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Pool).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Pool).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Pool).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Pool).QueryFunc"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Conn).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Conn).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Conn).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Conn).QueryFunc"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Tx).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Tx).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Tx).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Tx).QueryFunc"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Tx).Prepare"
+arg = 3
+class = "sql"
+
+# ---- github.com/jackc/pgx/v5 ----
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5.Conn).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5.Conn).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5.Conn).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5.Batch).Queue"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5.Tx).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5.Tx).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5.Tx).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5.Conn).Prepare"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5.Tx).Prepare"
+arg = 3
+class = "sql"
+
+# ---- github.com/jackc/pgx/v5/pgconn ----
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5/pgconn.PgConn).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5/pgconn.PgConn).ExecParams"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5/pgconn.PgConn).Prepare"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5/pgconn.PgConn).CopyFrom"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jackc/pgx/v5/pgconn.PgConn).CopyTo"
+arg = 3
+class = "sql"
+
+# ---- github.com/jackc/pgx/v5/pgxpool ----
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Pool).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Pool).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Pool).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Conn).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Conn).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Conn).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Tx).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Tx).Query"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Tx).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jackc/pgx/v5/pgxpool.Tx).Prepare"
+arg = 3
+class = "sql"
+
+# ---- github.com/jmoiron/sqlx ----
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).Select"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).Get"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).SelectContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).GetContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).NamedExec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).NamedQuery"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).NamedExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.DB).NamedQueryContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).Select"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).Get"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).SelectContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).GetContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).NamedExec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).NamedQuery"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Tx).NamedExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.Select"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.Get"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.SelectContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.GetContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.DB).Queryx"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.DB).QueryxContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.DB).QueryRowx"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.DB).QueryRowxContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.DB).MustExec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.DB).MustExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.DB).Preparex"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.DB).PreparexContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.DB).PrepareNamed"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.DB).PrepareNamedContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Tx).Queryx"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Tx).QueryxContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Tx).QueryRowx"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Tx).QueryRowxContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Tx).MustExec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Tx).MustExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Tx).Preparex"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Tx).PreparexContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Tx).PrepareNamed"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Tx).PrepareNamedContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Conn).GetContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Conn).SelectContext"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Conn).QueryxContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Conn).QueryRowxContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(*github.com/jmoiron/sqlx.Conn).PreparexContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.MustExec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.MustExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.NamedExec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.NamedExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.NamedQuery"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.NamedQueryContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.Preparex"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/jmoiron/sqlx.PreparexContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Queryer).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Queryer).Queryx"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Queryer).QueryRowx"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.QueryerContext).QueryContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.QueryerContext).QueryxContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.QueryerContext).QueryRowxContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Execer).Exec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.ExecerContext).ExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.Preparer).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/jmoiron/sqlx.PreparerContext).PrepareContext"
+arg = 2
+class = "sql"
+
+# ---- github.com/upper/db/v4 ----
+
+[[sink]]
+callee = "github.com/upper/db/v4.Raw"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "(github.com/upper/db/v4.SQL).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/upper/db/v4.SQL).QueryRow"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/upper/db/v4.SQL).Exec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/upper/db/v4.SQL).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/upper/db/v4.SQL).Iterator"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/upper/db/v4.SQL).QueryContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/upper/db/v4.SQL).QueryRowContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/upper/db/v4.SQL).ExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/upper/db/v4.SQL).PrepareContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/upper/db/v4.SQL).IteratorContext"
+arg = 2
+class = "sql"
+
+# ---- github.com/uptrace/bun ----
+
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).Join"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).JoinOn"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).JoinOnOr"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.UpdateQuery).Set"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.UpdateQuery).Join"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.UpdateQuery).OrderExpr"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.UpdateQuery).Returning"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.UpdateQuery).Value"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.UpdateQuery).SetColumn"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.InsertQuery).On"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.InsertQuery).Set"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.InsertQuery).Returning"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.InsertQuery).Value"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.DeleteQuery).OrderExpr"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.DeleteQuery).Returning"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.MergeQuery).On"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.MergeQuery).Using"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.MergeQuery).When"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.MergeQuery).WhenInsert"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.MergeQuery).WhenUpdate"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.MergeQuery).WhenDelete"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.MergeQuery).Returning"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.ValuesQuery).Value"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.Tx).Exec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.Tx).Query"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.Tx).QueryRow"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.Tx).NewRaw"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.Tx).ExecContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.Tx).QueryContext"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/uptrace/bun.Tx).QueryRowContext"
+arg = 2
+class = "sql"
+
+# ---- github.com/volatiletech/sqlboiler/v4/queries ----
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.Raw"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.RawG"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendWhere"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendHaving"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendIn"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendNotIn"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendInnerJoin"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendLeftOuterJoin"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendRightOuterJoin"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendFullOuterJoin"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendOrderBy"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendGroupBy"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendWith"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendFrom"
+arg = 1
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries.AppendSelect"
+arg = 1
+path = "[]"
+class = "sql"
+
+# ---- github.com/volatiletech/sqlboiler/v4/queries/qm ----
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.SQL"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.Where"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.And"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.Or"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.WhereIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.AndIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.OrIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.WhereNotIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.AndNotIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.OrNotIn"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.Having"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.OrderBy"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.GroupBy"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.From"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.InnerJoin"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.LeftOuterJoin"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.RightOuterJoin"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.FullOuterJoin"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.Distinct"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.For"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.With"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "github.com/volatiletech/sqlboiler/v4/queries/qm.Select"
+arg = 0
+path = "[]"
+class = "sql"
+
+# ---- github.com/zeromicro/go-zero/core/stores/sqlc ----
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).ExecNoCache"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).ExecNoCacheCtx"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowNoCache"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowPartialNoCache"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowsNoCache"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowsPartialNoCache"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowNoCacheCtx"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowPartialNoCacheCtx"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowsNoCacheCtx"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlc.CachedConn).QueryRowsPartialNoCacheCtx"
+arg = 3
+class = "sql"
+
+# ---- github.com/zeromicro/go-zero/core/stores/sqlx ----
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).Exec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).Exec"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).Prepare"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).ExecCtx"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).PrepareCtx"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowPartial"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRows"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowsPartial"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).ExecCtx"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).PrepareCtx"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRow"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowPartial"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRows"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowsPartial"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowCtx"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowPartialCtx"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowsCtx"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.Session).QueryRowsPartialCtx"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowCtx"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowPartialCtx"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowsCtx"
+arg = 3
+class = "sql"
+
+[[sink]]
+callee = "(github.com/zeromicro/go-zero/core/stores/sqlx.SqlConn).QueryRowsPartialCtx"
+arg = 3
+class = "sql"
+
+# ---- gorm.io/gorm ----
+
+[[sink]]
+callee = "gorm.io/gorm.Expr"
+arg = 0
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.DB).InnerJoins"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.DB).Select"
+arg = 1
+path = "[]"
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.DB).Where"
+arg = 1
+path = "<gorm.io/gorm/clause.Expr#SQL>"
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.DB).Or"
+arg = 1
+path = "<gorm.io/gorm/clause.Expr#SQL>"
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.DB).Not"
+arg = 1
+path = "<gorm.io/gorm/clause.Expr#SQL>"
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.DB).Having"
+arg = 1
+path = "<gorm.io/gorm/clause.Expr#SQL>"
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.DB).Order"
+arg = 1
+path = "<gorm.io/gorm/clause.Expr#SQL>"
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.DB).Clauses"
+arg = 1
+path = "[].<gorm.io/gorm/clause.Expr#SQL>"
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.Interface).Raw"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.Interface).Exec"
+arg = 2
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.CreateInterface).Where"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.CreateInterface).Not"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.CreateInterface).Or"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.CreateInterface).Having"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.CreateInterface).Order"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.CreateInterface).Select"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.CreateInterface).Group"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.CreateInterface).Table"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.ChainInterface).Where"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.ChainInterface).Not"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.ChainInterface).Or"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.ChainInterface).Having"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.ChainInterface).Order"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.ChainInterface).Select"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.ChainInterface).Group"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.ChainInterface).Table"
+arg = 1
+class = "sql"
+
+[[sink]]
+callee = "(gorm.io/gorm.JoinBuilder).Where"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.JoinBuilder).Not"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.JoinBuilder).Or"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.PreloadBuilder).Where"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.PreloadBuilder).Not"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.PreloadBuilder).Or"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(gorm.io/gorm.PreloadBuilder).Order"
+arg = 1
+class = "sql"
+text_only = true
+
+# ---- xorm.io/builder ----
+
+[[sink]]
+callee = "xorm.io/builder.Expr"
+arg = 0
+class = "sql"
+
+# ---- xorm.io/xorm ----
+
+[[sink]]
+callee = "(xorm.io/xorm.Engine).SetExpr"
+arg = 2
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "(xorm.io/xorm.Session).SetExpr"
+arg = 2
+class = "sql"
+text_only = true

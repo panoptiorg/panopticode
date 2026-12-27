@@ -1,0 +1,232 @@
+package main
+
+import "github.com/google/uuid"
+
+type Item struct {
+	N    int
+	Note string
+	Next *Item
+}
+
+type Req struct {
+	Vals []Item
+	A, B Item
+	P    *Item
+	Id   string
+	Kind string
+	N    int
+	Many map[string]Item
+}
+
+func best() {
+	r := GetRequest()
+	var p *Item
+	for i := range r.Vals {
+		v := &r.Vals[i]
+		if p == nil || v.N > p.N {
+			p = v
+		}
+	}
+	Log(p.Note) // 30: text
+}
+
+func found() {
+	r := GetRequest()
+	var p *Item
+	for i := range r.Vals {
+		if r.Vals[i].N == 3 {
+			p = &r.Vals[i]
+			break
+		}
+	}
+	if p == nil {
+		return
+	}
+	Log(p.Note) // 45: text
+}
+
+func either() {
+	r := GetRequest()
+	var p *Item
+	if r.N > 2 {
+		p = &r.A
+	} else {
+		p = &r.B
+	}
+	Log(p.Note) // 56: text
+}
+
+func eitherOnlyElse() {
+	r := GetRequest()
+	p := &Item{}
+	if r.N > 2 {
+		p.N = 1
+	} else {
+		p = &r.B
+	}
+	Log(p.Note) // 67: text
+}
+
+func oneOf() {
+	r := GetRequest()
+	var p *Item
+	switch r.Kind {
+	case "a":
+		p = &r.A
+	case "b":
+		p = &r.B
+	default:
+		p = r.P
+	}
+	Log(p.Note) // 81: text
+}
+
+func textAddress() {
+	r := GetRequest()
+	var s *string
+	if r.N > 2 {
+		x := "none"
+		s = &x
+	} else {
+		s = &r.Id
+	}
+	Log(*s) // 93: text
+}
+
+func textInLoop() {
+	r := GetRequest()
+	x := ""
+	s := &x
+	for i := 0; i < r.N; i++ {
+		s = &r.Vals[i].Note
+	}
+	Log(*s) // 103: text
+}
+
+func made() {
+	r := GetRequest()
+	var p *Item
+	for _, v := range r.Vals {
+		if v.N > 2 {
+			p = &Item{Note: v.Note}
+		}
+	}
+	Log(p.Note) // 114: text
+}
+
+func value() {
+	r := GetRequest()
+	var x Item
+	for _, v := range r.Vals {
+		if v.N > x.N {
+			x = v
+		}
+	}
+	Log(x.Note) // 125: text
+}
+
+func list() {
+	r := GetRequest()
+	p := r.P
+	for p.Next != nil {
+		p = p.Next
+	}
+	Log(p.Note) // 134: text
+}
+
+func writeThrough() {
+	r := GetRequest()
+	o := &Req{Vals: make([]Item, 3)}
+	var p *Item
+	for i := range o.Vals {
+		if i == r.N {
+			p = &o.Vals[i]
+		}
+	}
+	p.Note = r.Id
+	for _, v := range o.Vals {
+		Log(v.Note) // 148: text
+	}
+}
+
+func writeEither() {
+	r := GetRequest()
+	o := &Req{}
+	var p *Item
+	if r.N > 2 {
+		p = &o.A
+	} else {
+		p = &o.B
+	}
+	p.Note = r.Id
+	Log(o.B.Note) // 162: text
+	Log(o.A.Note) // 163: text
+}
+
+func given(p *Item) string { return p.Note }
+
+func givenInLoop() {
+	r := GetRequest()
+	var p *Item
+	for i := range r.Vals {
+		if p != nil {
+			Log(given(p)) // 173: text
+		}
+		p = &r.Vals[i]
+	}
+}
+
+func inElse() *Item {
+	r := GetRequest()
+	if r.N > 2 {
+		return &r.A
+	}
+	return &r.B
+}
+
+func returned() {
+	Log(inElse().Note) // 188: text
+}
+
+func inMap() {
+	r := GetRequest()
+	var s string
+	for _, v := range r.Many {
+		if v.N > 1 {
+			s = v.Note
+		}
+	}
+	Log(s) // 199: text
+}
+
+func function() {
+	r := GetRequest()
+	var f func() string
+	if r.N > 2 {
+		f = func() string { return "none" }
+	} else {
+		f = func() string { return r.Id }
+	}
+	Log(f()) // 210: text
+}
+
+func checked() {
+	r := GetRequest()
+	var s *string
+	if r.N > 2 {
+		s = &r.Kind
+	} else {
+		s = &r.Id
+	}
+	if _, err := uuid.Parse(*s); err != nil {
+		return
+	}
+	Log(*s)   // 224: value
+	Log(r.Id) // 225: text
+}
+
+func main() {
+	for _, f := range []func(){best, found, either, eitherOnlyElse, oneOf, textAddress, textInLoop, made, value, list, writeThrough, writeEither, givenInLoop, returned, inMap, function, checked} {
+		f()
+	}
+}

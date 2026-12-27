@@ -13,7 +13,7 @@ use std::path::PathBuf;
 use std::process::Command;
 
 #[derive(Parser)]
-#[command(name = "panopticode", version, about = "Compositional cross-repo taint analysis")]
+#[command(name = "panopticode", version, about = "Follows data through code: across functions, repositories and services")]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -21,7 +21,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Extract a repo → CGF via the Go frontend (pc-fe).
+    /// Run the Go frontend `pc-fe`: read a repository, write CGF
+    #[command(display_order = 7)]
     Extract {
         #[arg(long)]
         repo: String,
@@ -34,8 +35,8 @@ enum Cmd {
         #[arg(long, default_value = "pc-fe")]
         fe: String,
     },
-    /// Load CGF dir(s), run summary-based taint, print chains (JSON).
-    /// Multiple --cgf dirs compose cross-repo at invokes_remote sites.
+    /// Find the paths from sources to sinks in CGF of one or more repositories, for all languages
+    #[command(display_order = 5)]
     Taint {
         #[arg(long = "cgf", required = true)]
         cgf: Vec<PathBuf>,
@@ -61,8 +62,8 @@ enum Cmd {
         #[arg(long = "trace-fn")]
         trace_fn: Option<String>,
         /// only emit these event kinds (csv, e.g. `chain,widen`). The full
-        /// trace does not scale — at --heap-slots-scope=all it extrapolates to
-        /// ~50 GB — and fallback attribution reads only chain+widen.
+        /// trace of a large program can have tens of GB, above all with
+        /// --heap-slots-scope=all; most questions need only chain+widen.
         #[arg(long = "trace-events")]
         trace_events: Option<String>,
         /// Do not let the default leaf taint an `error`-typed
@@ -156,12 +157,14 @@ enum Cmd {
         #[arg(long, hide = true)]
         verify_routes: bool,
     },
-    /// Dump the loaded function/contract counts.
+    /// Count what is in the CGF: functions and contracts
+    #[command(display_order = 9)]
     GraphDump {
         #[arg(long = "cgf", required = true)]
         cgf: Vec<PathBuf>,
     },
-    /// Debug: print computed summaries for functions matching a substring.
+    /// Print the summaries that `taint` makes for the functions whose names contain a text
+    #[command(display_order = 8)]
     Summary {
         #[arg(long = "cgf", required = true)]
         cgf: Vec<PathBuf>,
@@ -174,8 +177,8 @@ enum Cmd {
         #[arg(long)]
         threads: Option<u32>,
     },
-    /// MR impact report: re-extract repo at head (pc-fe --mode mr), reuse the
-    /// summary store for unchanged fns, emit ImpactReport JSON.
+    /// Report what a merge request changes in the result of `taint`. Needs a store of summaries
+    #[command(display_order = 6)]
     Impact {
         /// MR repo working dir, checked out at --head
         #[arg(long)]
@@ -214,18 +217,39 @@ enum Cmd {
         #[arg(long)]
         threads: Option<u32>,
     },
-    /// Pure Postgres graph reads (no extraction, no taint) over a graph
-    /// persisted by a prior `taint --pg` run.
+    /// Ask about the call graph that `taint --pg` wrote into Postgres
+    #[command(display_order = 10)]
     Query {
         #[command(subcommand)]
         q: QueryCmd,
     },
+    #[command(display_order = 1)]
+    Scan(crate::scan::ScanArgs),
+    #[command(display_order = 4)]
+    Links(crate::scan::LinksArgs),
+    #[command(display_order = 2)]
+    Ask(crate::scan::AskArgs),
+    #[command(display_order = 3)]
+    Diff(crate::scan::DiffArgs),
+    /// The engine of `scan` alone, for work on the engine and on rules: `panopticode flow run --help`
+    #[command(hide = true, disable_help_flag = true)]
+    Flow {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
+}
+
+/// Ends the program with the exit code of a command.
+fn end(code: Result<i32>) -> Result<()> {
+    match code? {
+        0 => Ok(()),
+        n => std::process::exit(n),
+    }
 }
 
 #[derive(Subcommand)]
 enum QueryCmd {
-    /// Blast radius: upstream repos + boundary endpoints reaching the given
-    /// changed files (repo-relative) of --repo.
+    /// Which repositories and entry points can reach these changed files of a repository?
     Blast {
         /// Postgres URL
         #[arg(long)]
@@ -237,8 +261,7 @@ enum QueryCmd {
         #[arg(long = "file", required = true)]
         files: Vec<String>,
     },
-    /// Which upstream repos + boundary endpoints can reach functions whose
-    /// fqn contains SUBSTR.
+    /// Which repositories and entry points can reach the functions whose names contain this text?
     Reach {
         /// Postgres URL
         #[arg(long)]
@@ -250,8 +273,7 @@ enum QueryCmd {
         #[arg(long)]
         repo: Option<String>,
     },
-    /// Concrete forward call paths between two fqn substrings (fn or contract
-    /// full_name), shortest first.
+    /// The call paths between two functions or contracts, the shortest first
     Path {
         /// Postgres URL
         #[arg(long)]
@@ -273,6 +295,11 @@ enum QueryCmd {
 
 pub fn run() -> Result<()> {
     match Cli::parse().cmd {
+        Cmd::Scan(a) => end(crate::scan::service::run(&a)),
+        Cmd::Links(a) => end(crate::scan::links::run(&a)),
+        Cmd::Ask(a) => end(crate::scan::ask::run(&a)),
+        Cmd::Diff(a) => end(crate::scan::diff::run(&a)),
+        Cmd::Flow { args } => end(Ok(flow::cli::run(args))),
         Cmd::Extract {
             repo,
             scope,
@@ -437,12 +464,13 @@ fn load(cgf: &[PathBuf], http_link: bool) -> Result<Program> {
     // Duplicate contract iids: counted and reported, semantics unchanged.
     crate::graph::contract_duplicates(&prog, &mut dups);
     crate::graph::report_duplicates(&dups);
-    // doc 36 §3.1. Runs on the MERGED program, not per load_dir: a by-name
+    // By-name arguments. Runs on the MERGED program, not per load_dir: a by-name
     // callsite in one --cgf dir routinely names a contract defined in another.
     normalize_loaded(&mut prog);
-    // coverage wave 1 §4.3: same reason — a client in one dir calls a route
-    // defined in another. Before any analysis: phase 1 is identical either way
-    // (httplink.rs), the link acts in phase 2 through the contract view.
+    // HTTP links: same reason — a client in one dir calls a route defined in
+    // another. Before any analysis: phase 1 (the per-function summaries) is
+    // identical either way (httplink.rs). The link acts in phase 2 (the
+    // cross-repo composition) through the contract view.
     crate::httplink::link_loaded(&mut prog, http_link);
     Ok(prog)
 }
@@ -454,7 +482,7 @@ struct Output {
     verbose: bool,
 }
 
-/// doc 35 taint-side options. Separate struct so the arity of `taint` stops
+/// Backward-pass options of `taint`. Separate struct so the arity of `taint` stops
 /// growing by one per flag.
 #[derive(Clone, Copy, Default)]
 struct TaintOpts {
@@ -509,8 +537,8 @@ fn taint(
             ("callsites", callsites.into()),
         ],
     );
-    // Loud failures (measurements 2026-09-01, 00-report §4): a catalog rule
-    // that matches nothing and a callee with no body both used to produce
+    // Loud failures: a catalog rule
+    // that matches nothing and a callee with no body would otherwise produce
     // "no finding" indistinguishable from "nothing there". stderr, once per
     // run, before any analysis — a property of the inputs, not of a chain.
     catalog_fit_report(&cat, &prog, out.verbose);
@@ -543,7 +571,7 @@ fn taint(
         v.join(",")
     };
     if no_error_leaf {
-        // Static population, counted once — never per descent (trap 8c).
+        // Static population, counted once — never per descent.
         let (sites, wrappers, ports, fns) = eng.error_leaf_census();
         eprintln!(
             "error-leaf: {sites} callsites with an error result ({wrappers} exempt as wrappers), \
@@ -606,7 +634,7 @@ fn taint(
         ],
     );
     // Remote contract views from PG for contracts no loaded CGF defines
-    // (doc 18 B.3) — loaded AFTER phase 1 so cache environments stay identical.
+    // Loaded AFTER phase 1 so cache environments stay identical.
     let leaves = match pg {
         Some(url) => {
             let t_leaves = std::time::Instant::now();
@@ -624,7 +652,7 @@ fn taint(
     if let Some(t) = &tr {
         t.flush(); // phase-1 summaries durable even if compose blows up
     }
-    // W1F: join heap-cell writers to readers (doc 24 N5). Phase 2, in memory
+    // Join heap-cell writers to readers. Phase 2, in memory
     // only — see the discipline block in heap.rs. BEFORE compose so a
     // heap-mediated hit still gets a chance to cross a service boundary; a
     // no-op on any CGF extracted without --heap-slots.
@@ -641,7 +669,7 @@ fn taint(
             hs.cells, hs.writers, hs.cell_sinks, hs.spliced, hs.iters, hs.resummarized
         );
     }
-    // cross-repo composition at invokes_remote, iterated to fixpoint (doc 17)
+    // cross-repo composition at invokes_remote, iterated to fixpoint
     let t_compose = std::time::Instant::now();
     let fx = compose::fixpoint_with_leaves(&mut eng, leaves);
     crate::phase::end(
@@ -705,7 +733,7 @@ fn taint(
             );
         }
     }
-    // doc 35: sink-seeded backward confirmation, after every forward pass and
+    // Sink-seeded backward confirmation, after every forward pass and
     // after witness (it keys on the route's terminal). Reads summaries only.
     if opts.backward {
         let t0 = std::time::Instant::now();
@@ -780,8 +808,7 @@ fn taint(
 
 /// `catalog-fit:` one line always; `catalog-warn:` one line per rule that
 /// matches no callee fqn in the loaded CGF. Distinct callee fqns only, so the
-/// cost is rules × distinct callees (broker corpus: ~50 × ~60k, well under a
-/// second).
+/// cost is rules × distinct callees.
 fn catalog_fit_report(cat: &Catalog, prog: &Program, verbose: bool) {
     let mut fqns: std::collections::HashSet<&str> = std::collections::HashSet::new();
     // (fqn, argc) — the arg-range check needs the width of the call, and
@@ -825,8 +852,8 @@ fn catalog_fit_report(cat: &Catalog, prog: &Program, verbose: bool) {
              (max argc seen {max_argc}) — it can never fire"
         );
     }
-    // A by-ref source whose `to` ports no matched call has (coverage wave 1
-    // §4.1): it can never seed what it claims to.
+    // A by-ref source whose `to` ports no matched call has:
+    // it can never seed what it claims to.
     for (kind, label, max_argc) in cat.source_to_never_in_range(shapes.iter().copied()) {
         eprintln!(
             "catalog-warn: source rule [{kind}] {label:?} `to` port never in range \
@@ -840,9 +867,9 @@ fn catalog_fit_report(cat: &Catalog, prog: &Program, verbose: bool) {
 }
 
 /// `opaque:` how many call sites resolve to no body the core can descend
-/// into, by owning module. FN-03 (measurements 2026-09-01): terminals inside
-/// a Go module dependency are outside every scope, and a chain that stops
-/// there looked exactly like a chain with nothing further to find. Stdlib,
+/// into, by owning module. Terminals inside
+/// a Go module dependency are outside every scope, and without this count a
+/// chain that stops there looks like a chain with nothing further to find. Stdlib,
 /// builtins and remote contracts are excluded — they are opaque by design.
 fn opacity_report(prog: &Program) {
     use crate::graph::hexid;
@@ -985,12 +1012,12 @@ fn graph_dump(cgf: &[PathBuf]) -> Result<()> {
     let mut grpc = 0;
     let mut gql = 0;
     let mut http = 0;
-    // Endpoint.kind census (coverage wave 1 §1: HTTP routes and MESSAGE
-    // consumers joined gRPC and GraphQL). An undecodable kind is a newer
+    // Endpoint.kind census (gRPC, GraphQL, HTTP routes and MESSAGE
+    // consumers). An undecodable kind is a newer
     // frontend's — counted, never coerced into a known one.
     let mut ep = [0usize; 5]; // grpc, graphql, http, message, unknown
     // packages per CgfPackage.language — the one place a mixed-language corpus
-    // is visible at a glance (doc 36 §3.4). "" (pre-doc-36 CGF) reads as go.
+    // is visible at a glance. "" (CGF without the field) reads as go.
     let mut langs: std::collections::BTreeMap<&str, usize> = Default::default();
     for p in &prog.packages {
         grpc += p.grpc_methods.len();

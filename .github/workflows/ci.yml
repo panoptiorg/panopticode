@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   core:
     name: build + test + e2e
@@ -29,7 +32,7 @@ jobs:
         run: cargo build --manifest-path core/Cargo.toml
 
       - name: cargo test
-        run: cargo test --manifest-path core/Cargo.toml
+        run: cargo test --workspace --manifest-path core/Cargo.toml
 
       # The golden CGF under testdata/cgf/ makes this run without a Go or Node
       # toolchain, without Postgres and without network access.
@@ -37,5 +40,80 @@ jobs:
         run: NOBUILD=1 scripts/e2e-core.sh
 
       - name: cargo clippy
-        run: cargo clippy --manifest-path core/Cargo.toml --all-targets
+        run: cargo clippy --workspace --manifest-path core/Cargo.toml --all-targets
         continue-on-error: true
+
+  # `cargo test` reads prepared facts. This job runs the whole chain: Go, the frontend and the engine.
+  scan:
+    name: scan with Go and pc-fe
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: install the frontend
+        id: frontend
+        run: |
+          version=$(scripts/frontend-version.sh)
+          if [ -z "$version" ]; then exit 0; fi
+          go install "github.com/panoptiorg/panoptife-go/cmd/pc-fe@$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Install protoc
+        if: steps.frontend.outputs.version
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends protobuf-compiler
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.frontend.outputs.version
+
+      - uses: Swatinem/rust-cache@v2
+        if: steps.frontend.outputs.version
+        with:
+          workspaces: core
+
+      - name: cargo build --release
+        if: steps.frontend.outputs.version
+        run: cargo build --release --manifest-path core/Cargo.toml
+
+      - name: the four services of the example shop
+        if: steps.frontend.outputs.version
+        working-directory: examples/shop
+        run: |
+          ../../core/target/release/panopticode scan gateway orders billing mailer --format json > routes.json
+          test "$(jq -c '[.services[] | .routes | length]' routes.json)" = "[22,14,2,2]"
+
+      # A bit below and above the numbers of today, because a new Go version can move them. Change them when the
+      # analysis gets better.
+      - name: the test programs of testdata/exam
+        if: steps.frontend.outputs.version
+        run: scripts/exam.py --panopticode core/target/release/panopticode --min-found 2030 --max-false 945
+
+  image:
+    name: Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: docker build
+        run: docker build -t panopticode .
+
+      - name: taint in the image finds the 15 findings of docs/example.md
+        run: |
+          docker run --rm -v "$PWD/testdata/cgf:/cgf" panopticode taint \
+            --cgf /cgf/webapp --cgf /cgf/federation --cgf /cgf/backend > chains.json
+          test "$(jq length chains.json)" = 15
+
+      - name: the image `scan` finds the routes of the example shop
+        run: |
+          version=$(scripts/frontend-version.sh)
+          if [ -z "$version" ]; then exit 0; fi
+          docker build --target scan -t panopticode-scan .
+          docker run --rm -v "$PWD:/work" -w /work/examples/shop panopticode-scan \
+            scan gateway orders billing mailer --results /tmp/results --format json > routes.json
+          test "$(jq -c '[.services[] | .routes | length]' routes.json)" = "[22,14,2,2]"

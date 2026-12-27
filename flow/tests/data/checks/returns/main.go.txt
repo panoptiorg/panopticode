@@ -1,0 +1,314 @@
+package main
+
+import (
+	"errors"
+	"strings"
+
+	"github.com/google/uuid"
+)
+
+type Req struct {
+	Id, Kind, Note string
+	Next           *Req
+}
+
+func (r *Req) GetId() string {
+	if r != nil {
+		return r.Id
+	}
+	return ""
+}
+
+type model struct {
+	id   uuid.UUID
+	note string
+}
+
+func direct() {
+	req := GetRequest()
+	Log(req.Id) // 29: text
+	id := uuid.MustParse(req.Id)
+	Log(req.Id)   // 31: value
+	Log(req.Note) // 32: text
+	Log(id.String())
+}
+
+func getter() {
+	req := GetRequest()
+	_ = uuid.MustParse(req.GetId())
+	Log(req.Id)      // 39: value
+	Log(req.GetId()) // 40: value
+}
+
+// one block, no bool and no error: the caller still knows the field
+func toModel(r *Req) model { return model{id: uuid.MustParse(r.Id), note: r.Note} }
+
+func converted() {
+	req := GetRequest()
+	m := toModel(req)
+	Log(req.Id)   // 49: value
+	Log(req.Note) // 50: text
+	Log(m.note)   // 51: text
+}
+
+func toModels(r *Req) []model { return []model{toModel(r), toModel(r.Next)} }
+
+func convertedTwice() {
+	req := GetRequest()
+	_ = toModels(req)
+	Log(req.Id)      // 59: value
+	Log(req.Next.Id) // 60: value
+}
+
+func twoCalls() {
+	req := GetRequest()
+	_ = uuid.Must(uuid.Parse(req.Id))
+	Log(req.Id) // 66: value
+}
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+
+func ownMust() {
+	req := GetRequest()
+	_, err := uuid.Parse(req.Id)
+	must(err)
+	Log(req.Id) // 79: value
+}
+
+func mustKind(s string) {
+	switch s {
+	case "a", "b":
+	default:
+		panic("unknown kind " + s)
+	}
+}
+
+func ownSwitch() {
+	req := GetRequest()
+	mustKind(req.Kind)
+	Log(req.Kind) // 93: value
+	Log(req.Id)   // 94: text
+}
+
+// only one of the ways out has the check
+func sometimes(r *Req) {
+	if r.Kind == "a" {
+		return
+	}
+	_ = uuid.MustParse(r.Id)
+}
+
+func calledSometimes() {
+	req := GetRequest()
+	sometimes(req)
+	Log(req.Id) // 108: text
+}
+
+// the panic does not reach the caller
+func recovers(r *Req) {
+	defer func() { _ = recover() }()
+	_ = uuid.MustParse(r.Id)
+}
+
+func calledRecovers() {
+	req := GetRequest()
+	recovers(req)
+	Log(req.Id) // 120: text
+}
+
+func recoversInside() {
+	req := GetRequest()
+	func() {
+		defer func() {
+			if recover() != nil {
+				Log(req.Id) // 128: text
+			}
+		}()
+		_ = uuid.MustParse(req.Id)
+		Log(req.Id) // 132: value
+	}()
+	Log(req.Id) // 134: text
+}
+
+func changedAfter(r *Req) {
+	_ = uuid.MustParse(r.Id)
+	r.Id = r.Note
+}
+
+func calledChanged() {
+	req := GetRequest()
+	changedAfter(req)
+	Log(req.Id) // 145: text
+}
+
+func deferredCheck(r *Req) {
+	defer uuid.MustParse(r.Id)
+	Log(r.Id) // 150: text
+}
+
+func calledDeferred() {
+	req := GetRequest()
+	deferredCheck(req)
+}
+
+func inGoroutine() {
+	req := GetRequest()
+	go uuid.MustParse(req.Id)
+	Log(req.Id) // 161: text
+}
+
+func changedByDefer(r *Req) {
+	defer func() { r.Id = r.Note }()
+	_ = uuid.MustParse(r.Id)
+}
+
+func calledChangedByDefer() {
+	req := GetRequest()
+	changedByDefer(req)
+	Log(req.Id) // 172: text
+}
+
+func errOrPanic(r *Req) error {
+	_ = uuid.MustParse(r.Id)
+	if r.Kind == "" {
+		return errors.New("no kind")
+	}
+	return nil
+}
+
+func calledErrOrPanic() {
+	req := GetRequest()
+	if err := errOrPanic(req); err != nil {
+		Log(req.Id) // 186: value
+		return
+	}
+	Log(req.Id) // 189: value
+}
+
+func trimmed() {
+	req := GetRequest()
+	_ = uuid.MustParse(strings.TrimSpace(req.Id))
+	Log(req.Id) // 195: text
+}
+
+func inLoop() {
+	for req := GetRequest(); req != nil; req = req.Next {
+		Log(req.Id) // 200: text
+		_ = uuid.MustParse(req.Id)
+		Log(req.Id) // 202: value
+	}
+}
+
+func neverBack(r *Req) { panic(r.Note) }
+
+func calledNeverBack() {
+	req := GetRequest()
+	defer Log(req.Id) // 210: text
+	neverBack(req)
+}
+
+type parser interface{ parse(s string) }
+type strict struct{}
+type loose struct{}
+
+func (strict) parse(s string) { _ = uuid.MustParse(s) }
+func (loose) parse(s string)  {}
+
+func byInterface(p parser) {
+	req := GetRequest()
+	p.parse(req.Id)
+	Log(req.Id) // 224: text
+}
+
+func checkThenDefer(r *Req) (err error) {
+	defer func() { r.Id = r.Note }()
+	_, err = uuid.Parse(r.Id)
+	return err
+}
+
+func calledCheckThenDefer() {
+	req := GetRequest()
+	if err := checkThenDefer(req); err != nil {
+		return
+	}
+	Log(req.Id) // 238: text
+}
+
+func takeId(r *Req) string {
+	defer func() { r.Id = r.Note }()
+	return r.Id
+}
+
+func calledTakeId() {
+	req := GetRequest()
+	id := takeId(req)
+	if _, err := uuid.Parse(id); err != nil {
+		return
+	}
+	Log(id)     // 252: value
+	Log(req.Id) // 253: text
+}
+
+// the deferred call changes another field
+func checkAndNote(r *Req) (err error) {
+	defer func() { r.Kind = r.Note }()
+	_, err = uuid.Parse(r.Id)
+	return err
+}
+
+func calledCheckAndNote() {
+	req := GetRequest()
+	if err := checkAndNote(req); err != nil {
+		return
+	}
+	Log(req.Id)   // 268: value
+	Log(req.Kind) // 269: text
+}
+
+// the change is deferred only on a way that ends with an error
+func deferredOnOneWay(r *Req) error {
+	if r.Kind == "" {
+		defer func() { r.Id = r.Note }()
+		return errors.New("no kind")
+	}
+	_, err := uuid.Parse(r.Id)
+	return err
+}
+
+func calledDeferredOnOneWay() {
+	req := GetRequest()
+	if err := deferredOnOneWay(req); err != nil {
+		Log(req.Id) // 285: text
+		return
+	}
+	Log(req.Id) // 288: value
+}
+
+// only one of the two types checks the text, and a library function fills
+// another object
+func byInterfaceThenLibrary(p parser, r *Req) {
+	p.parse(r.Id)
+	var id uuid.UUID
+	_ = id.UnmarshalText([]byte("6ba7b810-9dad-11d1-80b4-00c04fd430c8"))
+	Log(r.Id) // 297: text
+}
+
+func main() {
+	for _, f := range []func(){direct, getter, converted, convertedTwice, twoCalls, ownMust, ownSwitch, calledSometimes,
+		calledRecovers, recoversInside, calledChanged, calledDeferred, inGoroutine, calledChangedByDefer, calledErrOrPanic,
+		trimmed, inLoop, calledNeverBack, calledCheckThenDefer, calledTakeId, calledCheckAndNote, calledDeferredOnOneWay} {
+		f()
+	}
+	byInterface(strict{})
+	byInterface(loose{})
+	var p parser = strict{}
+	req := GetRequest()
+	if req.Kind == "" {
+		p = loose{}
+	}
+	byInterfaceThenLibrary(p, req)
+}

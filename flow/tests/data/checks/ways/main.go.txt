@@ -1,0 +1,182 @@
+package main
+
+import (
+	"errors"
+	"fmt"
+
+	"github.com/google/uuid"
+)
+
+type Req struct {
+	Id, Kind, Note string
+}
+
+func parse(s string) error { _, err := uuid.Parse(s); return err }
+
+// an empty value holds no text
+func optional() {
+	req := GetRequest()
+	if req.Id != "" {
+		if err := parse(req.Id); err != nil {
+			return
+		}
+	}
+	Log(req.Id)   // 24: value
+	Log(req.Note) // 25: text
+}
+
+func bothWays() {
+	req := GetRequest()
+	if req.Kind == "a" {
+		if parse(req.Id) != nil {
+			return
+		}
+	} else {
+		if err := parse(req.Id); err != nil {
+			fmt.Println("bad")
+			return
+		}
+	}
+	Log(req.Id) // 40: value
+}
+
+func oneWay() {
+	req := GetRequest()
+	if len(req.Kind) > 3 {
+		if parse(req.Id) != nil {
+			return
+		}
+	}
+	Log(req.Id) // 50: text
+}
+
+func switchWithDefault() {
+	req := GetRequest()
+	n := 0
+	switch req.Kind {
+	case "a":
+		n = 1
+	case "b", "c":
+		n = 2
+	default:
+		return
+	}
+	fmt.Println(n)
+	Log(req.Kind) // 65: value
+}
+
+func switchWithoutDefault() {
+	req := GetRequest()
+	n := 0
+	switch req.Kind {
+	case "a":
+		n = 1
+	case "b":
+		n = 2
+	}
+	fmt.Println(n)
+	Log(req.Kind) // 78: text
+}
+
+func onlyPrinted() {
+	req := GetRequest()
+	if err := parse(req.Id); err != nil {
+		fmt.Println("bad")
+	}
+	Log(req.Id) // 86: text
+}
+
+func onTheWrongWay() {
+	req := GetRequest()
+	if err := parse(req.Id); err != nil {
+		Log(req.Id) // 92: text
+		return
+	}
+	Log(req.Id) // 95: value
+}
+
+func beforeTheCheck() {
+	req := GetRequest()
+	Log(req.Id) // 100: text
+	if err := parse(req.Id); err != nil {
+		return
+	}
+	Log(req.Id) // 104: value
+}
+
+func resultTestedLater() {
+	req := GetRequest()
+	err := parse(req.Id)
+	fmt.Println("parsed")
+	if err != nil {
+		return
+	}
+	Log(req.Id) // 114: value
+}
+
+func resultNotTested() {
+	req := GetRequest()
+	_ = parse(req.Id)
+	Log(req.Id) // 120: text
+}
+
+func inLoop(all []*Req) {
+	for _, req := range all {
+		if err := parse(req.Id); err != nil {
+			continue
+		}
+		Log(req.Id)   // 128: value
+		Log(req.Note) // 129: text
+	}
+}
+
+// the last round can end with a bad one
+func afterLoop() {
+	req := GetRequest()
+	for i := 0; i < 3; i++ {
+		if err := parse(req.Id); err == nil {
+			break
+		}
+		req = GetRequest()
+	}
+	Log(req.Id) // 142: text
+}
+
+func until() {
+	req := GetRequest()
+	for parse(req.Id) != nil {
+		req = GetRequest()
+	}
+	Log(req.Id) // 150: value
+}
+
+func table() {
+	req := GetRequest()
+	known := map[string]int{"a": 1, "b": 2}
+	n, ok := known[req.Kind]
+	if !ok {
+		return
+	}
+	fmt.Println(n)
+	Log(req.Kind) // 161: value
+}
+
+var errBad = errors.New("bad")
+
+func main() {
+	optional()
+	bothWays()
+	oneWay()
+	switchWithDefault()
+	switchWithoutDefault()
+	onlyPrinted()
+	onTheWrongWay()
+	beforeTheCheck()
+	resultTestedLater()
+	resultNotTested()
+	inLoop([]*Req{GetRequest(), GetRequest()})
+	afterLoop()
+	until()
+	table()
+	fmt.Println(errBad)
+}

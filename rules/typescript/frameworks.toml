@@ -1,0 +1,955 @@
+# Frameworks that call a function because of the name of its file: the parts of a request, and what the functions of the framework do.
+
+# ---- SvelteKit ----
+
+[[is]]
+name = "@sveltejs/kit.ServerLoadEvent"
+type = "@sveltejs/kit.RequestEvent"
+
+[[is]]
+name = "@sveltejs/kit.NavigationEvent"
+type = "@sveltejs/kit.LoadEvent"
+
+[[is]]
+name = "@sveltejs/kit.HandleInput.event"
+type = "@sveltejs/kit.RequestEvent"
+
+[[is]]
+name = "@sveltejs/kit.HandleInput.resolve"
+type = "@sveltejs/kit.resolve"
+
+[[is]]
+name = "@sveltejs/kit.ServerHandleInput"
+type = "@sveltejs/kit.HandleInput"
+
+[[is]]
+name = "@sveltejs/kit.HandleInput.request"
+type = "Request"
+
+[[is]]
+name = "@sveltejs/kit.HandleInput.fetch"
+type = "fetch"
+
+[[is]]
+name = "@sveltejs/kit.RequestEvent.url"
+type = "URL"
+
+[[is]]
+name = "@sveltejs/kit.RequestEvent.fetch"
+type = "fetch"
+
+[[is]]
+name = "@sveltejs/kit.LoadEvent.url"
+type = "URL"
+
+[[is]]
+name = "@sveltejs/kit.LoadEvent.fetch"
+type = "fetch"
+
+[[is]]
+name = "@sveltejs/kit.RequestEvent.request"
+type = "Request"
+
+[[is]]
+name = "@sveltejs/kit.RequestEvent.cookies"
+type = "@sveltejs/kit.Cookies"
+
+[[message]]
+type = "@sveltejs/kit.RequestEvent"
+parts = ["<object#url>.<object#href>", "<object#url>.<object#search>", "<object#url>.<object#pathname>", "<object#url>.<object#searchParams>", "<object#url>.<object#hash>", "<object#params>", "<object#request>.<object#url>", "<object#request>.<object#headers>", "<object#request>.<object#body>", "<object#cookies>"]
+kind = "http"
+
+[[message]]
+type = "@sveltejs/kit.LoadEvent"
+parts = ["<object#url>.<object#href>", "<object#url>.<object#search>", "<object#url>.<object#pathname>", "<object#url>.<object#searchParams>", "<object#url>.<object#hash>", "<object#params>"]
+kind = "page"
+
+[[message]]
+type = "@sveltejs/kit.HandleInput"
+parts = ["<object#event>.<object#url>.<object#href>", "<object#event>.<object#url>.<object#search>", "<object#event>.<object#url>.<object#pathname>", "<object#event>.<object#url>.<object#searchParams>", "<object#event>.<object#url>.<object#hash>", "<object#event>.<object#params>", "<object#event>.<object#request>.<object#url>", "<object#event>.<object#request>.<object#headers>", "<object#event>.<object#request>.<object#body>", "<object#event>.<object#cookies>"]
+kind = "http"
+
+[[summary]]
+callee = "@sveltejs/kit.Cookies.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "@sveltejs/kit.Cookies.getAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "@sveltejs/kit.Cookies.set"
+
+[[neutral]]
+callee = "@sveltejs/kit.Cookies.delete"
+
+[[neutral]]
+callee = "@sveltejs/kit.Cookies.serialize"
+
+[[neutral]]
+callee = "@sveltejs/kit.resolve"
+
+[[neutral]]
+callee = "@sveltejs/kit.RequestEvent.getClientAddress"
+
+[[neutral]]
+callee = "@sveltejs/kit.RequestEvent.setHeaders"
+
+[[neutral]]
+callee = "@sveltejs/kit.RequestEvent.isDataRequest"
+
+[[neutral]]
+callee = "@sveltejs/kit.RequestEvent.depends"
+
+[[neutral]]
+callee = "@sveltejs/kit.LoadEvent.setHeaders"
+
+[[neutral]]
+callee = "@sveltejs/kit.LoadEvent.depends"
+
+[[summary]]
+callee = "@sveltejs/kit.RequestEvent.untrack"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "@sveltejs/kit.LoadEvent.untrack"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "@sveltejs/kit.error"
+
+[[neutral]]
+callee = "@sveltejs/kit.isRedirect"
+
+[[neutral]]
+callee = "@sveltejs/kit.isHttpError"
+
+[[neutral]]
+callee = "@sveltejs/kit.isActionFailure"
+
+[[neutral]]
+callee = "@sveltejs/kit.normalizeUrl"
+
+[[sink]]
+callee = "@sveltejs/kit.redirect"
+arg = 1
+class = "redirect"
+
+[[summary]]
+callee = "@sveltejs/kit.redirect"
+from = "Arg(1)"
+to = "Return(1).<object#location>"
+flow = "value"
+
+[[summary]]
+callee = "@sveltejs/kit.fail"
+from = "Arg(1)"
+to = "Return(0).<object#data>"
+flow = "value"
+
+[[summary]]
+callee = "@sveltejs/kit.json"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "@sveltejs/kit.text"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+# in the browser: the address of the page that is open
+
+[[is]]
+name = "$app/state.page"
+type = "@sveltejs/kit.Page"
+
+[[is]]
+name = "@sveltejs/kit.Page.url"
+type = "URL"
+
+[[is]]
+name = "$app/state.Page.url"
+type = "URL"
+
+[[source]]
+field = "@sveltejs/kit.Page#params"
+request = true
+
+[[source]]
+field = "@sveltejs/kit.Page#url"
+path = "<object#href>"
+request = true
+
+[[source]]
+field = "@sveltejs/kit.Page#url"
+path = "<object#search>"
+request = true
+
+[[source]]
+field = "@sveltejs/kit.Page#url"
+path = "<object#pathname>"
+request = true
+
+[[source]]
+field = "@sveltejs/kit.Page#url"
+path = "<object#searchParams>"
+request = true
+
+[[source]]
+field = "@sveltejs/kit.Page#url"
+path = "<object#hash>"
+request = true
+
+[[source]]
+field = "$app/state.Page#params"
+request = true
+
+[[source]]
+field = "$app/state.Page#url"
+path = "<object#href>"
+request = true
+
+[[source]]
+field = "$app/state.Page#url"
+path = "<object#search>"
+request = true
+
+[[source]]
+field = "$app/state.Page#url"
+path = "<object#pathname>"
+request = true
+
+[[source]]
+field = "$app/state.Page#url"
+path = "<object#searchParams>"
+request = true
+
+[[source]]
+field = "$app/state.Page#url"
+path = "<object#hash>"
+request = true
+
+[[sink]]
+callee = "$app/navigation.goto"
+arg = 0
+class = "redirect"
+
+[[neutral]]
+callee = "$app/navigation.goto"
+
+[[neutral]]
+callee = "$app/navigation.afterNavigate"
+
+[[neutral]]
+callee = "$app/navigation.beforeNavigate"
+
+[[neutral]]
+callee = "$app/navigation.onNavigate"
+
+[[neutral]]
+callee = "$app/navigation.disableScrollHandling"
+
+[[neutral]]
+callee = "$app/navigation.invalidate"
+
+[[neutral]]
+callee = "$app/navigation.invalidateAll"
+
+[[neutral]]
+callee = "$app/navigation.refreshAll"
+
+[[neutral]]
+callee = "$app/navigation.preloadCode"
+
+[[neutral]]
+callee = "$app/navigation.preloadData"
+
+[[neutral]]
+callee = "$app/navigation.pushState"
+
+[[neutral]]
+callee = "$app/navigation.replaceState"
+
+[[summary]]
+callee = "$app/paths.resolve"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.resolve"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.resolve"
+from = "Arg(0).{}.?"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.resolve"
+from = "Arg(1).?"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.resolveRoute"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.resolveRoute"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.resolveRoute"
+from = "Arg(0).{}.?"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.resolveRoute"
+from = "Arg(1).?"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.asset"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.asset"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.asset"
+from = "Arg(0).{}.?"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "$app/paths.asset"
+from = "Arg(1).?"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "$app/paths.match"
+
+[[neutral]]
+callee = "$app/forms.enhance"
+
+[[neutral]]
+callee = "$app/forms.applyAction"
+
+[[neutral]]
+callee = "$app/server.read"
+
+[[neutral]]
+callee = "$app/stores.getStores"
+
+[[summary]]
+callee = "$app/forms.deserialize"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "taint"
+
+# on the server: the request that runs now, and the functions that a page calls there
+
+[[is]]
+name = "$app/server.getRequestEvent()"
+type = "@sveltejs/kit.RequestEvent"
+
+[[source]]
+callee = "$app/server.getRequestEvent"
+out = "Return(0).<object#url>.<object#href>"
+request = true
+
+[[source]]
+callee = "$app/server.getRequestEvent"
+out = "Return(0).<object#url>.<object#search>"
+request = true
+
+[[source]]
+callee = "$app/server.getRequestEvent"
+out = "Return(0).<object#url>.<object#pathname>"
+request = true
+
+[[source]]
+callee = "$app/server.getRequestEvent"
+out = "Return(0).<object#url>.<object#searchParams>"
+request = true
+
+[[source]]
+callee = "$app/server.getRequestEvent"
+out = "Return(0).<object#url>.<object#hash>"
+request = true
+
+[[source]]
+callee = "$app/server.getRequestEvent"
+out = "Return(0).<object#params>"
+request = true
+
+[[source]]
+callee = "$app/server.getRequestEvent"
+out = "Return(0).<object#request>.<object#url>"
+request = true
+
+[[source]]
+callee = "$app/server.getRequestEvent"
+out = "Return(0).<object#request>.<object#headers>"
+request = true
+
+[[source]]
+callee = "$app/server.getRequestEvent"
+out = "Return(0).<object#request>.<object#body>"
+request = true
+
+[[source]]
+callee = "$app/server.getRequestEvent"
+out = "Return(0).<object#cookies>"
+request = true
+
+[[entry]]
+callee = "$app/server.query"
+handler = "Arg(0)"
+kind = "action"
+gives = [""]
+request = [0]
+
+[[entry]]
+callee = "$app/server.query.batch"
+handler = "Arg(0)"
+kind = "action"
+gives = [""]
+request = [0]
+
+[[entry]]
+callee = "$app/server.query.live"
+handler = "Arg(0)"
+kind = "action"
+gives = [""]
+request = [0]
+
+[[entry]]
+callee = "$app/server.form"
+handler = "Arg(0)"
+kind = "action"
+gives = [""]
+request = [0]
+
+[[entry]]
+callee = "$app/server.command"
+handler = "Arg(0)"
+kind = "action"
+gives = [""]
+request = [0]
+
+# ---- Next.js ----
+
+[[is]]
+name = "next/server.NextRequest"
+type = "next.NextRequest"
+
+[[is]]
+name = "next.NextRequest"
+type = "next.NextRequest"
+
+[[is]]
+name = "next.NextRequest.nextUrl"
+type = "URL"
+
+[[is]]
+name = "next.NextURL"
+type = "URL"
+
+[[is]]
+name = "next.NextRequest.cookies"
+type = "next.RequestCookies"
+
+[[is]]
+name = "next.NextRequest.headers"
+type = "Headers"
+
+[[is]]
+name = "next/headers.cookies()"
+type = "next.RequestCookies"
+
+[[is]]
+name = "next.ReadonlyRequestCookies"
+type = "next.RequestCookies"
+
+[[is]]
+name = "next/headers.headers()"
+type = "Headers"
+
+[[is]]
+name = "next.ReadonlyHeaders"
+type = "Headers"
+
+[[message]]
+type = "next.NextRequest"
+parts = ["<object#url>", "<object#headers>", "<object#body>", "<object#nextUrl>.<object#href>", "<object#nextUrl>.<object#search>", "<object#nextUrl>.<object#pathname>", "<object#nextUrl>.<object#searchParams>", "<object#nextUrl>.<object#hash>", "<object#cookies>"]
+kind = "http"
+
+[[message]]
+type = "next.RouteContext"
+parts = ["<object#params>"]
+
+[[message]]
+type = "next.PageProps"
+parts = ["<object#params>", "<object#searchParams>"]
+kind = "page"
+
+[[message]]
+type = "next.NextApiRequest"
+parts = ["<object#query>", "<object#body>", "<object#cookies>", "<object#headers>", "<object#url>"]
+kind = "http"
+
+[[message]]
+type = "next.GetServerSidePropsContext"
+parts = ["<object#params>", "<object#query>", "<object#resolvedUrl>", "<object#req>.<object#url>", "<object#req>.<object#headers>", "<object#req>.<object#cookies>"]
+kind = "http"
+
+[[summary]]
+callee = "next.NextRequest.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "next.NextRequest.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "next.NextRequest.formData"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "next.NextRequest.arrayBuffer"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "next.NextRequest.blob"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "next.RequestCookies.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "next.RequestCookies.getAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[source]]
+callee = "next/headers.cookies"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "next/headers.headers"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "next.cookies"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "next.headers"
+out = "Return(0)"
+request = true
+
+[[neutral]]
+callee = "next.RequestCookies.has"
+
+[[neutral]]
+callee = "next.RequestCookies.set"
+
+[[neutral]]
+callee = "next.RequestCookies.delete"
+
+[[sink]]
+callee = "next/server.NextResponse.redirect"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "next.NextResponse.redirect"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "next.NextApiResponse.redirect"
+arg = 1
+class = "redirect"
+
+[[sink]]
+callee = "next.NextApiResponse.redirect"
+arg = 2
+class = "redirect"
+
+[[summary]]
+callee = "next/server.NextResponse.json"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "next.NextResponse.json"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[neutral]]
+callee = "next/server.NextResponse.next"
+
+[[neutral]]
+callee = "next.NextResponse.next"
+
+[[neutral]]
+callee = "next/navigation.notFound"
+
+[[neutral]]
+callee = "next.notFound"
+
+# ---- React Router and Remix ----
+
+[[is]]
+name = "@remix-run/router.LoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/router.ActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/router.LoaderArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/router.ActionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/router.ClientLoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/router.ClientActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/router.DataFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/node.LoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/node.ActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/node.LoaderArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/node.ActionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/node.ClientLoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/node.ClientActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/node.DataFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/server-runtime.LoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/server-runtime.ActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/server-runtime.LoaderArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/server-runtime.ActionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/server-runtime.ClientLoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/server-runtime.ClientActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/server-runtime.DataFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/cloudflare.LoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/cloudflare.ActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/cloudflare.LoaderArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/cloudflare.ActionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/cloudflare.ClientLoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/cloudflare.ClientActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "@remix-run/cloudflare.DataFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router.ActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router.LoaderArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router.ActionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router.ClientLoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router.ClientActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router.DataFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router-dom.LoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router-dom.ActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router-dom.LoaderArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router-dom.ActionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router-dom.ClientLoaderFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router-dom.ClientActionFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router-dom.DataFunctionArgs"
+type = "react-router.LoaderFunctionArgs"
+
+[[is]]
+name = "react-router.LoaderFunctionArgs.request"
+type = "Request"
+
+[[message]]
+type = "react-router.LoaderFunctionArgs"
+parts = ["<object#params>", "<object#request>.<object#url>", "<object#request>.<object#headers>", "<object#request>.<object#body>"]
+kind = "http"
+
+[[sink]]
+callee = "@remix-run/router.redirect"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "@remix-run/node.redirect"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "@remix-run/server-runtime.redirect"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "@remix-run/cloudflare.redirect"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "@remix-run/router.redirectDocument"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "@remix-run/node.redirectDocument"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "@remix-run/server-runtime.redirectDocument"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "@remix-run/cloudflare.redirectDocument"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "react-router.redirectDocument"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "react-router-dom.redirectDocument"
+arg = 0
+class = "redirect"
+
+[[summary]]
+callee = "@remix-run/router.json"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "@remix-run/node.json"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "@remix-run/server-runtime.json"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "@remix-run/cloudflare.json"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "react-router.json"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+[[summary]]
+callee = "react-router-dom.json"
+from = "Arg(0)"
+to = "Return(0).<object#body>"
+flow = "value"
+
+# ---- Astro ----
+
+[[is]]
+name = "astro.APIContext.request"
+type = "Request"
+
+[[is]]
+name = "astro.APIContext.url"
+type = "URL"
+
+[[is]]
+name = "astro.APIContext.cookies"
+type = "astro.AstroCookies"
+
+[[is]]
+name = "astro.APIContext.redirect"
+type = "astro.redirect"
+
+[[message]]
+type = "astro.APIContext"
+parts = ["<object#url>.<object#href>", "<object#url>.<object#search>", "<object#url>.<object#pathname>", "<object#url>.<object#searchParams>", "<object#url>.<object#hash>", "<object#params>", "<object#request>.<object#url>", "<object#request>.<object#headers>", "<object#request>.<object#body>", "<object#cookies>"]
+kind = "http"
+
+[[summary]]
+callee = "astro.AstroCookies.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "astro.AstroCookies.has"
+
+[[neutral]]
+callee = "astro.AstroCookies.set"
+
+[[neutral]]
+callee = "astro.AstroCookies.delete"
+
+[[sink]]
+callee = "astro.redirect"
+arg = 0
+class = "redirect"
+
+[[sink]]
+callee = "astro.APIContext.redirect"
+arg = 1
+class = "redirect"

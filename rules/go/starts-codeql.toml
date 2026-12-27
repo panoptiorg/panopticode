@@ -1,0 +1,965 @@
+# Data that comes in through public web frameworks, from the models of CodeQL.
+# The rows are made from the Go models of https://github.com/github/codeql. MIT License, Copyright (c) GitHub, Inc.: see LICENSE-codeql.
+# The comment above a row names the model file and the line. Frameworks that starts.toml describes are left out.
+# A name without a major version counts for each version of the module (`every_version`).
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+every_version = true
+
+# ---- github.com/astaxie/beego ----
+
+# github.com.beego.beego.server.web.model.yml:48
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetFile"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:48
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetFile"
+out = "Return(1)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:49
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetFiles"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:50
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetString"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:51
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).GetStrings"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:52
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).Input"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:47
+[[source]]
+callee = "(github.com/astaxie/beego.Controller).ParseForm"
+out = "ArgOut(1)"
+request = true
+
+# ---- github.com/astaxie/beego/context ----
+
+# github.com.beego.beego.server.web.context.model.yml:26
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Bind"
+out = "ArgOut(1)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:27
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Cookie"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:28
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Data"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:29
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).GetData"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:30
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Header"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:31
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Param"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:32
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Params"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:33
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Query"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:34
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Refer"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:35
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).Referer"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:37
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).URI"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:38
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).URL"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:39
+[[source]]
+callee = "(github.com/astaxie/beego/context.BeegoInput).UserAgent"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:40
+[[source]]
+callee = "(github.com/astaxie/beego/context.Context).GetCookie"
+out = "Return(0)"
+request = true
+
+# ---- github.com/beego/beego ----
+
+# github.com.beego.beego.server.web.model.yml:48
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetFile"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:48
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetFile"
+out = "Return(1)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:49
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetFiles"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:50
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetString"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:51
+[[source]]
+callee = "(github.com/beego/beego.Controller).GetStrings"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:52
+[[source]]
+callee = "(github.com/beego/beego.Controller).Input"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:47
+[[source]]
+callee = "(github.com/beego/beego.Controller).ParseForm"
+out = "ArgOut(1)"
+request = true
+
+# ---- github.com/beego/beego/context ----
+
+# github.com.beego.beego.server.web.context.model.yml:26
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Bind"
+out = "ArgOut(1)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:27
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Cookie"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:28
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Data"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:29
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).GetData"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:30
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Header"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:31
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Param"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:32
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Params"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:33
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Query"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:34
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Refer"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:35
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).Referer"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:37
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).URI"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:38
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).URL"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:39
+[[source]]
+callee = "(github.com/beego/beego/context.BeegoInput).UserAgent"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:40
+[[source]]
+callee = "(github.com/beego/beego/context.Context).GetCookie"
+out = "Return(0)"
+request = true
+
+# ---- github.com/beego/beego/server/web ----
+
+# github.com.beego.beego.server.web.model.yml:48
+[[source]]
+callee = "(github.com/beego/beego/server/web.Controller).GetFile"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:48
+[[source]]
+callee = "(github.com/beego/beego/server/web.Controller).GetFile"
+out = "Return(1)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:49
+[[source]]
+callee = "(github.com/beego/beego/server/web.Controller).GetFiles"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:50
+[[source]]
+callee = "(github.com/beego/beego/server/web.Controller).GetString"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:51
+[[source]]
+callee = "(github.com/beego/beego/server/web.Controller).GetStrings"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:52
+[[source]]
+callee = "(github.com/beego/beego/server/web.Controller).Input"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.model.yml:47
+[[source]]
+callee = "(github.com/beego/beego/server/web.Controller).ParseForm"
+out = "ArgOut(1)"
+request = true
+
+# ---- github.com/beego/beego/server/web/context ----
+
+# github.com.beego.beego.server.web.context.model.yml:26
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).Bind"
+out = "ArgOut(1)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:27
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).Cookie"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:28
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).Data"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:29
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).GetData"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:30
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).Header"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:31
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).Param"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:32
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).Params"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:33
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).Query"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:34
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).Refer"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:35
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).Referer"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:37
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).URI"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:38
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).URL"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:39
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.BeegoInput).UserAgent"
+out = "Return(0)"
+request = true
+
+# github.com.beego.beego.server.web.context.model.yml:40
+[[source]]
+callee = "(github.com/beego/beego/server/web/context.Context).GetCookie"
+out = "Return(0)"
+request = true
+
+# ---- github.com/coder/websocket ----
+
+# github.com.coder.websocket.model.yml:12
+[[source]]
+callee = "(github.com/coder/websocket.Conn).Read"
+out = "Return(1)"
+request = true
+
+# github.com.coder.websocket.model.yml:13
+[[source]]
+callee = "(github.com/coder/websocket.Conn).Reader"
+out = "Return(1)"
+request = true
+
+# ---- github.com/elazarl/goproxy ----
+
+# github.com.elazarl.goproxy.model.yml:20
+[[source]]
+callee = "(github.com/elazarl/goproxy.ProxyCtx).Charset"
+out = "Return(0)"
+request = true
+
+# ---- github.com/emicklei/go-restful ----
+
+# github.com.emicklei.go-restful.model.yml:8
+[[source]]
+callee = "(github.com/emicklei/go-restful.Request).BodyParameter"
+out = "Return(0)"
+request = true
+
+# github.com.emicklei.go-restful.model.yml:9
+[[source]]
+callee = "(github.com/emicklei/go-restful.Request).HeaderParameter"
+out = "Return(0)"
+request = true
+
+# github.com.emicklei.go-restful.model.yml:10
+[[source]]
+callee = "(github.com/emicklei/go-restful.Request).PathParameter"
+out = "Return(0)"
+request = true
+
+# github.com.emicklei.go-restful.model.yml:11
+[[source]]
+callee = "(github.com/emicklei/go-restful.Request).PathParameters"
+out = "Return(0)"
+request = true
+
+# github.com.emicklei.go-restful.model.yml:7
+[[source]]
+callee = "(github.com/emicklei/go-restful.Request).QueryParameter"
+out = "Return(0)"
+request = true
+
+# github.com.emicklei.go-restful.model.yml:6
+[[source]]
+callee = "(github.com/emicklei/go-restful.Request).QueryParameters"
+out = "Return(0)"
+request = true
+
+# github.com.emicklei.go-restful.model.yml:12
+[[source]]
+callee = "(github.com/emicklei/go-restful.Request).ReadEntity"
+out = "ArgOut(1)"
+request = true
+
+# ---- github.com/go-chi/chi ----
+
+# github.com.go-chi.chi.model.yml:8
+[[source]]
+callee = "(github.com/go-chi/chi.Context).URLParam"
+out = "Return(0)"
+request = true
+
+# github.com.go-chi.chi.model.yml:7
+[[source]]
+callee = "github.com/go-chi/chi.URLParamFromCtx"
+out = "Return(0)"
+request = true
+
+# ---- github.com/gobwas/ws ----
+
+# github.com.gobwas.ws.model.yml:6
+[[source]]
+callee = "github.com/gobwas/ws.ReadFrame"
+out = "Return(0)"
+request = true
+
+# github.com.gobwas.ws.model.yml:7
+[[source]]
+callee = "github.com/gobwas/ws.ReadHeader"
+out = "Return(0)"
+request = true
+
+# ---- github.com/gorilla/websocket ----
+
+# github.com.gorilla.websocket.model.yml:7
+[[source]]
+callee = "(github.com/gorilla/websocket.Conn).ReadJSON"
+out = "ArgOut(1)"
+request = true
+
+# github.com.gorilla.websocket.model.yml:8
+[[source]]
+callee = "(github.com/gorilla/websocket.Conn).ReadMessage"
+out = "Return(1)"
+request = true
+
+# github.com.gorilla.websocket.model.yml:6
+[[source]]
+callee = "github.com/gorilla/websocket.ReadJSON"
+out = "ArgOut(1)"
+request = true
+
+# ---- github.com/revel/revel ----
+
+# github.com.revel.revel.model.yml:26
+[[source]]
+callee = "(github.com/revel/revel.Request).Cookie"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:27
+[[source]]
+callee = "(github.com/revel/revel.Request).FormValue"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:28
+[[source]]
+callee = "(github.com/revel/revel.Request).GetBody"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:29
+[[source]]
+callee = "(github.com/revel/revel.Request).GetForm"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:30
+[[source]]
+callee = "(github.com/revel/revel.Request).GetHttpHeader"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:31
+[[source]]
+callee = "(github.com/revel/revel.Request).GetMultipartForm"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:32
+[[source]]
+callee = "(github.com/revel/revel.Request).GetQuery"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:33
+[[source]]
+callee = "(github.com/revel/revel.Request).GetRequestURI"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:34
+[[source]]
+callee = "(github.com/revel/revel.Request).MultipartReader"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:35
+[[source]]
+callee = "(github.com/revel/revel.Request).PostFormValue"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:36
+[[source]]
+callee = "(github.com/revel/revel.Request).Referer"
+out = "Return(0)"
+request = true
+
+# github.com.revel.revel.model.yml:37
+[[source]]
+callee = "(github.com/revel/revel.Request).UserAgent"
+out = "Return(0)"
+request = true
+
+# ---- github.com/valyala/fasthttp ----
+
+# github.com.valyala.fasthttp.model.yml:57
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).Peek"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:58
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).PeekBytes"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:59
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).PeekMulti"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:60
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).PeekMultiBytes"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:61
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).QueryString"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:62
+[[source]]
+callee = "(github.com/valyala/fasthttp.Args).String"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:69
+[[source]]
+callee = "(github.com/valyala/fasthttp.Request).Body"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:70
+[[source]]
+callee = "(github.com/valyala/fasthttp.Request).BodyGunzip"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:71
+[[source]]
+callee = "(github.com/valyala/fasthttp.Request).BodyInflate"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:72
+[[source]]
+callee = "(github.com/valyala/fasthttp.Request).BodyStream"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:73
+[[source]]
+callee = "(github.com/valyala/fasthttp.Request).BodyUnbrotli"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:74
+[[source]]
+callee = "(github.com/valyala/fasthttp.Request).BodyUncompressed"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:77
+[[source]]
+callee = "(github.com/valyala/fasthttp.Request).Host"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:78
+[[source]]
+callee = "(github.com/valyala/fasthttp.Request).ReadBody"
+out = "ArgOut(1)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:79
+[[source]]
+callee = "(github.com/valyala/fasthttp.Request).ReadLimitBody"
+out = "ArgOut(1)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:80
+[[source]]
+callee = "(github.com/valyala/fasthttp.Request).RequestURI"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:81
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).Host"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:82
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).Path"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:83
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).PostBody"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:84
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).Referer"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:85
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).RequestBodyStream"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:86
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).RequestURI"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:87
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).String"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:88
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).UserAgent"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:89
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).ContentEncoding"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:90
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).ContentType"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:91
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).Cookie"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:92
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).CookieBytes"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:93
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).Header"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:94
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).Host"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:95
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).MultipartFormBoundary"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:96
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).Peek"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:97
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).PeekAll"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:98
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).PeekBytes"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:99
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).PeekKeys"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:101
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).RawHeaders"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:102
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).Referer"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:103
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).RequestURI"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:104
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).String"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:106
+[[source]]
+callee = "(github.com/valyala/fasthttp.RequestHeader).UserAgent"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:63
+[[source]]
+callee = "(github.com/valyala/fasthttp.URI).FullURI"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:64
+[[source]]
+callee = "(github.com/valyala/fasthttp.URI).LastPathSegment"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:65
+[[source]]
+callee = "(github.com/valyala/fasthttp.URI).Path"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:66
+[[source]]
+callee = "(github.com/valyala/fasthttp.URI).PathOriginal"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:67
+[[source]]
+callee = "(github.com/valyala/fasthttp.URI).QueryString"
+out = "Return(0)"
+request = true
+
+# github.com.valyala.fasthttp.model.yml:68
+[[source]]
+callee = "(github.com/valyala/fasthttp.URI).String"
+out = "Return(0)"
+request = true
+
+# ---- golang.org/x/net/websocket ----
+
+# golang.org.x.net.websocket.model.yml:6
+[[source]]
+callee = "(golang.org/x/net/websocket.Codec).Receive"
+out = "ArgOut(2)"
+request = true
+
+# golang.org.x.net.websocket.model.yml:7
+[[source]]
+callee = "(golang.org/x/net/websocket.Conn).Read"
+out = "ArgOut(1)"
+request = true
+
+# ---- gopkg.in/macaron.v1 ----
+
+# gopkg.in.macaron.model.yml:11
+[[source]]
+callee = "(gopkg.in/macaron.v1.Context).AllParams"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:12
+[[source]]
+callee = "(gopkg.in/macaron.v1.Context).GetCookie"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:15
+[[source]]
+callee = "(gopkg.in/macaron.v1.Context).GetFile"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:13
+[[source]]
+callee = "(gopkg.in/macaron.v1.Context).GetSecureCookie"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:14
+[[source]]
+callee = "(gopkg.in/macaron.v1.Context).GetSuperSecureCookie"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:16
+[[source]]
+callee = "(gopkg.in/macaron.v1.Context).Params"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:17
+[[source]]
+callee = "(gopkg.in/macaron.v1.Context).ParamsEscape"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:18
+[[source]]
+callee = "(gopkg.in/macaron.v1.Context).Query"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:19
+[[source]]
+callee = "(gopkg.in/macaron.v1.Context).QueryEscape"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:20
+[[source]]
+callee = "(gopkg.in/macaron.v1.Context).QueryStrings"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:21
+[[source]]
+callee = "(gopkg.in/macaron.v1.RequestBody).Bytes"
+out = "Return(0)"
+request = true
+
+# gopkg.in.macaron.model.yml:22
+[[source]]
+callee = "(gopkg.in/macaron.v1.RequestBody).String"
+out = "Return(0)"
+request = true
+
+# ---- nhooyr.io/websocket ----
+
+# github.com.coder.websocket.model.yml:12
+[[source]]
+callee = "(nhooyr.io/websocket.Conn).Read"
+out = "Return(1)"
+request = true
+
+# github.com.coder.websocket.model.yml:13
+[[source]]
+callee = "(nhooyr.io/websocket.Conn).Reader"
+out = "Return(1)"
+request = true

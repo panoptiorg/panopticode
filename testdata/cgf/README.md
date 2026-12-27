@@ -2,23 +2,25 @@
 
 Pre-extracted CGF for every analysis fixture. It lets `scripts/e2e-core.sh`
 (20 suites) run the whole engine with only a Rust toolchain: no Go, Node,
-Postgres, Docker or network. Total size is about 0.9 MB.
+Postgres, Docker or network. Total size is about 1 MB.
 
 The fixture sources live in the frontend repositories
 ([panoptife-go](https://github.com/panoptiorg/panoptife-go) and
 [panoptife-ts](https://github.com/panoptiorg/panoptife-ts), under `fixtures/`).
 [`scripts/regen-testdata.sh`](../../scripts/regen-testdata.sh) rebuilds this
-directory from them and is the only test script that needs the frontends.
+directory from them and is the only test script that needs the frontends. The
+sources of the `sharer-*` folders and of `routeorder` are in this repository:
+`testdata/contract-sharer-go-src`, `testdata/contract-sharer-ts-src` and
+`testdata/routeorder-go-src`.
 
 ## Provenance
 
 The files were produced by frontends vendoring the same `proto/cgf.proto` as
-this repository. Every directory was regenerated together, with go1.27.1, from
-panoptife-go `<go-sha>` and panoptife-ts `<ts-sha>`, the first commits that
-write span paths relative to the extracted directory. A CGF directory is only
+this repository. All directories were made together, with go1.27.1, by
+panoptife-go 1.0.0 and panoptife-ts 1.0.0. A CGF directory is only
 meaningful against a core whose `proto/cgf.proto` matches the one that
 produced it; each frontend's `scripts/check-proto.sh` checks that. When you
-regenerate, record the frontend commits here.
+regenerate, record the frontend versions here.
 
 ## Reproducibility
 
@@ -27,7 +29,7 @@ depend on where a checkout sits. `regen-testdata.sh` still copies the fixture
 sources to a staging directory (`/tmp/panopticode-fixtures`, override with
 `STAGE`) and extracts from there, so no fixture is extracted inside a git
 checkout, which would record that checkout's commit. Re-running the script
-against the same frontend commits with the same Go release produces
+against the same frontend versions with the same Go release produces
 byte-identical output. A different Go release can change callee ids, which hash
 standard-library signatures (go1.27.1 changes the `fmt.Errorf` id in
 `errorleaf-*`); any other diff after regeneration is a bug.
@@ -89,6 +91,9 @@ pc-fe-ts build --repo $STAGE/webapp --repo-id webapp --adapter bff-gateway --qui
 | `reactapp` | `reactapp` (TS) | defaults | e2e-react |
 | `reactapp-off` | `reactapp` (TS) | `--no-jsx` | e2e-react |
 | `nextapp` | `nextapp` (TS) | defaults | e2e-next |
+| `sharer-gledger`, `sharer-gping`, `sharer-gquiet`, `sharer-gviolet` | the same names without `sharer-` | defaults | `determinism.sh` |
+| `sharer-gweb` | `gweb` (TS) | `--adapter bff-gateway` | `determinism.sh` |
+| `routeorder` | `routeorder` | defaults | `determinism.sh` |
 
 `-on` / `-off` pairs let a suite compare the same fixture with and without one
 frontend flag, so any difference is attributable to that flag.
@@ -106,7 +111,8 @@ frontend flag, so any difference is attributable to that flag.
   that k=2 field paths can be shown to kill a false positive rather than just
   changing a number.
 - **`wrappers`** — the three synthetic functions `go/ssa` generates (`$bound`,
-  `$thunk`, embedded promotion), each carrying request data to a SQL sink.
+  `$thunk`, embedded promotion), each carrying request data to a SQL sink, and
+  a package variable that is set once, which is a direct call.
 - **`closureflow`** — closure free variables, including one closure with two
   captures and two same-class sinks so a shifted binding index cannot pass.
 - **`heapslots`** — producer and consumer reached by disjoint call paths from

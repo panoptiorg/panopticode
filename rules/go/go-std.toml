@@ -1,0 +1,1009 @@
+# The standard library: texts, numbers, dates, encodings, buffers, contexts, locks.
+# Without a row, a call of a library function is a guess: the engine then assumes that each argument reaches each result.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- bufio ----
+
+# bufio.Writer (buffered; Flush hands the buffer to the wrapped writer in
+# its field).
+[[summary]]
+callee = "(bufio.Writer).WriteString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(bufio.Writer).Write"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- bytes ----
+
+[[summary]]
+callee = "(bytes.Buffer).WriteString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(bytes.Buffer).Write"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(bytes.Buffer).WriteByte"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(bytes.Buffer).WriteRune"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(bytes.Buffer).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(bytes.Buffer).Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(bytes.Buffer).Read"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(bytes.Buffer).ReadFrom"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(bytes.Buffer).WriteTo"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- context ----
+
+# WithValue returns a context that answers every key of the parent unchanged.
+[[summary]]
+callee = "context.WithValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# WithValue stores the value under the key: only a read of that key (or of a computed key) sees it.
+[[summary]]
+callee = "context.WithValue"
+from = "Arg(2)"
+to = "Return(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "(context.Context).Value"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+# ---- crypto/hmac ----
+
+[[summary]]
+callee = "crypto/hmac.New"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# ---- crypto/md5 ----
+
+[[summary]]
+callee = "crypto/md5.Sum"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- crypto/pbkdf2 ----
+
+[[summary]]
+callee = "crypto/pbkdf2.Key"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "crypto/pbkdf2.Key"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- crypto/sha1 ----
+
+[[summary]]
+callee = "crypto/sha1.Sum"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- crypto/sha256 ----
+
+[[summary]]
+callee = "crypto/sha256.Sum256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "crypto/sha256.Sum224"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- crypto/sha3 ----
+
+[[summary]]
+callee = "crypto/sha3.Sum224"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "crypto/sha3.Sum256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "crypto/sha3.Sum384"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "crypto/sha3.Sum512"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "crypto/sha3.SumSHAKE128"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "crypto/sha3.SumSHAKE256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- crypto/sha512 ----
+
+[[summary]]
+callee = "crypto/sha512.Sum384"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "crypto/sha512.Sum512"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "crypto/sha512.Sum512_224"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "crypto/sha512.Sum512_256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- encoding/base32 ----
+
+[[summary]]
+callee = "(encoding/base32.Encoding).EncodeToString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(encoding/base32.Encoding).DecodeString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# ---- encoding/base64 ----
+
+[[summary]]
+callee = "(encoding/base64.Encoding).EncodeToString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(encoding/base64.Encoding).DecodeString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(encoding/base64.Encoding).AppendEncode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(encoding/base64.Encoding).AppendEncode"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(encoding/base64.Encoding).AppendDecode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(encoding/base64.Encoding).AppendDecode"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(encoding/base64.Encoding).Encode"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "value"
+
+[[summary]]
+callee = "(encoding/base64.Encoding).Decode"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "value"
+
+# ---- encoding/hex ----
+
+[[summary]]
+callee = "encoding/hex.EncodeToString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "encoding/hex.DecodeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- error ----
+
+[[summary]]
+callee = "(error).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- errors ----
+
+[[summary]]
+callee = "errors.As"
+from = "Arg(0)"
+to = "ArgOut(1).^"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "errors.As"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "errors.AsType"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+guessed = true
+
+# ---- fmt ----
+
+# fmt.Errorf builds the message from the format and the values. The verb of
+# each value is not modelled: any value may be part of the text.
+[[summary]]
+callee = "fmt.Errorf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# The values are the elements of the variadic slice (the call carries them as one slice).
+[[summary]]
+callee = "fmt.Errorf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+# ---- hash ----
+
+[[summary]]
+callee = "(hash.Hash).Write"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(hash.Hash).Sum"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "(hash.Hash).Sum"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "(hash.Hash32).Sum32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "(hash.Hash64).Sum64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- hash/adler32 ----
+
+[[summary]]
+callee = "hash/adler32.Checksum"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- hash/crc32 ----
+
+[[summary]]
+callee = "hash/crc32.Checksum"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "hash/crc32.ChecksumIEEE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- hash/crc64 ----
+
+[[summary]]
+callee = "hash/crc64.Checksum"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- hash/maphash ----
+
+[[summary]]
+callee = "hash/maphash.Bytes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "hash/maphash.String"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- math/big ----
+
+# math/big: the decimal rendering of the value (intconv.go:39).
+[[summary]]
+callee = "(*math/big.Int).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- net ----
+
+[[summary]]
+callee = "(net.IP).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- net/url ----
+
+[[summary]]
+callee = "(*net/url.URL).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "net/url.QueryEscape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "url_escaped"
+
+[[summary]]
+callee = "net/url.PathEscape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "url_escaped"
+
+[[summary]]
+callee = "(net/url.Values).Encode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "url_escaped"
+
+# ---- path ----
+
+[[summary]]
+callee = "path.Base"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "file_name"
+
+# ---- path/filepath ----
+
+[[summary]]
+callee = "path/filepath.Base"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "file_name"
+
+# ---- reflect ----
+
+# only the type of the value, not the value
+[[neutral]]
+callee = "reflect.TypeOf"
+
+# ---- strconv ----
+# The text of a number holds the number.
+
+# strconv: the number argument is rendered into the text result.
+[[summary]]
+callee = "strconv.Itoa"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "strconv.FormatInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "strconv.FormatUint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "strconv.FormatFloat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "strconv.FormatComplex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "strconv.AppendInt"
+from = "Arg(1)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "strconv.AppendInt"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "strconv.AppendUint"
+from = "Arg(1)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "strconv.AppendUint"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "strconv.AppendFloat"
+from = "Arg(1)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "strconv.AppendFloat"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# ---- strings ----
+
+[[summary]]
+callee = "(strings.Builder).WriteString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(strings.Builder).Write"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(strings.Builder).WriteByte"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(strings.Builder).WriteRune"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(strings.Builder).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- sync ----
+# Locks and counters move no data.
+
+[[summary]]
+callee = "sync.OnceFunc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sync.OnceValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sync.OnceValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(*sync.Mutex).Lock"
+
+[[neutral]]
+callee = "(*sync.Mutex).TryLock"
+
+[[neutral]]
+callee = "(*sync.Mutex).Unlock"
+
+[[neutral]]
+callee = "(*sync.RWMutex).RLock"
+
+[[neutral]]
+callee = "(*sync.RWMutex).TryRLock"
+
+[[neutral]]
+callee = "(*sync.RWMutex).RUnlock"
+
+[[neutral]]
+callee = "(*sync.RWMutex).Lock"
+
+[[neutral]]
+callee = "(*sync.RWMutex).TryLock"
+
+[[neutral]]
+callee = "(*sync.RWMutex).Unlock"
+
+[[neutral]]
+callee = "(*sync.RWMutex).RLocker"
+
+[[neutral]]
+callee = "(*sync.WaitGroup).Add"
+
+[[neutral]]
+callee = "(*sync.WaitGroup).Done"
+
+[[neutral]]
+callee = "(*sync.WaitGroup).Wait"
+
+[[neutral]]
+callee = "(*sync.Cond).Wait"
+
+[[neutral]]
+callee = "(*sync.Cond).Signal"
+
+[[neutral]]
+callee = "(*sync.Cond).Broadcast"
+
+[[neutral]]
+callee = "(*sync.Map).Delete"
+
+[[neutral]]
+callee = "(*sync.Map).CompareAndDelete"
+
+[[neutral]]
+callee = "(*sync.Map).Clear"
+
+# ---- time ----
+# A date as text holds the date. The class of an end decides if this counts (`time.Time` in classes.toml).
+# The time zone is no data of a request.
+
+[[summary]]
+callee = "(time.Time).Format"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(time.Time).Format"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# The error of a date that cannot be read shows its text.
+[[summary]]
+callee = "time.Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Parse"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(time.Time).Add"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).AddDate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).UTC"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Local"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).In"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Truncate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Round"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Date"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Date"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Date"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Date"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Date"
+from = "Arg(4)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Date"
+from = "Arg(5)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Date"
+from = "Arg(6)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Unix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.Unix"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.UnixMilli"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "time.UnixMicro"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Year"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Month"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Day"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Hour"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Minute"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Second"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Nanosecond"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).YearDay"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Unix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).UnixMilli"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).UnixMicro"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).UnixNano"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# Date and Clock return three values: one row per result.
+[[summary]]
+callee = "(time.Time).Date"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Date"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Date"
+from = "Arg(0)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Clock"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Clock"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).Clock"
+from = "Arg(0)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).AppendFormat"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "(time.Time).AppendFormat"
+from = "Arg(1).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "(time.Month).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Weekday).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Duration).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Duration).Nanoseconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Duration).Microseconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Duration).Milliseconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Duration).Seconds"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Duration).Minutes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(time.Duration).Hours"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"

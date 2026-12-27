@@ -1,0 +1,766 @@
+# Libraries that read a text (a rule, a query) and call functions that the program gives them in a map.
+# The text is data, so the program does not say which function gets which value: each value of the map can go to each parameter.
+# Each row says so with `guessed = true`.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- github.com/antonmedv/expr ----
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/antonmedv/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+# ---- github.com/expr-lang/expr ----
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr.Eval"
+from = "Arg(1).{}.ReturnValue"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+# ---- github.com/expr-lang/expr/vm ----
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}"
+to = "Arg(1).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Arg(1).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "github.com/expr-lang/expr/vm.Run"
+from = "Arg(1).{}.ReturnValue"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}"
+to = "Arg(2).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}.ReturnValue"
+to = "Arg(2).{}.Parameter(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}"
+to = "Arg(2).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}.ReturnValue"
+to = "Arg(2).{}.Parameter(1)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}"
+to = "Arg(2).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}.ReturnValue"
+to = "Arg(2).{}.Parameter(2)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}"
+to = "Arg(2).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}.ReturnValue"
+to = "Arg(2).{}.Parameter(3)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}"
+to = "Arg(2).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}.ReturnValue"
+to = "Arg(2).{}.Parameter(4)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}"
+to = "Arg(2).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}.ReturnValue"
+to = "Arg(2).{}.Parameter(5)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}"
+to = "Arg(2).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}.ReturnValue"
+to = "Arg(2).{}.Parameter(6)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}"
+to = "Arg(2).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}.ReturnValue"
+to = "Arg(2).{}.Parameter(7)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}"
+to = "Return(0)"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/expr-lang/expr/vm.VM).Run"
+from = "Arg(2).{}.ReturnValue"
+to = "Return(0)"
+flow = "taint"
+guessed = true

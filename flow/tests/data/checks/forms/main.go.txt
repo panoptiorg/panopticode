@@ -1,0 +1,238 @@
+package main
+
+import (
+	"errors"
+	"fmt"
+
+	"github.com/google/uuid"
+)
+
+type Filter struct{ Id, Note string }
+
+type Req struct {
+	Id, Note, Kind string
+	Filter         *Filter
+	Part           Filter
+	Opt            *string
+}
+
+var errEmpty = errors.New("empty")
+
+// all the usual ends of a validator
+func validate(r *Req) error {
+	if r == nil {
+		return errEmpty
+	}
+	if r.Kind == "" {
+		return errors.New("no kind")
+	}
+	if len(r.Note) > 100 {
+		return fmt.Errorf("too long: %d", len(r.Note))
+	}
+	if len(r.Kind) > 100 {
+		return &myErr{"kind"}
+	}
+	if _, err := uuid.Parse(r.Id); err != nil {
+		return wrap(err, "id")
+	}
+	return nil
+}
+
+type myErr struct{ s string }
+
+func (e *myErr) Error() string { return e.s }
+
+func wrap(err error, what string) error {
+	if err == nil {
+		return nil
+	}
+	return fmt.Errorf("%s: %w", what, err)
+}
+
+func usual() {
+	req := GetRequest()
+	if err := validate(req); err != nil {
+		return
+	}
+	Log(req.Id)   // 57: value
+	Log(req.Note) // 58: text
+}
+
+// some requests are not checked
+func sometimes(r *Req) error {
+	if r.Kind == "internal" {
+		return nil
+	}
+	_, err := uuid.Parse(r.Id)
+	return err
+}
+
+func notAlways() {
+	req := GetRequest()
+	if err := sometimes(req); err != nil {
+		return
+	}
+	Log(req.Id) // 75: text
+}
+
+func valid(r *Req) bool { return isID(r.Id) && len(r.Note) < 9 }
+func isID(s string) bool { _, err := uuid.Parse(s); return err == nil }
+func either(r *Req) bool { return isID(r.Id) || r.Kind == "x" }
+func invalid(r *Req) bool { return !isID(r.Id) }
+
+func both() {
+	req := GetRequest()
+	if !valid(req) {
+		return
+	}
+	Log(req.Id)   // 88: value
+	Log(req.Note) // 89: text
+}
+
+func one() {
+	req := GetRequest()
+	if !either(req) {
+		return
+	}
+	Log(req.Id) // 97: text
+}
+
+func not() {
+	req := GetRequest()
+	if invalid(req) {
+		return
+	}
+	Log(req.Id) // 105: value
+}
+
+func (r *Req) Validate() error {
+	if r.Filter != nil {
+		if err := r.Filter.Validate(); err != nil {
+			return err
+		}
+	}
+	if err := r.Part.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (f *Filter) Validate() error { return check(f.Id) }
+
+func check(id string) error {
+	if _, err := uuid.Parse(id); err != nil {
+		return errors.Join(errEmpty, err)
+	}
+	return nil
+}
+
+func nested() {
+	req := GetRequest()
+	if err := req.Validate(); err != nil {
+		return
+	}
+	Log(req.Part.Id)   // 134: value
+	Log(req.Part.Note) // 135: text
+	if req.Filter != nil {
+		Log(req.Filter.Id)   // 137: value
+		Log(req.Filter.Note) // 138: text
+	}
+}
+
+type validator interface{ Validate() error }
+
+func run(v validator) error {
+	if v == nil {
+		return nil
+	}
+	return v.Validate()
+}
+
+func byInterface() {
+	req := GetRequest()
+	if err := req.Filter.Validate(); err != nil {
+		return
+	}
+	Log(req.Filter.Id) // 156: value
+}
+
+func pointerField() {
+	req := GetRequest()
+	if req.Opt != nil {
+		if !isID(*req.Opt) {
+			return
+		}
+		Log(*req.Opt) // 165: value
+	}
+}
+
+func byValue(r Req) error { _, err := uuid.Parse(r.Id); return err }
+
+func structValue() {
+	req := *GetRequest()
+	if err := byValue(req); err != nil {
+		return
+	}
+	Log(req.Id)   // 176: value
+	Log(req.Note) // 177: text
+}
+
+func parsed(r *Req) (uuid.UUID, error) { return uuid.Parse(r.Id) }
+
+func secondResult() {
+	req := GetRequest()
+	id, err := parsed(req)
+	if err != nil {
+		return
+	}
+	Log(id.String()) // 188: value
+	Log(req.Id)      // 189: value
+}
+
+type service struct{ log func(string) }
+
+func (s *service) Handle(r *Req) { s.deep(r) }
+func (s *service) deep(r *Req) {
+	Log(r.Id)   // 196: value
+	Log(r.Note) // 197: text
+}
+
+func toCallee() {
+	req := GetRequest()
+	if validate(req) != nil {
+		return
+	}
+	s := &service{}
+	s.Handle(req)
+}
+
+// one caller checks and one does not
+func shared(r *Req) {
+	Log(r.Id) // 211: text
+}
+
+func checksFirst() {
+	req := GetRequest()
+	if validate(req) == nil {
+		shared(req)
+	}
+}
+
+func doesNotCheck() { shared(GetRequest()) }
+
+func main() {
+	usual()
+	notAlways()
+	both()
+	one()
+	not()
+	nested()
+	byInterface()
+	pointerField()
+	structValue()
+	secondResult()
+	toCallee()
+	checksFirst()
+	doesNotCheck()
+	fmt.Println(run(nil))
+}

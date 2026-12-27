@@ -1,0 +1,3290 @@
+# Formats: what a decoder writes into its target, and what an encoder takes: JSON, YAML, TOML, MessagePack, CBOR, CSV, forms, templates.
+# Without a row, a call of a library function is a guess: the engine then assumes that each argument reaches each result.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- github.com/BurntSushi/toml ----
+
+[[summary]]
+callee = "github.com/BurntSushi/toml.Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/BurntSushi/toml.DecodeReader"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/BurntSushi/toml.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/BurntSushi/toml.PrimitiveDecode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/BurntSushi/toml.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/BurntSushi/toml.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/BurntSushi/toml.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/BurntSushi/toml.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/BurntSushi/toml.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/BurntSushi/toml.MetaData).PrimitiveDecode"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# ---- github.com/ajg/form ----
+
+[[summary]]
+callee = "github.com/ajg/form.DecodeString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ajg/form.DecodeValues"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ajg/form.EncodeToString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ajg/form.EncodeToValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ajg/form.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ajg/form.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/ajg/form.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ajg/form.Decoder).DecodeString"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ajg/form.Decoder).DecodeValues"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ajg/form.Decoder).DelimitWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/ajg/form.Decoder).EscapeWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/ajg/form.Encoder).DelimitWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/ajg/form.Encoder).EscapeWith"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/ajg/form.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/buger/jsonparser ----
+
+[[summary]]
+callee = "github.com/buger/jsonparser.Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.GetString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.GetUnsafeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.Delete"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.ParseString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.GetInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.GetFloat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.ParseInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.ParseFloat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.Set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.Set"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.Unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.Unescape"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.ArrayEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.ObjectEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.ObjectEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/buger/jsonparser.EachKey"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+# ---- github.com/bytedance/sonic ----
+
+[[summary]]
+callee = "github.com/bytedance/sonic.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic.MarshalIndent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic.MarshalString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic.Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic.GetFromString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic.GetCopyFromString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic.GetWithOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic.UnmarshalString"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic.API).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic.API).MarshalIndent"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic.API).MarshalToString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic.API).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic.API).NewEncoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic.API).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic.API).UnmarshalFromString"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic.Decoder).Buffered"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/bytedance/sonic.Valid"
+
+[[neutral]]
+callee = "github.com/bytedance/sonic.ValidString"
+
+[[neutral]]
+callee = "(github.com/bytedance/sonic.API).Valid"
+
+# ---- github.com/bytedance/sonic/ast ----
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewNumber"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewRawConcurrentRead"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewAny"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewObject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewSearcher"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewParser"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewParserObj"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewPair"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/bytedance/sonic/ast.NewPair"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Array"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).ArrayUseNode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).ArrayUseNumber"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).GetByPath"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Index"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).IndexOrGet"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).IndexOrGetWithIdx"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).IndexPair"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Interface"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).InterfaceUseNode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).InterfaceUseNumber"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Map"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).MapUseNode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).MapUseNumber"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).MarshalJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Number"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).StrictNumber"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).StrictString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Values"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Properties"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Set"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).SetAny"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).SetAny"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).SetByIndex"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).SetAnyByIndex"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).Add"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).AddAny"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Node).UnmarshalJSON"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Searcher).GetByPath"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/bytedance/sonic/ast.Searcher).GetByPathCopy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/emicklei/go-restful ----
+
+[[summary]]
+callee = "github.com/emicklei/go-restful.MarshalIndent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/emicklei/go-restful.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/emicklei/go-restful.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+# ---- github.com/emicklei/go-restful/v3 ----
+
+[[summary]]
+callee = "github.com/emicklei/go-restful/v3.MarshalIndent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/emicklei/go-restful/v3.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/emicklei/go-restful/v3.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+# ---- github.com/fxamacker/cbor/v2 ----
+
+[[summary]]
+callee = "github.com/fxamacker/cbor/v2.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fxamacker/cbor/v2.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fxamacker/cbor/v2.Diagnose"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fxamacker/cbor/v2.DiagnoseFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fxamacker/cbor/v2.UnmarshalFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fxamacker/cbor/v2.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/fxamacker/cbor/v2.MarshalToBuffer"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fxamacker/cbor/v2.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fxamacker/cbor/v2.UnmarshalFirst"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.Decoder).Buffered"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.DecMode).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.DecMode).UnmarshalFirst"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.DecMode).UnmarshalFirst"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.DecMode).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.EncMode).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.UserBufferEncMode).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.DiagMode).Diagnose"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.EncMode).NewEncoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.UserBufferEncMode).NewEncoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/fxamacker/cbor/v2.UserBufferEncMode).MarshalToBuffer"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# ---- github.com/ghodss/yaml ----
+
+[[summary]]
+callee = "github.com/ghodss/yaml.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ghodss/yaml.JSONToYAML"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ghodss/yaml.YAMLToJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ghodss/yaml.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/go-chi/render ----
+
+[[summary]]
+callee = "github.com/go-chi/render.DecodeJSON"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-chi/render.DecodeXML"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-chi/render.DecodeForm"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/go-playground/form ----
+
+[[summary]]
+callee = "(github.com/go-playground/form.Decoder).Decode"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/go-playground/form.Encoder).Encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/go-playground/form/v4 ----
+
+[[summary]]
+callee = "(github.com/go-playground/form/v4.Decoder).Decode"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/go-playground/form/v4.Encoder).Encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/go-viper/mapstructure/v2 ----
+
+[[summary]]
+callee = "github.com/go-viper/mapstructure/v2.Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-viper/mapstructure/v2.WeakDecode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-viper/mapstructure/v2.DecodeMetadata"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-viper/mapstructure/v2.WeakDecodeMetadata"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/go-viper/mapstructure/v2.NewDecoder"
+from = "Arg(0).<github.com/go-viper/mapstructure/v2.DecoderConfig#Result>"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/go-viper/mapstructure/v2.Decoder).Decode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/gocarina/gocsv ----
+
+[[summary]]
+callee = "github.com/gocarina/gocsv.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/gocarina/gocsv.UnmarshalBytes"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/gocarina/gocsv.UnmarshalString"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/gocarina/gocsv.Marshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/gocarina/gocsv.MarshalBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/gocarina/gocsv.MarshalString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/goccy/go-json ----
+
+[[summary]]
+callee = "github.com/goccy/go-json.Compact"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.HTMLEscape"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.Indent"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.Indent"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.Indent"
+from = "Arg(3)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.MarshalIndent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.MarshalNoEscape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.MarshalWithOption"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.MarshalIndentWithOption"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.MarshalContext"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/goccy/go-json.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.UnmarshalNoEscape"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.UnmarshalWithOption"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-json.UnmarshalContext"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Decoder).Buffered"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Decoder).Token"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Decoder).DecodeWithOption"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Decoder).DecodeContext"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Encoder).EncodeWithOption"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Encoder).EncodeContext"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Path).Extract"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Path).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-json.Path).Get"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/goccy/go-json.Valid"
+
+# ---- github.com/goccy/go-yaml ----
+
+[[summary]]
+callee = "github.com/goccy/go-yaml.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-yaml.MarshalWithOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-yaml.JSONToYAML"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-yaml.YAMLToJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-yaml.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-yaml.MarshalContext"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-yaml.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/goccy/go-yaml.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-yaml.UnmarshalWithOptions"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/goccy/go-yaml.UnmarshalContext"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-yaml.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-yaml.Decoder).DecodeContext"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-yaml.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-yaml.Encoder).EncodeContext"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/goccy/go-yaml.Path).Read"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# ---- github.com/google/go-querystring/query ----
+
+[[summary]]
+callee = "github.com/google/go-querystring/query.Values"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/gorilla/schema ----
+
+[[summary]]
+callee = "(github.com/gorilla/schema.Decoder).Decode"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/gorilla/schema.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# ---- github.com/gosimple/slug ----
+
+[[summary]]
+callee = "github.com/gosimple/slug.Make"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/gosimple/slug.MakeLang"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/gosimple/slug.Substitute"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/gosimple/slug.Substitute"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/gosimple/slug.SubstituteRune"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/gosimple/slug.SubstituteRune"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/jinzhu/copier ----
+
+[[summary]]
+callee = "github.com/jinzhu/copier.Copy"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/jinzhu/copier.CopyWithOption"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/json-iterator/go ----
+
+[[summary]]
+callee = "github.com/json-iterator/go.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/json-iterator/go.MarshalIndent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/json-iterator/go.MarshalToString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/json-iterator/go.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/json-iterator/go.Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/json-iterator/go.Wrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/json-iterator/go.WrapString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/json-iterator/go.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/json-iterator/go.Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/json-iterator/go.ParseBytes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/json-iterator/go.ParseString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.API).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.API).MarshalIndent"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.API).MarshalToString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.API).NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.API).Get"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.API).BorrowIterator"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.API).NewEncoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Decoder).Buffered"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Any).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Any).GetInterface"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Any).Keys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Any).MustBeValid"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Any).ToString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Any).ToVal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Iterator).Read"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Iterator).ReadAny"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Iterator).ReadNumber"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Iterator).ReadObject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Iterator).ReadString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Iterator).ReadStringAsSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Iterator).SkipAndReturnBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/json-iterator/go.Iterator).ReadVal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/json-iterator/go.Valid"
+
+[[neutral]]
+callee = "(github.com/json-iterator/go.API).Valid"
+
+# ---- github.com/jszwec/csvutil ----
+
+[[summary]]
+callee = "github.com/jszwec/csvutil.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/jszwec/csvutil.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/jszwec/csvutil.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/jszwec/csvutil.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/microcosm-cc/bluemonday ----
+
+[[summary]]
+callee = "(github.com/microcosm-cc/bluemonday.Policy).Sanitize"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/microcosm-cc/bluemonday.Policy).SanitizeBytes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/microcosm-cc/bluemonday.Policy).SanitizeReader"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/microcosm-cc/bluemonday.Policy).SanitizeReaderToWriter"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# ---- github.com/mitchellh/mapstructure ----
+
+[[summary]]
+callee = "github.com/mitchellh/mapstructure.Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/mitchellh/mapstructure.WeakDecode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/mitchellh/mapstructure.DecodeMetadata"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/mitchellh/mapstructure.WeakDecodeMetadata"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/mitchellh/mapstructure.NewDecoder"
+from = "Arg(0).<github.com/mitchellh/mapstructure.DecoderConfig#Result>"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/mitchellh/mapstructure.Decoder).Decode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/pelletier/go-toml ----
+
+[[summary]]
+callee = "github.com/pelletier/go-toml.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pelletier/go-toml.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pelletier/go-toml.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/pelletier/go-toml.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/pelletier/go-toml.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/pelletier/go-toml.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/pelletier/go-toml/v2 ----
+
+[[summary]]
+callee = "github.com/pelletier/go-toml/v2.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pelletier/go-toml/v2.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/pelletier/go-toml/v2.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/pelletier/go-toml/v2.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/pelletier/go-toml/v2.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/pelletier/go-toml/v2.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/segmentio/encoding/json ----
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Compact"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.HTMLEscape"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Indent"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Indent"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Indent"
+from = "Arg(3)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.MarshalIndent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.NewTokenizer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Append"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Append"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.AppendEscape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.AppendEscape"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.AppendUnescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.AppendUnescape"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Parse"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/segmentio/encoding/json.Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/segmentio/encoding/json.Decoder).Buffered"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/segmentio/encoding/json.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/segmentio/encoding/json.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/segmentio/encoding/json.RawValue).Unquote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/segmentio/encoding/json.Tokenizer).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/segmentio/encoding/json.RawValue).AppendUnquote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/segmentio/encoding/json.RawValue).AppendUnquote"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/segmentio/encoding/json.Tokenizer).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/segmentio/encoding/json.Valid"
+
+# ---- github.com/tidwall/gjson ----
+
+[[summary]]
+callee = "github.com/tidwall/gjson.Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/gjson.GetBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/gjson.GetMany"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/gjson.GetManyBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/gjson.Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/gjson.ParseBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/gjson.Escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/gjson.AppendJSONString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/gjson.AppendJSONString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/gjson.ForEachLine"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).Array"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).Map"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).Int"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).Uint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).Float"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).Time"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).Path"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).Paths"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).ForEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).ForEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).ForEachRaw"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/tidwall/gjson.Result).ForEachRaw"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/tidwall/gjson.Valid"
+
+[[neutral]]
+callee = "github.com/tidwall/gjson.ValidBytes"
+
+# ---- github.com/tidwall/sjson ----
+
+[[summary]]
+callee = "github.com/tidwall/sjson.Set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.Set"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.Set"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetBytes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetBytes"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRaw"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRaw"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRawBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRawBytes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRawBytes"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetOptions"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetOptions"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetBytesOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetBytesOptions"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetBytesOptions"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRawOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRawOptions"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRawOptions"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRawBytesOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRawBytesOptions"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.SetRawBytesOptions"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.Delete"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.DeleteBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.DeleteOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/tidwall/sjson.DeleteBytesOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/ugorji/go/codec ----
+
+[[summary]]
+callee = "github.com/ugorji/go/codec.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ugorji/go/codec.NewDecoderBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ugorji/go/codec.NewDecoderString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/ugorji/go/codec.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/ugorji/go/codec.NewEncoderBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/ugorji/go/codec.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ugorji/go/codec.Decoder).MustDecode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ugorji/go/codec.decoderI).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ugorji/go/codec.decoderI).MustDecode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ugorji/go/codec.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ugorji/go/codec.Encoder).MustEncode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ugorji/go/codec.encoderI).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/ugorji/go/codec.encoderI).MustEncode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/valyala/bytebufferpool ----
+
+[[summary]]
+callee = "(github.com/valyala/bytebufferpool.ByteBuffer).Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/bytebufferpool.ByteBuffer).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/bytebufferpool.ByteBuffer).ReadFrom"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/bytebufferpool.ByteBuffer).Set"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/bytebufferpool.ByteBuffer).SetString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/bytebufferpool.ByteBuffer).Write"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/bytebufferpool.ByteBuffer).WriteString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/bytebufferpool.ByteBuffer).WriteTo"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/valyala/fastjson ----
+
+[[summary]]
+callee = "github.com/valyala/fastjson.Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fastjson.ParseBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fastjson.MustParse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fastjson.MustParseBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fastjson.GetString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fastjson.GetBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fastjson.GetInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/valyala/fastjson.GetFloat64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Parser).Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Parser).ParseBytes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Scanner).Init"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Scanner).InitBytes"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Scanner).Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).Array"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).GetArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).GetObject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).GetStringBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).Object"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).StringBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).GetInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).GetInt64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).GetUint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).GetUint64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).GetFloat64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).Int"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).Int64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).Uint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).Uint64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).Float64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).MarshalTo"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).MarshalTo"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Object).MarshalTo"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Object).MarshalTo"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).Set"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).Set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Object).Set"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Object).Set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Value).SetArrayItem"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Object).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Object).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Object).Visit"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Object).Visit"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Arena).NewString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Arena).NewStringBytes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fastjson.Arena).NewNumberString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/valyala/fasttemplate ----
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.NewTemplate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.ExecuteFuncString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.ExecuteString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.ExecuteString"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.ExecuteStringStd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.ExecuteStringStd"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.Execute"
+from = "Arg(0)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.Execute"
+from = "Arg(4)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.ExecuteStd"
+from = "Arg(0)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/valyala/fasttemplate.ExecuteStd"
+from = "Arg(4)"
+to = "ArgOut(3)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasttemplate.Template).ExecuteFuncString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasttemplate.Template).ExecuteString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasttemplate.Template).ExecuteString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasttemplate.Template).ExecuteStringStd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasttemplate.Template).ExecuteStringStd"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasttemplate.Template).Execute"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasttemplate.Template).Execute"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasttemplate.Template).ExecuteStd"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/valyala/fasttemplate.Template).ExecuteStd"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/vmihailenco/msgpack ----
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Decoder).DecodeMulti"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Decoder).DecodeBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Decoder).DecodeInterface"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Decoder).DecodeInterfaceLoose"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Decoder).DecodeMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Decoder).DecodeSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Decoder).DecodeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Decoder).Query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Decoder).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Encoder).EncodeBytes"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Encoder).EncodeMulti"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack.Encoder).EncodeString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/vmihailenco/msgpack/v4 ----
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack/v4.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack/v4.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack/v4.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack/v4.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Decoder).DecodeMulti"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Decoder).DecodeBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Decoder).DecodeInterface"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Decoder).DecodeInterfaceLoose"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Decoder).DecodeMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Decoder).DecodeSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Decoder).DecodeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Decoder).Query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Decoder).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Encoder).EncodeBytes"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Encoder).EncodeMulti"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v4.Encoder).EncodeString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/vmihailenco/msgpack/v5 ----
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack/v5.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack/v5.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack/v5.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "github.com/vmihailenco/msgpack/v5.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).DecodeMulti"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).DecodeBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).DecodeInterface"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).DecodeInterfaceLoose"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).DecodeMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).DecodeRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).DecodeSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).DecodeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).Query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Decoder).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Encoder).EncodeBytes"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Encoder).EncodeMap"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Encoder).EncodeMulti"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/vmihailenco/msgpack/v5.Encoder).EncodeString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- go.yaml.in/yaml/v2 ----
+
+[[summary]]
+callee = "go.yaml.in/yaml/v2.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "go.yaml.in/yaml/v2.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "go.yaml.in/yaml/v2.UnmarshalStrict"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "go.yaml.in/yaml/v2.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v2.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v2.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "go.yaml.in/yaml/v2.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+# ---- go.yaml.in/yaml/v3 ----
+
+[[summary]]
+callee = "go.yaml.in/yaml/v3.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "go.yaml.in/yaml/v3.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "go.yaml.in/yaml/v3.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v3.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v3.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v3.Node).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v3.Node).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v3.Node).SetString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "go.yaml.in/yaml/v3.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+# ---- go.yaml.in/yaml/v4 ----
+
+[[summary]]
+callee = "go.yaml.in/yaml/v4.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "go.yaml.in/yaml/v4.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "go.yaml.in/yaml/v4.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v4.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v4.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "go.yaml.in/yaml/v4.NewEncoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v4/internal/libyaml.Node).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v4/internal/libyaml.Node).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(go.yaml.in/yaml/v4/internal/libyaml.Node).SetString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- sigs.k8s.io/yaml ----
+
+[[summary]]
+callee = "sigs.k8s.io/yaml.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "sigs.k8s.io/yaml.JSONToYAML"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "sigs.k8s.io/yaml.YAMLToJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "sigs.k8s.io/yaml.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "sigs.k8s.io/yaml.YAMLToJSONStrict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "sigs.k8s.io/yaml.UnmarshalStrict"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"

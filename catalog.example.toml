@@ -12,9 +12,8 @@
 # that feeds hand-written fqn samples through this file. They have NOT been
 # measured against a public corpus: nobody has counted how often they fire, how
 # many findings they produce, or how many of those are true. Treat them as a
-# starting vocabulary, not as a calibrated policy — fitting a catalog to your own
-# corpus is still the work, and is where the one recall number this project has
-# published came from.
+# starting vocabulary, not as a calibrated policy: fit the catalog to your own
+# code.
 #
 #     cp catalog.example.toml catalog.toml   # then edit
 #     panopticode taint --cgf <dir> --catalog catalog.toml
@@ -233,8 +232,8 @@ note           = "ozzo-validation"
 #
 # With `--no-error-leaf` (and a corpus extracted with `pc-fe --error-results`)
 # the default leaf does not taint an `error`-typed result port, because an error
-# value is almost never the request data — on one large corpus that pattern was
-# roughly a quarter of all findings. The calls listed here are the exception:
+# value is almost never the request data, and this pattern gives many false
+# findings. The calls listed here are the exception:
 # they BUILD an error out of their arguments, so `fmt.Errorf("… %s", account,
 # err)` genuinely carries `account` and must keep flowing.
 #

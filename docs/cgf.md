@@ -1,6 +1,9 @@
 # CGF: the code graph format
 
-CGF is what frontends write and the core reads. The schema is
+This page is about the input of `taint`. The input of `scan` is the
+[Flow IR](flow-ir.md).
+
+CGF is what all frontends write and `taint` reads. The schema is
 [`proto/cgf.proto`](../proto/cgf.proto), the canonical copy; the frontends
 vendor it and check for drift. A CGF directory holds one binary
 `CgfPackage` message per Go package or TypeScript directory, in files ending
@@ -118,6 +121,7 @@ The schema declares more than the core uses today. The core ignores these:
 
 ## Other protos
 
+- `proto/flowir.proto` is the input of `scan`; see [flow-ir.md](flow-ir.md).
 - `proto/summary.proto` is compiled into the core but not used: summaries are
   an internal Rust type, stored as JSON in the `--store` directory and in
   Postgres.

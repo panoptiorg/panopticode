@@ -1,0 +1,1514 @@
+# Files and object stores.
+# Class `file`: the path of a file, also of a file that a handler sends, and the bucket and the key of an object in S3 or MinIO.
+# Class `file_data`: the content that the program writes to a file or an object.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- io/ioutil ----
+
+[[sink]]
+callee = "io/ioutil.WriteFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "io/ioutil.WriteFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "io/ioutil.ReadFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "io/ioutil.ReadDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "io/ioutil.TempFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "io/ioutil.TempFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "io/ioutil.TempDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "io/ioutil.TempDir"
+arg = 1
+class = "file"
+
+# ---- net/http ----
+
+[[sink]]
+callee = "net/http.ServeFile"
+arg = 2
+class = "file"
+
+# ---- os ----
+# A direct call like os.Stdout.Write is a write to a file for these rows. fmt.Print is a log line (see sinks-log.toml).
+
+[[sink]]
+callee = "os.WriteFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.WriteFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "os.ReadFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.ReadDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Create"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.CreateTemp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.CreateTemp"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "os.Open"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.OpenFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Remove"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.RemoveAll"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Rename"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Rename"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "os.Mkdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.MkdirAll"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.MkdirTemp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.MkdirTemp"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "os.Link"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Link"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "os.Symlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "os.Truncate"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "(os.File).Write"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "(os.File).WriteAt"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "(os.File).WriteString"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "os.Chdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Chmod"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Chown"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Chtimes"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.DirFS"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Lchown"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Lstat"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Readlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "os.Stat"
+arg = 0
+class = "file"
+
+# ---- github.com/aws/aws-sdk-go-v2/feature/s3/manager ----
+
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/feature/s3/manager.Uploader).Upload"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/feature/s3/manager.Uploader).Upload"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/feature/s3/manager.Uploader).Upload"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/feature/s3/manager.Uploader).Upload"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Metadata>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/feature/s3/manager.Downloader).Download"
+arg = 3
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/feature/s3/manager.Downloader).Download"
+arg = 3
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.GetObjectInput#Key>"
+class = "file"
+
+# ---- github.com/aws/aws-sdk-go-v2/service/s3 ----
+
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).GetObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).GetObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.GetObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).HeadObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.HeadObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).HeadObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.HeadObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).DeleteObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.DeleteObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).DeleteObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.DeleteObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).DeleteObjects"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.DeleteObjectsInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).DeleteObjects"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.DeleteObjectsInput#Delete>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).CopyObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.CopyObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).CopyObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.CopyObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).CopyObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.CopyObjectInput#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).ListObjectsV2"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.ListObjectsV2Input#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).ListObjectsV2"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.ListObjectsV2Input#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).PutObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).PutObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).PutObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).PutObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Metadata>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).UploadPart"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.UploadPartInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).UploadPart"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.UploadPartInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.Client).UploadPart"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.UploadPartInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.PresignClient).PresignGetObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.PresignClient).PresignGetObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.GetObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.PresignClient).PresignPutObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go-v2/service/s3.PresignClient).PresignPutObject"
+arg = 2
+path = "<github.com/aws/aws-sdk-go-v2/service/s3.PutObjectInput#Key>"
+class = "file"
+
+# ---- github.com/aws/aws-sdk-go/service/s3 ----
+
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).GetObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).GetObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).GetObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).GetObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).HeadObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.HeadObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).HeadObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.HeadObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).HeadObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.HeadObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).HeadObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.HeadObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObjects"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObjects"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput#Delete>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObjectsWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).DeleteObjectsWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput#Delete>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).CopyObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).CopyObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).CopyObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).CopyObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).CopyObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).CopyObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).ListObjectsV2"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).ListObjectsV2"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).ListObjectsV2WithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).ListObjectsV2WithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Metadata>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Metadata>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).UploadPart"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).UploadPart"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).UploadPart"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).UploadPartWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).UploadPartWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).UploadPartWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).GetObjectRequest"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).GetObjectRequest"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObjectRequest"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.S3).PutObjectRequest"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Key>"
+class = "file"
+
+# ---- github.com/aws/aws-sdk-go/service/s3/s3iface ----
+
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).GetObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).GetObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).GetObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).GetObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).HeadObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.HeadObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).HeadObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.HeadObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).HeadObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.HeadObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).HeadObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.HeadObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObjects"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObjects"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput#Delete>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObjectsWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).DeleteObjectsWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput#Delete>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).CopyObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).CopyObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).CopyObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).CopyObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).CopyObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).CopyObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).ListObjectsV2"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).ListObjectsV2"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).ListObjectsV2WithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).ListObjectsV2WithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObject"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Metadata>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObjectWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Metadata>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).UploadPart"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).UploadPart"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).UploadPart"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).UploadPartWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).UploadPartWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).UploadPartWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).GetObjectRequest"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).GetObjectRequest"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObjectRequest"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3iface.S3API).PutObjectRequest"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Key>"
+class = "file"
+
+# ---- github.com/aws/aws-sdk-go/service/s3/s3manager ----
+
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).Upload"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).Upload"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).Upload"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).Upload"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Metadata>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).UploadWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).UploadWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).UploadWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Uploader).UploadWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Metadata>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Downloader).Download"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Downloader).Download"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Downloader).DownloadWithContext"
+arg = 3
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager.Downloader).DownloadWithContext"
+arg = 3
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>"
+class = "file"
+
+# ---- github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface ----
+
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).Upload"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).Upload"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).Upload"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).Upload"
+arg = 1
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Metadata>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).UploadWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).UploadWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).UploadWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.UploaderAPI).UploadWithContext"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3/s3manager.UploadInput#Metadata>"
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.DownloaderAPI).Download"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.DownloaderAPI).Download"
+arg = 2
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.DownloaderAPI).DownloadWithContext"
+arg = 3
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/aws/aws-sdk-go/service/s3/s3manager/s3manageriface.DownloaderAPI).DownloadWithContext"
+arg = 3
+path = "<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>"
+class = "file"
+
+# ---- github.com/cloudwego/hertz/pkg/app ----
+
+[[sink]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).File"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).FileAttachment"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/cloudwego/hertz/pkg/app.RequestContext).SaveUploadedFile"
+arg = 2
+class = "file"
+
+# ---- github.com/labstack/echo/v4 ----
+
+[[sink]]
+callee = "(github.com/labstack/echo/v4.Context).Inline"
+arg = 1
+class = "file"
+
+# ---- github.com/minio/minio-go/v7 ----
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).PutObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).PutObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).PutObject"
+arg = 4
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).PutObject"
+arg = 6
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).FPutObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).FPutObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).FPutObject"
+arg = 4
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).FPutObject"
+arg = 5
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObject"
+arg = 4
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObject"
+arg = 6
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObject"
+arg = 7
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObject"
+arg = 8
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObjectPart"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObjectPart"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObjectPart"
+arg = 4
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObjectPart"
+arg = 6
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Core).PutObjectPart"
+arg = 8
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).GetObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).FGetObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).RemoveObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).StatObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).PresignedGetObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).PresignedPutObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).PresignedHeadObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).ListObjects"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).GetObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).FGetObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).RemoveObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).StatObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).PresignedGetObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).PresignedPutObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).PresignedHeadObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).FGetObject"
+arg = 4
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).ListObjects"
+arg = 3
+path = "<github.com/minio/minio-go/v7.ListObjectsOptions#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).CopyObject"
+arg = 2
+path = "<github.com/minio/minio-go/v7.CopyDestOptions#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).CopyObject"
+arg = 2
+path = "<github.com/minio/minio-go/v7.CopyDestOptions#Object>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).CopyObject"
+arg = 3
+path = "<github.com/minio/minio-go/v7.CopySrcOptions#Bucket>"
+class = "file"
+
+[[sink]]
+callee = "(github.com/minio/minio-go/v7.Client).CopyObject"
+arg = 3
+path = "<github.com/minio/minio-go/v7.CopySrcOptions#Object>"
+class = "file"
+
+# ---- github.com/spf13/afero ----
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).Chmod"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).Chown"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).Chtimes"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).Create"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).Mkdir"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).MkdirAll"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).Open"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).OpenFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).Remove"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).RemoveAll"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).Rename"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).Rename"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Fs).Stat"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).ReadDir"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).ReadFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).SafeWriteReader"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).TempDir"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).TempDir"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).TempFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).TempFile"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).WriteFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).WriteFile"
+arg = 2
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).WriteReader"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "github.com/spf13/afero.ReadDir"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "github.com/spf13/afero.ReadFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "github.com/spf13/afero.SafeWriteReader"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "github.com/spf13/afero.TempDir"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "github.com/spf13/afero.TempDir"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "github.com/spf13/afero.TempFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "github.com/spf13/afero.TempFile"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "github.com/spf13/afero.WriteFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "github.com/spf13/afero.WriteFile"
+arg = 2
+class = "file_data"
+
+[[sink]]
+callee = "github.com/spf13/afero.WriteReader"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "github.com/spf13/afero.WriteReader"
+arg = 2
+class = "file_data"
+
+[[sink]]
+callee = "github.com/spf13/afero.SafeWriteReader"
+arg = 2
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).WriteReader"
+arg = 2
+class = "file_data"
+
+[[sink]]
+callee = "(github.com/spf13/afero.Afero).SafeWriteReader"
+arg = 2
+class = "file_data"

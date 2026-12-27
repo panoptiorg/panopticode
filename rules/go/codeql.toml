@@ -1,0 +1,7950 @@
+# Functions of the standard library and of public libraries, from the models of CodeQL.
+# The rows are made from the Go models of https://github.com/github/codeql. MIT License, Copyright (c) GitHub, Inc.: see LICENSE-codeql.
+# The comment above a row names the model file and the line. Functions that another file of this folder describes are left out.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- append ----
+
+# builtin.model.yml:6
+[[summary]]
+callee = "append"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# builtin.model.yml:7
+[[summary]]
+callee = "append"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# builtin.model.yml:8
+[[summary]]
+callee = "append"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# builtin.model.yml:9
+[[summary]]
+callee = "append"
+from = "Arg(1).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# ---- archive/tar ----
+
+# archive.tar.model.yml:6
+[[summary]]
+callee = "archive/tar.FileInfoHeader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# archive.tar.model.yml:7
+[[summary]]
+callee = "archive/tar.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# archive.tar.model.yml:8
+[[summary]]
+callee = "(archive/tar.Header).FileInfo"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# archive.tar.model.yml:9
+[[summary]]
+callee = "(archive/tar.Reader).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# archive.tar.model.yml:10
+[[summary]]
+callee = "(archive/tar.Writer).WriteHeader"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- archive/zip ----
+
+# archive.zip.model.yml:6
+[[summary]]
+callee = "archive/zip.FileInfoHeader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# archive.zip.model.yml:7
+[[summary]]
+callee = "archive/zip.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# archive.zip.model.yml:8
+[[summary]]
+callee = "archive/zip.OpenReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# archive.zip.model.yml:9
+[[summary]]
+callee = "(archive/zip.File).Open"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# archive.zip.model.yml:10
+[[summary]]
+callee = "(archive/zip.File).OpenRaw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# archive.zip.model.yml:11
+[[summary]]
+callee = "(archive/zip.Writer).Copy"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- bufio ----
+
+# bufio.model.yml:6
+[[summary]]
+callee = "bufio.NewReadWriter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:7
+[[summary]]
+callee = "bufio.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:8
+[[summary]]
+callee = "bufio.NewReaderSize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:9
+[[summary]]
+callee = "bufio.NewScanner"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:10
+[[summary]]
+callee = "bufio.ScanBytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# bufio.model.yml:11
+[[summary]]
+callee = "bufio.ScanLines"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# bufio.model.yml:12
+[[summary]]
+callee = "bufio.ScanRunes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# bufio.model.yml:13
+[[summary]]
+callee = "bufio.ScanWords"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# bufio.model.yml:14
+[[summary]]
+callee = "(bufio.Reader).Peek"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:15
+[[summary]]
+callee = "(bufio.Reader).ReadBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:16
+[[summary]]
+callee = "(bufio.Reader).ReadLine"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:17
+[[summary]]
+callee = "(bufio.Reader).ReadSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:18
+[[summary]]
+callee = "(bufio.Reader).ReadString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:19
+[[summary]]
+callee = "(bufio.Reader).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# bufio.model.yml:20
+[[summary]]
+callee = "(bufio.Scanner).Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:21
+[[summary]]
+callee = "(bufio.Scanner).Text"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bufio.model.yml:22
+[[summary]]
+callee = "(bufio.Writer).Reset"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- bytes ----
+
+# bytes.model.yml:6
+[[summary]]
+callee = "bytes.Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:7
+[[summary]]
+callee = "bytes.Cut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:7
+[[summary]]
+callee = "bytes.Cut"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# bytes.model.yml:8
+[[summary]]
+callee = "bytes.CutLast"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:8
+[[summary]]
+callee = "bytes.CutLast"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# bytes.model.yml:9
+[[summary]]
+callee = "bytes.CutPrefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:10
+[[summary]]
+callee = "bytes.CutSuffix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:11
+[[summary]]
+callee = "bytes.Fields"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:12
+[[summary]]
+callee = "bytes.FieldsFunc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:13
+[[summary]]
+callee = "bytes.Join"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:13
+[[summary]]
+callee = "bytes.Join"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:14
+[[summary]]
+callee = "bytes.Map"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:15
+[[summary]]
+callee = "bytes.NewBuffer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:16
+[[summary]]
+callee = "bytes.NewBufferString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:17
+[[summary]]
+callee = "bytes.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:18
+[[summary]]
+callee = "bytes.Repeat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:19
+[[summary]]
+callee = "bytes.Replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:20
+[[summary]]
+callee = "bytes.Replace"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:21
+[[summary]]
+callee = "bytes.ReplaceAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:22
+[[summary]]
+callee = "bytes.ReplaceAll"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:23
+[[summary]]
+callee = "bytes.Runes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:24
+[[summary]]
+callee = "bytes.Split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:25
+[[summary]]
+callee = "bytes.SplitAfter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:26
+[[summary]]
+callee = "bytes.SplitAfterN"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:27
+[[summary]]
+callee = "bytes.SplitN"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:28
+[[summary]]
+callee = "bytes.Title"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:29
+[[summary]]
+callee = "bytes.ToLower"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:30
+[[summary]]
+callee = "bytes.ToLowerSpecial"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:31
+[[summary]]
+callee = "bytes.ToTitle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:32
+[[summary]]
+callee = "bytes.ToTitleSpecial"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:33
+[[summary]]
+callee = "bytes.ToUpper"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:34
+[[summary]]
+callee = "bytes.ToUpperSpecial"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:35
+[[summary]]
+callee = "bytes.ToValidUTF8"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:35
+[[summary]]
+callee = "bytes.ToValidUTF8"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:36
+[[summary]]
+callee = "bytes.Trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:37
+[[summary]]
+callee = "bytes.TrimFunc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:38
+[[summary]]
+callee = "bytes.TrimLeft"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:39
+[[summary]]
+callee = "bytes.TrimLeftFunc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:40
+[[summary]]
+callee = "bytes.TrimPrefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:41
+[[summary]]
+callee = "bytes.TrimRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:42
+[[summary]]
+callee = "bytes.TrimRightFunc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:43
+[[summary]]
+callee = "bytes.TrimSpace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:44
+[[summary]]
+callee = "bytes.TrimSuffix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:46
+[[summary]]
+callee = "(bytes.Buffer).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:47
+[[summary]]
+callee = "(bytes.Buffer).Peek"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:48
+[[summary]]
+callee = "(bytes.Buffer).ReadBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:49
+[[summary]]
+callee = "(bytes.Buffer).ReadString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# bytes.model.yml:50
+[[summary]]
+callee = "(bytes.Reader).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- compress/bzip2 ----
+
+# compress.bzip2.model.yml:6
+[[summary]]
+callee = "compress/bzip2.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- compress/flate ----
+
+# compress.flate.model.yml:6
+[[summary]]
+callee = "compress/flate.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# compress.flate.model.yml:7
+[[summary]]
+callee = "compress/flate.NewReaderDict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# compress.flate.model.yml:8
+[[summary]]
+callee = "(compress/flate.Resetter).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# compress.flate.model.yml:9
+[[summary]]
+callee = "(compress/flate.Writer).Reset"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- compress/gzip ----
+
+# compress.gzip.model.yml:6
+[[summary]]
+callee = "compress/gzip.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# compress.gzip.model.yml:7
+[[summary]]
+callee = "(compress/gzip.Reader).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# compress.gzip.model.yml:8
+[[summary]]
+callee = "(compress/gzip.Writer).Reset"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- compress/lzw ----
+
+# compress.lzw.model.yml:6
+[[summary]]
+callee = "compress/lzw.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- compress/zlib ----
+
+# compress.zlib.model.yml:6
+[[summary]]
+callee = "compress/zlib.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# compress.zlib.model.yml:7
+[[summary]]
+callee = "compress/zlib.NewReaderDict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# compress.zlib.model.yml:8
+[[summary]]
+callee = "(compress/zlib.Resetter).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# compress.zlib.model.yml:9
+[[summary]]
+callee = "(compress/zlib.Writer).Reset"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- container/heap ----
+
+# container.heap.model.yml:6
+[[summary]]
+callee = "container/heap.Pop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.heap.model.yml:7
+[[summary]]
+callee = "container/heap.Push"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.heap.model.yml:8
+[[summary]]
+callee = "container/heap.Remove"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.heap.model.yml:9
+[[summary]]
+callee = "(container/heap.Interface).Pop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.heap.model.yml:10
+[[summary]]
+callee = "(container/heap.Interface).Push"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- container/list ----
+
+# container.list.model.yml:6
+[[summary]]
+callee = "(container/list.Element).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.list.model.yml:7
+[[summary]]
+callee = "(container/list.Element).Prev"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.list.model.yml:8
+[[summary]]
+callee = "(container/list.List).Back"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.list.model.yml:9
+[[summary]]
+callee = "(container/list.List).Front"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.list.model.yml:10
+[[summary]]
+callee = "(container/list.List).Init"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.list.model.yml:11
+[[summary]]
+callee = "(container/list.List).InsertAfter"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.list.model.yml:12
+[[summary]]
+callee = "(container/list.List).InsertAfter"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# container.list.model.yml:13
+[[summary]]
+callee = "(container/list.List).InsertBefore"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.list.model.yml:14
+[[summary]]
+callee = "(container/list.List).InsertBefore"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# container.list.model.yml:15
+[[summary]]
+callee = "(container/list.List).MoveAfter"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.list.model.yml:16
+[[summary]]
+callee = "(container/list.List).MoveBefore"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.list.model.yml:17
+[[summary]]
+callee = "(container/list.List).MoveToBack"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.list.model.yml:18
+[[summary]]
+callee = "(container/list.List).MoveToFront"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.list.model.yml:19
+[[summary]]
+callee = "(container/list.List).PushBack"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.list.model.yml:20
+[[summary]]
+callee = "(container/list.List).PushBack"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# container.list.model.yml:21
+[[summary]]
+callee = "(container/list.List).PushBackList"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.list.model.yml:22
+[[summary]]
+callee = "(container/list.List).PushFront"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.list.model.yml:23
+[[summary]]
+callee = "(container/list.List).PushFront"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# container.list.model.yml:24
+[[summary]]
+callee = "(container/list.List).PushFrontList"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# container.list.model.yml:25
+[[summary]]
+callee = "(container/list.List).Remove"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- container/ring ----
+
+# container.ring.model.yml:6
+[[summary]]
+callee = "(container/ring.Ring).Link"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# container.ring.model.yml:7
+[[summary]]
+callee = "(container/ring.Ring).Move"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.ring.model.yml:8
+[[summary]]
+callee = "(container/ring.Ring).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.ring.model.yml:9
+[[summary]]
+callee = "(container/ring.Ring).Prev"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# container.ring.model.yml:10
+[[summary]]
+callee = "(container/ring.Ring).Unlink"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- context ----
+
+# context.model.yml:6
+[[summary]]
+callee = "context.WithCancel"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# context.model.yml:7
+[[summary]]
+callee = "context.WithDeadline"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# context.model.yml:8
+[[summary]]
+callee = "context.WithTimeout"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- copy ----
+
+# builtin.model.yml:10
+[[summary]]
+callee = "copy"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# builtin.model.yml:11
+[[summary]]
+callee = "copy"
+from = "Arg(1).[]"
+to = "ArgOut(0).[]"
+flow = "value"
+
+# ---- crypto ----
+
+# crypto.model.yml:6
+[[summary]]
+callee = "(crypto.Decrypter).Decrypt"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- crypto/cipher ----
+
+# crypto.cipher.model.yml:6
+[[summary]]
+callee = "(crypto/cipher.AEAD).Open"
+from = "Arg(3)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# crypto.cipher.model.yml:7
+[[summary]]
+callee = "(crypto/cipher.AEAD).Open"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+# crypto.cipher.model.yml:8
+[[summary]]
+callee = "(crypto/cipher.Block).Decrypt"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- crypto/rsa ----
+
+# crypto.rsa.model.yml:6
+[[summary]]
+callee = "crypto/rsa.DecryptOAEP"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+# crypto.rsa.model.yml:7
+[[summary]]
+callee = "crypto/rsa.DecryptPKCS1v15"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- crypto/tls ----
+
+# crypto.tls.model.yml:6
+[[summary]]
+callee = "crypto/tls.Client"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# crypto.tls.model.yml:7
+[[summary]]
+callee = "crypto/tls.NewListener"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# crypto.tls.model.yml:8
+[[summary]]
+callee = "crypto/tls.Server"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- crypto/x509 ----
+
+# crypto.x509.model.yml:6
+[[summary]]
+callee = "crypto/x509.DecryptPEMBlock"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- database/sql ----
+
+# database.sql.model.yml:52
+[[summary]]
+callee = "database/sql.ConvertAssign"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# database.sql.model.yml:53
+[[summary]]
+callee = "database/sql.Named"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# database.sql.model.yml:53
+[[summary]]
+callee = "database/sql.Named"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# database.sql.model.yml:54
+[[summary]]
+callee = "(database/sql.Conn).PrepareContext"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# database.sql.model.yml:55
+[[summary]]
+callee = "(database/sql.DB).Prepare"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# database.sql.model.yml:56
+[[summary]]
+callee = "(database/sql.DB).PrepareContext"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# database.sql.model.yml:57
+[[summary]]
+callee = "(database/sql.Scanner).Scan"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# database.sql.model.yml:58
+[[summary]]
+callee = "(database/sql.Tx).Prepare"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# database.sql.model.yml:59
+[[summary]]
+callee = "(database/sql.Tx).PrepareContext"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- database/sql/driver ----
+
+# database.sql.driver.model.yml:24
+[[summary]]
+callee = "(database/sql/driver.Conn).Prepare"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# database.sql.driver.model.yml:25
+[[summary]]
+callee = "(database/sql/driver.ConnPrepareContext).PrepareContext"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# database.sql.driver.model.yml:26
+[[summary]]
+callee = "(database/sql/driver.Rows).Next"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# database.sql.driver.model.yml:27
+[[summary]]
+callee = "(database/sql/driver.RowsColumnScanner).ScanColumn"
+from = "Arg(0)"
+to = "ArgOut(3)"
+flow = "taint"
+
+# database.sql.driver.model.yml:28
+[[summary]]
+callee = "(database/sql/driver.ValueConverter).ConvertValue"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# database.sql.driver.model.yml:29
+[[summary]]
+callee = "(database/sql/driver.Valuer).Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- encoding ----
+
+# encoding.model.yml:6
+[[summary]]
+callee = "(encoding.BinaryAppender).AppendBinary"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.model.yml:7
+[[summary]]
+callee = "(encoding.BinaryAppender).AppendBinary"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.model.yml:8
+[[summary]]
+callee = "(encoding.BinaryMarshaler).MarshalBinary"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.model.yml:9
+[[summary]]
+callee = "(encoding.BinaryUnmarshaler).UnmarshalBinary"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.model.yml:10
+[[summary]]
+callee = "(encoding.TextAppender).AppendText"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.model.yml:11
+[[summary]]
+callee = "(encoding.TextAppender).AppendText"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.model.yml:12
+[[summary]]
+callee = "(encoding.TextMarshaler).MarshalText"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.model.yml:13
+[[summary]]
+callee = "(encoding.TextUnmarshaler).UnmarshalText"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- encoding/ascii85 ----
+
+# encoding.ascii85.model.yml:6
+[[summary]]
+callee = "encoding/ascii85.Decode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.ascii85.model.yml:7
+[[summary]]
+callee = "encoding/ascii85.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- encoding/asn1 ----
+
+# encoding.asn1.model.yml:6
+[[summary]]
+callee = "encoding/asn1.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.asn1.model.yml:7
+[[summary]]
+callee = "encoding/asn1.MarshalWithParams"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.asn1.model.yml:7
+[[summary]]
+callee = "encoding/asn1.MarshalWithParams"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.asn1.model.yml:8
+[[summary]]
+callee = "encoding/asn1.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.asn1.model.yml:9
+[[summary]]
+callee = "encoding/asn1.Unmarshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.asn1.model.yml:10
+[[summary]]
+callee = "encoding/asn1.UnmarshalWithParams"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.asn1.model.yml:11
+[[summary]]
+callee = "encoding/asn1.UnmarshalWithParams"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.asn1.model.yml:12
+[[summary]]
+callee = "encoding/asn1.UnmarshalWithParams"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.asn1.model.yml:13
+[[summary]]
+callee = "encoding/asn1.UnmarshalWithParams"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- encoding/base32 ----
+
+# encoding.base32.model.yml:6
+[[summary]]
+callee = "encoding/base32.NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.base32.model.yml:7
+[[summary]]
+callee = "(encoding/base32.Encoding).Decode"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- encoding/base64 ----
+
+# encoding.base64.model.yml:6
+[[summary]]
+callee = "encoding/base64.NewDecoder"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- encoding/binary ----
+
+# encoding.binary.model.yml:6
+[[summary]]
+callee = "encoding/binary.Read"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# encoding.binary.model.yml:7
+[[summary]]
+callee = "encoding/binary.Write"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- encoding/csv ----
+
+# encoding.csv.model.yml:6
+[[summary]]
+callee = "encoding/csv.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.csv.model.yml:7
+[[summary]]
+callee = "(encoding/csv.Reader).Read"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.csv.model.yml:8
+[[summary]]
+callee = "(encoding/csv.Reader).ReadAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- encoding/gob ----
+
+# encoding.gob.model.yml:6
+[[summary]]
+callee = "encoding/gob.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.gob.model.yml:7
+[[summary]]
+callee = "(encoding/gob.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.gob.model.yml:8
+[[summary]]
+callee = "(encoding/gob.Decoder).DecodeValue"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.gob.model.yml:9
+[[summary]]
+callee = "(encoding/gob.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.gob.model.yml:10
+[[summary]]
+callee = "(encoding/gob.Encoder).EncodeValue"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.gob.model.yml:11
+[[summary]]
+callee = "(encoding/gob.GobDecoder).GobDecode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.gob.model.yml:12
+[[summary]]
+callee = "(encoding/gob.GobEncoder).GobEncode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- encoding/hex ----
+
+# encoding.hex.model.yml:6
+[[summary]]
+callee = "encoding/hex.Decode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.hex.model.yml:8
+[[summary]]
+callee = "encoding/hex.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- encoding/json ----
+
+# encoding.json.model.yml:6
+[[summary]]
+callee = "encoding/json.Compact"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.json.model.yml:7
+[[summary]]
+callee = "encoding/json.HTMLEscape"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.json.model.yml:8
+[[summary]]
+callee = "encoding/json.Indent"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.json.model.yml:8
+[[summary]]
+callee = "encoding/json.Indent"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.json.model.yml:8
+[[summary]]
+callee = "encoding/json.Indent"
+from = "Arg(3)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.json.model.yml:9
+[[summary]]
+callee = "encoding/json.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.model.yml:10
+[[summary]]
+callee = "encoding/json.MarshalIndent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.model.yml:10
+[[summary]]
+callee = "encoding/json.MarshalIndent"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.model.yml:10
+[[summary]]
+callee = "encoding/json.MarshalIndent"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.model.yml:11
+[[summary]]
+callee = "encoding/json.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.model.yml:12
+[[summary]]
+callee = "encoding/json.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.json.model.yml:13
+[[summary]]
+callee = "(encoding/json.Decoder).Buffered"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.model.yml:14
+[[summary]]
+callee = "(encoding/json.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.json.model.yml:15
+[[summary]]
+callee = "(encoding/json.Decoder).Token"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.model.yml:17
+[[summary]]
+callee = "(encoding/json.Encoder).SetIndent"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.json.model.yml:17
+[[summary]]
+callee = "(encoding/json.Encoder).SetIndent"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.json.model.yml:18
+[[summary]]
+callee = "(encoding/json.Marshaler).MarshalJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.model.yml:19
+[[summary]]
+callee = "(encoding/json.Unmarshaler).UnmarshalJSON"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- encoding/json/jsontext ----
+
+# encoding.json.jsontext.model.yml:6
+[[summary]]
+callee = "encoding/json/jsontext.AppendFloat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:6
+[[summary]]
+callee = "encoding/json/jsontext.AppendFloat"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:7
+[[summary]]
+callee = "encoding/json/jsontext.AppendFormat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:7
+[[summary]]
+callee = "encoding/json/jsontext.AppendFormat"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:8
+[[summary]]
+callee = "encoding/json/jsontext.AppendQuote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:8
+[[summary]]
+callee = "encoding/json/jsontext.AppendQuote"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:9
+[[summary]]
+callee = "encoding/json/jsontext.AppendUnquote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:9
+[[summary]]
+callee = "encoding/json/jsontext.AppendUnquote"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:10
+[[summary]]
+callee = "encoding/json/jsontext.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:11
+[[summary]]
+callee = "encoding/json/jsontext.Float"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:12
+[[summary]]
+callee = "encoding/json/jsontext.Float32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:13
+[[summary]]
+callee = "encoding/json/jsontext.Int"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:14
+[[summary]]
+callee = "encoding/json/jsontext.String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:15
+[[summary]]
+callee = "encoding/json/jsontext.Uint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:16
+[[summary]]
+callee = "(encoding/json/jsontext.Decoder).ReadToken"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:17
+[[summary]]
+callee = "(encoding/json/jsontext.Decoder).ReadValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:18
+[[summary]]
+callee = "(encoding/json/jsontext.Decoder).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:19
+[[summary]]
+callee = "(encoding/json/jsontext.Decoder).UnreadBuffer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:20
+[[summary]]
+callee = "(encoding/json/jsontext.Encoder).Reset"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:21
+[[summary]]
+callee = "(encoding/json/jsontext.Encoder).WriteToken"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:22
+[[summary]]
+callee = "(encoding/json/jsontext.Encoder).WriteValue"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:23
+[[summary]]
+callee = "(encoding/json/jsontext.Pointer).AppendToken"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:24
+[[summary]]
+callee = "(encoding/json/jsontext.Pointer).AppendToken"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:25
+[[summary]]
+callee = "(encoding/json/jsontext.Pointer).LastToken"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:26
+[[summary]]
+callee = "(encoding/json/jsontext.Pointer).Parent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:27
+[[summary]]
+callee = "(encoding/json/jsontext.Token).Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:28
+[[summary]]
+callee = "(encoding/json/jsontext.Token).Float"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:29
+[[summary]]
+callee = "(encoding/json/jsontext.Token).Float32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:30
+[[summary]]
+callee = "(encoding/json/jsontext.Token).Int"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:31
+[[summary]]
+callee = "(encoding/json/jsontext.Token).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:32
+[[summary]]
+callee = "(encoding/json/jsontext.Token).Uint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:33
+[[summary]]
+callee = "(encoding/json/jsontext.Value).Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:34
+[[summary]]
+callee = "(encoding/json/jsontext.Value).MarshalJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:35
+[[summary]]
+callee = "(encoding/json/jsontext.Value).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.json.jsontext.model.yml:36
+[[summary]]
+callee = "(encoding/json/jsontext.Value).UnmarshalJSON"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- encoding/pem ----
+
+# encoding.pem.model.yml:6
+[[summary]]
+callee = "encoding/pem.Decode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.pem.model.yml:6
+[[summary]]
+callee = "encoding/pem.Decode"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# encoding.pem.model.yml:7
+[[summary]]
+callee = "encoding/pem.Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.pem.model.yml:8
+[[summary]]
+callee = "encoding/pem.EncodeToMemory"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- encoding/xml ----
+
+# encoding.xml.model.yml:6
+[[summary]]
+callee = "encoding/xml.CopyToken"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:7
+[[summary]]
+callee = "encoding/xml.Escape"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:8
+[[summary]]
+callee = "encoding/xml.EscapeText"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:9
+[[summary]]
+callee = "encoding/xml.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:10
+[[summary]]
+callee = "encoding/xml.MarshalIndent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:10
+[[summary]]
+callee = "encoding/xml.MarshalIndent"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:10
+[[summary]]
+callee = "encoding/xml.MarshalIndent"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:11
+[[summary]]
+callee = "encoding/xml.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:12
+[[summary]]
+callee = "encoding/xml.NewTokenDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:13
+[[summary]]
+callee = "encoding/xml.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.xml.model.yml:14
+[[summary]]
+callee = "(encoding/xml.CharData).Copy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:15
+[[summary]]
+callee = "(encoding/xml.Comment).Copy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:16
+[[summary]]
+callee = "(encoding/xml.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.xml.model.yml:17
+[[summary]]
+callee = "(encoding/xml.Decoder).DecodeElement"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.xml.model.yml:18
+[[summary]]
+callee = "(encoding/xml.Decoder).RawToken"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:19
+[[summary]]
+callee = "(encoding/xml.Directive).Copy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:21
+[[summary]]
+callee = "(encoding/xml.Encoder).EncodeElement"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:22
+[[summary]]
+callee = "(encoding/xml.Encoder).EncodeToken"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:23
+[[summary]]
+callee = "(encoding/xml.Encoder).Indent"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:23
+[[summary]]
+callee = "(encoding/xml.Encoder).Indent"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:24
+[[summary]]
+callee = "(encoding/xml.Marshaler).MarshalXML"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# encoding.xml.model.yml:25
+[[summary]]
+callee = "(encoding/xml.ProcInst).Copy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:26
+[[summary]]
+callee = "(encoding/xml.StartElement).Copy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:27
+[[summary]]
+callee = "(encoding/xml.TokenReader).Token"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# encoding.xml.model.yml:28
+[[summary]]
+callee = "(encoding/xml.Unmarshaler).UnmarshalXML"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- errors ----
+
+# errors.model.yml:8
+[[summary]]
+callee = "errors.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# errors.model.yml:9
+[[summary]]
+callee = "errors.Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- expvar ----
+
+# expvar.model.yml:6
+[[summary]]
+callee = "(expvar.Func).Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# expvar.model.yml:7
+[[summary]]
+callee = "(expvar.Map).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# expvar.model.yml:8
+[[summary]]
+callee = "(expvar.Map).Set"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# expvar.model.yml:8
+[[summary]]
+callee = "(expvar.Map).Set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# expvar.model.yml:9
+[[summary]]
+callee = "(expvar.String).Set"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# expvar.model.yml:10
+[[summary]]
+callee = "(expvar.String).Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# expvar.model.yml:11
+[[summary]]
+callee = "(expvar.Var).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- fmt ----
+
+# fmt.model.yml:13
+[[summary]]
+callee = "(fmt.GoStringer).GoString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:14
+[[summary]]
+callee = "(fmt.ScanState).Read"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# fmt.model.yml:15
+[[summary]]
+callee = "(fmt.ScanState).Token"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:16
+[[summary]]
+callee = "(fmt.State).Write"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# fmt.model.yml:17
+[[summary]]
+callee = "(fmt.Stringer).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:18
+[[summary]]
+callee = "fmt.Append"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:19
+[[summary]]
+callee = "fmt.Append"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:20
+[[summary]]
+callee = "fmt.Appendf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:21
+[[summary]]
+callee = "fmt.Appendf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:22
+[[summary]]
+callee = "fmt.Appendf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:23
+[[summary]]
+callee = "fmt.Appendln"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:24
+[[summary]]
+callee = "fmt.Appendln"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:25
+[[summary]]
+callee = "fmt.Sprint"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:26
+[[summary]]
+callee = "fmt.Sprintf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:27
+[[summary]]
+callee = "fmt.Sprintf"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+# fmt.model.yml:28
+[[summary]]
+callee = "fmt.Sprintln"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "taint"
+
+# ---- html ----
+
+# html.model.yml:6
+[[summary]]
+callee = "html.EscapeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# html.model.yml:7
+[[summary]]
+callee = "html.UnescapeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- html/template ----
+
+# html.template.model.yml:6
+[[summary]]
+callee = "html/template.HTMLEscape"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# html.template.model.yml:7
+[[summary]]
+callee = "html/template.HTMLEscapeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# html.template.model.yml:8
+[[summary]]
+callee = "html/template.JSEscape"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# html.template.model.yml:9
+[[summary]]
+callee = "html/template.JSEscapeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# html.template.model.yml:10
+[[summary]]
+callee = "(html/template.Template).Execute"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# html.template.model.yml:11
+[[summary]]
+callee = "(html/template.Template).ExecuteTemplate"
+from = "Arg(3)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- io ----
+
+# io.model.yml:6
+[[summary]]
+callee = "io.Copy"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# io.model.yml:7
+[[summary]]
+callee = "io.CopyBuffer"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# io.model.yml:8
+[[summary]]
+callee = "io.CopyN"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# io.model.yml:9
+[[summary]]
+callee = "io.LimitReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.model.yml:10
+[[summary]]
+callee = "io.NewSectionReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.model.yml:11
+[[summary]]
+callee = "io.NopCloser"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.model.yml:12
+[[summary]]
+callee = "io.ReadAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.model.yml:13
+[[summary]]
+callee = "io.ReadAtLeast"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# io.model.yml:14
+[[summary]]
+callee = "io.ReadFull"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# io.model.yml:15
+[[summary]]
+callee = "io.TeeReader"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# io.model.yml:16
+[[summary]]
+callee = "io.TeeReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.model.yml:17
+[[summary]]
+callee = "io.WriteString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# io.model.yml:18
+[[summary]]
+callee = "(io.Reader).Read"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# io.model.yml:19
+[[summary]]
+callee = "(io.ReaderAt).ReadAt"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# io.model.yml:20
+[[summary]]
+callee = "(io.ReaderFrom).ReadFrom"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# io.model.yml:21
+[[summary]]
+callee = "(io.StringWriter).WriteString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# io.model.yml:22
+[[summary]]
+callee = "(io.Writer).Write"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# io.model.yml:23
+[[summary]]
+callee = "(io.WriterAt).WriteAt"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# io.model.yml:24
+[[summary]]
+callee = "(io.WriterTo).WriteTo"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- io/fs ----
+
+# io.fs.model.yml:6
+[[summary]]
+callee = "io/fs.FileInfoToDirEntry"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:7
+[[summary]]
+callee = "io/fs.Glob"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:8
+[[summary]]
+callee = "io/fs.ReadDir"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:9
+[[summary]]
+callee = "io/fs.ReadFile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:10
+[[summary]]
+callee = "io/fs.Sub"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:11
+[[summary]]
+callee = "(io/fs.DirEntry).Info"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:12
+[[summary]]
+callee = "(io/fs.DirEntry).Name"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:13
+[[summary]]
+callee = "(io/fs.File).Read"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# io.fs.model.yml:14
+[[summary]]
+callee = "(io/fs.FS).Open"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:15
+[[summary]]
+callee = "(io/fs.GlobFS).Glob"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:16
+[[summary]]
+callee = "(io/fs.ReadDirFS).ReadDir"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:17
+[[summary]]
+callee = "(io/fs.ReadFileFS).ReadFile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.fs.model.yml:18
+[[summary]]
+callee = "(io/fs.SubFS).Sub"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- io/ioutil ----
+
+# io.ioutil.model.yml:15
+[[summary]]
+callee = "io/ioutil.NopCloser"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# io.ioutil.model.yml:16
+[[summary]]
+callee = "io/ioutil.ReadAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- log ----
+
+# log.model.yml:30
+[[summary]]
+callee = "(log.Logger).SetOutput"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# log.model.yml:31
+[[summary]]
+callee = "(log.Logger).SetPrefix"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# log.model.yml:32
+[[summary]]
+callee = "(log.Logger).Writer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- log/slog ----
+
+# log.slog.model.yml:50
+[[summary]]
+callee = "(log/slog.Attr).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# log.slog.model.yml:51
+[[summary]]
+callee = "(log/slog.Value).Any"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# log.slog.model.yml:52
+[[summary]]
+callee = "(log/slog.Value).Group"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+# log.slog.model.yml:53
+[[summary]]
+callee = "(log/slog.Value).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- math/big ----
+
+# math.big.model.yml:6
+[[summary]]
+callee = "(math/big.Int).Int64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- max ----
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(4)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(5)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(6)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(7)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(8)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(9)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(10)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(11)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(12)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(13)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(14)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:12
+[[summary]]
+callee = "max"
+from = "Arg(15)"
+to = "Return(0)"
+flow = "value"
+
+# ---- mime ----
+
+# mime.model.yml:6
+[[summary]]
+callee = "mime.FormatMediaType"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.model.yml:6
+[[summary]]
+callee = "mime.FormatMediaType"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.model.yml:7
+[[summary]]
+callee = "mime.ParseMediaType"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.model.yml:7
+[[summary]]
+callee = "mime.ParseMediaType"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# mime.model.yml:8
+[[summary]]
+callee = "(mime.WordDecoder).Decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.model.yml:9
+[[summary]]
+callee = "(mime.WordDecoder).DecodeHeader"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.model.yml:10
+[[summary]]
+callee = "(mime.WordEncoder).Encode"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- mime/multipart ----
+
+# mime.multipart.model.yml:23
+[[summary]]
+callee = "mime/multipart.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.multipart.model.yml:24
+[[summary]]
+callee = "(mime/multipart.FileHeader).Open"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.multipart.model.yml:25
+[[summary]]
+callee = "(mime/multipart.Part).FileName"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.multipart.model.yml:26
+[[summary]]
+callee = "(mime/multipart.Part).FormName"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.multipart.model.yml:27
+[[summary]]
+callee = "(mime/multipart.Reader).NextPart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.multipart.model.yml:28
+[[summary]]
+callee = "(mime/multipart.Reader).NextRawPart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.multipart.model.yml:29
+[[summary]]
+callee = "(mime/multipart.Reader).ReadForm"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# mime.multipart.model.yml:30
+[[summary]]
+callee = "(mime/multipart.Writer).WriteField"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# mime.multipart.model.yml:30
+[[summary]]
+callee = "(mime/multipart.Writer).WriteField"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- mime/quotedprintable ----
+
+# mime.quotedprintable.model.yml:6
+[[summary]]
+callee = "mime/quotedprintable.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- min ----
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(4)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(5)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(6)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(7)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(8)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(9)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(10)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(11)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(12)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(13)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(14)"
+to = "Return(0)"
+flow = "value"
+
+# builtin.model.yml:13
+[[summary]]
+callee = "min"
+from = "Arg(15)"
+to = "Return(0)"
+flow = "value"
+
+# ---- net ----
+
+# net.model.yml:6
+[[summary]]
+callee = "net.FileConn"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.model.yml:7
+[[summary]]
+callee = "net.FilePacketConn"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.model.yml:8
+[[summary]]
+callee = "net.JoinHostPort"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.model.yml:8
+[[summary]]
+callee = "net.JoinHostPort"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# net.model.yml:9
+[[summary]]
+callee = "net.SplitHostPort"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.model.yml:9
+[[summary]]
+callee = "net.SplitHostPort"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# net.model.yml:10
+[[summary]]
+callee = "(net.IPConn).ReadFromIP"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.model.yml:11
+[[summary]]
+callee = "(net.IPConn).ReadMsgIP"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.model.yml:11
+[[summary]]
+callee = "(net.IPConn).ReadMsgIP"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# net.model.yml:12
+[[summary]]
+callee = "(net.IPConn).WriteMsgIP"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.model.yml:12
+[[summary]]
+callee = "(net.IPConn).WriteMsgIP"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.model.yml:13
+[[summary]]
+callee = "(net.IPConn).WriteToIP"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.model.yml:14
+[[summary]]
+callee = "(net.PacketConn).ReadFrom"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.model.yml:15
+[[summary]]
+callee = "(net.PacketConn).WriteTo"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.model.yml:16
+[[summary]]
+callee = "(net.TCPListener).File"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.model.yml:17
+[[summary]]
+callee = "(net.UDPConn).ReadFromUDP"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.model.yml:18
+[[summary]]
+callee = "(net.UDPConn).ReadMsgUDP"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.model.yml:18
+[[summary]]
+callee = "(net.UDPConn).ReadMsgUDP"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# net.model.yml:19
+[[summary]]
+callee = "(net.UDPConn).WriteMsgUDP"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.model.yml:19
+[[summary]]
+callee = "(net.UDPConn).WriteMsgUDP"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.model.yml:20
+[[summary]]
+callee = "(net.UDPConn).WriteToUDP"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.model.yml:21
+[[summary]]
+callee = "(net.UnixConn).ReadFromUnix"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.model.yml:22
+[[summary]]
+callee = "(net.UnixConn).ReadMsgUnix"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.model.yml:22
+[[summary]]
+callee = "(net.UnixConn).ReadMsgUnix"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# net.model.yml:23
+[[summary]]
+callee = "(net.UnixConn).WriteMsgUnix"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.model.yml:23
+[[summary]]
+callee = "(net.UnixConn).WriteMsgUnix"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.model.yml:24
+[[summary]]
+callee = "(net.UnixConn).WriteToUnix"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.model.yml:25
+[[summary]]
+callee = "(net.UnixListener).File"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- net/http ----
+
+# net.http.model.yml:14
+[[summary]]
+callee = "net/http.CanonicalHeaderKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.model.yml:15
+[[summary]]
+callee = "net/http.Error"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.http.model.yml:16
+[[summary]]
+callee = "net/http.MaxBytesReader"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.model.yml:19
+[[summary]]
+callee = "net/http.ReadRequest"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.model.yml:20
+[[summary]]
+callee = "net/http.ReadResponse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.model.yml:21
+[[summary]]
+callee = "net/http.SetCookie"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.http.model.yml:27
+[[summary]]
+callee = "(net/http.Header).Write"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.http.model.yml:28
+[[summary]]
+callee = "(net/http.Header).WriteSubset"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.http.model.yml:29
+[[summary]]
+callee = "(net/http.Hijacker).Hijack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.model.yml:29
+[[summary]]
+callee = "(net/http.Hijacker).Hijack"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# net.http.model.yml:32
+[[summary]]
+callee = "(net/http.Request).Write"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.http.model.yml:33
+[[summary]]
+callee = "(net/http.Request).WriteProxy"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.http.model.yml:34
+[[summary]]
+callee = "(net/http.Response).Write"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# net.http.model.yml:35
+[[summary]]
+callee = "(net/http.Transport).Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- net/http/httputil ----
+
+# net.http.httputil.model.yml:6
+[[summary]]
+callee = "net/http/httputil.DumpRequest"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:7
+[[summary]]
+callee = "net/http/httputil.DumpRequestOut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:8
+[[summary]]
+callee = "net/http/httputil.DumpResponse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:9
+[[summary]]
+callee = "net/http/httputil.NewChunkedReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:10
+[[summary]]
+callee = "net/http/httputil.NewClientConn"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:10
+[[summary]]
+callee = "net/http/httputil.NewClientConn"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:11
+[[summary]]
+callee = "net/http/httputil.NewProxyClientConn"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:11
+[[summary]]
+callee = "net/http/httputil.NewProxyClientConn"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:12
+[[summary]]
+callee = "(net/http/httputil.BufferPool).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:13
+[[summary]]
+callee = "(net/http/httputil.BufferPool).Put"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:14
+[[summary]]
+callee = "(net/http/httputil.ClientConn).Hijack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:14
+[[summary]]
+callee = "(net/http/httputil.ClientConn).Hijack"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# net.http.httputil.model.yml:15
+[[summary]]
+callee = "(net/http/httputil.ServerConn).Hijack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.http.httputil.model.yml:15
+[[summary]]
+callee = "(net/http/httputil.ServerConn).Hijack"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- net/mail ----
+
+# net.mail.model.yml:6
+[[summary]]
+callee = "net/mail.ParseAddress"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.mail.model.yml:7
+[[summary]]
+callee = "net/mail.ParseAddressList"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.mail.model.yml:8
+[[summary]]
+callee = "net/mail.ReadMessage"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.mail.model.yml:9
+[[summary]]
+callee = "(net/mail.AddressParser).Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# net.mail.model.yml:10
+[[summary]]
+callee = "(net/mail.AddressParser).ParseList"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# net.mail.model.yml:11
+[[summary]]
+callee = "(net/mail.Header).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- net/textproto ----
+
+# net.textproto.model.yml:6
+[[summary]]
+callee = "net/textproto.CanonicalMIMEHeaderKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:7
+[[summary]]
+callee = "net/textproto.NewConn"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:8
+[[summary]]
+callee = "net/textproto.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:9
+[[summary]]
+callee = "net/textproto.TrimBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:10
+[[summary]]
+callee = "net/textproto.TrimString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:15
+[[summary]]
+callee = "(net/textproto.Reader).DotReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:16
+[[summary]]
+callee = "(net/textproto.Reader).ReadCodeLine"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# net.textproto.model.yml:17
+[[summary]]
+callee = "(net/textproto.Reader).ReadContinuedLine"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:18
+[[summary]]
+callee = "(net/textproto.Reader).ReadContinuedLineBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:19
+[[summary]]
+callee = "(net/textproto.Reader).ReadDotBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:20
+[[summary]]
+callee = "(net/textproto.Reader).ReadDotLines"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:21
+[[summary]]
+callee = "(net/textproto.Reader).ReadLine"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:22
+[[summary]]
+callee = "(net/textproto.Reader).ReadLineBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:23
+[[summary]]
+callee = "(net/textproto.Reader).ReadMIMEHeader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.textproto.model.yml:24
+[[summary]]
+callee = "(net/textproto.Reader).ReadResponse"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- net/url ----
+
+# net.url.model.yml:6
+[[summary]]
+callee = "net/url.Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:7
+[[summary]]
+callee = "net/url.ParseQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:8
+[[summary]]
+callee = "net/url.ParseRequestURI"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:10
+[[summary]]
+callee = "net/url.PathUnescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:12
+[[summary]]
+callee = "net/url.QueryUnescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:13
+[[summary]]
+callee = "net/url.User"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:14
+[[summary]]
+callee = "net/url.UserPassword"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:14
+[[summary]]
+callee = "net/url.UserPassword"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:15
+[[summary]]
+callee = "(net/url.URL).Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:16
+[[summary]]
+callee = "(net/url.URL).EscapedPath"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:17
+[[summary]]
+callee = "(net/url.URL).Hostname"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:18
+[[summary]]
+callee = "(net/url.URL).MarshalBinary"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:19
+[[summary]]
+callee = "(net/url.URL).Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:20
+[[summary]]
+callee = "(net/url.URL).Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:21
+[[summary]]
+callee = "(net/url.URL).Port"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:22
+[[summary]]
+callee = "(net/url.URL).Query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:23
+[[summary]]
+callee = "(net/url.URL).RequestURI"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:24
+[[summary]]
+callee = "(net/url.URL).ResolveReference"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:25
+[[summary]]
+callee = "(net/url.URL).ResolveReference"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:26
+[[summary]]
+callee = "(net/url.Userinfo).Password"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:27
+[[summary]]
+callee = "(net/url.Userinfo).Username"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# net.url.model.yml:28
+[[summary]]
+callee = "(net/url.Values).Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- new ----
+
+# builtin.model.yml:14
+[[summary]]
+callee = "new"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+# ---- os ----
+
+# os.model.yml:39
+[[summary]]
+callee = "os.Expand"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# os.model.yml:40
+[[summary]]
+callee = "os.ExpandEnv"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# os.model.yml:41
+[[summary]]
+callee = "os.NewFile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# os.model.yml:42
+[[summary]]
+callee = "(os.File).Fd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# os.model.yml:43
+[[summary]]
+callee = "(os.File).Read"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# os.model.yml:44
+[[summary]]
+callee = "(os.File).ReadAt"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- path ----
+
+# path.model.yml:7
+[[summary]]
+callee = "path.Clean"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.model.yml:8
+[[summary]]
+callee = "path.Dir"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.model.yml:9
+[[summary]]
+callee = "path.Ext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.model.yml:10
+[[summary]]
+callee = "path.Split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.model.yml:10
+[[summary]]
+callee = "path.Split"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- path/filepath ----
+
+# path.filepath.model.yml:6
+[[summary]]
+callee = "path/filepath.Abs"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:8
+[[summary]]
+callee = "path/filepath.Clean"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:9
+[[summary]]
+callee = "path/filepath.Dir"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:10
+[[summary]]
+callee = "path/filepath.EvalSymlinks"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:11
+[[summary]]
+callee = "path/filepath.Ext"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:12
+[[summary]]
+callee = "path/filepath.FromSlash"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:13
+[[summary]]
+callee = "path/filepath.Glob"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:14
+[[summary]]
+callee = "path/filepath.Rel"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:14
+[[summary]]
+callee = "path/filepath.Rel"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:15
+[[summary]]
+callee = "path/filepath.Split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:15
+[[summary]]
+callee = "path/filepath.Split"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# path.filepath.model.yml:16
+[[summary]]
+callee = "path/filepath.SplitList"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:17
+[[summary]]
+callee = "path/filepath.ToSlash"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# path.filepath.model.yml:18
+[[summary]]
+callee = "path/filepath.VolumeName"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- reflect ----
+
+# reflect.model.yml:6
+[[summary]]
+callee = "reflect.AppendSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:6
+[[summary]]
+callee = "reflect.AppendSlice"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:7
+[[summary]]
+callee = "reflect.Copy"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# reflect.model.yml:8
+[[summary]]
+callee = "reflect.Indirect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:9
+[[summary]]
+callee = "reflect.ValueOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:10
+[[summary]]
+callee = "(reflect.MapIter).Key"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:11
+[[summary]]
+callee = "(reflect.MapIter).Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:12
+[[summary]]
+callee = "(reflect.StructTag).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:13
+[[summary]]
+callee = "(reflect.StructTag).Lookup"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:14
+[[summary]]
+callee = "(reflect.Value).Addr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:15
+[[summary]]
+callee = "(reflect.Value).Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:16
+[[summary]]
+callee = "(reflect.Value).Convert"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:17
+[[summary]]
+callee = "(reflect.Value).Elem"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:18
+[[summary]]
+callee = "(reflect.Value).Field"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:19
+[[summary]]
+callee = "(reflect.Value).FieldByIndex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:20
+[[summary]]
+callee = "(reflect.Value).FieldByName"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:21
+[[summary]]
+callee = "(reflect.Value).FieldByNameFunc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:22
+[[summary]]
+callee = "(reflect.Value).Index"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:23
+[[summary]]
+callee = "(reflect.Value).Interface"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:24
+[[summary]]
+callee = "(reflect.Value).InterfaceData"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:25
+[[summary]]
+callee = "(reflect.Value).MapIndex"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:26
+[[summary]]
+callee = "(reflect.Value).MapKeys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:27
+[[summary]]
+callee = "(reflect.Value).MapRange"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:28
+[[summary]]
+callee = "(reflect.Value).Method"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:29
+[[summary]]
+callee = "(reflect.Value).MethodByName"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:30
+[[summary]]
+callee = "(reflect.Value).Pointer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:31
+[[summary]]
+callee = "(reflect.Value).Recv"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:32
+[[summary]]
+callee = "(reflect.Value).Send"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# reflect.model.yml:33
+[[summary]]
+callee = "(reflect.Value).Set"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# reflect.model.yml:34
+[[summary]]
+callee = "(reflect.Value).SetBytes"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# reflect.model.yml:35
+[[summary]]
+callee = "(reflect.Value).SetMapIndex"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# reflect.model.yml:35
+[[summary]]
+callee = "(reflect.Value).SetMapIndex"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# reflect.model.yml:36
+[[summary]]
+callee = "(reflect.Value).SetPointer"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# reflect.model.yml:37
+[[summary]]
+callee = "(reflect.Value).SetString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# reflect.model.yml:38
+[[summary]]
+callee = "(reflect.Value).Slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:39
+[[summary]]
+callee = "(reflect.Value).Slice3"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:40
+[[summary]]
+callee = "(reflect.Value).TryRecv"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# reflect.model.yml:41
+[[summary]]
+callee = "(reflect.Value).TrySend"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# reflect.model.yml:42
+[[summary]]
+callee = "(reflect.Value).UnsafeAddr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- regexp ----
+
+# regexp.model.yml:20
+[[summary]]
+callee = "regexp.QuoteMeta"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:21
+[[summary]]
+callee = "(regexp.Regexp).Expand"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# regexp.model.yml:21
+[[summary]]
+callee = "(regexp.Regexp).Expand"
+from = "Arg(3)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# regexp.model.yml:22
+[[summary]]
+callee = "(regexp.Regexp).Expand"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:22
+[[summary]]
+callee = "(regexp.Regexp).Expand"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:23
+[[summary]]
+callee = "(regexp.Regexp).ExpandString"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# regexp.model.yml:23
+[[summary]]
+callee = "(regexp.Regexp).ExpandString"
+from = "Arg(3)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# regexp.model.yml:24
+[[summary]]
+callee = "(regexp.Regexp).ExpandString"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:24
+[[summary]]
+callee = "(regexp.Regexp).ExpandString"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:25
+[[summary]]
+callee = "(regexp.Regexp).Find"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:26
+[[summary]]
+callee = "(regexp.Regexp).FindAll"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:27
+[[summary]]
+callee = "(regexp.Regexp).FindAllString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:28
+[[summary]]
+callee = "(regexp.Regexp).FindAllStringSubmatch"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:29
+[[summary]]
+callee = "(regexp.Regexp).FindAllSubmatch"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:30
+[[summary]]
+callee = "(regexp.Regexp).FindString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:31
+[[summary]]
+callee = "(regexp.Regexp).FindStringSubmatch"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:32
+[[summary]]
+callee = "(regexp.Regexp).FindSubmatch"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:33
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAll"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:33
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAll"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:34
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllFunc"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:35
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllLiteral"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:35
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllLiteral"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:36
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllLiteralString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:36
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllLiteralString"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:37
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:37
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllString"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:38
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllStringFunc"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# regexp.model.yml:39
+[[summary]]
+callee = "(regexp.Regexp).Split"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- slices ----
+
+# slices.model.yml:10
+[[summary]]
+callee = "slices.Clip"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# slices.model.yml:11
+[[summary]]
+callee = "slices.Clone"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# slices.model.yml:13
+[[summary]]
+callee = "slices.Compact"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# slices.model.yml:14
+[[summary]]
+callee = "slices.CompactFunc"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# slices.model.yml:15
+[[summary]]
+callee = "slices.Concat"
+from = "Arg(0).[].[]"
+to = "Return(0).[]"
+flow = "value"
+
+# slices.model.yml:16
+[[summary]]
+callee = "slices.Delete"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# slices.model.yml:17
+[[summary]]
+callee = "slices.DeleteFunc"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# slices.model.yml:18
+[[summary]]
+callee = "slices.Grow"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# slices.model.yml:19
+[[summary]]
+callee = "slices.Insert"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# slices.model.yml:20
+[[summary]]
+callee = "slices.Insert"
+from = "Arg(2).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# slices.model.yml:21
+[[summary]]
+callee = "slices.Max"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+# slices.model.yml:22
+[[summary]]
+callee = "slices.MaxFunc"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+# slices.model.yml:23
+[[summary]]
+callee = "slices.Min"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+# slices.model.yml:24
+[[summary]]
+callee = "slices.MinFunc"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+# slices.model.yml:25
+[[summary]]
+callee = "slices.Repeat"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+# ---- sort ----
+
+# sort.model.yml:6
+[[summary]]
+callee = "sort.Reverse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- strconv ----
+
+# strconv.model.yml:6
+[[summary]]
+callee = "strconv.AppendQuote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:6
+[[summary]]
+callee = "strconv.AppendQuote"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:7
+[[summary]]
+callee = "strconv.AppendQuoteToASCII"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:7
+[[summary]]
+callee = "strconv.AppendQuoteToASCII"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:8
+[[summary]]
+callee = "strconv.AppendQuoteToGraphic"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:8
+[[summary]]
+callee = "strconv.AppendQuoteToGraphic"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:9
+[[summary]]
+callee = "strconv.Quote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:10
+[[summary]]
+callee = "strconv.QuoteToASCII"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:11
+[[summary]]
+callee = "strconv.QuoteToGraphic"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:12
+[[summary]]
+callee = "strconv.QuotedPrefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:13
+[[summary]]
+callee = "strconv.Unquote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strconv.model.yml:14
+[[summary]]
+callee = "strconv.UnquoteChar"
+from = "Arg(0)"
+to = "Return(2)"
+flow = "taint"
+
+# ---- strings ----
+
+# strings.model.yml:6
+[[summary]]
+callee = "strings.Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# strings.model.yml:7
+[[summary]]
+callee = "strings.Cut"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:7
+[[summary]]
+callee = "strings.Cut"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# strings.model.yml:8
+[[summary]]
+callee = "strings.CutLast"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:8
+[[summary]]
+callee = "strings.CutLast"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# strings.model.yml:9
+[[summary]]
+callee = "strings.CutPrefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:10
+[[summary]]
+callee = "strings.CutSuffix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:11
+[[summary]]
+callee = "strings.Fields"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+# strings.model.yml:12
+[[summary]]
+callee = "strings.FieldsFunc"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+# strings.model.yml:13
+[[summary]]
+callee = "strings.Join"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:14
+[[summary]]
+callee = "strings.Join"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:15
+[[summary]]
+callee = "strings.Map"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:16
+[[summary]]
+callee = "strings.NewReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:17
+[[summary]]
+callee = "strings.Repeat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:18
+[[summary]]
+callee = "strings.Replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:19
+[[summary]]
+callee = "strings.Replace"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:20
+[[summary]]
+callee = "strings.ReplaceAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:21
+[[summary]]
+callee = "strings.ReplaceAll"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:22
+[[summary]]
+callee = "strings.Split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:23
+[[summary]]
+callee = "strings.SplitAfter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:24
+[[summary]]
+callee = "strings.SplitAfterN"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:25
+[[summary]]
+callee = "strings.SplitN"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:26
+[[summary]]
+callee = "strings.Title"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:27
+[[summary]]
+callee = "strings.ToLower"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:28
+[[summary]]
+callee = "strings.ToLowerSpecial"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:29
+[[summary]]
+callee = "strings.ToTitle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:30
+[[summary]]
+callee = "strings.ToTitleSpecial"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:31
+[[summary]]
+callee = "strings.ToUpper"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:32
+[[summary]]
+callee = "strings.ToUpperSpecial"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:33
+[[summary]]
+callee = "strings.ToValidUTF8"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:33
+[[summary]]
+callee = "strings.ToValidUTF8"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:34
+[[summary]]
+callee = "strings.Trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:35
+[[summary]]
+callee = "strings.TrimFunc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:36
+[[summary]]
+callee = "strings.TrimLeft"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:37
+[[summary]]
+callee = "strings.TrimLeftFunc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:38
+[[summary]]
+callee = "strings.TrimPrefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:39
+[[summary]]
+callee = "strings.TrimRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:40
+[[summary]]
+callee = "strings.TrimRightFunc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:41
+[[summary]]
+callee = "strings.TrimSpace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:42
+[[summary]]
+callee = "strings.TrimSuffix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:46
+[[summary]]
+callee = "(strings.Reader).ReadByte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:47
+[[summary]]
+callee = "(strings.Reader).ReadRune"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:48
+[[summary]]
+callee = "(strings.Reader).Reset"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# strings.model.yml:49
+[[summary]]
+callee = "(strings.Replacer).Replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:50
+[[summary]]
+callee = "(strings.Replacer).Replace"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# strings.model.yml:51
+[[summary]]
+callee = "(strings.Replacer).WriteString"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# strings.model.yml:52
+[[summary]]
+callee = "(strings.Replacer).WriteString"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- sync/atomic ----
+
+# sync.atomic.model.yml:6
+[[summary]]
+callee = "sync/atomic.AddUintptr"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:7
+[[summary]]
+callee = "sync/atomic.AddUintptr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:8
+[[summary]]
+callee = "sync/atomic.CompareAndSwapPointer"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:9
+[[summary]]
+callee = "sync/atomic.CompareAndSwapUintptr"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:10
+[[summary]]
+callee = "sync/atomic.LoadPointer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:11
+[[summary]]
+callee = "sync/atomic.LoadUintptr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:12
+[[summary]]
+callee = "sync/atomic.StorePointer"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:13
+[[summary]]
+callee = "sync/atomic.StoreUintptr"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:14
+[[summary]]
+callee = "sync/atomic.SwapPointer"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:15
+[[summary]]
+callee = "sync/atomic.SwapPointer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:16
+[[summary]]
+callee = "sync/atomic.SwapUintptr"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:17
+[[summary]]
+callee = "sync/atomic.SwapUintptr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:18
+[[summary]]
+callee = "(sync/atomic.Pointer).Load"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:19
+[[summary]]
+callee = "(sync/atomic.Pointer).Store"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:20
+[[summary]]
+callee = "(sync/atomic.Pointer).Swap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:21
+[[summary]]
+callee = "(sync/atomic.Pointer).Swap"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:22
+[[summary]]
+callee = "(sync/atomic.Uintptr).Load"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:23
+[[summary]]
+callee = "(sync/atomic.Uintptr).Store"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:24
+[[summary]]
+callee = "(sync/atomic.Uintptr).Swap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:25
+[[summary]]
+callee = "(sync/atomic.Uintptr).Swap"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:26
+[[summary]]
+callee = "(sync/atomic.Value).Load"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:27
+[[summary]]
+callee = "(sync/atomic.Value).Store"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:28
+[[summary]]
+callee = "(sync/atomic.Value).Swap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# sync.atomic.model.yml:29
+[[summary]]
+callee = "(sync/atomic.Value).Swap"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- syscall ----
+
+# syscall.model.yml:15
+[[summary]]
+callee = "syscall.BytePtrFromString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# syscall.model.yml:16
+[[summary]]
+callee = "syscall.ByteSliceFromString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# syscall.model.yml:17
+[[summary]]
+callee = "syscall.StringBytePtr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# syscall.model.yml:18
+[[summary]]
+callee = "syscall.StringByteSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# syscall.model.yml:19
+[[summary]]
+callee = "syscall.StringSlicePtr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# syscall.model.yml:20
+[[summary]]
+callee = "(syscall.Conn).SyscallConn"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# syscall.model.yml:21
+[[summary]]
+callee = "(syscall.RawConn).Read"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# syscall.model.yml:22
+[[summary]]
+callee = "(syscall.RawConn).Write"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- text/scanner ----
+
+# text.scanner.model.yml:6
+[[summary]]
+callee = "(text/scanner.Scanner).Init"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# text.scanner.model.yml:7
+[[summary]]
+callee = "(text/scanner.Scanner).Init"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# text.scanner.model.yml:8
+[[summary]]
+callee = "(text/scanner.Scanner).TokenText"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- text/tabwriter ----
+
+# text.tabwriter.model.yml:6
+[[summary]]
+callee = "(text/tabwriter.Writer).Init"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- text/template ----
+
+# text.template.model.yml:6
+[[summary]]
+callee = "text/template.HTMLEscape"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# text.template.model.yml:7
+[[summary]]
+callee = "text/template.HTMLEscapeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# text.template.model.yml:8
+[[summary]]
+callee = "text/template.JSEscape"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# text.template.model.yml:9
+[[summary]]
+callee = "text/template.JSEscapeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- weak ----
+
+# weak.model.yml:6
+[[summary]]
+callee = "weak.Make"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# weak.model.yml:7
+[[summary]]
+callee = "(weak.Pointer).Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/astaxie/beego ----
+
+# github.com.beego.beego.server.web.model.yml:36
+[[summary]]
+callee = "github.com/astaxie/beego.HTML2str"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:37
+[[summary]]
+callee = "github.com/astaxie/beego.Htmlquote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:38
+[[summary]]
+callee = "github.com/astaxie/beego.Htmlunquote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:39
+[[summary]]
+callee = "github.com/astaxie/beego.MapGet"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:40
+[[summary]]
+callee = "github.com/astaxie/beego.ParseForm"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:41
+[[summary]]
+callee = "github.com/astaxie/beego.Str2html"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:42
+[[summary]]
+callee = "github.com/astaxie/beego.Substr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/astaxie/beego/context ----
+
+# github.com.beego.beego.server.web.context.model.yml:21
+[[summary]]
+callee = "github.com/astaxie/beego/context.WriteBody"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/astaxie/beego/utils ----
+
+# github.com.beego.beego.core.utils.model.yml:18
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceChunk"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:19
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceDiff"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:20
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceFilter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:21
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceIntersect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:21
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceIntersect"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:22
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceMerge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:22
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceMerge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:23
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SlicePad"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:23
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SlicePad"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:23
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SlicePad"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:24
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceRand"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:25
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceReduce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:26
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceShuffle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:27
+[[summary]]
+callee = "github.com/astaxie/beego/utils.SliceUnique"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:28
+[[summary]]
+callee = "(github.com/astaxie/beego/utils.BeeMap).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:29
+[[summary]]
+callee = "(github.com/astaxie/beego/utils.BeeMap).Items"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:30
+[[summary]]
+callee = "(github.com/astaxie/beego/utils.BeeMap).Set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/beego/beego ----
+
+# github.com.beego.beego.server.web.model.yml:36
+[[summary]]
+callee = "github.com/beego/beego.HTML2str"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:37
+[[summary]]
+callee = "github.com/beego/beego.Htmlquote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:38
+[[summary]]
+callee = "github.com/beego/beego.Htmlunquote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:39
+[[summary]]
+callee = "github.com/beego/beego.MapGet"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:40
+[[summary]]
+callee = "github.com/beego/beego.ParseForm"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:41
+[[summary]]
+callee = "github.com/beego/beego.Str2html"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:42
+[[summary]]
+callee = "github.com/beego/beego.Substr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/beego/beego/context ----
+
+# github.com.beego.beego.server.web.context.model.yml:21
+[[summary]]
+callee = "github.com/beego/beego/context.WriteBody"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/beego/beego/core/utils ----
+
+# github.com.beego.beego.core.utils.model.yml:18
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceChunk"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:19
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceDiff"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:20
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceFilter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:21
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceIntersect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:21
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceIntersect"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:22
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceMerge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:22
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceMerge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:23
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SlicePad"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:23
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SlicePad"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:23
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SlicePad"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:24
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceRand"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:25
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceReduce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:26
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceShuffle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:27
+[[summary]]
+callee = "github.com/beego/beego/core/utils.SliceUnique"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:28
+[[summary]]
+callee = "(github.com/beego/beego/core/utils.BeeMap).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:29
+[[summary]]
+callee = "(github.com/beego/beego/core/utils.BeeMap).Items"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:30
+[[summary]]
+callee = "(github.com/beego/beego/core/utils.BeeMap).Set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/beego/beego/server/web ----
+
+# github.com.beego.beego.server.web.model.yml:36
+[[summary]]
+callee = "github.com/beego/beego/server/web.HTML2str"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:37
+[[summary]]
+callee = "github.com/beego/beego/server/web.Htmlquote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:38
+[[summary]]
+callee = "github.com/beego/beego/server/web.Htmlunquote"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:39
+[[summary]]
+callee = "github.com/beego/beego/server/web.MapGet"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:40
+[[summary]]
+callee = "github.com/beego/beego/server/web.ParseForm"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:41
+[[summary]]
+callee = "github.com/beego/beego/server/web.Str2html"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.server.web.model.yml:42
+[[summary]]
+callee = "github.com/beego/beego/server/web.Substr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/beego/beego/server/web/context ----
+
+# github.com.beego.beego.server.web.context.model.yml:21
+[[summary]]
+callee = "github.com/beego/beego/server/web/context.WriteBody"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/beego/beego/utils ----
+
+# github.com.beego.beego.core.utils.model.yml:18
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceChunk"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:19
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceDiff"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:20
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceFilter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:21
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceIntersect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:21
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceIntersect"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:22
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceMerge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:22
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceMerge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:23
+[[summary]]
+callee = "github.com/beego/beego/utils.SlicePad"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:23
+[[summary]]
+callee = "github.com/beego/beego/utils.SlicePad"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:23
+[[summary]]
+callee = "github.com/beego/beego/utils.SlicePad"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:24
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceRand"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:25
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceReduce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:26
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceShuffle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:27
+[[summary]]
+callee = "github.com/beego/beego/utils.SliceUnique"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:28
+[[summary]]
+callee = "(github.com/beego/beego/utils.BeeMap).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:29
+[[summary]]
+callee = "(github.com/beego/beego/utils.BeeMap).Items"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.beego.beego.core.utils.model.yml:30
+[[summary]]
+callee = "(github.com/beego/beego/utils.BeeMap).Set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/caarlos0/env ----
+
+# github.com.caarlos0.env.model.yml:15
+[[summary]]
+callee = "github.com/caarlos0/env.Must"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# github.com.caarlos0.env.model.yml:16
+[[summary]]
+callee = "github.com/caarlos0/env.ToMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/couchbase/gocb/v2 ----
+
+# github.com.couchbase.gocb.model.yml:79
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.AnalyticsResult).One"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:80
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.AnalyticsResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:81
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.AnalyticsResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:82
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.AnalyticsResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:83
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.GetResult).Content"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:84
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.LookupInAllReplicasResult).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:85
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.LookupInResult).ContentAt"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:86
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.MutateInResult).ContentAt"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:87
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.QueryResult).One"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:88
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.QueryResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:89
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.QueryResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:90
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.QueryResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:91
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.ScanResult).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:92
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.ScanResultItem).Content"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:93
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.SearchResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:94
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.SearchResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:95
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.SearchResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:96
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.TransactionGetResult).Content"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:97
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.TransactionQueryResult).One"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:98
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.TransactionQueryResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:99
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.ViewResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:100
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.ViewResult).Row"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:101
+[[summary]]
+callee = "(github.com/couchbase/gocb/v2.ViewResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/couchbaselabs/gocb/v2 ----
+
+# github.com.couchbase.gocb.model.yml:79
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.AnalyticsResult).One"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:80
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.AnalyticsResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:81
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.AnalyticsResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:82
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.AnalyticsResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:83
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.GetResult).Content"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:84
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.LookupInAllReplicasResult).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:85
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.LookupInResult).ContentAt"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:86
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.MutateInResult).ContentAt"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:87
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.QueryResult).One"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:88
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.QueryResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:89
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.QueryResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:90
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.QueryResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:91
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.ScanResult).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:92
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.ScanResultItem).Content"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:93
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.SearchResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:94
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.SearchResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:95
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.SearchResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:96
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.TransactionGetResult).Content"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:97
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.TransactionQueryResult).One"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:98
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.TransactionQueryResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:99
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.ViewResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:100
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.ViewResult).Row"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:101
+[[summary]]
+callee = "(github.com/couchbaselabs/gocb/v2.ViewResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/dgrijalva/jwt-go ----
+
+# github.com.dgrijalva.jwt-go.model.yml:14
+[[summary]]
+callee = "(github.com/dgrijalva/jwt-go.Parser).Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.dgrijalva.jwt-go.model.yml:16
+[[summary]]
+callee = "(github.com/dgrijalva/jwt-go.Parser).ParseWithClaims"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.dgrijalva.jwt-go.model.yml:17
+[[summary]]
+callee = "github.com/dgrijalva/jwt-go.ParseECPrivateKeyFromPEM"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.dgrijalva.jwt-go.model.yml:18
+[[summary]]
+callee = "github.com/dgrijalva/jwt-go.ParseECPublicKeyFromPEM"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.dgrijalva.jwt-go.model.yml:19
+[[summary]]
+callee = "github.com/dgrijalva/jwt-go.ParseRSAPrivateKeyFromPEM"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.dgrijalva.jwt-go.model.yml:20
+[[summary]]
+callee = "github.com/dgrijalva/jwt-go.ParseRSAPrivateKeyFromPEMWithPassword"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.dgrijalva.jwt-go.model.yml:21
+[[summary]]
+callee = "github.com/dgrijalva/jwt-go.ParseRSAPublicKeyFromPEM"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/elazarl/goproxy ----
+
+# github.com.elazarl.goproxy.model.yml:12
+[[summary]]
+callee = "(github.com/elazarl/goproxy.CertStorage).Fetch"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.elazarl.goproxy.model.yml:13
+[[summary]]
+callee = "(github.com/elazarl/goproxy.CertStorage).Fetch"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/evanphx/json-patch ----
+
+# github.com.evanphx.json-patch.model.yml:6
+[[summary]]
+callee = "github.com/evanphx/json-patch.CreateMergePatch"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:6
+[[summary]]
+callee = "github.com/evanphx/json-patch.CreateMergePatch"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:7
+[[summary]]
+callee = "github.com/evanphx/json-patch.DecodePatch"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:8
+[[summary]]
+callee = "github.com/evanphx/json-patch.MergeMergePatches"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:8
+[[summary]]
+callee = "github.com/evanphx/json-patch.MergeMergePatches"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:9
+[[summary]]
+callee = "github.com/evanphx/json-patch.MergePatch"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:9
+[[summary]]
+callee = "github.com/evanphx/json-patch.MergePatch"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:10
+[[summary]]
+callee = "(github.com/evanphx/json-patch.Patch).Apply"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:11
+[[summary]]
+callee = "(github.com/evanphx/json-patch.Patch).Apply"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:12
+[[summary]]
+callee = "(github.com/evanphx/json-patch.Patch).ApplyIndent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:13
+[[summary]]
+callee = "(github.com/evanphx/json-patch.Patch).ApplyIndent"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:14
+[[summary]]
+callee = "(github.com/evanphx/json-patch.Patch).ApplyIndentWithOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:15
+[[summary]]
+callee = "(github.com/evanphx/json-patch.Patch).ApplyIndentWithOptions"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:16
+[[summary]]
+callee = "(github.com/evanphx/json-patch.Patch).ApplyWithOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.evanphx.json-patch.model.yml:17
+[[summary]]
+callee = "(github.com/evanphx/json-patch.Patch).ApplyWithOptions"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/gin-gonic/gin ----
+
+# github.com.gin-gonic.gin.model.yml:13
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Params).ByName"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gin-gonic.gin.model.yml:14
+[[summary]]
+callee = "(github.com/gin-gonic/gin.Params).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/go-gorm/gorm ----
+
+# gorm.io.gorm.model.yml:49
+[[summary]]
+callee = "(github.com/go-gorm/gorm.DB).ScanRows"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# ---- github.com/go-jose/go-jose/v3/jwt ----
+
+# github.com.go-jose.go-jose.jwt.model.yml:19
+[[summary]]
+callee = "github.com/go-jose/go-jose/v3/jwt.ParseEncrypted"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:20
+[[summary]]
+callee = "github.com/go-jose/go-jose/v3/jwt.ParseSigned"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:21
+[[summary]]
+callee = "(github.com/go-jose/go-jose/v3/jwt.NestedJSONWebToken).ParseSignedAndEncrypted"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:22
+[[summary]]
+callee = "(github.com/go-jose/go-jose/v3/jwt.NestedJSONWebToken).Decrypt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/go-jose/go-jose/v4/jwt ----
+
+# github.com.go-jose.go-jose.jwt.model.yml:19
+[[summary]]
+callee = "github.com/go-jose/go-jose/v4/jwt.ParseEncrypted"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:20
+[[summary]]
+callee = "github.com/go-jose/go-jose/v4/jwt.ParseSigned"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:21
+[[summary]]
+callee = "(github.com/go-jose/go-jose/v4/jwt.NestedJSONWebToken).ParseSignedAndEncrypted"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:22
+[[summary]]
+callee = "(github.com/go-jose/go-jose/v4/jwt.NestedJSONWebToken).Decrypt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/go-pg/pg/orm ----
+
+# github.com.go-pg.pg.orm.model.yml:6
+[[summary]]
+callee = "(github.com/go-pg/pg/orm.Formatter).Append"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-pg.pg.orm.model.yml:7
+[[summary]]
+callee = "(github.com/go-pg/pg/orm.Formatter).Append"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.go-pg.pg.orm.model.yml:8
+[[summary]]
+callee = "(github.com/go-pg/pg/orm.Formatter).AppendBytes"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-pg.pg.orm.model.yml:9
+[[summary]]
+callee = "(github.com/go-pg/pg/orm.Formatter).AppendBytes"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.go-pg.pg.orm.model.yml:10
+[[summary]]
+callee = "(github.com/go-pg/pg/orm.Formatter).FormatQuery"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-pg.pg.orm.model.yml:11
+[[summary]]
+callee = "(github.com/go-pg/pg/orm.Formatter).FormatQuery"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/gogf/gf/database/gdb ----
+
+# github.com.gogf.gf.database.gdb.model.yml:109
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Record).GMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:110
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Record).Interface"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:111
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Record).Json"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:112
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Record).Map"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:113
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Record).Struct"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:114
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Record).Xml"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:116
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).Array"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:117
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).Chunk"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:118
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).Interface"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:119
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).Json"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:120
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).List"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:121
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).MapKeyInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:122
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).MapKeyStr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:123
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).MapKeyUint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:124
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).MapKeyValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:125
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).RecordKeyInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:126
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).RecordKeyStr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:127
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).RecordKeyUint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:128
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).ScanList"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:129
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).Structs"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.gogf.gf.database.gdb.model.yml:130
+[[summary]]
+callee = "(github.com/gogf/gf/database/gdb.Result).Xml"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/golang-jwt/jwt ----
+
+# github.com.golang-jwt.jwt.model.yml:13
+[[summary]]
+callee = "github.com/golang-jwt/jwt.Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang-jwt.jwt.model.yml:14
+[[summary]]
+callee = "(github.com/golang-jwt/jwt.Parser).Parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang-jwt.jwt.model.yml:15
+[[summary]]
+callee = "github.com/golang-jwt/jwt.ParseWithClaims"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang-jwt.jwt.model.yml:16
+[[summary]]
+callee = "(github.com/golang-jwt/jwt.Parser).ParseWithClaims"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang-jwt.jwt.model.yml:17
+[[summary]]
+callee = "github.com/golang-jwt/jwt.ParseECPrivateKeyFromPEM"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang-jwt.jwt.model.yml:18
+[[summary]]
+callee = "github.com/golang-jwt/jwt.ParseECPublicKeyFromPEM"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang-jwt.jwt.model.yml:19
+[[summary]]
+callee = "github.com/golang-jwt/jwt.ParseEdPrivateKeyFromPEM"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang-jwt.jwt.model.yml:20
+[[summary]]
+callee = "github.com/golang-jwt/jwt.ParseEdPublicKeyFromPEM"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang-jwt.jwt.model.yml:21
+[[summary]]
+callee = "github.com/golang-jwt/jwt.ParseRSAPrivateKeyFromPEM"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang-jwt.jwt.model.yml:22
+[[summary]]
+callee = "github.com/golang-jwt/jwt.ParseRSAPublicKeyFromPEM"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang-jwt.jwt.model.yml:23
+[[summary]]
+callee = "github.com/golang-jwt/jwt.RegisterSigningMethod"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/golang/protobuf/proto ----
+
+# github.com.golang.protobuf.proto.model.yml:7
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.golang.protobuf.proto.model.yml:9
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/jinzhu/gorm ----
+
+# gorm.io.gorm.model.yml:49
+[[summary]]
+callee = "(github.com/jinzhu/gorm.DB).ScanRows"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# ---- github.com/jmoiron/sqlx ----
+
+# github.com.jmoiron.sqlx.model.yml:75
+[[summary]]
+callee = "github.com/jmoiron/sqlx.MapScan"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.jmoiron.sqlx.model.yml:76
+[[summary]]
+callee = "github.com/jmoiron/sqlx.SliceScan"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.jmoiron.sqlx.model.yml:77
+[[summary]]
+callee = "github.com/jmoiron/sqlx.StructScan"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.jmoiron.sqlx.model.yml:78
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.ColScanner).Scan"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.jmoiron.sqlx.model.yml:79
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Row).MapScan"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.jmoiron.sqlx.model.yml:80
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Row).Scan"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.jmoiron.sqlx.model.yml:81
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Row).SliceScan"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.jmoiron.sqlx.model.yml:82
+[[summary]]
+callee = "(github.com/jmoiron/sqlx.Row).StructScan"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- github.com/json-iterator/go ----
+
+# github.com.json-iterator.go.model.yml:6
+[[summary]]
+callee = "github.com/json-iterator/go.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.json-iterator.go.model.yml:7
+[[summary]]
+callee = "github.com/json-iterator/go.UnmarshalFromString"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.json-iterator.go.model.yml:8
+[[summary]]
+callee = "(github.com/json-iterator/go.API).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# github.com.json-iterator.go.model.yml:9
+[[summary]]
+callee = "(github.com/json-iterator/go.API).UnmarshalFromString"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# ---- github.com/kanikanema/gorqlite ----
+
+# github.com.rqlite.gorqlite.model.yml:53
+[[summary]]
+callee = "(github.com/kanikanema/gorqlite.QueryResult).Map"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.rqlite.gorqlite.model.yml:54
+[[summary]]
+callee = "(github.com/kanikanema/gorqlite.QueryResult).Slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/raindog308/gorqlite ----
+
+# github.com.rqlite.gorqlite.model.yml:53
+[[summary]]
+callee = "(github.com/raindog308/gorqlite.QueryResult).Map"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.rqlite.gorqlite.model.yml:54
+[[summary]]
+callee = "(github.com/raindog308/gorqlite.QueryResult).Slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/revel/revel ----
+
+# github.com.revel.revel.model.yml:49
+[[summary]]
+callee = "(github.com/revel/revel.Params).Bind"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:50
+[[summary]]
+callee = "(github.com/revel/revel.Params).BindJSON"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:51
+[[summary]]
+callee = "(github.com/revel/revel.RevelHeader).Add"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:51
+[[summary]]
+callee = "(github.com/revel/revel.RevelHeader).Add"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:52
+[[summary]]
+callee = "(github.com/revel/revel.RevelHeader).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:53
+[[summary]]
+callee = "(github.com/revel/revel.RevelHeader).GetAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:54
+[[summary]]
+callee = "(github.com/revel/revel.RevelHeader).Set"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:54
+[[summary]]
+callee = "(github.com/revel/revel.RevelHeader).Set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:55
+[[summary]]
+callee = "(github.com/revel/revel.RevelHeader).SetCookie"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:56
+[[summary]]
+callee = "(github.com/revel/revel.ServerCookie).GetValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:57
+[[summary]]
+callee = "(github.com/revel/revel.ServerMultipartForm).GetFiles"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:58
+[[summary]]
+callee = "(github.com/revel/revel.ServerMultipartForm).GetValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/robfig/revel ----
+
+# github.com.revel.revel.model.yml:49
+[[summary]]
+callee = "(github.com/robfig/revel.Params).Bind"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:50
+[[summary]]
+callee = "(github.com/robfig/revel.Params).BindJSON"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:51
+[[summary]]
+callee = "(github.com/robfig/revel.RevelHeader).Add"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:51
+[[summary]]
+callee = "(github.com/robfig/revel.RevelHeader).Add"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:52
+[[summary]]
+callee = "(github.com/robfig/revel.RevelHeader).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:53
+[[summary]]
+callee = "(github.com/robfig/revel.RevelHeader).GetAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:54
+[[summary]]
+callee = "(github.com/robfig/revel.RevelHeader).Set"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:54
+[[summary]]
+callee = "(github.com/robfig/revel.RevelHeader).Set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:55
+[[summary]]
+callee = "(github.com/robfig/revel.RevelHeader).SetCookie"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:56
+[[summary]]
+callee = "(github.com/robfig/revel.ServerCookie).GetValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:57
+[[summary]]
+callee = "(github.com/robfig/revel.ServerMultipartForm).GetFiles"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.revel.revel.model.yml:58
+[[summary]]
+callee = "(github.com/robfig/revel.ServerMultipartForm).GetValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/rqlite/gorqlite ----
+
+# github.com.rqlite.gorqlite.model.yml:53
+[[summary]]
+callee = "(github.com/rqlite/gorqlite.QueryResult).Map"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.rqlite.gorqlite.model.yml:54
+[[summary]]
+callee = "(github.com/rqlite/gorqlite.QueryResult).Slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/sendgrid/sendgrid-go/helpers/mail ----
+
+# github.com.sendgrid.sendgrid-go.helpers.mail.model.yml:6
+[[summary]]
+callee = "github.com/sendgrid/sendgrid-go/helpers/mail.NewContent"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/square/go-jose/jwt ----
+
+# github.com.go-jose.go-jose.jwt.model.yml:19
+[[summary]]
+callee = "github.com/square/go-jose/jwt.ParseEncrypted"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:20
+[[summary]]
+callee = "github.com/square/go-jose/jwt.ParseSigned"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:21
+[[summary]]
+callee = "(github.com/square/go-jose/jwt.NestedJSONWebToken).ParseSignedAndEncrypted"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:22
+[[summary]]
+callee = "(github.com/square/go-jose/jwt.NestedJSONWebToken).Decrypt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/valyala/fasthttp ----
+
+# github.com.valyala.fasthttp.model.yml:48
+[[summary]]
+callee = "(github.com/valyala/fasthttp.URI).SetHost"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.valyala.fasthttp.model.yml:49
+[[summary]]
+callee = "(github.com/valyala/fasthttp.URI).SetHostBytes"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.valyala.fasthttp.model.yml:50
+[[summary]]
+callee = "(github.com/valyala/fasthttp.URI).Update"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.valyala.fasthttp.model.yml:51
+[[summary]]
+callee = "(github.com/valyala/fasthttp.URI).UpdateBytes"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.valyala.fasthttp.model.yml:52
+[[summary]]
+callee = "(github.com/valyala/fasthttp.URI).Parse"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# github.com.valyala.fasthttp.model.yml:52
+[[summary]]
+callee = "(github.com/valyala/fasthttp.URI).Parse"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- go.mongodb.org/mongo-driver/mongo ----
+
+# go.mongodb.org.mongo-driver.mongo.model.yml:39
+[[summary]]
+callee = "(go.mongodb.org/mongo-driver/mongo.ChangeStream).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# go.mongodb.org.mongo-driver.mongo.model.yml:40
+[[summary]]
+callee = "(go.mongodb.org/mongo-driver/mongo.Cursor).All"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# go.mongodb.org.mongo-driver.mongo.model.yml:41
+[[summary]]
+callee = "(go.mongodb.org/mongo-driver/mongo.Cursor).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# go.mongodb.org.mongo-driver.mongo.model.yml:42
+[[summary]]
+callee = "(go.mongodb.org/mongo-driver/mongo.SingleResult).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# go.mongodb.org.mongo-driver.mongo.model.yml:43
+[[summary]]
+callee = "(go.mongodb.org/mongo-driver/mongo.SingleResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- golang.org/x/net/context ----
+
+# golang.org.x.net.context.model.yml:6
+[[summary]]
+callee = "golang.org/x/net/context.WithCancel"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.context.model.yml:7
+[[summary]]
+callee = "golang.org/x/net/context.WithDeadline"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.context.model.yml:8
+[[summary]]
+callee = "golang.org/x/net/context.WithTimeout"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.context.model.yml:9
+[[summary]]
+callee = "golang.org/x/net/context.WithValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.context.model.yml:9
+[[summary]]
+callee = "golang.org/x/net/context.WithValue"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.context.model.yml:9
+[[summary]]
+callee = "golang.org/x/net/context.WithValue"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.context.model.yml:10
+[[summary]]
+callee = "(golang.org/x/net/context.Context).Value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- golang.org/x/net/html ----
+
+# golang.org.x.net.html.model.yml:6
+[[summary]]
+callee = "golang.org/x/net/html.EscapeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:7
+[[summary]]
+callee = "golang.org/x/net/html.NewTokenizer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:8
+[[summary]]
+callee = "golang.org/x/net/html.NewTokenizerFragment"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:9
+[[summary]]
+callee = "golang.org/x/net/html.Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:10
+[[summary]]
+callee = "golang.org/x/net/html.ParseFragment"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:11
+[[summary]]
+callee = "golang.org/x/net/html.ParseFragmentWithOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:12
+[[summary]]
+callee = "golang.org/x/net/html.ParseWithOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:13
+[[summary]]
+callee = "golang.org/x/net/html.Render"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:14
+[[summary]]
+callee = "golang.org/x/net/html.UnescapeString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:15
+[[summary]]
+callee = "(golang.org/x/net/html.Node).AppendChild"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:16
+[[summary]]
+callee = "(golang.org/x/net/html.Node).InsertBefore"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:17
+[[summary]]
+callee = "(golang.org/x/net/html.Tokenizer).Buffered"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:18
+[[summary]]
+callee = "(golang.org/x/net/html.Tokenizer).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:19
+[[summary]]
+callee = "(golang.org/x/net/html.Tokenizer).TagAttr"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:20
+[[summary]]
+callee = "(golang.org/x/net/html.Tokenizer).Text"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# golang.org.x.net.html.model.yml:21
+[[summary]]
+callee = "(golang.org/x/net/html.Tokenizer).Token"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- google.golang.org/protobuf/internal/encoding/text ----
+
+# google.golang.org.protobuf.internal.encoding.text.model.yml:6
+[[summary]]
+callee = "(google.golang.org/protobuf/internal/encoding/text.Token).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- google.golang.org/protobuf/internal/impl ----
+
+# google.golang.org.protobuf.internal.impl.model.yml:6
+[[summary]]
+callee = "(google.golang.org/protobuf/internal/impl.aberrantMessage).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# google.golang.org.protobuf.internal.impl.model.yml:7
+[[summary]]
+callee = "(google.golang.org/protobuf/internal/impl.aberrantMessage).GetUnknown"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- google.golang.org/protobuf/proto ----
+
+# google.golang.org.protobuf.proto.model.yml:10
+[[summary]]
+callee = "(google.golang.org/protobuf/proto.MarshalOptions).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# google.golang.org.protobuf.proto.model.yml:11
+[[summary]]
+callee = "(google.golang.org/protobuf/proto.MarshalOptions).MarshalAppend"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# google.golang.org.protobuf.proto.model.yml:12
+[[summary]]
+callee = "(google.golang.org/protobuf/proto.MarshalOptions).MarshalAppend"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+# google.golang.org.protobuf.proto.model.yml:13
+[[summary]]
+callee = "(google.golang.org/protobuf/proto.UnmarshalOptions).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# ---- google.golang.org/protobuf/reflect/protoreflect ----
+
+# google.golang.org.protobuf.reflect.protoreflect.model.yml:6
+[[summary]]
+callee = "(google.golang.org/protobuf/reflect/protoreflect.ProtoMessage).ProtoReflect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- gopkg.in/couchbase/gocb.v2 ----
+
+# github.com.couchbase.gocb.model.yml:79
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.AnalyticsResult).One"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:80
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.AnalyticsResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:81
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.AnalyticsResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:82
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.AnalyticsResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:83
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.GetResult).Content"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:84
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.LookupInAllReplicasResult).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:85
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.LookupInResult).ContentAt"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:86
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.MutateInResult).ContentAt"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:87
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.QueryResult).One"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:88
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.QueryResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:89
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.QueryResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:90
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.QueryResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:91
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.ScanResult).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:92
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.ScanResultItem).Content"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:93
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.SearchResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:94
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.SearchResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:95
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.SearchResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:96
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.TransactionGetResult).Content"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:97
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.TransactionQueryResult).One"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:98
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.TransactionQueryResult).Row"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:99
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.ViewResult).Raw"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:100
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.ViewResult).Row"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.couchbase.gocb.model.yml:101
+[[summary]]
+callee = "(gopkg.in/couchbase/gocb.v2.ViewResultRaw).NextBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- gopkg.in/go-jose/go-jose.v2/jwt ----
+
+# github.com.go-jose.go-jose.jwt.model.yml:19
+[[summary]]
+callee = "gopkg.in/go-jose/go-jose.v2/jwt.ParseEncrypted"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:20
+[[summary]]
+callee = "gopkg.in/go-jose/go-jose.v2/jwt.ParseSigned"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:21
+[[summary]]
+callee = "(gopkg.in/go-jose/go-jose.v2/jwt.NestedJSONWebToken).ParseSignedAndEncrypted"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:22
+[[summary]]
+callee = "(gopkg.in/go-jose/go-jose.v2/jwt.NestedJSONWebToken).Decrypt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- gopkg.in/macaron.v1 ----
+
+# gopkg.in.macaron.model.yml:27
+[[summary]]
+callee = "(gopkg.in/macaron.v1.RequestBody).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- gopkg.in/square/go-jose.v2/jwt ----
+
+# github.com.go-jose.go-jose.jwt.model.yml:19
+[[summary]]
+callee = "gopkg.in/square/go-jose.v2/jwt.ParseEncrypted"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:20
+[[summary]]
+callee = "gopkg.in/square/go-jose.v2/jwt.ParseSigned"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:21
+[[summary]]
+callee = "(gopkg.in/square/go-jose.v2/jwt.NestedJSONWebToken).ParseSignedAndEncrypted"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# github.com.go-jose.go-jose.jwt.model.yml:22
+[[summary]]
+callee = "(gopkg.in/square/go-jose.v2/jwt.NestedJSONWebToken).Decrypt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- gopkg.in/yaml.v2 ----
+
+# gopkg.in.yaml.model.yml:6
+[[summary]]
+callee = "gopkg.in/yaml.v2.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:7
+[[summary]]
+callee = "gopkg.in/yaml.v2.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:8
+[[summary]]
+callee = "gopkg.in/yaml.v2.UnmarshalStrict"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:9
+[[summary]]
+callee = "gopkg.in/yaml.v2.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:10
+[[summary]]
+callee = "(gopkg.in/yaml.v2.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:11
+[[summary]]
+callee = "(gopkg.in/yaml.v2.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:12
+[[summary]]
+callee = "(gopkg.in/yaml.v2.Node).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:13
+[[summary]]
+callee = "(gopkg.in/yaml.v2.Node).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:14
+[[summary]]
+callee = "(gopkg.in/yaml.v2.Node).SetString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- gopkg.in/yaml.v3 ----
+
+# gopkg.in.yaml.model.yml:6
+[[summary]]
+callee = "gopkg.in/yaml.v3.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:7
+[[summary]]
+callee = "gopkg.in/yaml.v3.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:8
+[[summary]]
+callee = "gopkg.in/yaml.v3.UnmarshalStrict"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:9
+[[summary]]
+callee = "gopkg.in/yaml.v3.NewDecoder"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:10
+[[summary]]
+callee = "(gopkg.in/yaml.v3.Decoder).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:11
+[[summary]]
+callee = "(gopkg.in/yaml.v3.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:12
+[[summary]]
+callee = "(gopkg.in/yaml.v3.Node).Decode"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:13
+[[summary]]
+callee = "(gopkg.in/yaml.v3.Node).Encode"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# gopkg.in.yaml.model.yml:14
+[[summary]]
+callee = "(gopkg.in/yaml.v3.Node).SetString"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- gorm.io/gorm ----
+
+# gorm.io.gorm.model.yml:49
+[[summary]]
+callee = "(gorm.io/gorm.DB).ScanRows"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# ---- k8s.io/api/core ----
+
+# k8s.io.api.core.model.yml:6
+[[summary]]
+callee = "(k8s.io/api/core.Secret).DeepCopy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.api.core.model.yml:7
+[[summary]]
+callee = "(k8s.io/api/core.Secret).DeepCopyInto"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.api.core.model.yml:8
+[[summary]]
+callee = "(k8s.io/api/core.Secret).DeepCopyObject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.api.core.model.yml:9
+[[summary]]
+callee = "(k8s.io/api/core.Secret).Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.api.core.model.yml:10
+[[summary]]
+callee = "(k8s.io/api/core.Secret).Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.api.core.model.yml:11
+[[summary]]
+callee = "(k8s.io/api/core.SecretList).DeepCopy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.api.core.model.yml:12
+[[summary]]
+callee = "(k8s.io/api/core.SecretList).DeepCopyInto"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.api.core.model.yml:13
+[[summary]]
+callee = "(k8s.io/api/core.SecretList).DeepCopyObject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.api.core.model.yml:14
+[[summary]]
+callee = "(k8s.io/api/core.SecretList).Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.api.core.model.yml:15
+[[summary]]
+callee = "(k8s.io/api/core.SecretList).Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- k8s.io/apimachinery/pkg/runtime ----
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:6
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Convert_Slice_string_To_Pointer_int64"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:7
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Convert_Slice_string_To_int"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:8
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Convert_Slice_string_To_int64"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:9
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Convert_Slice_string_To_string"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:10
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Convert_runtime_Object_To_runtime_RawExtension"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:11
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Convert_runtime_RawExtension_To_runtime_Object"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:12
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Convert_string_To_Pointer_int64"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:13
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Convert_string_To_int64"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:14
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:15
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.DecodeInto"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:16
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.DeepCopyJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:17
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.DeepCopyJSONValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:18
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:19
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.EncodeOrDie"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:20
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.Field"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:21
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.FieldPtr"
+from = "Arg(0)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:22
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.NewEncodable"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:23
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.NewEncodableList"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:24
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.SetField"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:25
+[[summary]]
+callee = "k8s.io/apimachinery/pkg/runtime.UseOrCreateObject"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:26
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.CacheableObject).CacheEncode"
+from = "Arg(0)"
+to = "ArgOut(3)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:27
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.CacheableObject).GetObject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:28
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Decoder).Decode"
+from = "Arg(1)"
+to = "ArgOut(3)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:29
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Decoder).Decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:30
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Encoder).Encode"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:31
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Framer).NewFrameReader"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:32
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Framer).NewFrameWriter"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:33
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Object).DeepCopyObject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:34
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.ObjectConvertor).Convert"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:35
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.ObjectVersioner).ConvertToVersion"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:36
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.ParameterCodec).DecodeParameters"
+from = "Arg(1)"
+to = "ArgOut(3)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:37
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.ParameterCodec).EncodeParameters"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:38
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.ProtobufMarshaller).MarshalTo"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:39
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.ProtobufReverseMarshaller).MarshalToSizedBuffer"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:40
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.RawExtension).DeepCopy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:41
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.RawExtension).DeepCopyInto"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:42
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.RawExtension).Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:43
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.RawExtension).Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:44
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Unknown).DeepCopy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:45
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Unknown).DeepCopyInto"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:46
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Unknown).Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:47
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Unknown).NestedMarshalTo"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:48
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Unknown).Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:49
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Unstructured).SetUnstructuredContent"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:50
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.Unstructured).UnstructuredContent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:51
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.WithoutVersionDecoder).Decode"
+from = "Arg(1)"
+to = "ArgOut(3)"
+flow = "taint"
+
+# k8s.io.apimachinery.pkg.runtime.model.yml:52
+[[summary]]
+callee = "(k8s.io/apimachinery/pkg/runtime.WithoutVersionDecoder).Decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"

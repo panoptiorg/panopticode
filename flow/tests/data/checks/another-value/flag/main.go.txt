@@ -1,0 +1,21 @@
+package main
+
+import (
+	"flag"
+
+	"github.com/google/uuid"
+)
+
+type Req struct{ Id, Note string }
+
+var name = flag.String("name", "", "")
+
+func main() {
+	req := GetRequest()
+	*name = req.Id
+	if _, err := uuid.Parse(*name); err != nil {
+		return
+	}
+	_ = flag.Set("name", req.Note)
+	Log(*name) // 20: text
+}

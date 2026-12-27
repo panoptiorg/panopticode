@@ -1,0 +1,3424 @@
+# Caches and search (classes `cache` and `search`).
+# Redis, memcached, go-cache; Elasticsearch and bleve. A key counts as data that leaves the program, the same as a value.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- github.com/blevesearch/bleve ----
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve.Index).Index"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve.Index).Index"
+arg = 2
+class = "search"
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve.Index).Search"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve.Index).SearchInContext"
+arg = 2
+class = "search"
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve.Batch).Index"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve.Batch).Index"
+arg = 2
+class = "search"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewMatchQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewMatchPhraseQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewQueryStringQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewTermQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewPrefixQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewWildcardQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewRegexpQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewFuzzyQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewPhraseQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewPhraseQuery"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewDocIDQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewConjunctionQuery"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewDisjunctionQuery"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewSearchRequest"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewSearchRequestOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewSearchRequestOptions"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewSearchRequestOptions"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve.NewSearchRequestOptions"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/blevesearch/bleve/v2 ----
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve/v2.Index).Index"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve/v2.Index).Index"
+arg = 2
+class = "search"
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve/v2.Index).Search"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve/v2.Index).SearchInContext"
+arg = 2
+class = "search"
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve/v2.Batch).Index"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "(github.com/blevesearch/bleve/v2.Batch).Index"
+arg = 2
+class = "search"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewMatchQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewMatchPhraseQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewQueryStringQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewTermQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewPrefixQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewWildcardQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewRegexpQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewFuzzyQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewPhraseQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewPhraseQuery"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewDocIDQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewConjunctionQuery"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewDisjunctionQuery"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewSearchRequest"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewSearchRequestOptions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewSearchRequestOptions"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewSearchRequestOptions"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/blevesearch/bleve/v2.NewSearchRequestOptions"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/bradfitz/gomemcache/memcache ----
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Set"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Add"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Replace"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Append"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Prepend"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).CompareAndSwap"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Get"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).GetMulti"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Delete"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Increment"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/bradfitz/gomemcache/memcache.Client).Decrement"
+arg = 1
+class = "cache"
+
+# ---- github.com/elastic/go-elasticsearch/v7/esapi ----
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esapi.IndexRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esapi.CreateRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esapi.UpdateRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esapi.BulkRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esapi.SearchRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esapi.MsearchRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esapi.CountRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esapi.DeleteRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esapi.DeleteByQueryRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esapi.UpdateByQueryRequest).Do"
+arg = 0
+class = "search"
+
+# ---- github.com/elastic/go-elasticsearch/v7/esutil ----
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v7/esutil.BulkIndexer).Add"
+arg = 2
+class = "search"
+
+[[summary]]
+callee = "github.com/elastic/go-elasticsearch/v7/esutil.NewJSONReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/elastic/go-elasticsearch/v8/esapi ----
+# A request object holds the index and the body; Do sends it. The short form `client.Index(...)` calls a function
+# in a field, which has no name for a rule.
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esapi.IndexRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esapi.CreateRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esapi.UpdateRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esapi.BulkRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esapi.SearchRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esapi.MsearchRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esapi.CountRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esapi.DeleteRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esapi.DeleteByQueryRequest).Do"
+arg = 0
+class = "search"
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esapi.UpdateByQueryRequest).Do"
+arg = 0
+class = "search"
+
+# ---- github.com/elastic/go-elasticsearch/v8/esutil ----
+
+[[sink]]
+callee = "(github.com/elastic/go-elasticsearch/v8/esutil.BulkIndexer).Add"
+arg = 2
+class = "search"
+
+[[summary]]
+callee = "github.com/elastic/go-elasticsearch/v8/esutil.NewJSONReader"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/go-redis/redis/v8 ----
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Get"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Del"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Expire"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HGet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HGet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HGetAll"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Set"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetArgs"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetArgs"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetEX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetEX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetNX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetXX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetXX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetRange"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SetRange"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).GetSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).GetSet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Append"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Append"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).MSet"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).MSetNX"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HSet"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HMSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HMSet"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HSetNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HSetNX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HSetNX"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HIncrBy"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).HIncrBy"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LPush"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LPush"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LPushX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LPushX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).RPush"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).RPush"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).RPushX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).RPushX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LSet"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsert"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsert"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsert"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsert"
+arg = 5
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsertBefore"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsertBefore"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsertBefore"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsertAfter"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsertAfter"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).LInsertAfter"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).SAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).PFAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).PFAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAddNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAddNX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAddXX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAddXX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAddArgs"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZAddArgs"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZIncrBy"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZIncrBy"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRevRange"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).ZRemRangeByRank"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).XAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Publish"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Publish"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Eval"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Eval"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Eval"
+arg = 4
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).EvalSha"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).EvalSha"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).EvalSha"
+arg = 4
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Get"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Del"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Expire"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HGet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HGet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HGetAll"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Set"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetArgs"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetArgs"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetEX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetEX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetNX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetXX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetXX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetRange"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SetRange"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).GetSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).GetSet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Append"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Append"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).MSet"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).MSetNX"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HSet"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HMSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HMSet"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HSetNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HSetNX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HSetNX"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HIncrBy"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).HIncrBy"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LPush"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LPush"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LPushX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LPushX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).RPush"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).RPush"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).RPushX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).RPushX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LSet"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsert"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsert"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsert"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsert"
+arg = 5
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsertBefore"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsertBefore"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsertBefore"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsertAfter"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsertAfter"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).LInsertAfter"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).SAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).PFAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).PFAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAddNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAddNX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAddXX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAddXX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAddArgs"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZAddArgs"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZIncrBy"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZIncrBy"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRevRange"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).ZRemRangeByRank"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).XAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Publish"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Publish"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Eval"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Eval"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Eval"
+arg = 4
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).EvalSha"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).EvalSha"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.cmdable).EvalSha"
+arg = 4
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Client).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.ClusterClient).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/go-redis/redis/v8.Pipeline).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+# ---- github.com/gomodule/redigo/redis ----
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.Conn).Do"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.Conn).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.Conn).Send"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.Conn).Send"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.ConnWithContext).DoContext"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.ConnWithContext).DoContext"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.ConnWithTimeout).DoWithTimeout"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.ConnWithTimeout).DoWithTimeout"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "github.com/gomodule/redigo/redis.DoContext"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "github.com/gomodule/redigo/redis.DoContext"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "github.com/gomodule/redigo/redis.DoWithTimeout"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "github.com/gomodule/redigo/redis.DoWithTimeout"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.Script).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.Script).DoContext"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.Script).Send"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/gomodule/redigo/redis.Script).SendHash"
+arg = 2
+path = "[]"
+class = "cache"
+
+# ---- github.com/olivere/elastic/v7 ----
+# The builder holds the parts of the request in `{"request"}`; Do sends it.
+
+[[sink]]
+callee = "(github.com/olivere/elastic/v7.IndexService).Do"
+arg = 0
+path = '{"request"}'
+class = "search"
+
+[[sink]]
+callee = "(github.com/olivere/elastic/v7.UpdateService).Do"
+arg = 0
+path = '{"request"}'
+class = "search"
+
+[[sink]]
+callee = "(github.com/olivere/elastic/v7.SearchService).Do"
+arg = 0
+path = '{"request"}'
+class = "search"
+
+[[sink]]
+callee = "(github.com/olivere/elastic/v7.BulkService).Do"
+arg = 0
+path = '{"request"}'
+class = "search"
+
+[[sink]]
+callee = "(github.com/olivere/elastic/v7.DeleteService).Do"
+arg = 0
+path = '{"request"}'
+class = "search"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.IndexService).Index"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.IndexService).Index"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.IndexService).Id"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.IndexService).Id"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.IndexService).Routing"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.IndexService).Routing"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.IndexService).BodyJson"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.IndexService).BodyJson"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.IndexService).BodyString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.IndexService).BodyString"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.UpdateService).Index"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.UpdateService).Index"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.UpdateService).Id"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.UpdateService).Id"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.UpdateService).Doc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.UpdateService).Doc"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.UpdateService).Upsert"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.UpdateService).Upsert"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchService).Index"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchService).Index"
+from = "Arg(1).[]"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchService).Query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchService).Query"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchService).PostFilter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchService).PostFilter"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchService).Source"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchService).Source"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchService).SearchSource"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchService).SearchSource"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkService).Index"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkService).Index"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkService).Add"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkService).Add"
+from = "Arg(1).[]"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.DeleteService).Index"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.DeleteService).Index"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.DeleteService).Id"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.DeleteService).Id"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkIndexRequest).Index"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkIndexRequest).Index"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkIndexRequest).Id"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkIndexRequest).Id"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkIndexRequest).Doc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkIndexRequest).Doc"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkUpdateRequest).Index"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkUpdateRequest).Index"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkUpdateRequest).Id"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkUpdateRequest).Id"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkUpdateRequest).Doc"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkUpdateRequest).Doc"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkUpdateRequest).Upsert"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BulkUpdateRequest).Upsert"
+from = "Arg(1)"
+to = 'ArgOut(0).{"request"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewTermQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewTermQuery"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewTermsQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewTermsQuery"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewMatchQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewMatchQuery"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewMatchPhraseQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewMatchPhraseQuery"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewMultiMatchQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewMultiMatchQuery"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewQueryStringQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewSimpleQueryStringQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewPrefixQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewPrefixQuery"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewWildcardQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewWildcardQuery"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewRegexpQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewRegexpQuery"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewFuzzyQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewFuzzyQuery"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewRawStringQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewNestedQuery"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/olivere/elastic/v7.NewNestedQuery"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BoolQuery).Must"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BoolQuery).Must"
+from = "Arg(1).[]"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BoolQuery).MustNot"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BoolQuery).MustNot"
+from = "Arg(1).[]"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BoolQuery).Should"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BoolQuery).Should"
+from = "Arg(1).[]"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BoolQuery).Filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.BoolQuery).Filter"
+from = "Arg(1).[]"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).Gt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).Gt"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).Gte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).Gte"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).Lt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).Lt"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).Lte"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).Lte"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).From"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).From"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).To"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.RangeQuery).To"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchSource).Query"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchSource).Query"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchSource).PostFilter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/olivere/elastic/v7.SearchSource).PostFilter"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+# ---- github.com/patrickmn/go-cache ----
+
+[[sink]]
+callee = "(github.com/patrickmn/go-cache.cache).Set"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/patrickmn/go-cache.cache).Set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/patrickmn/go-cache.cache).SetDefault"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/patrickmn/go-cache.cache).SetDefault"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/patrickmn/go-cache.cache).Add"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/patrickmn/go-cache.cache).Add"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/patrickmn/go-cache.cache).Replace"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/patrickmn/go-cache.cache).Replace"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/patrickmn/go-cache.cache).Get"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "(github.com/patrickmn/go-cache.cache).Delete"
+arg = 1
+class = "cache"
+
+# ---- github.com/redis/go-redis/v9 ----
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).Get"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Get"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.GenericCmdable).Del"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Del"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.GenericCmdable).Expire"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Expire"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HGet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HGet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HGet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HGet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HGetAll"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HGetAll"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).Set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).Set"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Set"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetArgs"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetArgs"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetArgs"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetArgs"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetEx"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetEx"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetEx"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetEx"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetNX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetNX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetXX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetXX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetXX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetXX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetRange"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).SetRange"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetRange"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SetRange"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).GetSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).GetSet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).GetSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).GetSet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).Append"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).Append"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Append"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Append"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).MSet"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).MSet"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StringCmdable).MSetNX"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).MSetNX"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HSet"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HSet"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HMSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HMSet"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HMSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HMSet"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HSetNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HSetNX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HSetNX"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HSetNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HSetNX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HSetNX"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HIncrBy"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HashCmdable).HIncrBy"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HIncrBy"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).HIncrBy"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LPush"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LPush"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LPush"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LPush"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LPushX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LPushX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LPushX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LPushX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).RPush"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).RPush"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).RPush"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).RPush"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).RPushX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).RPushX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).RPushX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).RPushX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LSet"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LSet"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsert"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsert"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsert"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsert"
+arg = 5
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsert"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsert"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsert"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsert"
+arg = 5
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsertBefore"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsertBefore"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsertBefore"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsertBefore"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsertBefore"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsertBefore"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsertAfter"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsertAfter"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ListCmdable).LInsertAfter"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsertAfter"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsertAfter"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).LInsertAfter"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SetCmdable).SAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SetCmdable).SAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HyperLogLogCmdable).PFAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.HyperLogLogCmdable).PFAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).PFAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).PFAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAddNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAddNX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAddNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAddNX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAddXX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAddXX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAddXX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAddXX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAddArgs"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZAddArgs"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAddArgs"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZAddArgs"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZIncrBy"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZIncrBy"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZIncrBy"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZIncrBy"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZRevRange"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRevRange"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.SortedSetCmdable).ZRemRangeByRank"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).ZRemRangeByRank"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.StreamCmdable).XAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).XAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.PubSubCmdable).Publish"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.PubSubCmdable).Publish"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Publish"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Publish"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.PubSubCmdable).SPublish"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.PubSubCmdable).SPublish"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SPublish"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).SPublish"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ScriptingFunctionsCmdable).Eval"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ScriptingFunctionsCmdable).Eval"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ScriptingFunctionsCmdable).Eval"
+arg = 4
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Eval"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Eval"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Eval"
+arg = 4
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ScriptingFunctionsCmdable).EvalSha"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ScriptingFunctionsCmdable).EvalSha"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ScriptingFunctionsCmdable).EvalSha"
+arg = 4
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).EvalSha"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).EvalSha"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).EvalSha"
+arg = 4
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.JSONCmdable).JSONSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.JSONCmdable).JSONSet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.JSONCmdable).JSONSet"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).JSONSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).JSONSet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).JSONSet"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.JSONCmdable).JSONMSet"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).JSONMSet"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Get"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Del"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Expire"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HGet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HGet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HGetAll"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Set"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetArgs"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetArgs"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetEx"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetEx"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetNX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetXX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetXX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetRange"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SetRange"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).GetSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).GetSet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Append"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Append"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).MSet"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).MSetNX"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HSet"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HMSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HMSet"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HSetNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HSetNX"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HSetNX"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HIncrBy"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).HIncrBy"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LPush"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LPush"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LPushX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LPushX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).RPush"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).RPush"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).RPushX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).RPushX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LSet"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsert"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsert"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsert"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsert"
+arg = 5
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsertBefore"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsertBefore"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsertBefore"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsertAfter"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsertAfter"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).LInsertAfter"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).PFAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).PFAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAdd"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAddNX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAddNX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAddXX"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAddXX"
+arg = 3
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAddArgs"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZAddArgs"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZIncrBy"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZIncrBy"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRevRange"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).ZRemRangeByRank"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).XAdd"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Publish"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Publish"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SPublish"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).SPublish"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Eval"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Eval"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Eval"
+arg = 4
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).EvalSha"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).EvalSha"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).EvalSha"
+arg = 4
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).JSONSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).JSONSet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).JSONSet"
+arg = 4
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).JSONMSet"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.cmdable).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Client).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.ClusterClient).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Do"
+arg = 2
+path = "[]"
+class = "cache"
+
+[[sink]]
+callee = "(github.com/redis/go-redis/v9.Pipeline).Do"
+arg = 2
+path = "[]"
+class = "cache"

@@ -1,0 +1,905 @@
+# Requests to other systems over HTTP.
+# Class `http`: the address of the request (URL, host). Class `http_data`: its headers, its body and its form.
+# The end is the call that sends the request. A RoundTripper in the middle is no end, because the same request passes through each of
+# them. The file also has the rows that put a body and a password into a request.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- net/http ----
+
+[[summary]]
+callee = "(net/http.Request).SetBasicAuth"
+from = "Arg(1)"
+to = "ArgOut(0).<net/http.Request#Header>"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).SetBasicAuth"
+from = "Arg(2)"
+to = "ArgOut(0).<net/http.Request#Header>"
+flow = "taint"
+
+[[summary]]
+callee = "(net/http.Request).AddCookie"
+from = "Arg(1)"
+to = "ArgOut(0).<net/http.Request#Header>"
+flow = "taint"
+
+[[summary]]
+callee = "(*net/http.Client).Do"
+from = "Arg(1)"
+to = "Return(0).<net/http.Response#Request>"
+flow = "value"
+
+# A transport of the service itself counts with its own code: it can log the request, or make the answer.
+[[summary]]
+callee = "(net/http.RoundTripper).RoundTrip"
+from = "Arg(1)"
+to = "Return(0).<net/http.Response#Request>"
+flow = "value"
+own_code_first = true
+
+[[summary]]
+callee = "(*net/http.Transport).RoundTrip"
+from = "Arg(1)"
+to = "Return(0).<net/http.Response#Request>"
+flow = "value"
+
+[[sink]]
+callee = "(*net/http.Client).Do"
+arg = 1
+path = "<net/http.Request#URL>"
+class = "http"
+
+[[sink]]
+callee = "(*net/http.Client).Do"
+arg = 1
+path = "<net/http.Request#Header>"
+class = "http_data"
+
+[[sink]]
+callee = "(*net/http.Client).Do"
+arg = 1
+path = "<net/http.Request#Body>"
+class = "http_data"
+
+[[sink]]
+callee = "(*net/http.Client).Do"
+arg = 1
+path = "<net/http.Request#Host>"
+class = "http"
+
+# The same for a call with the same types whose code nobody knows: an interface of your own such as
+# `type Doer interface { Do(*http.Request) (*http.Response, error) }`, or a function of a library.
+# `arg` is the position of the request in the rows above. A RoundTrip is not a call that sends, see the top of the file.
+[[like]]
+takes = "*net/http.Request"
+gives = "*net/http.Response"
+callee = "(*net/http.Client).Do"
+arg = 1
+except = ["*).RoundTrip"]
+
+[[sink]]
+callee = "net/http.Get"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "(*net/http.Client).Get"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "net/http.Head"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "(*net/http.Client).Head"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "net/http.Post"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "net/http.Post"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "(*net/http.Client).Post"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(*net/http.Client).Post"
+arg = 3
+class = "http_data"
+
+[[sink]]
+callee = "net/http.PostForm"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "net/http.PostForm"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(*net/http.Client).PostForm"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(*net/http.Client).PostForm"
+arg = 2
+class = "http_data"
+
+# ---- net/http/httputil ----
+
+[[sink]]
+callee = "net/http/httputil.NewSingleHostReverseProxy"
+arg = 0
+class = "http"
+
+# ---- github.com/dghubble/sling ----
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Base"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Path"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Get"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Head"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Post"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Put"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Patch"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Delete"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Options"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Trace"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Set"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Add"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).Body"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).BodyForm"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/dghubble/sling.Sling).BodyJSON"
+arg = 1
+class = "http_data"
+
+# ---- github.com/go-resty/resty/v2 ----
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).Get"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).Head"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).Post"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).Put"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).Patch"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).Delete"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).Options"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).Execute"
+arg = 2
+class = "http"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).SetBody"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).SetFormData"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).SetHeader"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).SetHeaders"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).SetQueryParam"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).SetQueryParams"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(*github.com/go-resty/resty/v2.Request).SetQueryString"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/go-resty/resty/v2.Client).SetBaseURL"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/go-resty/resty/v2.Client).SetHostURL"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/go-resty/resty/v2.Request).Send"
+arg = 0
+path = "<github.com/go-resty/resty/v2.Request#URL>"
+class = "http"
+
+# ---- github.com/gorilla/websocket ----
+
+[[sink]]
+callee = "(*github.com/gorilla/websocket.Dialer).Dial"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(*github.com/gorilla/websocket.Dialer).DialContext"
+arg = 2
+class = "http"
+
+# ---- github.com/hashicorp/go-retryablehttp ----
+
+[[sink]]
+callee = "github.com/hashicorp/go-retryablehttp.Get"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/hashicorp/go-retryablehttp.Head"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/hashicorp/go-retryablehttp.Post"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/hashicorp/go-retryablehttp.Post"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "github.com/hashicorp/go-retryablehttp.PostForm"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/hashicorp/go-retryablehttp.PostForm"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Get"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Head"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Post"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Post"
+arg = 3
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).PostForm"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).PostForm"
+arg = 2
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Do"
+arg = 1
+path = "<github.com/hashicorp/go-retryablehttp.Request#Request>.<net/http.Request#URL>"
+class = "http"
+
+[[sink]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Do"
+arg = 1
+path = "<github.com/hashicorp/go-retryablehttp.Request#Request>.<net/http.Request#Header>"
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/hashicorp/go-retryablehttp.Client).Do"
+arg = 1
+path = "<github.com/hashicorp/go-retryablehttp.Request#Request>.<net/http.Request#Body>"
+class = "http_data"
+
+# ---- github.com/imroc/req/v3 ----
+
+[[sink]]
+callee = "github.com/imroc/req/v3.Get"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/imroc/req/v3.Head"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/imroc/req/v3.Post"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/imroc/req/v3.Put"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/imroc/req/v3.Patch"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/imroc/req/v3.Delete"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/imroc/req/v3.Options"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Client).Get"
+arg = 1
+path = "[]"
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Client).Head"
+arg = 1
+path = "[]"
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Client).Post"
+arg = 1
+path = "[]"
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Client).Put"
+arg = 1
+path = "[]"
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Client).Patch"
+arg = 1
+path = "[]"
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Client).Delete"
+arg = 1
+path = "[]"
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Client).Options"
+arg = 1
+path = "[]"
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).Get"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).Head"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).Post"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).Put"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).Patch"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).Delete"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).Options"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).Query"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).MustGet"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).MustHead"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).MustPost"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).MustPut"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).MustPatch"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).MustDelete"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).MustOptions"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).MustQuery"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).Send"
+arg = 2
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetURL"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetBody"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyBytes"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyString"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyJsonBytes"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyJsonMarshal"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyJsonString"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyXmlBytes"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyXmlMarshal"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetBodyXmlString"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetFormData"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetFormDataFromValues"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetHeaders"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/imroc/req/v3.Request).SetHeader"
+arg = 2
+class = "http_data"
+
+# ---- github.com/levigross/grequests ----
+
+[[sink]]
+callee = "github.com/levigross/grequests.Get"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/levigross/grequests.Head"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/levigross/grequests.Post"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/levigross/grequests.Put"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/levigross/grequests.Patch"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/levigross/grequests.Delete"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/levigross/grequests.Options"
+arg = 0
+class = "http"
+
+[[sink]]
+callee = "github.com/levigross/grequests.DoRegularRequest"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/levigross/grequests.Session).Get"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/levigross/grequests.Session).Head"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/levigross/grequests.Session).Post"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/levigross/grequests.Session).Put"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/levigross/grequests.Session).Patch"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/levigross/grequests.Session).Delete"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/levigross/grequests.Session).Options"
+arg = 1
+class = "http"
+
+# ---- github.com/parnurzeal/gorequest ----
+
+[[sink]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Get"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Head"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Post"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Put"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Patch"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Delete"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Options"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).CustomMethod"
+arg = 2
+class = "http"
+
+[[sink]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Send"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/parnurzeal/gorequest.SuperAgent).Set"
+arg = 2
+class = "http_data"
+
+# ---- github.com/valyala/fasthttp ----
+
+[[sink]]
+callee = "(github.com/valyala/fasthttp.URI).Update"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/valyala/fasthttp.URI).UpdateBytes"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/valyala/fasthttp.URI).SetHost"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/valyala/fasthttp.URI).SetHostBytes"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).SetBody"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).SetBodyString"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).SetBodyRaw"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).SetBodyStream"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).AppendBody"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).AppendBodyString"
+arg = 1
+class = "http_data"
+
+# ---- resty.dev/v3 ----
+
+[[sink]]
+callee = "(resty.dev/v3.Request).Get"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).Head"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).Post"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).Put"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).Patch"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).Delete"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).Options"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).Query"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).Trace"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).Execute"
+arg = 2
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).SetURL"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).SetBody"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).SetFormData"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).SetFormDataFromValues"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).SetHeaders"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "(resty.dev/v3.Request).SetHeader"
+arg = 2
+class = "http_data"

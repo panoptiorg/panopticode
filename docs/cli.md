@@ -5,53 +5,481 @@ panopticode <COMMAND> [OPTIONS]
 panopticode --version
 ```
 
-| command | what it does | needs |
-|---|---|---|
-| `taint` | the analysis: load CGF, summarize, compose, print chains as JSON, text or SARIF | CGF dirs; a catalog (the built-in one by default); Postgres only with `--pg` |
-| `graph-dump` | counts of what was loaded | CGF dirs |
-| `summary` | debug print of computed summaries | CGF dirs; a catalog (optional) |
-| `extract` | run the Go frontend `pc-fe` | `pc-fe` |
-| `impact` | merge-request mode against a warm summary store | a git checkout, `pc-fe`, a store dir |
-| `query blast\|reach\|path` | read-only queries over a persisted call graph | Postgres filled by `taint --pg` |
+| command | analysis | what it does | needs |
+|---|---|---|---|
+| [`scan`](#scan) | Go and TypeScript services | find the routes of one or more services, print them as text, JSON or SARIF | Go and `pc-fe`, or Node.js and `pc-fe-ts` |
+| [`links`](#links) | Go and TypeScript services | join scanned services at the calls between them | results |
+| [`ask`](#ask) | Go and TypeScript services | answer questions about results | results |
+| [`diff`](#diff) | Go and TypeScript services | show what a change does to the data flows | the same as `scan`, and git |
+| [`taint`](#taint) | all languages | load CGF, find chains, print them as JSON, text or SARIF | CGF folders |
+| [`graph-dump`](#graph-dump) | all languages | counts of what was loaded | CGF folders |
+| [`summary`](#summary) | all languages | debug print of computed summaries | CGF folders |
+| [`extract`](#extract) | all languages | run the Go frontend | `pc-fe` |
+| [`impact`](#impact) | all languages | merge request mode with a warm summary store | git, `pc-fe`, a store folder |
+| [`query`](#query) | all languages | questions about a call graph in Postgres | Postgres |
 
-`--cgf <dir>` reads every `*.pb` file directly in that directory (not
-recursively). Repeat it to load several repositories into one program. A
-directory with no `.pb` files is an error (`no CGF files (*.pb) in <dir>`):
-it is a wrong path or a failed extraction, and a run over it would look like a
-clean one.
-
-Without `--catalog`, `taint`, `summary` and `impact` use a copy of
-[`catalog.example.toml`](../catalog.example.toml) built into the binary and say
-so on stderr (`catalog: built-in example ...`). It is a starting point, not
-a policy for your code; see [catalog.md](catalog.md).
+The two analyses are separate. `scan` reads [Flow IR](flow-ir.md) and uses
+[rule files](rules.md). `taint` reads [CGF](cgf.md) and uses a
+[catalog](catalog.md).
 
 ## Exit codes
 
 | code | meaning |
 |---|---|
-| 0 | success, including a run that found nothing |
-| 1 | any runtime error, printed as `Error: ...` on stderr: unreadable catalog, invalid regex, port spec or `[severity]` level in the catalog, missing or empty `--cgf` directory, undecodable CGF, unreachable Postgres, a missing or failed `pc-fe`, an unknown `--trace-events` kind, a `query` that matches nothing |
-| 2 | command-line usage error (from the argument parser), including a `--fail-on` class the catalog does not define |
-| 3 | `taint --fail-on` matched: the output was written, and at least one chain is in a listed class |
+| 0 | done, also when nothing was found |
+| 1 | an error, printed as `Error: ...` on stderr. For example: a folder without a service, a wrong rule file, an unknown service, an unreadable catalog, a `--cgf` folder without files, a missing or failed `pc-fe` in `extract` and `impact` |
+| 2 | wrong arguments, also a class in `--fail-on` or a kind in `--kinds` that no rule has |
+| 3 | `--fail-on` matched. The output was written |
+| 4 | `scan` and `diff`: no result, because a limit was reached or the frontend failed. `ask`: the service has no result |
+
+When a service of a `scan` has no result and another has a route that
+`--fail-on` names, the code is 4.
+
+## scan
+
+```
+panopticode scan [OPTIONS] [FOLDER]...
+```
+
+Each folder is a service. Without a folder, `scan` reads the current folder. The
+files of the folder tell the language, and one call can have services of both
+languages:
+
+| language | the folder has | `scan` needs |
+|---|---|---|
+| Go | `go.mod` | `go` on the `PATH`, the frontend `pc-fe`, and a module that builds |
+| TypeScript, JavaScript, Svelte, JSX | `package.json` or `tsconfig.json`, and no `go.mod` | Node.js, the frontend `pc-fe-ts`, and the installed packages (`node_modules`) |
+
+`--language typescript` scans the TypeScript code of a folder that has `go.mod`
+too. No code of the service runs.
+
+```sh
+panopticode scan ./orders ./web      # a Go module and a TypeScript project
+```
+
+Without `node_modules` in the folder or above it, the types of the libraries are
+not known, and many routes are missing. `scan` then prints the command that
+installs the packages, for example `npm ci --ignore-scripts`, and `scan.json` has
+this command in `missing_packages`.
+
+For a TypeScript repository with several packages, give the root folder. The
+scan does not read a package that is outside of the given folder.
+
+The services are joined with each other, and with the results that exist in the
+results folder. See [many-services.md](many-services.md). A service that did not change is not
+scanned again.
+
+Progress lines go to stderr. The routes go to stdout.
+
+When a result does not have everything because of a limit, the text output says
+so at its end. With `json` and `sarif` the sentence goes to stderr.
+
+A scan writes only to its [results folder](#results-folder) and to a temporary
+folder that it removes; the program `go` also writes to its own caches. It does
+not write into a folder with files that are not from a scan.
+[What runs on your machine](#what-runs-on-your-machine) names the programs that
+it starts.
+
+| option | default | effect |
+|---|---|---|
+| `--name <NAME>` | folder name | name of the service (only with one folder) |
+| `--jobs <N>` | 1 | services that are scanned at the same time |
+| `--results <DIR>` | `panopti-results` | the results folder |
+| `--language <go\|typescript>` | by the files of the folder | language of the services, for a folder with the files of both languages |
+| `--go-frontend <PROGRAM>` | `pc-fe` | the frontend for Go |
+| `--ts-frontend <PROGRAM>` | `pc-fe-ts` | the frontend for TypeScript, JavaScript, Svelte and JSX |
+| `--rules <PATH>` | none | own rule file, or a folder of `*.toml`. Repeatable. See [rules.md](rules.md) |
+| `--leave-out <REGEX>` | none | own libraries that stay a black box (import path, or name of the package) |
+| `--level <1-4>` | 1 | first level to try, see [memory and time](many-services.md#memory-and-time) |
+| `--threads <N>` | 1 | threads of the engine. Same result, more memory |
+| `--memory-mb <MB>` | 14000 | memory limit of the engine. The frontend tries to stay below it, and can go over it |
+| `--minutes <N>` | 30 | time limit for each level, and also for the frontend and for `go list` |
+| `--keep` | off | keep the facts and rule files of the scan in the results folder |
+| `--force` | off | scan again, also when nothing changed |
+| `--format <text\|json\|sarif>` | `text` | what stdout holds |
+| `--guesses` | off | show also the routes that have a guess |
+| `--fail-on <class,...\|any>` | none | exit 3 when a shown route ends at one of these classes |
+
+`any` means each class, but not a request to another service. A route with the
+mark `[checked]` never fails the run. The classes are these, and the classes of
+your own rules:
+
+| class | where the data arrives |
+|---|---|
+| `sql` | in the text of an SQL statement |
+| `exec` | in the name or an argument of a program that the service starts |
+| `html` | in the HTML of a page, also as the answer of a server (TypeScript) |
+| `redirect` | in the address that a page or an answer leads to (TypeScript) |
+| `file` | in the path of a file, or in the key of an object of S3 or MinIO |
+| `file_data` | in the content of a file or an object |
+| `http` | in the address of an outgoing HTTP request |
+| `http_data` | in the headers, the body or the form of an outgoing HTTP request |
+| `queue`, `cache`, `search` | in a message, a cache or a search engine |
+| `log` | as text in a log line or a tracing span |
+| `log_data` | in a log line, not as text: for example a number. The output shows it as `log` |
+| `database` | in a value that a statement binds. Only with `rules/go/optional/database-values.toml` |
+
+### Text output
+
+One block for each start, one line for each place:
+
+```text
+gRPC orders.Server.ListOrders  (server.go:128)
+  sql    store.go:49  <- Page.SortBy
+  log    server.go:136  <- Status  [checked]
+```
+
+In a TypeScript project, the function has the name of its file, and the address
+that a caller uses comes after `of`:
+
+```text
+HTTP handler server.ts:$1 of POST /notes  (src/server.ts:11)
+  http   src/notes.ts:27  <- body.friend
+```
+
+`$1` is a function without a name. `{}` in an address is a parameter:
+`GET /notes/{}` is `app.get("/notes/:id", …)`.
+
+`<- Page.SortBy` names the field of the request that arrives. `[likely]` and
+`[guess]` give the level of the route; a line without them is `sure`.
+`[checked]` says that a check or a conversion on the way makes the data harmless
+for this place, for example a number in an SQL statement. A service shows
+at most 50 lines; the rest is in the JSON output.
+
+### JSON output
+
+```sh
+panopticode scan orders --format json
+```
+
+The document has `version` (1) and `services`. When a service has no result, it
+is in the list `no_result` with its `name` and the `reason`, and not in
+`services`. Each service has:
+
+| key | meaning |
+|---|---|
+| `name` | name of the service |
+| `project` | the origin URL of the repository, or the path of the folder |
+| `commit` | the commit that was read; empty without git |
+| `changed` | `true` when files with code had changes that are not in the commit (only then) |
+| `folder` | the folder of the service below the root of the repository, with `/` at the end; empty for the root |
+| `level` | the level of the scan, for example `all values` |
+| `too_large` | functions that were too large (only when there are some) |
+| `broken_files` | files with a syntax error, with the line: `src/a.ts:4` (only when there are some) |
+| `always` | places that get each whole gRPC request through an interceptor (only when there are some) |
+| `routes` | the routes |
+
+One route of `examples/shop`:
+
+```json
+{
+  "id": "9da4d84821f50670aac9c218e9d1fa15",
+  "level": "sure",
+  "kind": "sql",
+  "class": "sql",
+  "start": {
+    "kind": "grpc",
+    "method": "(*example.com/shop/orders.Server).ListOrders",
+    "contract": "/shop.orders.v1.OrdersService/ListOrders",
+    "fields": ["Page.SortBy"]
+  },
+  "end": {
+    "file": "store.go",
+    "line": 49,
+    "function": "(*example.com/shop/orders.Store).List",
+    "rule": "(*database/sql.DB).QueryContext"
+  },
+  "steps": [
+    …
+    {
+      "file": "store.go",
+      "line": 48,
+      "function": "(*example.com/shop/orders.Store).List",
+      "what": "joins texts"
+    },
+    {
+      "file": "store.go",
+      "line": 49,
+      "function": "(*example.com/shop/orders.Store).List",
+      "what": "ends in (*database/sql.DB).QueryContext"
+    }
+  ],
+  "guesses": [],
+  "checks": [],
+  "checked": false
+}
+```
+
+| key | meaning |
+|---|---|
+| `id` | the same for the same route in a later scan, also when lines move |
+| `level` | `sure`, `likely`, `guess` or `weak`, see [how-it-works.md](how-it-works.md#guesses) |
+| `kind` | the kind of the end, or the class of an own rule. `call` is a request to another service |
+| `class` | the class of the rule, as `--fail-on` takes it |
+| `start.kind` | `grpc`, `graphql`, `http`, `handler`, `message` or `value` |
+| `start.method` | the function where the data comes in |
+| `start.contract` | the API method: for gRPC its full name on the wire, else a key. Empty for other starts |
+| `start.addresses` | the addresses that callers use, for example `["GET /notes/{}"]`. Only when the frontend knows them |
+| `start.fields` | fields of the input that arrive; empty for the whole input or one value. For an HTTP handler, a name starts with the part of the request: `query.sort`, `body.text`, `path.id`. When only the part is known, it is alone: `body` |
+| `end.file`, `end.line` | the end. The path starts at `folder`; for a file of a library it is absolute (Go), or it goes through `node_modules` (TypeScript) |
+| `end.function` | the function that has the end |
+| `end.rule` | the function that the rule names, or the called method of another service |
+| `end.called` | only for `call`: `contract` of the called method and `field` of its request |
+| `steps` | the way of the data: `file`, `line`, `function`, `what` |
+| `guesses` | steps that the engine cannot prove |
+| `checks` | checks and conversions on the way, for example `number` or `closed_set` |
+| `checked` | a check or a conversion on the way makes the data harmless for this place |
+
+The JSON holds only the routes that the text would show: add `--guesses` for all.
+
+### SARIF output
+
+`--format sarif` writes SARIF 2.1.0 with one run for each service.
+
+| SARIF | from |
+|---|---|
+| `automationDetails.id` | `panopticode/<service>/` |
+| `ruleId` | the class |
+| `level` | `warning` for a strong route, `note` for one with a guess |
+| `locations[0]` | the end |
+| `codeFlows` | the steps |
+| `partialFingerprints["panopticodeRoute/v2"]` | the `id` of the route |
+| `properties` | `level`, `guesses`, `checks`, `checked` |
+
+A request to another service is no SARIF result. A service without a result has
+no run: a run without results would tell a platform that all old findings are
+repaired. Paths of the repository start at its root (`%SRCROOT%`), also those in
+`node_modules`; paths of Go libraries start at the module cache of Go
+(`GOMODCACHE`).
+
+### Results folder
+
+```
+panopti-results/
+  .links/{calls,outside,answers}/<service>.toml   what the join writes
+  <service>/
+    routes.json.gz     what the engine found
+    answers.json.gz    which request field comes back in which answer field
+    methods.json       API methods, calls of other services, messages
+    scan.json          language, commit, level, time and memory of each tool, too large functions
+    failed.json        only after a scan without a result: the reason
+    log/               output of the tools
+    facts/, rules/     only with --keep
+```
+
+Another program can read `scan.json`. For the routes, use the output of
+`--format json` or of `ask --json`: the format of the other files can change.
+
+A scan that fails or stops keeps the older result of the service.
+
+A result of another service with the same name is not replaced: the scan stops
+and names both. Give one of them another `--name`.
+
+The folder must be a real one. `scan`, `links` and `diff` do not write to a
+symbolic link, because a repository from somebody else could lead them to other
+folders with it. If your results are behind a link, give the real path with
+`--results`.
+
+To remove everything that `scan` and `diff` keep, delete the folder.
+
+### Environment variables
+
+| variable | effect |
+|---|---|
+| `PANOPTI_RESULTS` | default of `--results` |
+| `PANOPTI_GO_FRONTEND` | default of `--go-frontend` |
+| `PANOPTI_TS_FRONTEND` | default of `--ts-frontend` |
+| `GOOS`, `GOARCH`, `GOFLAGS`, `CGO_ENABLED`, `GOWORK`, `GOEXPERIMENT` | the Go settings. They change which code is read |
+| `NODE_OPTIONS` | the frontend for TypeScript gets these options, and its memory limit |
+
+### What runs on your machine
+
+No code of the service runs. `scan` and `diff` start these programs:
+
+| program | why | what to know |
+|---|---|---|
+| `go env`, `go list` | the Go settings and the packages | as in a build, `go` can download modules, and the Go version that `go.mod` asks for. `GOPROXY`, `GOFLAGS` and `GOTOOLCHAIN` work as always |
+| `pc-fe` | reads the code | it starts `go list` and `git status` too. For a package with cgo, `go` runs `pkg-config` and the C compiler |
+| `pc-fe-ts` | reads the code of a TypeScript project | a program for Node.js. It installs no package |
+| `git` | the commit, the origin and the changed files; for `diff` also the files of both versions | it changes nothing in the repository, and starts no hook and no file monitor. It can start the filters that the git settings name (`filter.<name>.clean` and `smudge`) |
+| `panopticode` | the engine, as a program of its own for each service | no network |
+
+So a scan can do what `go vet` in that folder can do. For code that you do not
+trust, use the [Docker image](#docker). `git` obeys the settings in
+`.git/config`, so clone such a repository yourself, and do not unpack an archive
+with a `.git` folder.
+
+## links
+
+```
+panopticode links [--results <DIR>]
+```
+
+Joins all services of the results folder at the calls between them, and writes
+`<results>/.links`. It prints the counts, and the services whose last scan used
+other links. Scan these services again:
+
+```text
+4 services in panopti-results
+calls between scanned services: 2 services, 6 calls, 33 fields
+calls to services without results: 0 services, 0 calls, 0 fields
+answers of other services: 2 services, 5 calls, 5 fields
+No service needs a new scan.
+```
+
+One `scan` of all services joins them by itself. You need `links` when each
+service has its own scan, or when results come from another place. See
+[many-services.md](many-services.md).
+
+## ask
+
+```
+panopticode ask [OPTIONS] <QUESTION> ...
+```
+
+| question | answers |
+|---|---|
+| `starts <service>` | where does data come into the service? |
+| `api <service> <method>` | where does the data of this API method go, inside of the service? |
+| `place <service> <file:line>` | which API methods bring data to this line? |
+| `why <service> <method> <file:line>` | why does the data arrive there? Each step, also with a guess |
+| `change <service> <base..head>` | which routes go through the functions that a change touches? Needs `--repo` |
+| `from <service> <method> [field]` | where does the data go, through all services? |
+| `into <service> <file:line>` | which API methods of which services bring data to this line? |
+| `path <service> <method> <to service> <file:line>` | each step from a method to a line of another service |
+| `borders [kind]` | each route that crosses a border and ends at this kind of place (default `log`) |
+
+`<file:line>` can be the end of a path: `server.go:49`.
+
+### Names in a question
+
+`ask starts` lists the names that you can use. `<method>` can be:
+
+| language | names |
+|---|---|
+| Go | `CreateOrder`, `Server.CreateOrder`, or the full name of the API method |
+| TypeScript | the address `"GET /notes/:id"` or `/notes/:id`; the function `NotesController.show` or `show`; the file and the function `src/notes.ts:NotesController.show` |
+
+A handler can call a method of your code, as in `app.post("/notes", (req, res) =>
+notes.create(req, res))`. When you ask about `NotesController.create`, the answer
+has the routes that go through this method, and says so.
+
+When a name fits more than one method, the answer lists them.
+
+The shell reads `$` and spaces, so write such a name in single quotes:
+`'server.ts:$1'`.
+
+| option | default | effect |
+|---|---|---|
+| `--results <DIR>` | `panopti-results` | the results folder |
+| `--json` | off | print the answer as JSON |
+| `--guesses` | off | show also routes with a guess |
+| `--steps` | off | show each step of a route |
+| `--code` | off | show the code of the steps. Needs `--repo` |
+| `--repo <FOLDER>` | none | git repository of the service |
+| `--kinds <KIND,...>` | all | only routes that end at these kinds: `sql`, `exec`, `file`, `file_data`, `http`, `http_data`, `queue`, `cache`, `search`, `log`, `database`, `html`, `redirect`, `call`, or a class of your own rules. Not for `into`, `path` and `borders` |
+| `--max <N>` | 20 | routes in the text answer. With `--json` all routes are in the answer |
+
+The answer is Markdown. It ends with `Not in this answer`: what the answer
+cannot say.
+
+`ask why` prints the steps:
+
+```text
+$ panopticode ask why orders ListOrders store.go:49
+…
+1. **sure** `Page.SortBy` of `orders.Server.ListOrders` -> text of an SQL statement `store.go:49`
+   1. `server.go:138` orders.Server.ListOrders: call (*v1.ListOrdersRequest).GetPage
+   2. `server.go:144` orders.Server.ListOrders: call (*v1.Page).GetSortBy; call (*orders.Store).List
+   3. `store.go:48` orders.Store.List: joins texts
+   4. `store.go:49` orders.Store.List: ends in (*sql.DB).QueryContext
+…
+```
+
+## diff
+
+```
+panopticode diff [OPTIONS] <FOLDER> <BASE[..HEAD]>
+panopticode diff [OPTIONS] <RESULT BEFORE> <RESULT AFTER>
+panopticode diff [OPTIONS] <RESULTS BEFORE> <RESULTS AFTER>
+```
+
+Shows which data flows are new, gone or moved. The first form scans both
+versions of a service; without `<HEAD>` it compares with the files as they are
+now. The second form compares two results of one service, and the third one two
+results folders. See [changes.md](changes.md).
+
+| option | default | effect |
+|---|---|---|
+| `--name <NAME>` | folder name | name of the service in the results folder (only with a change) |
+| `--steps` | off | show each step of a flow, not only the changed lines |
+| `--max <N>` | 20 | number of flows of each kind in the text |
+| `--results <DIR>` | `panopti-results` | results folder. Other services in it are joined |
+| `--language <go\|typescript>` | by the files of the folder | language of the services, for a folder with the files of both languages |
+| `--go-frontend <PROGRAM>` | `pc-fe` | the frontend for Go |
+| `--ts-frontend <PROGRAM>` | `pc-fe-ts` | the frontend for TypeScript, JavaScript, Svelte and JSX |
+| `--rules <PATH>` | none | own rules, as in `scan`. Repeatable |
+| `--leave-out <REGEX>` | none | libraries that stay a black box |
+| `--level <1-4>` | 1 | first level to try |
+| `--threads <N>` | 1 | threads of the engine |
+| `--memory-mb <MB>` | 14000 | memory limit of the engine, as in `scan` |
+| `--minutes <N>` | 30 | time limit for each level, as in `scan` |
+| `--keep` | off | keep the facts and rule files of the scans |
+| `--force` | off | scan again, also when nothing changed |
+| `--format <text\|json\|sarif>` | `text` | what stdout holds |
+| `--guesses` | off | compare also the flows that have a guess |
+| `--fail-on <class,...\|any>` | none | exit 3 when a **new** flow ends at one of these classes. A flow that lost its check is new |
+
+| code | meaning |
+|---|---|
+| 0 | done, also when there are new flows |
+| 1 | an error, for example no git repository or an unknown commit |
+| 2 | wrong arguments, also a `--fail-on` class that no rule has |
+| 3 | `--fail-on` matched a new flow |
+| 4 | one side has no result: nothing is known about the flows |
+
+**Text** is a Markdown report, or one line when no flow changed. **JSON** has
+`version` and `services`; each service has `before`, `after`, `changed`,
+`counts`, and the lists `new`, `gone`, `moved`, `more`, `fewer` and `notes`
+(a service without a result has only `name` and `no_result`). In `counts`,
+`new_with_a_guess` is the number of new flows that are not shown. A flow with
+`checks_before` had these checks before the change and has none now. For two results
+folders, `only_before` and `only_after` name the services that one of them does
+not have. **SARIF** has only
+the new flows, without requests to other services, with
+`baselineState: "new"`.
 
 ## taint
+
+The analysis over CGF for all languages. `--cgf <dir>` reads every `*.pb` file
+directly in that folder (not recursively). Repeat it to load several
+repositories into one program. A folder with no `.pb` files is an error
+(`no CGF files (*.pb) in <dir>`): it is a wrong path or a failed extraction, and
+a run over it would look like a clean one.
+
+Without `--catalog`, `taint`, `summary` and `impact` use a copy of
+[`catalog.example.toml`](../catalog.example.toml) built into the binary and say
+so on stderr (`catalog: built-in example ...`). It is a starting point, not a
+policy for your code; see [catalog.md](catalog.md).
 
 ```
 panopticode taint --cgf <dir> [--cgf <dir> ...] [--catalog <file>] [flags]
 ```
 
 stdout is a JSON array of chains, sorted so output is byte-stable across runs
-(`--format` selects text or SARIF instead). stderr carries diagnostics and a
-final stats line. For the README quickstart (the `opaque:` detail and the
-`route-stats:` line elided):
+(`--format` selects text or SARIF instead). stderr carries diagnostics, one JSON
+line for each phase with its time and memory (`{"phase":"load",…}`), and a final
+stats line. For the README quickstart (without the phase lines, the
+`route-stats:` line and the end of the `opaque:` line):
 
 ```
 normalize: 1 by-name callsite(s), 0 arg port(s) moved into contract position, 0 dangling name(s), 0 unknown contract(s)
-catalog-fit: 7/88 rules match at least one call site (47 distinct callees) — inert rules follow; ...
-catalog-warn: 81 inert rules match no call site (list them with --verbose)
+http-link: sites=0 linked=0 (exact=0 suffix=0 fanout=0) ambiguous=0 unlinked=0 routes=1
+catalog-fit: 8/88 rules match at least one call site (55 distinct callees) — inert rules follow; ...
+catalog-warn: 80 inert rules match no call site (list them with --verbose)
 catalog-fit: 0/23 propagators match at least one call site
-opaque: 5 of 75 call sites into a Go module or func value have no loaded body (default leaf: ...) — top modules: ...
-functions=56 summaries=63 contracts_linked=7 remote_leaves=0 chains=15 cache_hits=2 cache_misses=54
+opaque: 9 of 84 call sites into a Go module or func value have no loaded body (default leaf: ...) — top modules: ...
+functions=58 summaries=66 contracts_linked=8 remote_leaves=0 chains=15 cache_hits=0 cache_misses=58
 ```
 
 See [catalog.md](catalog.md#diagnostics) for what the `catalog-*` and `opaque`
@@ -85,6 +513,7 @@ replaced by `http-link: off (--no-http-link) — N client site(s) left unlinked`
 | `-v`, `--verbose` | off | list each inert catalog rule on stderr instead of counting them |
 | `--endpoint <substr>` | none | keep only chains whose source function fqn contains the substring |
 | `--pg <url>` | none | persist the call graph, contracts and summaries to Postgres, and read contract views for contracts no loaded CGF serves (counted as `remote_leaves`). The schema must already exist, see [Postgres](#postgres) |
+| `--threads <N>` | 1 | threads for reading, summaries and chains; 0 = all cores. `PANOPTICODE_THREADS` gives the default. The output has the same bytes with any number. `impact` and `summary` have it too |
 | `--store <dir>` | none | filesystem summary cache: reuse cached summaries and write new ones. Warms the cache `impact` reads. Independent of Postgres |
 | `--trace <file>` | none | write one line per engine event |
 | `--trace-fn <substr>` | none | trace only functions whose fqn contains the substring |
@@ -125,7 +554,7 @@ its first and last route hops:
        "file": "src/routes/search/+page.svelte", "line": 1, "col": 19, "kind": "source", "confidence": 1.0},
       ...
       {"repo": "example.com/backend", "func": "(*example.com/backend/store.Storage).findBy",
-       "file": ".../backend/store/store.go", "line": 13, "col": 18, "kind": "sink",
+       "file": "store/store.go", "line": 13, "col": 18, "kind": "sink",
        "callee": "(*example.com/backend/store.Storage).Selectx", "confidence": 1.0}
     ],
     "boundaries": 2
@@ -198,14 +627,14 @@ chain, in output order, then a summary line; columns are aligned and there is no
 colour:
 
 ```
-sqli  webapp src/routes/search/+page.svelte:$script → example.com/backend (*example.com/backend/store.Storage).Selectx
+sqli           webapp src/routes/search/+page.svelte:$script → example.com/backend (*example.com/backend/store.Storage).Selectx
   route a956a2f72f24 · 2 boundaries · confidence 1.00
-  source    webapp                  src/routes/search/+page.svelte:1                            src/routes/search/+page.svelte:$script
-  call      webapp                  src/routes/search/+page.svelte:10                           URLSearchParams.get
+  source    webapp                  src/routes/search/+page.svelte:1                  src/routes/search/+page.svelte:$script
+  call      webapp                  src/routes/search/+page.svelte:10                 URLSearchParams.get
   ...
-  boundary  example.com/federation  .../federation/graph/graph.go:93                            pb.Account/GetAccount
+  boundary  example.com/federation  graph/graph.go:93                                 pb.Account/GetAccount
   ...
-  sink      example.com/backend     .../backend/store/store.go:13                               (*example.com/backend/store.Storage).Selectx
+  sink      example.com/backend     store/store.go:13                                 (*example.com/backend/store.Storage).Selectx
 
 15 findings: 13 sqli, 1 open_redirect, 1 xss
 ```
@@ -253,7 +682,7 @@ contracts. For the three repositories of the README quickstart:
 
 ```
 $ panopticode graph-dump --cgf testdata/cgf/webapp --cgf testdata/cgf/federation --cgf testdata/cgf/backend
-packages=11 functions=56 grpc_methods=4 graphql_fields=3 http_routes=0 endpoints={grpc:4,graphql:3,http:2,message:0} languages={go:8,ts:3}
+packages=11 functions=58 grpc_methods=4 graphql_fields=3 http_routes=1 endpoints={grpc:4,graphql:3,http:2,message:0} languages={go:8,ts:3}
 ```
 
 `endpoints` counts `Endpoint` facts by kind; an endpoint kind this core does not
@@ -349,16 +778,29 @@ it is given, which is the module directory and may be below the git root.
 
 ## Docker
 
+The [`Dockerfile`](../Dockerfile) builds two images. No image has the frontend for
+TypeScript. The default one holds only
+`panopticode` and the example catalog
+(`/etc/panopticode/catalog.example.toml`). Use it for `taint` over CGF:
+
 ```bash
 docker build -t panopticode .
 docker run --rm -v "$PWD/testdata/cgf:/cgf" panopticode taint \
   --cgf /cgf/webapp --cgf /cgf/federation --cgf /cgf/backend
 ```
 
-The image holds the binary and, for reference, the example catalog at
-`/etc/panopticode/catalog.example.toml`; without `--catalog` the binary uses its
-built-in copy of the same file.
-`extract` and `impact` need `pc-fe`, which the image does not contain.
+The image `scan` also holds `pc-fe`, Go and git, so it can read Go code:
+
+```bash
+docker build --target scan -t panopticode-scan .
+docker run --rm -v "$PWD:/work" panopticode-scan scan ./orders ./billing --results /tmp/results
+```
+
+The user in the container has the uid 10001, and it can often not write to the
+mounted folder. So the example puts the results into the container. To keep
+them, mount a folder that this user can write. Go downloads the modules of the
+service inside the container, so it needs access to your module proxy. In
+GitLab CI, write `entrypoint: [""]` below the name of the image.
 
 ## Postgres
 

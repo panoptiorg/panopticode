@@ -1,0 +1,66 @@
+# The classes of the ends, and what makes a value harmless for each class.
+# A route of a value with a type or a mark of `barrier_types` stays, and it gets the mark `[checked]`.
+# - number, bool: no text can be in it, so it cannot change an SQL statement or a page.
+# - digest: the text has a fixed form.
+# - text_free: a type that can hold no text.
+# - content_free: the text shows nothing of the content.
+# - closed_set: the value is one of a fixed list of constants.
+# - file_name, local_path: a path that cannot leave its folder.
+# - url_escaped: a text that cannot change the host or the path of an address.
+# - sql_quoted: a name or a text between quotes, with each quote in it doubled.
+# - html_safe: a text whose HTML characters are escaped, or HTML that a sanitizer cleaned.
+# The other classes ask which data goes out, so a number counts too: `file_data` and `http_data` (what a file or a request
+# holds; `file` and `http` are the path and the address), `queue`, `cache`, `search` and `database`.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+[[class]]
+name = "log"
+barrier_types = ["digest", "text_free", "content_free", "closed_set"]
+
+[[class]]
+name = "sql"
+barrier_types = ["number", "bool", "digest", "text_free", "content_free", "closed_set", "sql_quoted"]
+
+[[class]]
+name = "exec"
+barrier_types = ["number", "bool", "digest", "text_free", "content_free", "closed_set"]
+
+[[class]]
+name = "file"
+barrier_types = ["number", "bool", "digest", "text_free", "content_free", "closed_set", "file_name", "local_path"]
+
+[[class]]
+name = "http"
+barrier_types = ["number", "bool", "digest", "text_free", "content_free", "closed_set", "url_escaped"]
+
+[[class]]
+name = "html"
+barrier_types = ["number", "bool", "digest", "text_free", "content_free", "closed_set", "html_safe"]
+
+[[class]]
+name = "redirect"
+barrier_types = ["number", "bool", "digest", "text_free", "content_free", "closed_set", "url_escaped"]
+
+[[class]]
+name = "file_data"
+barrier_types = ["content_free"]
+
+[[class]]
+name = "http_data"
+barrier_types = ["content_free"]
+
+[[class]]
+name = "queue"
+barrier_types = ["content_free"]
+
+[[class]]
+name = "cache"
+barrier_types = ["content_free"]
+
+[[class]]
+name = "search"
+barrier_types = ["content_free"]
+
+[[class]]
+name = "database"
+barrier_types = ["content_free"]

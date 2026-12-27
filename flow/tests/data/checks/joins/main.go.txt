@@ -1,0 +1,294 @@
+package main
+
+import (
+	"errors"
+
+	"github.com/google/uuid"
+)
+
+type Req struct {
+	Id, Note, Kind, Other string
+	N                     int
+}
+
+var errBad = errors.New("bad")
+
+func ok(s string) bool { _, err := uuid.Parse(s); return err == nil }
+
+func parse(s string) error { _, err := uuid.Parse(s); return err }
+
+func replaced() {
+	r := GetRequest()
+	t := r.Id
+	if !ok(t) {
+		t = "none"
+	}
+	Log(t) // 26: value
+	if !ok(r.Note) {
+		r.Note = "none"
+	}
+	Log(r.Note) // 30: value
+	k := r.Kind
+	if k != "a" && k != "b" {
+		k = ""
+	}
+	Log(k)      // 35: value
+	Log(r.Kind) // 36: text
+}
+
+func replacedByText() {
+	r := GetRequest()
+	t := r.Id
+	if !ok(t) {
+		t = r.Note
+	}
+	Log(t) // 45: text
+	if !ok(r.Other) {
+		return
+	}
+	k := r.Kind
+	if !ok(k) {
+		k = r.Other
+	}
+	Log(k) // 53: value
+}
+
+func replacedOnOneWay() {
+	r := GetRequest()
+	t := r.Id
+	if !ok(t) {
+		if r.N > 2 {
+			t = "none"
+		}
+	}
+	Log(t) // 64: text
+}
+
+func chain() {
+	r := GetRequest()
+	err := parse(r.Id)
+	if err == nil {
+		err = parse(r.Note)
+	}
+	Log(r.Id) // 73: text
+	if err != nil {
+		return
+	}
+	Log(r.Id)   // 77: value
+	Log(r.Note) // 78: value
+	Log(r.Kind) // 79: text
+}
+
+func longChain() error {
+	r := GetRequest()
+	err := parse(r.Id)
+	if err == nil {
+		err = parse(r.Note)
+	}
+	if err == nil {
+		err = parse(r.Kind)
+	}
+	if err != nil {
+		Log(r.Kind) // 92: text
+		return err
+	}
+	Log(r.Id)   // 95: value
+	Log(r.Note) // 96: value
+	Log(r.Kind) // 97: value
+	return nil
+}
+
+func brokenChain() {
+	r := GetRequest()
+	err := parse(r.Id)
+	if err != nil {
+		err = parse(r.Note)
+	}
+	if err != nil {
+		return
+	}
+	Log(r.Id)   // 110: text
+	Log(r.Note) // 111: text
+}
+
+func changedInChain() {
+	r := GetRequest()
+	err := parse(r.Id)
+	if err == nil {
+		r.Id = r.Other
+		err = parse(r.Note)
+	}
+	if err != nil {
+		return
+	}
+	Log(r.Id)   // 124: text
+	Log(r.Note) // 125: value
+}
+
+func changedAfterChain() {
+	r := GetRequest()
+	err := parse(r.Id)
+	if err == nil {
+		err = parse(r.Note)
+	}
+	r.Note = r.Other
+	if err != nil {
+		return
+	}
+	Log(r.Id)   // 138: value
+	Log(r.Note) // 139: text
+}
+
+func and() {
+	r := GetRequest()
+	valid := ok(r.Id) && ok(r.Note)
+	if !valid {
+		return
+	}
+	Log(r.Id)   // 148: value
+	Log(r.Note) // 149: value
+}
+
+func or() {
+	r := GetRequest()
+	valid := ok(r.Id) || ok(r.Note)
+	if !valid {
+		return
+	}
+	Log(r.Id)   // 158: text
+	Log(r.Note) // 159: text
+}
+
+func notOr() {
+	r := GetRequest()
+	bad := !ok(r.Id) || r.N > 3 || !ok(r.Note)
+	if bad {
+		Log(r.Id) // 166: text
+		return
+	}
+	Log(r.Id)   // 169: value
+	Log(r.Note) // 170: value
+}
+
+func onlyWhenAsked() {
+	r := GetRequest()
+	valid := true
+	if r.Id != "" {
+		valid = ok(r.Id)
+	}
+	if r.Note == "" {
+		valid = false
+	}
+	if !valid {
+		return
+	}
+	Log(r.Id)   // 185: value
+	Log(r.Note) // 186: text
+}
+
+func both(r *Req) bool { return ok(r.Id) && (r.Kind == "a" || ok(r.Kind)) }
+
+func ownAnd() {
+	r := GetRequest()
+	if !both(r) {
+		return
+	}
+	Log(r.Id)   // 196: value
+	Log(r.Kind) // 197: value
+	Log(r.Note) // 198: text
+}
+
+func all(r *Req) (err error) {
+	if err = parse(r.Id); err == nil {
+		err = parse(r.Note)
+	}
+	return
+}
+
+func ownChain() {
+	r := GetRequest()
+	if err := all(r); err != nil {
+		return
+	}
+	Log(r.Id)   // 213: value
+	Log(r.Note) // 214: value
+}
+
+func lastOfLoop() {
+	r := GetRequest()
+	valid := false
+	for i := 0; i < r.N; i++ {
+		valid = ok(r.Id)
+		if i > 1 {
+			r.Id = r.Note
+		}
+	}
+	if !valid {
+		return
+	}
+	Log(r.Id) // 229: text
+}
+
+func eachOfLoop() {
+	r := GetRequest()
+	t := r.Id
+	for i := 0; i < r.N; i++ {
+		if !ok(t) {
+			t = "none"
+		}
+		Log(t) // 239: value
+		if i > 1 {
+			t = r.Note
+		}
+	}
+	Log(t) // 244: text
+}
+
+func swapped() {
+	r := GetRequest()
+	a, b := r.Id, r.Note
+	if !ok(a) {
+		return
+	}
+	for i := 0; i < r.N; i++ {
+		a, b = b, a
+	}
+	Log(a) // 256: text
+	Log(b) // 257: text
+}
+
+func swappedOnce() {
+	r := GetRequest()
+	a, b := r.Id, r.Note
+	if !ok(a) {
+		return
+	}
+	if r.N > 2 {
+		a, b = "none", a
+	}
+	Log(a) // 269: value
+	Log(b) // 270: text
+}
+
+func oneOfTwoRequests() {
+	x, y := GetRequest(), GetRequest()
+	if !ok(x.Id) || !ok(y.Id) || !ok(x.Note) {
+		return
+	}
+	r := x
+	if x.N > 2 {
+		r = y
+	}
+	Log(r.Id)   // 282: value
+	Log(r.Note) // 283: text
+	r.Id = x.Kind
+	Log(x.Id) // 285: text
+	Log(y.Id) // 286: text
+}
+
+func main() {
+	for _, f := range []func(){replaced, replacedByText, replacedOnOneWay, chain, func() { _ = longChain() }, brokenChain, changedInChain, changedAfterChain, and, or,
+		notOr, onlyWhenAsked, ownAnd, ownChain, lastOfLoop, eachOfLoop, swapped, swappedOnce, oneOfTwoRequests} {
+		f()
+	}
+}

@@ -1,0 +1,3789 @@
+# Library functions that call their function argument.
+# `Arg(n).Parameter(k)` is parameter k of the function in argument n, and `Arg(n).ReturnValue` is its result.
+# So a route through a closure needs no guess, and only the value that the closure returns goes back.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- context ----
+
+[[summary]]
+callee = "context.AfterFunc"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- io/fs ----
+
+[[summary]]
+callee = "io/fs.WalkDir"
+from = "Arg(1)"
+to = "Arg(2).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "io/fs.WalkDir"
+from = "Arg(1)"
+to = "Arg(2).Parameter(2)"
+flow = "taint"
+
+[[summary]]
+callee = "io/fs.WalkDir"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- maps ----
+
+[[summary]]
+callee = "maps.EqualFunc"
+from = "Arg(0).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "maps.EqualFunc"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "maps.DeleteFunc"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "maps.DeleteFunc"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+# ---- net/http ----
+
+[[summary]]
+callee = "(net/http.Handler).ServeHTTP"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "same"
+
+[[summary]]
+callee = "(net/http.Handler).ServeHTTP"
+from = "Arg(2)"
+to = "Arg(0).Parameter(1)"
+flow = "same"
+
+[[summary]]
+callee = "(net/http.HandlerFunc).ServeHTTP"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "same"
+
+[[summary]]
+callee = "(net/http.HandlerFunc).ServeHTTP"
+from = "Arg(2)"
+to = "Arg(0).Parameter(1)"
+flow = "same"
+
+# ---- path/filepath ----
+
+[[summary]]
+callee = "path/filepath.Walk"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path/filepath.Walk"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "path/filepath.WalkDir"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path/filepath.WalkDir"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "path/filepath.Walk"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "taint"
+
+[[summary]]
+callee = "path/filepath.WalkDir"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "taint"
+
+# ---- regexp ----
+
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllStringFunc"
+from = "Arg(1)"
+to = "Arg(2).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllStringFunc"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllFunc"
+from = "Arg(1)"
+to = "Arg(2).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(regexp.Regexp).ReplaceAllFunc"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "taint"
+
+# ---- slices ----
+
+[[summary]]
+callee = "slices.SortFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.SortFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "slices.SortStableFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.SortStableFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "slices.MaxFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.MaxFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "slices.MinFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.MinFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "slices.IndexFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.ContainsFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.DeleteFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.CompactFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.CompactFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "slices.IsSortedFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.IsSortedFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "slices.EqualFunc"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.EqualFunc"
+from = "Arg(1).[]"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "slices.CompareFunc"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.CompareFunc"
+from = "Arg(1).[]"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "slices.BinarySearchFunc"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "slices.BinarySearchFunc"
+from = "Arg(1)"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+# ---- sync ----
+
+[[summary]]
+callee = "(sync.Pool).Get"
+from = "Arg(0).<sync.Pool#New>.ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(sync.Map).Range"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*sync.Once).Do"
+from = "Arg(1).ReturnValue"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*sync.WaitGroup).Go"
+from = "Arg(1).ReturnValue"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(sync.Map).Range"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+# ---- time ----
+
+[[summary]]
+callee = "time.AfterFunc"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/avast/retry-go ----
+
+[[summary]]
+callee = "github.com/avast/retry-go.Do"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/avast/retry-go/v3 ----
+
+[[summary]]
+callee = "github.com/avast/retry-go/v3.Do"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/avast/retry-go/v4 ----
+
+[[summary]]
+callee = "github.com/avast/retry-go/v4.Do"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/avast/retry-go/v4.DoWithData"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/avast/retry-go/v4.DoWithData"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+# ---- github.com/avast/retry-go/v5 ----
+
+[[summary]]
+callee = "github.com/avast/retry-go/v5.Do"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/avast/retry-go/v5.DoWithData"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/avast/retry-go/v5.DoWithData"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+# ---- github.com/beego/beego/v2/client/orm ----
+
+[[summary]]
+callee = "(github.com/beego/beego/v2/client/orm.TxBeginner).DoTx"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/beego/beego/v2/client/orm.TxBeginner).DoTxWithCtx"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/beego/beego/v2/client/orm.TxBeginner).DoTxWithOpts"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/beego/beego/v2/client/orm.TxBeginner).DoTxWithCtxAndOpts"
+from = "Arg(3).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/cenkalti/backoff/v4 ----
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.Retry"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.RetryWithData"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.RetryNotify"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.RetryNotify"
+from = "Arg(0).ReturnValue"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.RetryNotifyWithData"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.RetryWithData"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.RetryNotifyWithData"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.RetryNotifyWithData"
+from = "Arg(0).ReturnValue(1)"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.RetryNotifyWithTimer"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.RetryNotifyWithTimer"
+from = "Arg(0).ReturnValue"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v4.Permanent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/cenkalti/backoff/v5 ----
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v5.Retry"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v5.Retry"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/cenkalti/backoff/v5.Permanent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/doug-martin/goqu/v9 ----
+
+[[summary]]
+callee = "(github.com/doug-martin/goqu/v9.Database).WithTx"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/doug-martin/goqu/v9.TxDatabase).Wrap"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/go-ozzo/ozzo-validation ----
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation.By"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/go-ozzo/ozzo-validation/v3 ----
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v3.By"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/go-ozzo/ozzo-validation/v4 ----
+
+[[summary]]
+callee = "github.com/go-ozzo/ozzo-validation/v4.By"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/go-pg/pg/v10 ----
+
+[[summary]]
+callee = "(github.com/go-pg/pg/v10.baseDB).RunInTransaction"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-pg/pg/v10.Tx).RunInTransaction"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/go-redis/redis/v8 ----
+
+[[summary]]
+callee = "(*github.com/go-redis/redis/v8.Client).Watch"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-redis/redis/v8.Ring).Watch"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Watch"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-redis/redis/v8.Client).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-redis/redis/v8.Ring).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-redis/redis/v8.Tx).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-redis/redis/v8.Client).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-redis/redis/v8.Ring).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/go-redis/redis/v8.Tx).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.UniversalClient).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.Cmdable).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.Pipeliner).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.ClusterClient).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.ClusterClient).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/go-redis/redis/v8.ClusterClient).Watch"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/jackc/pgx/v4 ----
+
+[[summary]]
+callee = "(*github.com/jackc/pgx/v4.Conn).BeginFunc"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/jackc/pgx/v4.Tx).BeginFunc"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/jackc/pgx/v4.Conn).BeginTxFunc"
+from = "Arg(3).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/jackc/pgx/v4/pgxpool ----
+
+[[summary]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Conn).BeginFunc"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Pool).BeginFunc"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Tx).BeginFunc"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Conn).BeginTxFunc"
+from = "Arg(3).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/jackc/pgx/v4/pgxpool.Pool).BeginTxFunc"
+from = "Arg(3).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/jackc/pgx/v5 ----
+# The function gets the transaction. Its error is the error of the call.
+
+[[summary]]
+callee = "github.com/jackc/pgx/v5.BeginTxFunc"
+from = "Arg(3).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/jackc/pgx/v5.BeginFunc"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/redis/go-redis/v9 ----
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.Client).Watch"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.ClusterClient).Watch"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.Ring).Watch"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Watch"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.Client).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.ClusterClient).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.Ring).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.Tx).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).Pipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.Client).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.ClusterClient).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.Ring).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/redis/go-redis/v9.Tx).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.UniversalClient).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.Cmdable).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/redis/go-redis/v9.Pipeliner).TxPipelined"
+from = "Arg(2).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+# ---- github.com/samber/lo ----
+
+[[summary]]
+callee = "github.com/samber/lo.Filter"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Reject"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.DropWhile"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.DropRightWhile"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TakeWhile"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindUniquesBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindDuplicatesBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.WithoutBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TakeFilter"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterReject"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Map"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqMap"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterMap"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.RejectMap"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.RejectMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FlatMap"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FlatMap"
+from = "Arg(1).ReturnValue.[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Reduce"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Reduce"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Reduce"
+from = "Arg(1).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Reduce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRight"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRight"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRight"
+from = "Arg(1).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRight"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ForEach"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ForEachWhile"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CountBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ContainsBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.EveryBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SomeBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.NoneBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Times"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.RepeatBy"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupBy"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PartitionBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.KeyBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.KeyBy"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickBy"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitBy"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapKeys"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapKeys"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapKeys"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapValues"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapValues"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapValues"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapToSlice"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapToSlice"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapToSlice"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterMapToSlice"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterMapToSlice"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterMapToSlice"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterKeys"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterKeys"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterValues"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterValues"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Find"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindIndexOf"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindLastIndexOf"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindOrElse"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindKeyBy"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindKeyBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinIndexBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinIndexBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxIndexBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxIndexBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.EarliestBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.LatestBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TernaryF"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TernaryF"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SliceToMap"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SliceToMap"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SliceToMap"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Associate"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Associate"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Associate"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterSliceToMap"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterSliceToMap"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterSliceToMap"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByMap"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByMap"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByMap"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0).{}.[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapEntries"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapEntries"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapEntries"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapEntries"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async"
+from = "Arg(0).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async1"
+from = "Arg(0).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async2"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0).[].<github.com/samber/lo.Tuple2#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async2"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(0).[].<github.com/samber/lo.Tuple2#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async3"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0).[].<github.com/samber/lo.Tuple3#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async3"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(0).[].<github.com/samber/lo.Tuple3#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async3"
+from = "Arg(0).ReturnValue(2)"
+to = "Return(0).[].<github.com/samber/lo.Tuple3#C>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async4"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async4"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async4"
+from = "Arg(0).ReturnValue(2)"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#C>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Async4"
+from = "Arg(0).ReturnValue(3)"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#D>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr1"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr1"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr2"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr2"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr2"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr2"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr3"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr3"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr3"
+from = "Arg(0).ReturnValue(2)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr3"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr3"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr3"
+from = "Arg(3)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr4"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr4"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr4"
+from = "Arg(0).ReturnValue(2)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr4"
+from = "Arg(0).ReturnValue(3)"
+to = "Return(3)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr4"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr4"
+from = "Arg(2)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr4"
+from = "Arg(3)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryOr4"
+from = "Arg(4)"
+to = "Return(3)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindErr"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindDuplicatesByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindDuplicatesByErr"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindDuplicatesByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinByErr"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinIndexByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinIndexByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinIndexByErr"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinIndexByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.EarliestByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.EarliestByErr"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.EarliestByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxByErr"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxIndexByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxIndexByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxIndexByErr"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxIndexByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.LatestByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.LatestByErr"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.LatestByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Partial"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Partial1"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Partial2"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Partial3"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Partial4"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.IntersectBy"
+from = "Arg(1).[].[]"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.IntersectBy"
+from = "Arg(1).[].[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.WithoutByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.WithoutByErr"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.WithoutByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ElementsMatchBy"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ElementsMatchBy"
+from = "Arg(1).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickByErr"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickByErr"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickByErr"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickByErr"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitByErr"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitByErr"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitByErr"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitByErr"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapKeysErr"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapKeysErr"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapKeysErr"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapKeysErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapKeysErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapValuesErr"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapValuesErr"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapValuesErr"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapValuesErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapValuesErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapEntriesErr"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapEntriesErr"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapEntriesErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapEntriesErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapEntriesErr"
+from = "Arg(1).ReturnValue(2)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapToSliceErr"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapToSliceErr"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapToSliceErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapToSliceErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterMapToSliceErr"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterMapToSliceErr"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterMapToSliceErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterMapToSliceErr"
+from = "Arg(1).ReturnValue(2)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterKeysErr"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterKeysErr"
+from = "Arg(0).{key}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterKeysErr"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterKeysErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterValuesErr"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterValuesErr"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterValuesErr"
+from = "Arg(0).{}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterValuesErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SumBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SumByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SumByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ProductBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ProductByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ProductByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MeanBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MeanByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MeanByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Attempt"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.AttemptWithDelay"
+from = "Arg(2).ReturnValue"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.AttemptWhile"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.AttemptWhileWithDelay"
+from = "Arg(2).ReturnValue(0)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterErr"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FlatMapErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FlatMapErr"
+from = "Arg(1).ReturnValue(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FlatMapErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceErr"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceErr"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRightErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRightErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRightErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRightErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRightErr"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRightErr"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqByErr"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByErr"
+from = "Arg(0).[]"
+to = "Return(0).{}.[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByMapErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByMapErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByMapErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0).{}.[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupByMapErr"
+from = "Arg(1).ReturnValue(2)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PartitionByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PartitionByErr"
+from = "Arg(0).[]"
+to = "Return(0).[].[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PartitionByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.RepeatByErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.RepeatByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.KeyByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.KeyByErr"
+from = "Arg(0).[]"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.KeyByErr"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.KeyByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.AssociateI"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.AssociateI"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.AssociateI"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SliceToMapI"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SliceToMapI"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SliceToMapI"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterSliceToMapI"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterSliceToMapI"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterSliceToMapI"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.RejectErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.RejectErr"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.RejectErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CountByErr"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CountByErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CountValuesBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CountValuesBy"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.IsSortedBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.IsSortedByKey"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Duration1"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Duration2"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Duration2"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Duration3"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Duration3"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Duration3"
+from = "Arg(0).ReturnValue(2)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Duration4"
+from = "Arg(0).ReturnValue(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Duration4"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Duration4"
+from = "Arg(0).ReturnValue(2)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Duration4"
+from = "Arg(0).ReturnValue(3)"
+to = "Return(3)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy2"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy2"
+from = "Arg(1).[]"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy2"
+from = "Arg(2).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy3"
+from = "Arg(0).[]"
+to = "Arg(3).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy3"
+from = "Arg(1).[]"
+to = "Arg(3).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy3"
+from = "Arg(2).[]"
+to = "Arg(3).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy3"
+from = "Arg(3).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy4"
+from = "Arg(0).[]"
+to = "Arg(4).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy4"
+from = "Arg(1).[]"
+to = "Arg(4).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy4"
+from = "Arg(2).[]"
+to = "Arg(4).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy4"
+from = "Arg(3).[]"
+to = "Arg(4).Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipBy4"
+from = "Arg(4).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr2"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr2"
+from = "Arg(1).[]"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr2"
+from = "Arg(2).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr2"
+from = "Arg(2).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr3"
+from = "Arg(0).[]"
+to = "Arg(3).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr3"
+from = "Arg(1).[]"
+to = "Arg(3).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr3"
+from = "Arg(2).[]"
+to = "Arg(3).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr3"
+from = "Arg(3).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr3"
+from = "Arg(3).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr4"
+from = "Arg(0).[]"
+to = "Arg(4).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr4"
+from = "Arg(1).[]"
+to = "Arg(4).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr4"
+from = "Arg(2).[]"
+to = "Arg(4).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr4"
+from = "Arg(3).[]"
+to = "Arg(4).Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr4"
+from = "Arg(4).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ZipByErr4"
+from = "Arg(4).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy2"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy2"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy2"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy3"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy3"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy3"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy3"
+from = "Arg(1).ReturnValue(2)"
+to = "Return(2).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy4"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy4"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy4"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy4"
+from = "Arg(1).ReturnValue(2)"
+to = "Return(2).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipBy4"
+from = "Arg(1).ReturnValue(3)"
+to = "Return(3).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr2"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr2"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr2"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr2"
+from = "Arg(1).ReturnValue(2)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr3"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr3"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr3"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr3"
+from = "Arg(1).ReturnValue(2)"
+to = "Return(2).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr3"
+from = "Arg(1).ReturnValue(3)"
+to = "Return(3)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr4"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr4"
+from = "Arg(1).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr4"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr4"
+from = "Arg(1).ReturnValue(2)"
+to = "Return(2).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr4"
+from = "Arg(1).ReturnValue(3)"
+to = "Return(3).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UnzipByErr4"
+from = "Arg(1).ReturnValue(4)"
+to = "Return(4)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy2"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy2"
+from = "Arg(1).[]"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy2"
+from = "Arg(2).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy3"
+from = "Arg(0).[]"
+to = "Arg(3).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy3"
+from = "Arg(1).[]"
+to = "Arg(3).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy3"
+from = "Arg(2).[]"
+to = "Arg(3).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy3"
+from = "Arg(3).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy4"
+from = "Arg(0).[]"
+to = "Arg(4).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy4"
+from = "Arg(1).[]"
+to = "Arg(4).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy4"
+from = "Arg(2).[]"
+to = "Arg(4).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy4"
+from = "Arg(3).[]"
+to = "Arg(4).Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinBy4"
+from = "Arg(4).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr2"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr2"
+from = "Arg(1).[]"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr2"
+from = "Arg(2).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr2"
+from = "Arg(2).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr3"
+from = "Arg(0).[]"
+to = "Arg(3).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr3"
+from = "Arg(1).[]"
+to = "Arg(3).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr3"
+from = "Arg(2).[]"
+to = "Arg(3).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr3"
+from = "Arg(3).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr3"
+from = "Arg(3).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr4"
+from = "Arg(0).[]"
+to = "Arg(4).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr4"
+from = "Arg(1).[]"
+to = "Arg(4).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr4"
+from = "Arg(2).[]"
+to = "Arg(4).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr4"
+from = "Arg(3).[]"
+to = "Arg(4).Parameter(3)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr4"
+from = "Arg(4).ReturnValue(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoinByErr4"
+from = "Arg(4).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryWithErrorValue"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TryCatchWithErrorValue"
+from = "Arg(0).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.IfF"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.ifElse).ElseIfF"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.ifElse).ElseIfF"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.ifElse).ElseF"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.ifElse).ElseF"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/samber/lo.Switch"
+
+[[summary]]
+callee = "(github.com/samber/lo.switchCase).Case"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.switchCase).Case"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.switchCase).CaseF"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.switchCase).CaseF"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.switchCase).Default"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.switchCase).Default"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.switchCase).DefaultF"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/lo.switchCase).DefaultF"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/samber/lo/mutable ----
+
+[[summary]]
+callee = "github.com/samber/lo/mutable.Filter"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/mutable.Filter"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/mutable.FilterI"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/mutable.FilterI"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/mutable.Map"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/mutable.Map"
+from = "Arg(1).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/mutable.MapI"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/mutable.MapI"
+from = "Arg(1).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/mutable.Map"
+from = "Arg(1).ReturnValue"
+to = "ArgOut(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/mutable.MapI"
+from = "Arg(1).ReturnValue"
+to = "ArgOut(0).[]"
+flow = "value"
+
+# ---- github.com/samber/lo/parallel ----
+
+[[summary]]
+callee = "github.com/samber/lo/parallel.Map"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/parallel.Map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/parallel.ForEach"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/parallel.Times"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/parallel.GroupBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/parallel.GroupBy"
+from = "Arg(0).[]"
+to = "Return(0).{}.[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/parallel.GroupBy"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/parallel.PartitionBy"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo/parallel.PartitionBy"
+from = "Arg(0).[]"
+to = "Return(0).[].[]"
+flow = "value"
+
+# ---- github.com/twmb/franz-go/pkg/kgo ----
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachRecord"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Key>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.Record#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachRecord"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Value>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.Record#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachRecord"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Headers>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.Record#Headers>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachPartition"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Key>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopicPartition#FetchPartition>.<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[].<github.com/twmb/franz-go/pkg/kgo.Record#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachTopic"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Key>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchTopic).EachPartition"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Key>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[].<github.com/twmb/franz-go/pkg/kgo.Record#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchTopic).EachRecord"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Key>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.Record#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchTopic).Records"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Key>"
+to = "Return(0).[].<github.com/twmb/franz-go/pkg/kgo.Record#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).RecordIter"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Key>"
+to = "Return(0).<github.com/twmb/franz-go/pkg/kgo.FetchesRecordIter#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchesRecordIter).Next"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchesRecordIter#Key>"
+to = "Return(0).<github.com/twmb/franz-go/pkg/kgo.Record#Key>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachPartition"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Value>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopicPartition#FetchPartition>.<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[].<github.com/twmb/franz-go/pkg/kgo.Record#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachTopic"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Value>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchTopic).EachPartition"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Value>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[].<github.com/twmb/franz-go/pkg/kgo.Record#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchTopic).EachRecord"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Value>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.Record#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchTopic).Records"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Value>"
+to = "Return(0).[].<github.com/twmb/franz-go/pkg/kgo.Record#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).RecordIter"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Value>"
+to = "Return(0).<github.com/twmb/franz-go/pkg/kgo.FetchesRecordIter#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchesRecordIter).Next"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchesRecordIter#Value>"
+to = "Return(0).<github.com/twmb/franz-go/pkg/kgo.Record#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachPartition"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Headers>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopicPartition#FetchPartition>.<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[].<github.com/twmb/franz-go/pkg/kgo.Record#Headers>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachTopic"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Headers>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Headers>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchTopic).EachPartition"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Headers>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[].<github.com/twmb/franz-go/pkg/kgo.Record#Headers>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchTopic).EachRecord"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Headers>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.Record#Headers>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchTopic).Records"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Headers>"
+to = "Return(0).[].<github.com/twmb/franz-go/pkg/kgo.Record#Headers>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).RecordIter"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Headers>"
+to = "Return(0).<github.com/twmb/franz-go/pkg/kgo.FetchesRecordIter#Headers>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchesRecordIter).Next"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchesRecordIter#Headers>"
+to = "Return(0).<github.com/twmb/franz-go/pkg/kgo.Record#Headers>"
+flow = "value"
+
+[[neutral]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchesRecordIter).Done"
+
+# The path to the field of a record in the list `Partitions` is longer than a rule can say, so a loop over this list is a guess.
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachTopic"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Key>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Partitions>.[].<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachTopic"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Value>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Partitions>.[].<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Fetches).EachTopic"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.Fetches#Headers>"
+to = "Arg(1).Parameter(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopic#Partitions>.[].<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[]"
+flow = "taint"
+guessed = true
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchPartition).EachRecord"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.FetchTopicPartition).EachRecord"
+from = "Arg(0).<github.com/twmb/franz-go/pkg/kgo.FetchTopicPartition#FetchPartition>.<github.com/twmb/franz-go/pkg/kgo.FetchPartition#Records>.[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).Produce"
+from = "Arg(2)"
+to = "Arg(3).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).TryProduce"
+from = "Arg(2)"
+to = "Arg(3).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.GroupTransactSession).Produce"
+from = "Arg(2)"
+to = "Arg(3).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.GroupTransactSession).TryProduce"
+from = "Arg(2)"
+to = "Arg(3).Parameter(0)"
+flow = "value"
+
+# ---- github.com/uptrace/bun ----
+
+[[summary]]
+callee = "(github.com/uptrace/bun.DB).RunInTx"
+from = "Arg(3).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/uptrace/bun.Conn).RunInTx"
+from = "Arg(3).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/uptrace/bun.Tx).RunInTx"
+from = "Arg(3).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- golang.org/x/exp/maps ----
+
+[[summary]]
+callee = "golang.org/x/exp/maps.EqualFunc"
+from = "Arg(0).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/maps.EqualFunc"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/maps.DeleteFunc"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/maps.DeleteFunc"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+# ---- golang.org/x/exp/slices ----
+
+[[summary]]
+callee = "golang.org/x/exp/slices.EqualFunc"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.EqualFunc"
+from = "Arg(1).[]"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.CompareFunc"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.CompareFunc"
+from = "Arg(1).[]"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.IndexFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.ContainsFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.DeleteFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.DeleteFunc"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.DeleteFunc"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.CompactFunc"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.CompactFunc"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.CompactFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.CompactFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.SortFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.SortFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.SortStableFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.SortStableFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.IsSortedFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.IsSortedFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.MinFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.MinFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.MinFunc"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.MaxFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.MaxFunc"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.MaxFunc"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.BinarySearchFunc"
+from = "Arg(0).[]"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.BinarySearchFunc"
+from = "Arg(1)"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+# ---- golang.org/x/sync/errgroup ----
+
+[[summary]]
+callee = "(*golang.org/x/sync/errgroup.Group).Go"
+from = "Arg(1).ReturnValue"
+to = "ArgOut(0).<golang.org/x/sync/errgroup.Group#err>"
+flow = "value"
+
+[[summary]]
+callee = "(*golang.org/x/sync/errgroup.Group).TryGo"
+from = "Arg(1).ReturnValue"
+to = "ArgOut(0).<golang.org/x/sync/errgroup.Group#err>"
+flow = "value"
+
+# ---- golang.org/x/sync/singleflight ----
+
+[[summary]]
+callee = "(*golang.org/x/sync/singleflight.Group).Do"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(golang.org/x/sync/singleflight.Group).Do"
+from = "Arg(2).ReturnValue(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(golang.org/x/sync/singleflight.Group).DoChan"
+from = "Arg(2).ReturnValue(0)"
+to = "Return(0).[].<golang.org/x/sync/singleflight.Result#Val>"
+flow = "value"
+
+[[summary]]
+callee = "(golang.org/x/sync/singleflight.Group).DoChan"
+from = "Arg(2).ReturnValue(1)"
+to = "Return(0).[].<golang.org/x/sync/singleflight.Result#Err>"
+flow = "value"
+
+# ---- gorm.io/gorm ----
+
+[[summary]]
+callee = "(gorm.io/gorm.DB).Transaction"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(gorm.io/gorm.DB).Scopes"
+from = "Arg(1).[].ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(gorm.io/gorm.DB).Preload"
+from = "Arg(2).[].ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(gorm.io/gorm.ChainInterface).Joins"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(gorm.io/gorm.ChainInterface).Preload"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(gorm.io/gorm.CreateInterface).Joins"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(gorm.io/gorm.CreateInterface).Preload"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(gorm.io/gorm.DB).Connection"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"

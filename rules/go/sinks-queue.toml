@@ -1,0 +1,475 @@
+# Messages to a queue (class `queue`).
+# Kafka (kafka-go, sarama, franz-go, confluent-kafka-go), NATS and RabbitMQ.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- github.com/IBM/sarama ----
+
+[[sink]]
+callee = "(github.com/IBM/sarama.SyncProducer).SendMessage"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/IBM/sarama.SyncProducer).SendMessages"
+arg = 1
+class = "queue"
+
+# ---- github.com/Shopify/sarama ----
+
+[[sink]]
+callee = "(github.com/Shopify/sarama.SyncProducer).SendMessage"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/Shopify/sarama.SyncProducer).SendMessages"
+arg = 1
+class = "queue"
+
+# ---- github.com/confluentinc/confluent-kafka-go/kafka ----
+
+[[sink]]
+callee = "(github.com/confluentinc/confluent-kafka-go/kafka.Producer).Produce"
+arg = 1
+class = "queue"
+
+# ---- github.com/confluentinc/confluent-kafka-go/v2/kafka ----
+
+[[sink]]
+callee = "(github.com/confluentinc/confluent-kafka-go/v2/kafka.Producer).Produce"
+arg = 1
+class = "queue"
+
+# ---- github.com/nats-io/nats.go ----
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).Publish"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).Publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).PublishMsg"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).PublishRequest"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).PublishRequest"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).PublishRequest"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).Request"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).Request"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).RequestWithContext"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).RequestWithContext"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).RequestMsg"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Conn).RequestMsgWithContext"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).Publish"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).Publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).PublishRequest"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).PublishRequest"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).PublishRequest"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).Request"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).Request"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).Request"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).RequestWithContext"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).RequestWithContext"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.EncodedConn).RequestWithContext"
+arg = 4
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Msg).Respond"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.Msg).RespondMsg"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStream).Publish"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStream).Publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStreamContext).Publish"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStreamContext).Publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStream).PublishMsg"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStreamContext).PublishMsg"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStream).PublishAsync"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStream).PublishAsync"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStreamContext).PublishAsync"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStreamContext).PublishAsync"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStream).PublishMsgAsync"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go.JetStreamContext).PublishMsgAsync"
+arg = 1
+class = "queue"
+
+# ---- github.com/nats-io/nats.go/jetstream ----
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.Publisher).Publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.Publisher).Publish"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.JetStream).Publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.JetStream).Publish"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.Publisher).PublishMsg"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.JetStream).PublishMsg"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.Publisher).PublishAsync"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.Publisher).PublishAsync"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.JetStream).PublishAsync"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.JetStream).PublishAsync"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.Publisher).PublishMsgAsync"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/nats-io/nats.go/jetstream.JetStream).PublishMsgAsync"
+arg = 1
+class = "queue"
+
+# ---- github.com/rabbitmq/amqp091-go ----
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).Publish"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).Publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).Publish"
+arg = 5
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).PublishWithContext"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).PublishWithContext"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).PublishWithContext"
+arg = 6
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).PublishWithDeferredConfirm"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).PublishWithDeferredConfirm"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).PublishWithDeferredConfirm"
+arg = 5
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).PublishWithDeferredConfirmWithContext"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).PublishWithDeferredConfirmWithContext"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "(github.com/rabbitmq/amqp091-go.Channel).PublishWithDeferredConfirmWithContext"
+arg = 6
+class = "queue"
+
+# ---- github.com/segmentio/kafka-go ----
+
+[[sink]]
+callee = "(github.com/segmentio/kafka-go.Writer).WriteMessages"
+arg = 2
+path = "[]"
+class = "queue"
+
+[[sink]]
+callee = "(github.com/segmentio/kafka-go.Conn).Write"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/segmentio/kafka-go.Conn).WriteMessages"
+arg = 1
+path = "[]"
+class = "queue"
+
+[[sink]]
+callee = "(github.com/segmentio/kafka-go.Conn).WriteCompressedMessages"
+arg = 2
+path = "[]"
+class = "queue"
+
+[[sink]]
+callee = "(github.com/segmentio/kafka-go.Conn).WriteCompressedMessagesAt"
+arg = 2
+path = "[]"
+class = "queue"
+
+[[sink]]
+callee = "(github.com/segmentio/kafka-go.Client).Produce"
+arg = 2
+class = "queue"
+
+# ---- github.com/streadway/amqp ----
+
+[[sink]]
+callee = "(github.com/streadway/amqp.Channel).Publish"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "(github.com/streadway/amqp.Channel).Publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/streadway/amqp.Channel).Publish"
+arg = 5
+class = "queue"
+
+# ---- github.com/twmb/franz-go/pkg/kgo ----
+
+[[sink]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).Produce"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).TryProduce"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.Client).ProduceSync"
+arg = 2
+path = "[]"
+class = "queue"
+
+[[sink]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.GroupTransactSession).Produce"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.GroupTransactSession).TryProduce"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "(github.com/twmb/franz-go/pkg/kgo.GroupTransactSession).ProduceSync"
+arg = 2
+path = "[]"
+class = "queue"
+
+[[summary]]
+callee = "github.com/twmb/franz-go/pkg/kgo.StringRecord"
+from = "Arg(0)"
+to = 'Return(0).{"value"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/twmb/franz-go/pkg/kgo.KeyStringRecord"
+from = "Arg(0)"
+to = 'Return(0).{"value"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/twmb/franz-go/pkg/kgo.KeyStringRecord"
+from = "Arg(1)"
+to = 'Return(0).{"value"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/twmb/franz-go/pkg/kgo.SliceRecord"
+from = "Arg(0)"
+to = 'Return(0).{"value"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/twmb/franz-go/pkg/kgo.KeySliceRecord"
+from = "Arg(0)"
+to = 'Return(0).{"value"}'
+flow = "value"
+
+[[summary]]
+callee = "github.com/twmb/franz-go/pkg/kgo.KeySliceRecord"
+from = "Arg(1)"
+to = 'Return(0).{"value"}'
+flow = "value"

@@ -6,14 +6,14 @@
 // formatting work happens.
 //
 // `heap-cell` is the odd one out: one line per abstract heap cell rather than
-// per analysis step, emitted once at the end of the W1F fixpoint. A cell is a
-// program-wide object-insensitive join, so its writer/reader shape — 77 writers
-// and 8 readers, say — is what separates a genuine producer/consumer pipe from
-// an accumulator that merges unrelated request paths (debt A14). Its "fqn" for
+// per analysis step, emitted once at the end of the heap-cell fixpoint. A cell is a
+// program-wide object-insensitive join, so its writer/reader shape — many
+// writers and few readers, say — is what separates a genuine producer/consumer
+// pipe from an accumulator that merges unrelated request paths. Its "fqn" for
 // `--trace-fn` purposes is the human cell name, so `--trace-fn Builder.Error`
 // selects one cell.
 //
-// `heap-narrow` (A16, doc 30 §6.1) is the instrument for the interface-cell
+// `heap-narrow` is the instrument for the interface-cell
 // narrowing: one `cell` line per interface-typed cell naming the concrete types
 // the readers assert and the writers deposit, plus one `drop` line per pairing
 // the narrowing removed. Read it BEFORE any key diff — "0 drops" has two very
@@ -28,16 +28,15 @@
 //   h=hashlib.sha256()
 //   for f in (b"",b"",b"type:"+sys.argv[1].encode(),b""):
 //       h.update(struct.pack("<Q",len(f))+f)
-//   print(h.hexdigest())' "gitlab.example/svc/domain.SBPParam"
+//   print(h.hexdigest())' "example.com/shop/domain.Param"
 //
 // The `drop` lines carry `fn=`, the WRITER, which is usually the answer wanted
 // (which type-switch arm lost its pairing) without resolving a tag at all.
 //
-// `--trace-events <csv>` (debt A11) restricts the trace to named kinds. The
-// point is scale, not tidiness: doc 26 §2's fallback-attribution method reads
-// only `chain` and `widen`, but at W1F's `--heap-slots-scope=all` the *full*
-// trace extrapolates to ~50 GB and hits the 2 GB `ulimit -f` guard having
-// emitted 4% of the events. So the kind gate must be checked BEFORE the
+// `--trace-events <csv>` restricts the trace to named kinds. The point is
+// scale, not tidiness: to find which fallback produced a chain needs only
+// `chain` and `widen`, but with `--heap-slots-scope=all` the *full* trace of a
+// large program is too big to keep. So the kind gate must be checked BEFORE the
 // `format_args!` is built — filtering the formatted line would still pay the
 // formatting cost for every discarded event, which is most of them.
 //
@@ -49,7 +48,7 @@
 // (the engine walks a HashMap; the chains JSON is sorted before printing, which
 // is why findings are stable and this never showed up). The summaries phase
 // runs on the rayon pool, so lines from concurrent SCCs interleave at the
-// Mutex — strictly more interleaving of the same kind. Measured on wc-off: two
+// Mutex — strictly more interleaving of the same kind. Two
 // runs of the same binary agree on the multiset and on every chain→widen
 // attribution pair, and disagree on the order of whole functions. So attribution
 // must always be computed WITHIN one trace file — never by diffing two.

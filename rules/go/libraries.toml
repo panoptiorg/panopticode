@@ -1,0 +1,8012 @@
+# Public libraries: helpers for lists, maps and sets, protobuf, UUID, tokens, optional values, pointers, type conversion.
+# Without a row, a call of a library function is a guess: the engine then assumes that each argument reaches each result.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- connectrpc.com/connect ----
+
+[[summary]]
+callee = "connectrpc.com/connect.NewRequest"
+from = "Arg(0)"
+to = "Return(0).<connectrpc.com/connect.Request#Msg>"
+flow = "same"
+
+[[summary]]
+callee = "connectrpc.com/connect.NewResponse"
+from = "Arg(0)"
+to = "Return(0).<connectrpc.com/connect.Response#Msg>"
+flow = "same"
+
+# the text of the error is the code and the text of the error in it
+[[summary]]
+callee = "connectrpc.com/connect.NewError"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "connectrpc.com/connect.NewWireError"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*connectrpc.com/connect.Error).Unwrap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(*connectrpc.com/connect.Error).Message"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.Request).Header"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.Request).Any"
+
+[[neutral]]
+callee = "(connectrpc.com/connect.AnyRequest).Header"
+
+[[neutral]]
+callee = "(connectrpc.com/connect.AnyRequest).Any"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.ClientStream).RequestHeader"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.BidiStream).RequestHeader"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.Request).Spec"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.Request).Peer"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.Request).HTTPMethod"
+
+[[neutral]]
+callee = "(connectrpc.com/connect.AnyRequest).Spec"
+
+[[neutral]]
+callee = "(connectrpc.com/connect.AnyRequest).Peer"
+
+[[neutral]]
+callee = "(connectrpc.com/connect.AnyRequest).HTTPMethod"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.ClientStream).Receive"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.ClientStream).Err"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.ClientStream).Spec"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.ClientStream).Peer"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.BidiStream).Spec"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.BidiStream).Peer"
+
+[[neutral]]
+callee = "(*connectrpc.com/connect.Error).Code"
+
+[[neutral]]
+callee = "connectrpc.com/connect.CodeOf"
+
+# ---- github.com/AlekSi/pointer ----
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.To"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToBool"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToBoolOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToByte"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToByteOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToComplex128"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToComplex128OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToComplex64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToComplex64OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToDuration"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToDurationOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToError"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToErrorOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToFloat32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToFloat32OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToFloat64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToFloat64OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToInt"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToInt16"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToInt16OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToInt32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToInt32OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToInt64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToInt64OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToInt8"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToInt8OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToIntOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToRune"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToRuneOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToString"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToStringOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToTime"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToTimeOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUint"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUint16"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUint16OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUint32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUint32OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUint64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUint64OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUint8"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUint8OrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUintOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUintptr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.ToUintptrOrNil"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.Get"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetBool"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetByte"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetComplex128"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetComplex64"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetDuration"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetError"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetFloat32"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetFloat64"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetInt"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetInt16"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetInt32"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetInt64"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetInt8"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetRune"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetString"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetTime"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetUint"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetUint16"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetUint32"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetUint64"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetUint8"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/AlekSi/pointer.GetUintptr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/cespare/xxhash ----
+
+[[summary]]
+callee = "github.com/cespare/xxhash.Sum64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "github.com/cespare/xxhash.Sum64String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- github.com/cespare/xxhash/v2 ----
+
+[[summary]]
+callee = "github.com/cespare/xxhash/v2.Sum64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "github.com/cespare/xxhash/v2.Sum64String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- github.com/deckarep/golang-set ----
+
+[[summary]]
+callee = "github.com/deckarep/golang-set.NewSet"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/deckarep/golang-set.NewSetFromSlice"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/deckarep/golang-set.NewSetWith"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/deckarep/golang-set.NewThreadUnsafeSetFromSlice"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).Add"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).Difference"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).Intersect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).SymmetricDifference"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).SymmetricDifference"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).Union"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).Union"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).Each"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).Iter"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).ToSlice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).Pop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set.Set).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/deckarep/golang-set/v2 ----
+
+[[summary]]
+callee = "github.com/deckarep/golang-set/v2.NewSet"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/deckarep/golang-set/v2.NewThreadUnsafeSet"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/deckarep/golang-set/v2.NewSetFromMapKeys"
+from = "Arg(0).{key}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/deckarep/golang-set/v2.NewThreadUnsafeSetFromMapKeys"
+from = "Arg(0).{key}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).Add"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).Append"
+from = "Arg(1).[]"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).Difference"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).Intersect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).SymmetricDifference"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).SymmetricDifference"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).Union"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).Union"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).Each"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).Iter"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).ToSlice"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).PopN"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/deckarep/golang-set/v2.Sorted"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).Pop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/deckarep/golang-set/v2.Set).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/fatih/color ----
+
+[[summary]]
+callee = "github.com/fatih/color.BlackString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.BlackString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.RedString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.RedString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.GreenString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.GreenString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.YellowString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.YellowString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.BlueString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.BlueString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.MagentaString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.MagentaString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.CyanString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.CyanString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.WhiteString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.WhiteString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiBlackString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiBlackString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiRedString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiRedString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiGreenString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiGreenString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiYellowString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiYellowString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiBlueString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiBlueString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiMagentaString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiMagentaString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiCyanString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiCyanString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiWhiteString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/fatih/color.HiWhiteString"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fatih/color.Color).Sprint"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fatih/color.Color).Sprintln"
+from = "Arg(1).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fatih/color.Color).Sprintf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/fatih/color.Color).Sprintf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/fatih/color.New"
+
+# ---- github.com/go-playground/validator ----
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).Struct"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).StructCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).StructExcept"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).StructExceptCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).StructFiltered"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).StructFilteredCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).StructPartial"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).StructPartialCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).Var"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).VarCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).VarWithKey"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).VarWithKeyCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).VarWithValue"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator.Validate).VarWithValueCtx"
+
+# ---- github.com/go-playground/validator/v10 ----
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).Struct"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).StructCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).StructExcept"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).StructExceptCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).StructFiltered"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).StructFilteredCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).StructPartial"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).StructPartialCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).Var"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).VarCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).VarWithKey"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).VarWithKeyCtx"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).VarWithValue"
+
+[[neutral]]
+callee = "(github.com/go-playground/validator/v10.Validate).VarWithValueCtx"
+
+# ---- github.com/gofrs/uuid/v3 ----
+
+[[summary]]
+callee = "github.com/gofrs/uuid/v3.NewV3"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "github.com/gofrs/uuid/v3.NewV5"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- github.com/google/shlex ----
+
+[[summary]]
+callee = "github.com/google/shlex.Split"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/google/shlex.NewLexer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/google/shlex.Lexer).Next"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/hibiken/asynq ----
+
+# The fields of a task are not exported: these rows name them for the functions below.
+
+[[summary]]
+callee = "github.com/hibiken/asynq.NewTask"
+from = "Arg(0)"
+to = "Return(0).<github.com/hibiken/asynq.Task#typename>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hibiken/asynq.NewTask"
+from = "Arg(1)"
+to = "Return(0).<github.com/hibiken/asynq.Task#payload>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hibiken/asynq.NewTaskWithHeaders"
+from = "Arg(0)"
+to = "Return(0).<github.com/hibiken/asynq.Task#typename>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hibiken/asynq.NewTaskWithHeaders"
+from = "Arg(1)"
+to = "Return(0).<github.com/hibiken/asynq.Task#payload>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/hibiken/asynq.NewTaskWithHeaders"
+from = "Arg(2)"
+to = "Return(0).<github.com/hibiken/asynq.Task#headers>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hibiken/asynq.Task).Type"
+from = "Arg(0).<github.com/hibiken/asynq.Task#typename>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hibiken/asynq.Task).Payload"
+from = "Arg(0).<github.com/hibiken/asynq.Task#payload>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/hibiken/asynq.Task).Headers"
+from = "Arg(0).<github.com/hibiken/asynq.Task#headers>"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/IBM/sarama ----
+
+[[neutral]]
+callee = "(github.com/IBM/sarama.ConsumerGroupSession).MarkMessage"
+
+[[neutral]]
+callee = "(github.com/IBM/sarama.ConsumerGroupSession).MarkOffset"
+
+[[neutral]]
+callee = "(github.com/IBM/sarama.ConsumerGroupSession).ResetOffset"
+
+[[neutral]]
+callee = "(github.com/IBM/sarama.ConsumerGroupSession).Commit"
+
+[[neutral]]
+callee = "(github.com/IBM/sarama.ConsumerGroupSession).Claims"
+
+[[neutral]]
+callee = "(github.com/IBM/sarama.ConsumerGroupSession).MemberID"
+
+[[neutral]]
+callee = "(github.com/IBM/sarama.ConsumerGroupSession).GenerationID"
+
+[[neutral]]
+callee = "(github.com/IBM/sarama.ConsumerGroupSession).Context"
+
+# ---- github.com/Shopify/sarama ----
+
+[[neutral]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupSession).MarkMessage"
+
+[[neutral]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupSession).MarkOffset"
+
+[[neutral]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupSession).ResetOffset"
+
+[[neutral]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupSession).Commit"
+
+[[neutral]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupSession).Claims"
+
+[[neutral]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupSession).MemberID"
+
+[[neutral]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupSession).GenerationID"
+
+[[neutral]]
+callee = "(github.com/Shopify/sarama.ConsumerGroupSession).Context"
+
+# ---- github.com/ThreeDotsLabs/watermill/message ----
+
+[[summary]]
+callee = "github.com/ThreeDotsLabs/watermill/message.NewMessage"
+from = "Arg(1)"
+to = "Return(0).<github.com/ThreeDotsLabs/watermill/message.Message#Payload>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/ThreeDotsLabs/watermill/message.NewMessageWithContext"
+from = "Arg(2)"
+to = "Return(0).<github.com/ThreeDotsLabs/watermill/message.Message#Payload>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/ThreeDotsLabs/watermill/message.Metadata).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/ThreeDotsLabs/watermill/message.Metadata).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/ThreeDotsLabs/watermill/message.Metadata).Get"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/aws/aws-sdk-go-v2/aws ----
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.Bool"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.Int32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.Int64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.Float32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.Float64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.Uint32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.Uint64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.String"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.Int"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.Time"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.ToBool"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.ToInt32"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.ToInt64"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.ToFloat32"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.ToFloat64"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.ToUint32"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.ToUint64"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.ToString"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.ToInt"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go-v2/aws.ToTime"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/aws/aws-sdk-go/aws ----
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Bool"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Int32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Int64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Float32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Float64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Uint32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Uint64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.String"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Int"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Time"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.BoolValue"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Int32Value"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Int64Value"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Float32Value"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Float64Value"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Uint32Value"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.Uint64Value"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.StringValue"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.IntValue"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/aws/aws-sdk-go/aws.TimeValue"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/aws/aws-sdk-go/service/s3 ----
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.GetObjectInput).SetBucket"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Bucket>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.GetObjectInput).SetBucket"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.GetObjectInput).SetKey"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.GetObjectInput#Key>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.GetObjectInput).SetKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.HeadObjectInput).SetBucket"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.HeadObjectInput#Bucket>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.HeadObjectInput).SetBucket"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.HeadObjectInput).SetKey"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.HeadObjectInput#Key>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.HeadObjectInput).SetKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput).SetBucket"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput#Bucket>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput).SetBucket"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput).SetKey"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput#Key>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.DeleteObjectInput).SetKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.PutObjectInput).SetBucket"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Bucket>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.PutObjectInput).SetBucket"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.PutObjectInput).SetKey"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Key>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.PutObjectInput).SetKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.PutObjectInput).SetBody"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.PutObjectInput#Body>"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.PutObjectInput).SetBody"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.UploadPartInput).SetBucket"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Bucket>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.UploadPartInput).SetBucket"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.UploadPartInput).SetKey"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Key>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.UploadPartInput).SetKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.UploadPartInput).SetBody"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.UploadPartInput#Body>"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.UploadPartInput).SetBody"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.CopyObjectInput).SetBucket"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#Bucket>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.CopyObjectInput).SetBucket"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.CopyObjectInput).SetKey"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#Key>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.CopyObjectInput).SetKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.CopyObjectInput).SetCopySource"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.CopyObjectInput#CopySource>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.CopyObjectInput).SetCopySource"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input).SetBucket"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input#Bucket>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input).SetBucket"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input).SetPrefix"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input#Prefix>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.ListObjectsV2Input).SetPrefix"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput).SetBucket"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput#Bucket>.^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/aws/aws-sdk-go/service/s3.DeleteObjectsInput).SetBucket"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "same"
+
+# ---- github.com/cyberphone/json-canonicalization/go/src/webpki.org/jsoncanonicalizer ----
+
+[[summary]]
+callee = "github.com/cyberphone/json-canonicalization/go/src/webpki.org/jsoncanonicalizer.Transform"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/dgrijalva/jwt-go ----
+# The claims come out of a checked token. The text of the token stays in its field Raw only.
+
+[[summary]]
+callee = "github.com/dgrijalva/jwt-go.Parse"
+from = "Arg(0)"
+to = "Return(0).<github.com/dgrijalva/jwt-go.Token#Raw>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/dgrijalva/jwt-go.ParseWithClaims"
+from = "Arg(0)"
+to = "Return(0).<github.com/dgrijalva/jwt-go.Token#Raw>"
+flow = "value"
+
+# ---- github.com/form3tech-oss/jwt-go ----
+# The claims come out of a checked token. The text of the token stays in its field Raw only (token.go).
+
+[[summary]]
+callee = "github.com/form3tech-oss/jwt-go.Parse"
+from = "Arg(0)"
+to = "Return(0).<github.com/form3tech-oss/jwt-go.Token#Raw>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/form3tech-oss/jwt-go.ParseWithClaims"
+from = "Arg(0)"
+to = "Return(0).<github.com/form3tech-oss/jwt-go.Token#Raw>"
+flow = "value"
+
+# ---- github.com/go-chi/chi/v5 ----
+# A router keeps the handlers. No data goes through these calls.
+
+[[neutral]]
+callee = "(github.com/go-chi/chi/v5.Mux).Use"
+
+[[neutral]]
+callee = "(github.com/go-chi/chi/v5.Mux).Handle"
+
+[[neutral]]
+callee = "(github.com/go-chi/chi/v5.Mux).HandleFunc"
+
+[[neutral]]
+callee = "(github.com/go-chi/chi/v5.Mux).Delete"
+
+[[neutral]]
+callee = "(github.com/go-chi/chi/v5.Mux).Get"
+
+[[neutral]]
+callee = "(github.com/go-chi/chi/v5.Mux).Post"
+
+[[neutral]]
+callee = "(github.com/go-chi/chi/v5.Mux).Put"
+
+[[neutral]]
+callee = "(github.com/go-chi/chi/v5.Mux).With"
+
+[[neutral]]
+callee = "(github.com/go-chi/chi/v5.Mux).Route"
+
+# ---- github.com/go-redis/redis/v8 ----
+
+[[neutral]]
+callee = "(github.com/go-redis/redis/v8.cmdable).Get"
+
+[[neutral]]
+callee = "(*github.com/go-redis/redis/v8.StringCmd).Time"
+
+# ---- github.com/gofrs/uuid ----
+
+[[summary]]
+callee = "github.com/gofrs/uuid.FromString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/gofrs/uuid.NewV3"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "github.com/gofrs/uuid.NewV5"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- github.com/gofrs/uuid/v5 ----
+
+[[summary]]
+callee = "github.com/gofrs/uuid/v5.FromString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/gofrs/uuid/v5.NewV3"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "github.com/gofrs/uuid/v5.NewV5"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- github.com/gogo/protobuf/jsonpb ----
+
+[[summary]]
+callee = "(github.com/gogo/protobuf/jsonpb.Marshaler).MarshalToString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/gogo/protobuf/jsonpb.Marshaler).Marshal"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/gogo/protobuf/jsonpb.Unmarshaler).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "value"
+
+# ---- github.com/gogo/protobuf/proto ----
+
+[[summary]]
+callee = "github.com/gogo/protobuf/proto.Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[summary]]
+callee = "github.com/gogo/protobuf/proto.Merge"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+# ---- github.com/golang-jwt/jwt/v5 ----
+# The claims come out of a checked token. The text of the token stays in its field Raw only (parser.go, token.go).
+
+[[summary]]
+callee = "github.com/golang-jwt/jwt/v5.Parse"
+from = "Arg(0)"
+to = "Return(0).<github.com/golang-jwt/jwt/v5.Token#Raw>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang-jwt/jwt/v5.ParseWithClaims"
+from = "Arg(0)"
+to = "Return(0).<github.com/golang-jwt/jwt/v5.Token#Raw>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/golang-jwt/jwt/v5.Parser).ParseWithClaims"
+from = "Arg(1)"
+to = "Return(0).<github.com/golang-jwt/jwt/v5.Token#Raw>"
+flow = "value"
+
+# ---- github.com/golang/protobuf/proto ----
+
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Bool"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Int32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Int64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Float32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Float64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Uint32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Uint64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang/protobuf/proto.String"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[summary]]
+callee = "github.com/golang/protobuf/proto.Merge"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+# ---- github.com/google/uuid ----
+
+[[summary]]
+callee = "github.com/google/uuid.Parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/google/uuid.MustParse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/google/uuid.ParseBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/google/uuid.FromBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/google/uuid.UUID).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/google/uuid.NewSHA1"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "github.com/google/uuid.NewMD5"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "github.com/google/uuid.NewHash"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- github.com/guregu/null/v6 ----
+# The value is in one field of the struct: the From functions fill it, ValueOrZero and Ptr read it.
+
+[[summary]]
+callee = "github.com/guregu/null/v6.NewBool"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.BoolFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.BoolFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Bool).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6.Bool#NullBool>.<database/sql.NullBool#Bool>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6.Bool).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Bool).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6.Bool#NullBool>.<database/sql.NullBool#Bool>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.NewFloat"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.FloatFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.FloatFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Float).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6.Float).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Float).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.NewInt"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.IntFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.IntFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Int).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6.Int).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Int).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.NewString"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.StringFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.StringFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.String).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6.String#NullString>.<database/sql.NullString#String>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6.String).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.String).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6.String#NullString>.<database/sql.NullString#String>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.NewTime"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.TimeFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.TimeFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Time).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6.Time#NullTime>.<database/sql.NullTime#Time>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6.Time).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Time).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6.Time#NullTime>.<database/sql.NullTime#Time>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.NewByte"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Byte#NullByte>.<database/sql.NullByte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.ByteFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Byte#NullByte>.<database/sql.NullByte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.ByteFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6.Byte#NullByte>.<database/sql.NullByte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Byte).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6.Byte#NullByte>.<database/sql.NullByte#Byte>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6.Byte).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6.Byte#NullByte>.<database/sql.NullByte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Byte).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6.Byte#NullByte>.<database/sql.NullByte#Byte>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.NewInt16"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.Int16From"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.Int16FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Int16).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6.Int16).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Int16).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.NewInt32"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.Int32From"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6.Int32FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Int32).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6.Int32).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6.Int32).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/guregu/null/v6/zero ----
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.NewBool"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.BoolFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.BoolFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Bool).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6/zero.Bool).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Bool).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.NewFloat"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.FloatFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.FloatFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Float).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6/zero.Float).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Float).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.NewInt"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.IntFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.IntFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Int).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6/zero.Int).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Int).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.NewString"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.StringFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.StringFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6/zero.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.String).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6/zero.String#NullString>.<database/sql.NullString#String>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6/zero.String).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6/zero.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.String).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6/zero.String#NullString>.<database/sql.NullString#String>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.NewTime"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.TimeFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.TimeFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Time).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6/zero.Time).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Time).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.NewByte"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Byte#NullByte>.<database/sql.NullByte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.ByteFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Byte#NullByte>.<database/sql.NullByte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.ByteFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6/zero.Byte#NullByte>.<database/sql.NullByte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Byte).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Byte#NullByte>.<database/sql.NullByte#Byte>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6/zero.Byte).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6/zero.Byte#NullByte>.<database/sql.NullByte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Byte).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Byte#NullByte>.<database/sql.NullByte#Byte>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.NewInt16"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.Int16From"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.Int16FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6/zero.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Int16).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6/zero.Int16).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6/zero.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Int16).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Int16#NullInt16>.<database/sql.NullInt16#Int16>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.NewInt32"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.Int32From"
+from = "Arg(0)"
+to = "Return(0).<github.com/guregu/null/v6/zero.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/guregu/null/v6/zero.Int32FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/guregu/null/v6/zero.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Int32).Ptr"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/guregu/null/v6/zero.Int32).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/guregu/null/v6/zero.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/guregu/null/v6/zero.Int32).ValueOrZero"
+from = "Arg(0).<github.com/guregu/null/v6/zero.Int32#NullInt32>.<database/sql.NullInt32#Int32>"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/huandu/go-clone ----
+
+[[summary]]
+callee = "github.com/huandu/go-clone.Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[summary]]
+callee = "github.com/huandu/go-clone.Slowly"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+# ---- github.com/iancoleman/strcase ----
+
+[[summary]]
+callee = "github.com/iancoleman/strcase.ToCamel"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/iancoleman/strcase.ToLowerCamel"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/iancoleman/strcase.ToSnake"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/iancoleman/strcase.ToSnakeWithIgnore"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/iancoleman/strcase.ToScreamingSnake"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/iancoleman/strcase.ToKebab"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/iancoleman/strcase.ToScreamingKebab"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/iancoleman/strcase.ToDelimited"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/iancoleman/strcase.ToScreamingDelimited"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/kballard/go-shellquote ----
+
+[[summary]]
+callee = "github.com/kballard/go-shellquote.Join"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/kballard/go-shellquote.Split"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+# ---- github.com/mattn/go-shellwords ----
+
+[[summary]]
+callee = "github.com/mattn/go-shellwords.Parse"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/mattn/go-shellwords.ParseWithEnvs"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/mattn/go-shellwords.ParseWithEnvs"
+from = "Arg(0)"
+to = "Return(1).[]"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/mattn/go-shellwords.Parser).Parse"
+from = "Arg(1)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/mattn/go-shellwords.Parser).ParseWithEnvs"
+from = "Arg(1)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/mattn/go-shellwords.Parser).ParseWithEnvs"
+from = "Arg(1)"
+to = "Return(1).[]"
+flow = "taint"
+
+# ---- github.com/mitchellh/copystructure ----
+
+[[summary]]
+callee = "github.com/mitchellh/copystructure.Copy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[summary]]
+callee = "github.com/mitchellh/copystructure.Must"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/mitchellh/go-homedir ----
+
+[[summary]]
+callee = "github.com/mitchellh/go-homedir.Expand"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/mitchellh/go-homedir.Dir"
+
+# ---- github.com/mohae/deepcopy ----
+
+[[summary]]
+callee = "github.com/mohae/deepcopy.Copy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+# ---- github.com/nats-io/nats.go ----
+
+[[summary]]
+callee = "github.com/nats-io/nats.go.NewMsg"
+from = "Arg(0)"
+to = "Return(0).<github.com/nats-io/nats.go.Msg#Subject>"
+flow = "value"
+
+# The names of these headers are case-sensitive.
+
+[[summary]]
+callee = "(github.com/nats-io/nats.go.Header).Set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/nats-io/nats.go.Header).Set"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}.[]"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/nats-io/nats.go.Header).Add"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/nats-io/nats.go.Header).Add"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}.[]"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/nats-io/nats.go.Header).Get"
+from = "Arg(0).{Arg(1)}.[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/nats-io/nats.go.Header).Values"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/opentracing/opentracing-go ----
+
+# StartSpanFromContext returns ContextWithSpan(ctx, span): the values of ctx stay in the new context.
+[[summary]]
+callee = "github.com/opentracing/opentracing-go.StartSpanFromContext"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+# ---- github.com/opentracing/opentracing-go/log ----
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.String"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Bool"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/opentracing/opentracing-go/log.Object"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/samber/lo ----
+
+[[summary]]
+callee = "github.com/samber/lo.Uniq"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Shuffle"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Reverse"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Drop"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.DropRight"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Take"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.DropByIndex"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Subset"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Slice"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Clone"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Compact"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Trim"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TrimLeft"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TrimRight"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TrimPrefix"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TrimSuffix"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CutPrefix"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CutSuffix"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Samples"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SamplesBy"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindUniques"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindDuplicates"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Without"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.WithoutEmpty"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.WithoutNth"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Buffer"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.BufferWithTimeout"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ChannelToSlice"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ToAnySlice"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromAnySlice"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Filter"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Reject"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqBy"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.DropWhile"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.DropRightWhile"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TakeWhile"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindUniquesBy"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindDuplicatesBy"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.WithoutBy"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.TakeFilter"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterReject"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterReject"
+from = "Arg(0).[]"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Cut"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Cut"
+from = "Arg(0).[]"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Difference"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Difference"
+from = "Arg(1).[]"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Replace"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Replace"
+from = "Arg(2)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReplaceAll"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReplaceAll"
+from = "Arg(2)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Splice"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Splice"
+from = "Arg(2).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Intersect"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Intersect"
+from = "Arg(1).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Intersect"
+from = "Arg(0).[].[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Concat"
+from = "Arg(0).[].[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Interleave"
+from = "Arg(0).[].[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Flatten"
+from = "Arg(0).[].[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Union"
+from = "Arg(0).[].[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CoalesceSlice"
+from = "Arg(0).[].[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CoalesceSliceOrEmpty"
+from = "Arg(0).[].[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Reduce"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ReduceRight"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.GroupBy"
+from = "Arg(0).[]"
+to = "Return(0).{}.[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PartitionBy"
+from = "Arg(0).[]"
+to = "Return(0).[].[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Chunk"
+from = "Arg(0).[]"
+to = "Return(0).[].[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Window"
+from = "Arg(0).[]"
+to = "Return(0).[].[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Sliding"
+from = "Arg(0).[]"
+to = "Return(0).[].[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.KeyBy"
+from = "Arg(0).[]"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Keyify"
+from = "Arg(0).[]"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Keys"
+from = "Arg(0).{key}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Keys"
+from = "Arg(0).[].{key}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqKeys"
+from = "Arg(0).{key}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqKeys"
+from = "Arg(0).[].{key}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Values"
+from = "Arg(0).{}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Values"
+from = "Arg(0).[].{}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqValues"
+from = "Arg(0).{}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.UniqValues"
+from = "Arg(0).[].{}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ValueOr"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ValueOr"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickBy"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickBy"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitBy"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitBy"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickByKeys"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickByKeys"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickByKeys"
+from = "Arg(1).[]"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickByValues"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.PickByValues"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitByKeys"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitByKeys"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitByValues"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.OmitByValues"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Invert"
+from = "Arg(0).{key}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Invert"
+from = "Arg(0).{}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Assign"
+from = "Arg(0).[].{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Assign"
+from = "Arg(0).[].{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CoalesceMap"
+from = "Arg(0).[].{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CoalesceMap"
+from = "Arg(0).[].{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CoalesceMapOrEmpty"
+from = "Arg(0).[].{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CoalesceMapOrEmpty"
+from = "Arg(0).[].{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ChunkEntries"
+from = "Arg(0).{}"
+to = "Return(0).[].{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ChunkEntries"
+from = "Arg(0).{key}"
+to = "Return(0).[].{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapKeys"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MapValues"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterKeys"
+from = "Arg(0).{key}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FilterValues"
+from = "Arg(0).{}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Find"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindIndexOf"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindLastIndexOf"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindOrElse"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindOrElse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindKey"
+from = "Arg(0).{key}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FindKeyBy"
+from = "Arg(0).{key}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Min"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Max"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinIndex"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxIndex"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.First"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FirstOrEmpty"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Last"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.LastOrEmpty"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Nth"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.NthOrEmpty"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Sample"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SampleBy"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Coalesce"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CoalesceOrEmpty"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Earliest"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Latest"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FirstOr"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FirstOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.LastOr"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.LastOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.NthOr"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.NthOr"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinBy"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxBy"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MinIndexBy"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.MaxIndexBy"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.EarliestBy"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.LatestBy"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ToPtr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ToPtr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.EmptyableToPtr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.EmptyableToPtr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromPtr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromPtr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromPtrOr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromPtrOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromPtrOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ToSlicePtr"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ToSlicePtr"
+from = "Arg(0).[]"
+to = "Return(0).[].^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromSlicePtr"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromSlicePtr"
+from = "Arg(0).[].^"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromSlicePtrOr"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromSlicePtrOr"
+from = "Arg(0).[].^"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromSlicePtrOr"
+from = "Arg(1)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Ternary"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Ternary"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.SliceToChannel"
+from = "Arg(1).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.BufferWithContext"
+from = "Arg(1).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Substring"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "github.com/samber/lo.Contains"
+
+[[neutral]]
+callee = "github.com/samber/lo.Every"
+
+[[neutral]]
+callee = "github.com/samber/lo.Some"
+
+[[neutral]]
+callee = "github.com/samber/lo.None"
+
+[[neutral]]
+callee = "github.com/samber/lo.Count"
+
+[[neutral]]
+callee = "github.com/samber/lo.IndexOf"
+
+[[neutral]]
+callee = "github.com/samber/lo.LastIndexOf"
+
+[[neutral]]
+callee = "github.com/samber/lo.HasPrefix"
+
+[[neutral]]
+callee = "github.com/samber/lo.HasSuffix"
+
+[[neutral]]
+callee = "github.com/samber/lo.HasKey"
+
+[[neutral]]
+callee = "github.com/samber/lo.IsSorted"
+
+[[neutral]]
+callee = "github.com/samber/lo.IsNil"
+
+[[neutral]]
+callee = "github.com/samber/lo.IsNotNil"
+
+[[neutral]]
+callee = "github.com/samber/lo.IsEmpty"
+
+[[neutral]]
+callee = "github.com/samber/lo.IsNotEmpty"
+
+[[neutral]]
+callee = "github.com/samber/lo.ElementsMatch"
+
+[[neutral]]
+callee = "github.com/samber/lo.RuneLength"
+
+[[summary]]
+callee = "github.com/samber/lo.ToPtr*"
+from = "Arg(0)"
+to = "Return(0)^"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ChannelDispatcher"
+from = "Arg(0).[]"
+to = "Return(0).[].[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FanIn"
+from = "Arg(1).[].[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FanOut"
+from = "Arg(2).[]"
+to = "Return(0).[].[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must1"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must2"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must2"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must3"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must3"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must3"
+from = "Arg(2)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must4"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must4"
+from = "Arg(1)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must4"
+from = "Arg(2)"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Must4"
+from = "Arg(3)"
+to = "Return(3)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Entries"
+from = "Arg(0).{key}"
+to = "Return(0).[].<github.com/samber/lo.Entry#Key>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Entries"
+from = "Arg(0).{}"
+to = "Return(0).[].<github.com/samber/lo.Entry#Value>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ToPairs"
+from = "Arg(0).{key}"
+to = "Return(0).[].<github.com/samber/lo.Entry#Key>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ToPairs"
+from = "Arg(0).{}"
+to = "Return(0).[].<github.com/samber/lo.Entry#Value>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromEntries"
+from = "Arg(0).[].<github.com/samber/lo.Entry#Key>"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromEntries"
+from = "Arg(0).[].<github.com/samber/lo.Entry#Value>"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromPairs"
+from = "Arg(0).[].<github.com/samber/lo.Entry#Key>"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.FromPairs"
+from = "Arg(0).[].<github.com/samber/lo.Entry#Value>"
+to = "Return(0).{}"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/samber/lo.RangeFrom"
+
+[[neutral]]
+callee = "github.com/samber/lo.RangeWithSteps"
+
+[[summary]]
+callee = "github.com/samber/lo.Clamp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Clamp"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Clamp"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "github.com/samber/lo.Sum"
+
+[[neutral]]
+callee = "github.com/samber/lo.Product"
+
+[[neutral]]
+callee = "github.com/samber/lo.Mean"
+
+[[summary]]
+callee = "github.com/samber/lo.Mode"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Fill"
+from = "Arg(1)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Repeat"
+from = "Arg(1)"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CountValues"
+from = "Arg(0).[]"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ChunkString"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/lo.PascalCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/lo.CamelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/lo.KebabCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/lo.SnakeCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/lo.Words"
+from = "Arg(0)"
+to = "Return(0).[]"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/lo.Capitalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/lo.Ellipsis"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/lo.T2"
+from = "Arg(0)"
+to = "Return(0).<github.com/samber/lo.Tuple2#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.T2"
+from = "Arg(1)"
+to = "Return(0).<github.com/samber/lo.Tuple2#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.T3"
+from = "Arg(0)"
+to = "Return(0).<github.com/samber/lo.Tuple3#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.T3"
+from = "Arg(1)"
+to = "Return(0).<github.com/samber/lo.Tuple3#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.T3"
+from = "Arg(2)"
+to = "Return(0).<github.com/samber/lo.Tuple3#C>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.T4"
+from = "Arg(0)"
+to = "Return(0).<github.com/samber/lo.Tuple4#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.T4"
+from = "Arg(1)"
+to = "Return(0).<github.com/samber/lo.Tuple4#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.T4"
+from = "Arg(2)"
+to = "Return(0).<github.com/samber/lo.Tuple4#C>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.T4"
+from = "Arg(3)"
+to = "Return(0).<github.com/samber/lo.Tuple4#D>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unpack2"
+from = "Arg(0).<github.com/samber/lo.Tuple2#A>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unpack2"
+from = "Arg(0).<github.com/samber/lo.Tuple2#B>"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unpack3"
+from = "Arg(0).<github.com/samber/lo.Tuple3#A>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unpack3"
+from = "Arg(0).<github.com/samber/lo.Tuple3#B>"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unpack3"
+from = "Arg(0).<github.com/samber/lo.Tuple3#C>"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unpack4"
+from = "Arg(0).<github.com/samber/lo.Tuple4#A>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unpack4"
+from = "Arg(0).<github.com/samber/lo.Tuple4#B>"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unpack4"
+from = "Arg(0).<github.com/samber/lo.Tuple4#C>"
+to = "Return(2)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unpack4"
+from = "Arg(0).<github.com/samber/lo.Tuple4#D>"
+to = "Return(3)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Zip2"
+from = "Arg(0).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple2#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Zip2"
+from = "Arg(1).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple2#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Zip3"
+from = "Arg(0).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple3#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Zip3"
+from = "Arg(1).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple3#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Zip3"
+from = "Arg(2).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple3#C>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Zip4"
+from = "Arg(0).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Zip4"
+from = "Arg(1).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Zip4"
+from = "Arg(2).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#C>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Zip4"
+from = "Arg(3).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#D>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unzip2"
+from = "Arg(0).[].<github.com/samber/lo.Tuple2#A>"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unzip2"
+from = "Arg(0).[].<github.com/samber/lo.Tuple2#B>"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unzip3"
+from = "Arg(0).[].<github.com/samber/lo.Tuple3#A>"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unzip3"
+from = "Arg(0).[].<github.com/samber/lo.Tuple3#B>"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unzip3"
+from = "Arg(0).[].<github.com/samber/lo.Tuple3#C>"
+to = "Return(2).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unzip4"
+from = "Arg(0).[].<github.com/samber/lo.Tuple4#A>"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unzip4"
+from = "Arg(0).[].<github.com/samber/lo.Tuple4#B>"
+to = "Return(1).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unzip4"
+from = "Arg(0).[].<github.com/samber/lo.Tuple4#C>"
+to = "Return(2).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.Unzip4"
+from = "Arg(0).[].<github.com/samber/lo.Tuple4#D>"
+to = "Return(3).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoin2"
+from = "Arg(0).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple2#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoin2"
+from = "Arg(1).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple2#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoin3"
+from = "Arg(0).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple3#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoin3"
+from = "Arg(1).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple3#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoin3"
+from = "Arg(2).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple3#C>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoin4"
+from = "Arg(0).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#A>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoin4"
+from = "Arg(1).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#B>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoin4"
+from = "Arg(2).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#C>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.CrossJoin4"
+from = "Arg(3).[]"
+to = "Return(0).[].<github.com/samber/lo.Tuple4#D>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/lo.ErrorsAs"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+guessed = true
+
+[[summary]]
+callee = "github.com/samber/lo.Validate"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/lo.Validate"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/samber/mo ----
+
+[[summary]]
+callee = "github.com/samber/mo.Some"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.TupleToOption"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.EmptyableToOption"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.Ok"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.Err"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.Left"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.Right"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.PointerToOption"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.TupleToResult"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.TupleToResult"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.Errf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/mo.Errf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/samber/mo.Try"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.Try"
+from = "Arg(0).ReturnValue(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/samber/mo.Do"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).MustGet"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).OrEmpty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).MustGet"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).OrEmpty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).Error"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).ToEither"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).OrElse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).OrElse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).OrElse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).OrElse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).ToPointer"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).Get"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).ForEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).ForEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).Map"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).Map"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).MapValue"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).MapValue"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).FlatMap"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).FlatMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).Map"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).Map"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).MapValue"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).MapValue"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).FlatMap"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).FlatMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).MapErr"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).MapErr"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).MapErr"
+from = "Arg(1).ReturnValue(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).MapErr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).MapNone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).MapNone"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).Match"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).Match"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Option).Match"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).Match"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).Match"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).Match"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Result).Match"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).Left"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).Right"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).MustLeft"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).MustRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).LeftOrEmpty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).RightOrEmpty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).Swap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).LeftOrElse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).LeftOrElse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).RightOrElse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).RightOrElse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).Unpack"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).Unpack"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).ForEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).ForEach"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).MapLeft"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).MapLeft"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).MapLeft"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).MapRight"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).MapRight"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).MapRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).Match"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).Match"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).Match"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/samber/mo.Either).Match"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/satori/go.uuid ----
+
+[[summary]]
+callee = "github.com/satori/go.uuid.NewV3"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "github.com/satori/go.uuid.NewV5"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- github.com/spf13/afero ----
+
+# The name of a file holds none of its content.
+[[neutral]]
+callee = "(github.com/spf13/afero.File).Name"
+
+# ---- github.com/spf13/cast ----
+
+[[summary]]
+callee = "github.com/spf13/cast.ToString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringSliceE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringMapE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringMapString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringMapStringE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringMapStringSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringMapStringSliceE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringMapInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringMapInt64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToSliceE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.To"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.Must"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringE"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToStringSliceE"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToSliceE"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToIntE"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToInt64E"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToInt32E"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToUintE"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToUint64E"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToUint32E"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToFloat64E"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToBoolE"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToTimeE"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToDurationE"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToIntE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToInt64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToInt64E"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToInt32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToInt32E"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToUint"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToUintE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToUint64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToUint64E"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToUint32"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToUint32E"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToFloat64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToFloat64E"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToBool"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToBoolE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToTime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToTimeE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToDuration"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToDurationE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToIntSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/spf13/cast.ToIntSliceE"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- github.com/stoewer/go-strcase ----
+
+[[summary]]
+callee = "github.com/stoewer/go-strcase.KebabCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/stoewer/go-strcase.LowerCamelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/stoewer/go-strcase.SnakeCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/stoewer/go-strcase.UpperCamelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/stoewer/go-strcase.UpperKebabCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/stoewer/go-strcase.UpperSnakeCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/thoas/go-funk ----
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Filter"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.FilterString"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Uniq"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.UniqString"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Reverse"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.ReverseStrings"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Compact"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Drop"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.DropString"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Initial"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Tail"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.ShuffleString"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Filter"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.FilterString"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Find"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.FindString"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.ForEach"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.ForEachRight"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Map"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.FlatMap"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.ToMap"
+from = "Arg(0).[]"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.FlatMap"
+from = "Arg(1).ReturnValue.[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Find"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.FindString"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Head"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Last"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Chunk"
+from = "Arg(0).[]"
+to = "Return(0).[].[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.ChunkStrings"
+from = "Arg(0).[]"
+to = "Return(0).[].[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Keys"
+from = "Arg(0).{key}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Values"
+from = "Arg(0).{}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Flatten"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.FlattenDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.GetOrElse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "github.com/thoas/go-funk.GetOrElse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/tiendc/go-deepcopy ----
+
+[[summary]]
+callee = "github.com/tiendc/go-deepcopy.Copy"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+# ---- github.com/tinylib/msgp/msgp ----
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendInt64"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendInt64"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendStringFromBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendStringFromBytes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendBytes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendBool"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.AppendBool"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadStringBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadStringBytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadInt64Bytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadInt64Bytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadTimeBytes"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadTimeBytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadArrayHeaderBytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "github.com/tinylib/msgp/msgp.ReadMapHeaderBytes"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "value"
+
+# ---- github.com/uptrace/bunrouter ----
+
+[[summary]]
+callee = "(github.com/uptrace/bunrouter.Params).ByName"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/uptrace/bunrouter.Params).Get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/uptrace/bunrouter.Params).Map"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(github.com/uptrace/bunrouter.Params).Slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/volatiletech/null/v8 ----
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewBool"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Bool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.BoolFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Bool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.BoolFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Bool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Bool).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Bool#Bool>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Bool).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Bool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewByte"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Byte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.ByteFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Byte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.ByteFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Byte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Byte).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Byte#Byte>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Byte).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Byte#Byte>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewBytes"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Bytes#Bytes>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.BytesFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Bytes#Bytes>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.BytesFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Bytes#Bytes>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Bytes).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Bytes#Bytes>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Bytes).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Bytes#Bytes>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewFloat32"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Float32#Float32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Float32From"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Float32#Float32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Float32FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Float32#Float32>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Float32).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Float32#Float32>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Float32).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Float32#Float32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewFloat64"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Float64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Float64From"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Float64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Float64FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Float64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Float64).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Float64#Float64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Float64).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Float64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewInt"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Int#Int>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.IntFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Int#Int>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.IntFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Int#Int>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Int).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Int#Int>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Int).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Int#Int>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewInt8"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Int8#Int8>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Int8From"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Int8#Int8>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Int8FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Int8#Int8>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Int8).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Int8#Int8>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Int8).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Int8#Int8>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewInt16"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Int16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Int16From"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Int16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Int16FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Int16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Int16).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Int16#Int16>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Int16).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Int16#Int16>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewInt32"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Int32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Int32From"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Int32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Int32FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Int32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Int32).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Int32#Int32>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Int32).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Int32#Int32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewInt64"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Int64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Int64From"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Int64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Int64FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Int64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Int64).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Int64#Int64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Int64).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Int64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewJSON"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.JSON#JSON>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.JSONFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.JSON#JSON>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.JSONFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.JSON#JSON>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.JSON).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.JSON#JSON>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.JSON).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.JSON#JSON>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewString"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.String#String>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.StringFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.String#String>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.StringFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.String#String>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.String).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.String#String>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.String).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.String#String>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewTime"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Time#Time>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.TimeFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Time#Time>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.TimeFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Time#Time>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Time).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Time#Time>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Time).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Time#Time>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewUint"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint#Uint>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.UintFrom"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint#Uint>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.UintFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint#Uint>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Uint).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Uint#Uint>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Uint).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Uint#Uint>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewUint8"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint8#Uint8>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Uint8From"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint8#Uint8>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Uint8FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint8#Uint8>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Uint8).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Uint8#Uint8>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Uint8).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Uint8#Uint8>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewUint16"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint16#Uint16>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Uint16From"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint16#Uint16>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Uint16FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint16#Uint16>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Uint16).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Uint16#Uint16>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Uint16).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Uint16#Uint16>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewUint32"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint32#Uint32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Uint32From"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint32#Uint32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Uint32FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint32#Uint32>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Uint32).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Uint32#Uint32>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Uint32).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Uint32#Uint32>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.NewUint64"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint64#Uint64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Uint64From"
+from = "Arg(0)"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint64#Uint64>"
+flow = "value"
+
+[[summary]]
+callee = "github.com/volatiletech/null/v8.Uint64FromPtr"
+from = "Arg(0).^"
+to = "Return(0).<github.com/volatiletech/null/v8.Uint64#Uint64>"
+flow = "value"
+
+[[summary]]
+callee = "(github.com/volatiletech/null/v8.Uint64).Ptr"
+from = "Arg(0).<github.com/volatiletech/null/v8.Uint64#Uint64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*github.com/volatiletech/null/v8.Uint64).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<github.com/volatiletech/null/v8.Uint64#Uint64>"
+flow = "value"
+
+# ---- github.com/xuri/excelize/v2 ----
+
+[[summary]]
+callee = "(github.com/xuri/excelize/v2.File).WriteToBuffer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- github.com/zeebo/xxh3 ----
+
+[[summary]]
+callee = "github.com/zeebo/xxh3.Hash"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "github.com/zeebo/xxh3.HashString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- go.uber.org/zap ----
+
+[[summary]]
+callee = "go.uber.org/zap.String"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.String"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap.Field#String>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.String"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.String"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#String>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Binary"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Binary"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap.Field#Interface>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Binary"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Binary"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Interface>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.ByteString"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.ByteString"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap.Field#Interface>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.ByteString"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.ByteString"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Interface>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Reflect"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Reflect"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.Reflect"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Reflect"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.NamedError"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.NamedError"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap.Field#Interface>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.NamedError"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.NamedError"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Interface>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Error"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Interface>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Error"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Interface>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Object"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Object"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.Object"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Object"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.Stringer"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Stringer"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.Stringer"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Stringer"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.Inline"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.Inline"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.Array"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Array"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.Array"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Array"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.Objects*"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Objects*"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap.Field#Interface>"
+flow = "taint"
+
+[[summary]]
+callee = "go.uber.org/zap.Objects*"
+from = "Arg(0)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Key>"
+flow = "value"
+
+[[summary]]
+callee = "go.uber.org/zap.Objects*"
+from = "Arg(1)"
+to = "Return(0).<go.uber.org/zap/zapcore.Field#Interface>"
+flow = "taint"
+
+# ---- golang.org/x/crypto/argon2 ----
+
+[[summary]]
+callee = "golang.org/x/crypto/argon2.IDKey"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "golang.org/x/crypto/argon2.IDKey"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "golang.org/x/crypto/argon2.Key"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "golang.org/x/crypto/argon2.Key"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- golang.org/x/crypto/bcrypt ----
+
+[[summary]]
+callee = "golang.org/x/crypto/bcrypt.GenerateFromPassword"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- golang.org/x/crypto/blake2b ----
+
+[[summary]]
+callee = "golang.org/x/crypto/blake2b.Sum256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "golang.org/x/crypto/blake2b.Sum384"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "golang.org/x/crypto/blake2b.Sum512"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- golang.org/x/crypto/blake2s ----
+
+[[summary]]
+callee = "golang.org/x/crypto/blake2s.Sum256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- golang.org/x/crypto/pbkdf2 ----
+
+[[summary]]
+callee = "golang.org/x/crypto/pbkdf2.Key"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "golang.org/x/crypto/pbkdf2.Key"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- golang.org/x/crypto/scrypt ----
+
+[[summary]]
+callee = "golang.org/x/crypto/scrypt.Key"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "golang.org/x/crypto/scrypt.Key"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- golang.org/x/crypto/sha3 ----
+
+[[summary]]
+callee = "golang.org/x/crypto/sha3.Sum224"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "golang.org/x/crypto/sha3.Sum256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "golang.org/x/crypto/sha3.Sum384"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+[[summary]]
+callee = "golang.org/x/crypto/sha3.Sum512"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+label = "digest"
+
+# ---- golang.org/x/exp/maps ----
+
+[[summary]]
+callee = "golang.org/x/exp/maps.Keys"
+from = "Arg(0).{key}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/maps.Values"
+from = "Arg(0).{}"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/maps.Clone"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/maps.Clone"
+from = "Arg(0).{key}"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/maps.Copy"
+from = "Arg(1).{}"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/maps.Copy"
+from = "Arg(1).{key}"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+# ---- golang.org/x/exp/slices ----
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Insert"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Insert"
+from = "Arg(2).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Insert"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Delete"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Delete"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Replace"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Replace"
+from = "Arg(3).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Replace"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Clone"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Compact"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Compact"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Grow"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Grow"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Clip"
+from = "Arg(0).[]"
+to = "Return(0).[]"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Clip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Reverse"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Sort"
+from = "Arg(0).[]"
+to = "ArgOut(0).[]"
+flow = "same"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Min"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "golang.org/x/exp/slices.Max"
+from = "Arg(0).[]"
+to = "Return(0)"
+flow = "value"
+
+# ---- golang.org/x/sync/errgroup ----
+
+[[summary]]
+callee = "(*golang.org/x/sync/errgroup.Group).Wait"
+from = "Arg(0).<golang.org/x/sync/errgroup.Group#err>"
+to = "Return(0)"
+flow = "value"
+
+# ---- golang.org/x/text/unicode/norm ----
+
+[[summary]]
+callee = "(golang.org/x/text/unicode/norm.Form).String"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(golang.org/x/text/unicode/norm.Form).Bytes"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- google.golang.org/grpc ----
+
+# The typed methods `Send` and `Recv` of a stream need no row: the facts of the frontend tell what they do. The place
+# `ServerStream#Recv` is the messages that the other side sent, the elements of the stream are the messages to it.
+[[summary]]
+callee = "(google.golang.org/grpc.ServerStream).RecvMsg"
+from = "Arg(0).<google.golang.org/grpc.ServerStream#Recv>"
+to = "ArgOut(1)"
+flow = "copy"
+
+[[summary]]
+callee = "(google.golang.org/grpc.ServerStream).SendMsg"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "copy"
+
+[[summary]]
+callee = "(google.golang.org/grpc.ClientStream).RecvMsg"
+from = "Arg(0).<google.golang.org/grpc.ClientStream#Recv>"
+to = "ArgOut(1)"
+flow = "copy"
+
+[[summary]]
+callee = "(google.golang.org/grpc.ClientStream).SendMsg"
+from = "Arg(1)"
+to = "ArgOut(0).[]"
+flow = "copy"
+
+[[neutral]]
+callee = "(google.golang.org/grpc.ServerStream).Context"
+
+[[neutral]]
+callee = "(google.golang.org/grpc.ServerStream).SetHeader"
+
+[[neutral]]
+callee = "(google.golang.org/grpc.ServerStream).SendHeader"
+
+[[neutral]]
+callee = "(google.golang.org/grpc.ServerStream).SetTrailer"
+
+[[neutral]]
+callee = "(google.golang.org/grpc.ClientStream).Context"
+
+[[neutral]]
+callee = "(google.golang.org/grpc.ClientStream).Header"
+
+[[neutral]]
+callee = "(google.golang.org/grpc.ClientStream).Trailer"
+
+[[neutral]]
+callee = "(google.golang.org/grpc.ClientStream).CloseSend"
+
+[[neutral]]
+callee = "google.golang.org/grpc.SetHeader"
+
+[[neutral]]
+callee = "google.golang.org/grpc.SendHeader"
+
+[[neutral]]
+callee = "google.golang.org/grpc.SetTrailer"
+
+# ---- google.golang.org/grpc/status ----
+
+# status.Errorf is Error(c, fmt.Sprintf(format, a...)): the format is part of the message.
+[[summary]]
+callee = "google.golang.org/grpc/status.Errorf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# The values (elements of the variadic slice) are formatted into the message.
+[[summary]]
+callee = "google.golang.org/grpc/status.Errorf"
+from = "Arg(2).[]"
+to = "Return(0)"
+flow = "taint"
+
+# status.Error(c, msg) returns an error whose message is msg.
+[[summary]]
+callee = "google.golang.org/grpc/status.Error"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- google.golang.org/protobuf/encoding/protojson ----
+
+[[summary]]
+callee = "google.golang.org/protobuf/encoding/protojson.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/encoding/protojson.Format"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/encoding/protojson.MarshalOptions).Format"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/encoding/protojson.MarshalOptions).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/encoding/protojson.UnmarshalOptions).Unmarshal"
+from = "Arg(1)"
+to = "ArgOut(2)"
+flow = "value"
+
+# ---- google.golang.org/protobuf/encoding/prototext ----
+
+[[summary]]
+callee = "google.golang.org/protobuf/encoding/prototext.Format"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/encoding/prototext.MarshalOptions).Format"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/encoding/prototext.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/encoding/prototext.MarshalOptions).Marshal"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- google.golang.org/protobuf/internal/impl ----
+
+[[summary]]
+callee = "(google.golang.org/protobuf/internal/impl.Export).EnumStringOf"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/internal/impl.Export).MessageStringOf"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- google.golang.org/protobuf/proto ----
+
+# proto.String and the functions like it give a pointer to the value (wrappers.go).
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Bool"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Int32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Int64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Float32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Float64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Uint32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Uint64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.String"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Marshal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Unmarshal"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.CloneOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[summary]]
+callee = "google.golang.org/protobuf/proto.Merge"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+# ---- google.golang.org/protobuf/types/known/anypb ----
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/anypb.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/anypb.UnmarshalNew"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/anypb.MarshalFrom"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/anypb.UnmarshalTo"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/types/known/anypb.Any).GetValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/types/known/anypb.Any).UnmarshalNew"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/types/known/anypb.Any).String"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/types/known/anypb.Any).MarshalFrom"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/types/known/anypb.Any).UnmarshalTo"
+from = "Arg(0)"
+to = "ArgOut(1)"
+flow = "taint"
+
+# ---- google.golang.org/protobuf/types/known/durationpb ----
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/durationpb.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/types/known/durationpb.Duration).AsDuration"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- google.golang.org/protobuf/types/known/structpb ----
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewStruct"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/types/known/structpb.Struct).AsMap"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/types/known/structpb.Value).AsInterface"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/types/known/structpb.ListValue).AsSlice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewList"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewBoolValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewListValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewNumberValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewStringValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewStructValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewList"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewStruct"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/structpb.NewValue"
+from = "Arg(0)"
+to = "Return(1)"
+flow = "taint"
+
+# ---- google.golang.org/protobuf/types/known/timestamppb ----
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/timestamppb.New"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(google.golang.org/protobuf/types/known/timestamppb.Timestamp).AsTime"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- google.golang.org/protobuf/types/known/wrapperspb ----
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/wrapperspb.String"
+from = "Arg(0)"
+to = "Return(0).<google.golang.org/protobuf/types/known/wrapperspb.StringValue#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(*google.golang.org/protobuf/types/known/wrapperspb.StringValue).GetValue"
+from = "Arg(0).<google.golang.org/protobuf/types/known/wrapperspb.StringValue#Value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/wrapperspb.Bool"
+from = "Arg(0)"
+to = "Return(0).<google.golang.org/protobuf/types/known/wrapperspb.BoolValue#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(*google.golang.org/protobuf/types/known/wrapperspb.BoolValue).GetValue"
+from = "Arg(0).<google.golang.org/protobuf/types/known/wrapperspb.BoolValue#Value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/wrapperspb.Bytes"
+from = "Arg(0)"
+to = "Return(0).<google.golang.org/protobuf/types/known/wrapperspb.BytesValue#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(*google.golang.org/protobuf/types/known/wrapperspb.BytesValue).GetValue"
+from = "Arg(0).<google.golang.org/protobuf/types/known/wrapperspb.BytesValue#Value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/wrapperspb.Double"
+from = "Arg(0)"
+to = "Return(0).<google.golang.org/protobuf/types/known/wrapperspb.DoubleValue#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(*google.golang.org/protobuf/types/known/wrapperspb.DoubleValue).GetValue"
+from = "Arg(0).<google.golang.org/protobuf/types/known/wrapperspb.DoubleValue#Value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/wrapperspb.Float"
+from = "Arg(0)"
+to = "Return(0).<google.golang.org/protobuf/types/known/wrapperspb.FloatValue#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(*google.golang.org/protobuf/types/known/wrapperspb.FloatValue).GetValue"
+from = "Arg(0).<google.golang.org/protobuf/types/known/wrapperspb.FloatValue#Value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/wrapperspb.Int32"
+from = "Arg(0)"
+to = "Return(0).<google.golang.org/protobuf/types/known/wrapperspb.Int32Value#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(*google.golang.org/protobuf/types/known/wrapperspb.Int32Value).GetValue"
+from = "Arg(0).<google.golang.org/protobuf/types/known/wrapperspb.Int32Value#Value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/wrapperspb.Int64"
+from = "Arg(0)"
+to = "Return(0).<google.golang.org/protobuf/types/known/wrapperspb.Int64Value#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(*google.golang.org/protobuf/types/known/wrapperspb.Int64Value).GetValue"
+from = "Arg(0).<google.golang.org/protobuf/types/known/wrapperspb.Int64Value#Value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/wrapperspb.UInt32"
+from = "Arg(0)"
+to = "Return(0).<google.golang.org/protobuf/types/known/wrapperspb.UInt32Value#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(*google.golang.org/protobuf/types/known/wrapperspb.UInt32Value).GetValue"
+from = "Arg(0).<google.golang.org/protobuf/types/known/wrapperspb.UInt32Value#Value>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "google.golang.org/protobuf/types/known/wrapperspb.UInt64"
+from = "Arg(0)"
+to = "Return(0).<google.golang.org/protobuf/types/known/wrapperspb.UInt64Value#Value>"
+flow = "value"
+
+[[summary]]
+callee = "(*google.golang.org/protobuf/types/known/wrapperspb.UInt64Value).GetValue"
+from = "Arg(0).<google.golang.org/protobuf/types/known/wrapperspb.UInt64Value#Value>"
+to = "Return(0)"
+flow = "value"
+
+# ---- gopkg.in/guregu/null.v4 ----
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.NewBool"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.BoolFrom"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.BoolFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<gopkg.in/guregu/null.v4.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4.Bool).Ptr"
+from = "Arg(0).<gopkg.in/guregu/null.v4.Bool#NullBool>.<database/sql.NullBool#Bool>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*gopkg.in/guregu/null.v4.Bool).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<gopkg.in/guregu/null.v4.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4.Bool).ValueOrZero"
+from = "Arg(0).<gopkg.in/guregu/null.v4.Bool#NullBool>.<database/sql.NullBool#Bool>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.NewFloat"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.FloatFrom"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.FloatFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<gopkg.in/guregu/null.v4.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4.Float).Ptr"
+from = "Arg(0).<gopkg.in/guregu/null.v4.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*gopkg.in/guregu/null.v4.Float).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<gopkg.in/guregu/null.v4.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4.Float).ValueOrZero"
+from = "Arg(0).<gopkg.in/guregu/null.v4.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.NewInt"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.IntFrom"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.IntFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<gopkg.in/guregu/null.v4.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4.Int).Ptr"
+from = "Arg(0).<gopkg.in/guregu/null.v4.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*gopkg.in/guregu/null.v4.Int).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<gopkg.in/guregu/null.v4.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4.Int).ValueOrZero"
+from = "Arg(0).<gopkg.in/guregu/null.v4.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.NewString"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.StringFrom"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.StringFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<gopkg.in/guregu/null.v4.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4.String).Ptr"
+from = "Arg(0).<gopkg.in/guregu/null.v4.String#NullString>.<database/sql.NullString#String>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*gopkg.in/guregu/null.v4.String).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<gopkg.in/guregu/null.v4.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4.String).ValueOrZero"
+from = "Arg(0).<gopkg.in/guregu/null.v4.String#NullString>.<database/sql.NullString#String>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.NewTime"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.TimeFrom"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4.TimeFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<gopkg.in/guregu/null.v4.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4.Time).Ptr"
+from = "Arg(0).<gopkg.in/guregu/null.v4.Time#NullTime>.<database/sql.NullTime#Time>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*gopkg.in/guregu/null.v4.Time).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<gopkg.in/guregu/null.v4.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4.Time).ValueOrZero"
+from = "Arg(0).<gopkg.in/guregu/null.v4.Time#NullTime>.<database/sql.NullTime#Time>"
+to = "Return(0)"
+flow = "value"
+
+# ---- gopkg.in/guregu/null.v4/zero ----
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.StringFrom"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.StringFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4/zero.String).ValueOrZero"
+from = "Arg(0).<gopkg.in/guregu/null.v4/zero.String#NullString>.<database/sql.NullString#String>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4/zero.String).Ptr"
+from = "Arg(0).<gopkg.in/guregu/null.v4/zero.String#NullString>.<database/sql.NullString#String>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.IntFrom"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.IntFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4/zero.Int).ValueOrZero"
+from = "Arg(0).<gopkg.in/guregu/null.v4/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4/zero.Int).Ptr"
+from = "Arg(0).<gopkg.in/guregu/null.v4/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.NewBool"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.BoolFrom"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.BoolFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4/zero.Bool).Ptr"
+from = "Arg(0).<gopkg.in/guregu/null.v4/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*gopkg.in/guregu/null.v4/zero.Bool).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<gopkg.in/guregu/null.v4/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4/zero.Bool).ValueOrZero"
+from = "Arg(0).<gopkg.in/guregu/null.v4/zero.Bool#NullBool>.<database/sql.NullBool#Bool>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.NewFloat"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.FloatFrom"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.FloatFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4/zero.Float).Ptr"
+from = "Arg(0).<gopkg.in/guregu/null.v4/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*gopkg.in/guregu/null.v4/zero.Float).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<gopkg.in/guregu/null.v4/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4/zero.Float).ValueOrZero"
+from = "Arg(0).<gopkg.in/guregu/null.v4/zero.Float#NullFloat64>.<database/sql.NullFloat64#Float64>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.NewInt"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "(*gopkg.in/guregu/null.v4/zero.Int).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<gopkg.in/guregu/null.v4/zero.Int#NullInt64>.<database/sql.NullInt64#Int64>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.NewString"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "(*gopkg.in/guregu/null.v4/zero.String).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<gopkg.in/guregu/null.v4/zero.String#NullString>.<database/sql.NullString#String>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.NewTime"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.TimeFrom"
+from = "Arg(0)"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "gopkg.in/guregu/null.v4/zero.TimeFromPtr"
+from = "Arg(0).^"
+to = "Return(0).<gopkg.in/guregu/null.v4/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4/zero.Time).Ptr"
+from = "Arg(0).<gopkg.in/guregu/null.v4/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "(*gopkg.in/guregu/null.v4/zero.Time).SetValid"
+from = "Arg(1)"
+to = "ArgOut(0).<gopkg.in/guregu/null.v4/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+flow = "value"
+
+[[summary]]
+callee = "(gopkg.in/guregu/null.v4/zero.Time).ValueOrZero"
+from = "Arg(0).<gopkg.in/guregu/null.v4/zero.Time#NullTime>.<database/sql.NullTime#Time>"
+to = "Return(0)"
+flow = "value"
+
+# ---- k8s.io/utils/pointer ----
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Bool"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.String"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float32"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float64"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.IntPtr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int32Ptr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.UintPtr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint32Ptr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int64Ptr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint64Ptr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.BoolPtr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.StringPtr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float32Ptr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float64Ptr"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Duration"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.IntDeref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.IntDeref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int32Deref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int32Deref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.UintDeref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.UintDeref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint32Deref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint32Deref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int64Deref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int64Deref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint64Deref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint64Deref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.BoolDeref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.BoolDeref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.StringDeref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.StringDeref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float32Deref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float32Deref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float64Deref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float64Deref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.IntPtrDerefOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.IntPtrDerefOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int32PtrDerefOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int32PtrDerefOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.UintPtrDerefOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.UintPtrDerefOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint32PtrDerefOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint32PtrDerefOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int64PtrDerefOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Int64PtrDerefOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint64PtrDerefOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Uint64PtrDerefOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.BoolPtrDerefOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.BoolPtrDerefOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.StringPtrDerefOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.StringPtrDerefOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float32PtrDerefOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float32PtrDerefOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float64PtrDerefOr"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.Float64PtrDerefOr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.DurationDeref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/pointer.DurationDeref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# ---- k8s.io/utils/ptr ----
+
+[[summary]]
+callee = "k8s.io/utils/ptr.To"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/ptr.Deref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "k8s.io/utils/ptr.Deref"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"

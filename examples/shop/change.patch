@@ -1,0 +1,19 @@
+--- a/orders/server.go
++++ b/orders/server.go
+@@ -82,6 +82,7 @@
+ }
+ 
+ func (s *Server) charge(ctx context.Context, order *Order) (string, error) {
++	s.logger.InfoContext(ctx, "charging customer", "order_id", order.ID, "email", order.Email)
+ 	response, err := s.billing.Charge(ctx, &billingv1.ChargeRequest{
+ 		OrderId:       order.ID,
+ 		AmountCents:   order.TotalCents,
+@@ -100,7 +101,7 @@
+ }
+ 
+ func (s *Server) planPickup(ctx context.Context, order *Order) {
+-	s.logger.InfoContext(ctx, "pickup booked", "order_id", order.ID, "point", order.PickupPoint)
++	s.logger.InfoContext(ctx, "pickup booked", "order_id", order.ID)
+ }
+ 
+ // GetOrder returns one order with its receipt.

@@ -1,0 +1,23 @@
+import { getRequest, log, type Request } from './api';
+function merge(to: any, from: any) { Object.assign(to, from); }
+function put(to: any, name: string, value: any) { to[name] = value; }
+function read(from: any) { return from.name === from.kind; }
+export function same() { const b = getRequest(); if (b.kind !== 'a') return; read(b); log(b.kind); } // 5: value
+export function assigned() { const b = getRequest(); if (b.kind !== 'a') return; Object.assign(b, getRequest()); log(b.kind); } // 6: text
+export function spread() { let b = getRequest(); if (b.kind !== 'a') return; b = { ...b, ...getRequest() }; log(b.kind); } // 7: text
+export function more() { const b = getRequest(); if (b.kind !== 'a') return; const c = { ...b, more: 1 }; log(c.kind); } // 8: value
+export function byName() { const b: any = getRequest(); const q: any = getRequest(); if (b.kind !== 'a') return; b[q.name] = q.kind; log(b.kind); } // 9: text
+export function byNames() { const b: any = getRequest(); const q: any = getRequest(); if (b.kind !== 'a') return; for (const k of Object.keys(q)) b[k] = q[k]; log(b.kind); } // 10: text
+export function merged() { const b = getRequest(); if (b.kind !== 'a') return; merge(b, getRequest()); log(b.kind); } // 11: text
+export function filled() { const b = getRequest(); if (b.kind !== 'a') return; put(b, getRequest().name, getRequest().kind); log(b.kind); } // 12: text
+export function other() { const b = getRequest(); const m: any = {}; if (b.kind !== 'a') return; m[b.name] = b.name; log(b.kind); } // 13: value
+export function list() { const b = getRequest(); const all: string[] = []; if (b.kind !== 'a') return; all.push(b.name); log(b.kind); } // 14: value
+export function late() { const b = getRequest(); Object.assign(b, getRequest()); if (b.kind !== 'a') return; log(b.kind); } // 15: value
+export function promised() { const b = getRequest() as { kind: 'a' }; log(b.kind); } // 16: text
+export function inner() { const b: any = getRequest(); if (b.x.kind !== 'a') return; Object.assign(b.x, getRequest()); log(b.x.kind); } // 17: text
+export function standard() { const { kind = 10 } = getRequest() as any; log(kind); } // 18: text
+export function orNumber() { const n = (getRequest() as any).kind || 1; log(n); } // 19: text
+export function orOther() { let n: any = 10; const b: any = getRequest(); if (b.name) n = b.kind; log(n); } // 20: text
+export function options() { const o: any = { kind: 1 }; Object.assign(o, getRequest()); log(o.kind); } // 21: text
+export function first() { const o = { kind: getRequest().name, ...(getRequest() as any) }; if (o.kind !== 'a') return; log(o.kind); } // 22: value
+export function defaults() { const o = { kind: 'id', more: 1, ...getRequest() }; log(o.kind); } // 23: text

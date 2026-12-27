@@ -1,0 +1,213 @@
+package main
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/google/uuid"
+)
+
+type Req struct {
+	Id, Kind, Note string
+	Ids            []string
+	Next           *Req
+}
+
+func ok(s string) bool { _, err := uuid.Parse(s); return err == nil }
+
+func stored() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	req.Id = req.Note
+	Log(req.Id) // 24: text
+}
+
+func storedByCall() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	change(req)
+	Log(req.Id) // 33: text
+}
+
+func change(r *Req) { r.Id = r.Note }
+
+func storedByOtherName() {
+	req := GetRequest()
+	other := req
+	if !ok(req.Id) {
+		return
+	}
+	other.Id = req.Note
+	Log(req.Id) // 45: text
+}
+
+func storedOnOneWay() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	if req.Kind == "x" {
+		req.Id = req.Note
+	}
+	Log(req.Id) // 56: text
+}
+
+func storedByClosure() {
+	req := GetRequest()
+	set := func() { req.Id = req.Note }
+	if !ok(req.Id) {
+		return
+	}
+	set()
+	Log(req.Id) // 66: text
+}
+
+func storedByGoroutine() {
+	req := GetRequest()
+	done := make(chan bool)
+	go func() { req.Id = req.Note; done <- true }()
+	if !ok(req.Id) {
+		return
+	}
+	<-done
+	Log(req.Id) // 77: text
+}
+
+func otherObject() {
+	req := GetRequest()
+	req = replace(req)
+	if !ok(req.Id) {
+		return
+	}
+	req = req.Next
+	Log(req.Id) // 87: text
+}
+
+func replace(r *Req) *Req {
+	if r.Next != nil {
+		return r.Next
+	}
+	return r
+}
+
+func wholeStruct() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	*req = Req{Id: req.Note}
+	Log(req.Id) // 103: text
+}
+
+func otherField() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	req.Note = "x" + req.Kind
+	Log(req.Id) // 112: value
+}
+
+func readBeforeTheChange() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	id := req.Id
+	req.Id = req.Note
+	Log(id)     // 122: value
+	Log(req.Id) // 123: text
+}
+
+func readBeforeTheCheck() {
+	req := GetRequest()
+	id := req.Id
+	if !ok(req.Id) {
+		return
+	}
+	Log(id) // 132: value
+}
+
+func changedBetween() {
+	req := GetRequest()
+	id := req.Id
+	req.Id = "no text"
+	if !ok(req.Id) {
+		return
+	}
+	Log(id) // 142: text
+}
+
+func normalised() {
+	req := GetRequest()
+	id := strings.TrimSpace(req.Id)
+	if !ok(id) {
+		return
+	}
+	Log(id)     // 151: value
+	Log(req.Id) // 152: text
+}
+
+func pointerToField() {
+	req := GetRequest()
+	p := &req.Id
+	if !ok(req.Id) {
+		return
+	}
+	*p = req.Note
+	Log(req.Id) // 162: text
+}
+
+func elements() {
+	req := GetRequest()
+	for _, id := range req.Ids {
+		if !ok(id) {
+			return
+		}
+	}
+	Log(req.Ids[0]) // 172: text
+}
+
+func swap() {
+	a, b := GetRequest(), GetRequest()
+	if !ok(a.Id) {
+		return
+	}
+	a, b = b, a
+	Log(a.Id) // 181: text
+	Log(b.Id) // 182: value
+}
+
+func deferred() {
+	req := GetRequest()
+	if !ok(req.Id) {
+		return
+	}
+	defer func() { Log(req.Id) }() // 190: text
+	req.Id = req.Note
+}
+
+func main() {
+	stored()
+	storedByCall()
+	storedByOtherName()
+	storedOnOneWay()
+	storedByClosure()
+	storedByGoroutine()
+	otherObject()
+	wholeStruct()
+	otherField()
+	readBeforeTheChange()
+	readBeforeTheCheck()
+	changedBetween()
+	normalised()
+	pointerToField()
+	elements()
+	swap()
+	deferred()
+	fmt.Println()
+}

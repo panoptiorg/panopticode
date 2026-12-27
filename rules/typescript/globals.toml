@@ -1,0 +1,38 @@
+# Functions that each program has without an import, in a browser and in Node.js.
+
+# console.log(...values): argument 0 is the list of the values.
+[[sink]]
+callee = "console.log"
+arg = 0
+path = "{}"
+class = "log"
+
+[[sink]]
+callee = "console.error"
+arg = 0
+path = "{}"
+class = "log"
+
+[[sink]]
+callee = "console.warn"
+arg = 0
+path = "{}"
+class = "log"
+
+[[sink]]
+callee = "console.info"
+arg = 0
+path = "{}"
+class = "log"
+
+[[sink]]
+callee = "console.debug"
+arg = 0
+path = "{}"
+class = "log"
+
+# fetch(address, options)
+[[sink]]
+callee = "fetch"
+arg = 0
+class = "http"

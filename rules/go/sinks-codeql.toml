@@ -1,0 +1,4431 @@
+# Ends of the standard library and of public libraries, from the models of CodeQL.
+# The rows are made from the Go models of https://github.com/github/codeql. MIT License, Copyright (c) GitHub, Inc.: see LICENSE-codeql.
+# The comment above a row names the model file and the line. Functions that another file of this folder describes are left out.
+# A name without a major version counts for each version of the module (`every_version`).
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+every_version = true
+
+# ---- database/sql/driver ----
+
+# database.sql.driver.model.yml:16
+[[sink]]
+callee = "(database/sql/driver.Conn).Prepare"
+arg = 1
+class = "sql"
+
+# database.sql.driver.model.yml:17
+[[sink]]
+callee = "(database/sql/driver.ConnPrepareContext).PrepareContext"
+arg = 2
+class = "sql"
+
+# database.sql.driver.model.yml:14
+[[sink]]
+callee = "(database/sql/driver.Execer).Exec"
+arg = 1
+class = "sql"
+
+# database.sql.driver.model.yml:15
+[[sink]]
+callee = "(database/sql/driver.ExecerContext).ExecContext"
+arg = 2
+class = "sql"
+
+# database.sql.driver.model.yml:18
+[[sink]]
+callee = "(database/sql/driver.Queryer).Query"
+arg = 1
+class = "sql"
+
+# database.sql.driver.model.yml:19
+[[sink]]
+callee = "(database/sql/driver.QueryerContext).QueryContext"
+arg = 2
+class = "sql"
+
+# ---- cloud.google.com/go/bigquery ----
+
+# cloud.google.com.go.bigquery.model.yml:6
+[[sink]]
+callee = "(cloud.google.com/go/bigquery.Client).Query"
+arg = 1
+class = "sql"
+
+# ---- github.com/astaxie/beego ----
+
+# github.com.beego.beego.server.web.model.yml:27
+[[sink]]
+callee = "(github.com/astaxie/beego.Controller).SaveToFile"
+arg = 2
+class = "file"
+
+# github.com.beego.beego.server.web.model.yml:29
+[[sink]]
+callee = "(github.com/astaxie/beego.FileSystem).Open"
+arg = 1
+class = "file"
+
+# github.com.beego.beego.server.web.model.yml:14
+[[sink]]
+callee = "github.com/astaxie/beego.Alert"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:15
+[[sink]]
+callee = "github.com/astaxie/beego.Critical"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:16
+[[sink]]
+callee = "github.com/astaxie/beego.Debug"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:17
+[[sink]]
+callee = "github.com/astaxie/beego.Emergency"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:18
+[[sink]]
+callee = "github.com/astaxie/beego.Error"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:19
+[[sink]]
+callee = "github.com/astaxie/beego.Info"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:20
+[[sink]]
+callee = "github.com/astaxie/beego.Informational"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:21
+[[sink]]
+callee = "github.com/astaxie/beego.Notice"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:22
+[[sink]]
+callee = "github.com/astaxie/beego.Trace"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:26
+[[sink]]
+callee = "github.com/astaxie/beego.Walk"
+arg = 1
+class = "file"
+
+# github.com.beego.beego.server.web.model.yml:23
+[[sink]]
+callee = "github.com/astaxie/beego.Warn"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:24
+[[sink]]
+callee = "github.com/astaxie/beego.Warning"
+arg = 0
+path = "[]"
+class = "log"
+
+# ---- github.com/astaxie/beego/context ----
+
+# github.com.beego.beego.server.web.context.model.yml:14
+[[sink]]
+callee = "(github.com/astaxie/beego/context.BeegoOutput).Download"
+arg = 1
+class = "file"
+
+# ---- github.com/astaxie/beego/logs ----
+
+# github.com.beego.beego.core.logs.model.yml:24
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Alert"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:24
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Alert"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:25
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Critical"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:25
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Critical"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:26
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Debug"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:26
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Debug"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:27
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Emergency"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:27
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Emergency"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:28
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Error"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:28
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Error"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:29
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Info"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:29
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Info"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:30
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Informational"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:30
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Informational"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:31
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Notice"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:31
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Notice"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:32
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Trace"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:32
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Trace"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:33
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Warn"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:33
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Warn"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:34
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Warning"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:34
+[[sink]]
+callee = "(github.com/astaxie/beego/logs.BeeLogger).Warning"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:13
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Alert"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:13
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Alert"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:14
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Critical"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:14
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Critical"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:15
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Debug"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:15
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Debug"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:16
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Emergency"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:16
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Emergency"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:17
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Error"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:17
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Error"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:18
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Info"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:18
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Info"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:19
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Informational"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:19
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Informational"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:20
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Notice"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:20
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Notice"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:21
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Trace"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:21
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Trace"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:22
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Warn"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:22
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Warn"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:23
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Warning"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:23
+[[sink]]
+callee = "github.com/astaxie/beego/logs.Warning"
+arg = 1
+path = "[]"
+class = "log"
+
+# ---- github.com/astaxie/beego/orm ----
+
+# github.com.beego.beego.client.orm.model.yml:30
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.Condition).Raw"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:31
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.DB).Exec"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:32
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.DB).ExecContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:33
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.DB).Prepare"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:34
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.DB).PrepareContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:35
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.DB).Query"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:36
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.DB).QueryContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:37
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.DB).QueryRow"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:38
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.DB).QueryRowContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:39
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.Ormer).Raw"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:40
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).And"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:41
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).Delete"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:42
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).From"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:43
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).GroupBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:44
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).Having"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:45
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).In"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:46
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).InnerJoin"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:47
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).InsertInto"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:47
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).InsertInto"
+arg = 2
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:48
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).LeftJoin"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:49
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).On"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:50
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).Or"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:51
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).OrderBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:52
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).RightJoin"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:53
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).Select"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:54
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).Set"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:55
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).Subquery"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:55
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).Subquery"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:56
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).Update"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:57
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).Values"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:58
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QueryBuilder).Where"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:59
+[[sink]]
+callee = "(github.com/astaxie/beego/orm.QuerySeter).FilterRaw"
+arg = 2
+class = "sql"
+
+# ---- github.com/astaxie/beego/utils ----
+
+# github.com.beego.beego.core.utils.model.yml:13
+[[sink]]
+callee = "github.com/astaxie/beego/utils.Display"
+arg = 0
+path = "[]"
+class = "log"
+
+# ---- github.com/beego/beego ----
+
+# github.com.beego.beego.server.web.model.yml:27
+[[sink]]
+callee = "(github.com/beego/beego.Controller).SaveToFile"
+arg = 2
+class = "file"
+
+# github.com.beego.beego.server.web.model.yml:29
+[[sink]]
+callee = "(github.com/beego/beego.FileSystem).Open"
+arg = 1
+class = "file"
+
+# github.com.beego.beego.server.web.model.yml:14
+[[sink]]
+callee = "github.com/beego/beego.Alert"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:15
+[[sink]]
+callee = "github.com/beego/beego.Critical"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:16
+[[sink]]
+callee = "github.com/beego/beego.Debug"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:17
+[[sink]]
+callee = "github.com/beego/beego.Emergency"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:18
+[[sink]]
+callee = "github.com/beego/beego.Error"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:19
+[[sink]]
+callee = "github.com/beego/beego.Info"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:20
+[[sink]]
+callee = "github.com/beego/beego.Informational"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:21
+[[sink]]
+callee = "github.com/beego/beego.Notice"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:22
+[[sink]]
+callee = "github.com/beego/beego.Trace"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:26
+[[sink]]
+callee = "github.com/beego/beego.Walk"
+arg = 1
+class = "file"
+
+# github.com.beego.beego.server.web.model.yml:23
+[[sink]]
+callee = "github.com/beego/beego.Warn"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.server.web.model.yml:24
+[[sink]]
+callee = "github.com/beego/beego.Warning"
+arg = 0
+path = "[]"
+class = "log"
+
+# ---- github.com/beego/beego/client/orm ----
+
+# github.com.beego.beego.client.orm.model.yml:30
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.Condition).Raw"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:31
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.DB).Exec"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:32
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.DB).ExecContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:33
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.DB).Prepare"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:34
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.DB).PrepareContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:35
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.DB).Query"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:36
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.DB).QueryContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:37
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.DB).QueryRow"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:38
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.DB).QueryRowContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:39
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.DML).Raw"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:40
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).And"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:41
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).Delete"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:42
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).From"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:43
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).GroupBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:44
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).Having"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:45
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).In"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:46
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).InnerJoin"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:47
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).InsertInto"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:47
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).InsertInto"
+arg = 2
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:48
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).LeftJoin"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:49
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).On"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:50
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).Or"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:51
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).OrderBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:52
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).RightJoin"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:53
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).Select"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:54
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).Set"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:55
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).Subquery"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:55
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).Subquery"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:56
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).Update"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:57
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).Values"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:58
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QueryBuilder).Where"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:59
+[[sink]]
+callee = "(github.com/beego/beego/client/orm.QuerySeter).FilterRaw"
+arg = 2
+class = "sql"
+
+# ---- github.com/beego/beego/context ----
+
+# github.com.beego.beego.server.web.context.model.yml:14
+[[sink]]
+callee = "(github.com/beego/beego/context.BeegoOutput).Download"
+arg = 1
+class = "file"
+
+# ---- github.com/beego/beego/core/logs ----
+
+# github.com.beego.beego.core.logs.model.yml:24
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Alert"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:24
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Alert"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:25
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Critical"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:25
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Critical"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:26
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Debug"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:26
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Debug"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:27
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Emergency"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:27
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Emergency"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:28
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Error"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:28
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Error"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:29
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Info"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:29
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Info"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:30
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Informational"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:30
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Informational"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:31
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Notice"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:31
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Notice"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:32
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Trace"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:32
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Trace"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:33
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Warn"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:33
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Warn"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:34
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Warning"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:34
+[[sink]]
+callee = "(github.com/beego/beego/core/logs.BeeLogger).Warning"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:13
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Alert"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:13
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Alert"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:14
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Critical"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:14
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Critical"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:15
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Debug"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:15
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Debug"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:16
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Emergency"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:16
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Emergency"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:17
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Error"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:17
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Error"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:18
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Info"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:18
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Info"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:19
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Informational"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:19
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Informational"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:20
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Notice"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:20
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Notice"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:21
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Trace"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:21
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Trace"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:22
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Warn"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:22
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Warn"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:23
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Warning"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:23
+[[sink]]
+callee = "github.com/beego/beego/core/logs.Warning"
+arg = 1
+path = "[]"
+class = "log"
+
+# ---- github.com/beego/beego/core/utils ----
+
+# github.com.beego.beego.core.utils.model.yml:13
+[[sink]]
+callee = "github.com/beego/beego/core/utils.Display"
+arg = 0
+path = "[]"
+class = "log"
+
+# ---- github.com/beego/beego/logs ----
+
+# github.com.beego.beego.core.logs.model.yml:24
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Alert"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:24
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Alert"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:25
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Critical"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:25
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Critical"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:26
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Debug"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:26
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Debug"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:27
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Emergency"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:27
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Emergency"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:28
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Error"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:28
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Error"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:29
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Info"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:29
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Info"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:30
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Informational"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:30
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Informational"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:31
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Notice"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:31
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Notice"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:32
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Trace"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:32
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Trace"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:33
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Warn"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:33
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Warn"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:34
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Warning"
+arg = 1
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:34
+[[sink]]
+callee = "(github.com/beego/beego/logs.BeeLogger).Warning"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:13
+[[sink]]
+callee = "github.com/beego/beego/logs.Alert"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:13
+[[sink]]
+callee = "github.com/beego/beego/logs.Alert"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:14
+[[sink]]
+callee = "github.com/beego/beego/logs.Critical"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:14
+[[sink]]
+callee = "github.com/beego/beego/logs.Critical"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:15
+[[sink]]
+callee = "github.com/beego/beego/logs.Debug"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:15
+[[sink]]
+callee = "github.com/beego/beego/logs.Debug"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:16
+[[sink]]
+callee = "github.com/beego/beego/logs.Emergency"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:16
+[[sink]]
+callee = "github.com/beego/beego/logs.Emergency"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:17
+[[sink]]
+callee = "github.com/beego/beego/logs.Error"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:17
+[[sink]]
+callee = "github.com/beego/beego/logs.Error"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:18
+[[sink]]
+callee = "github.com/beego/beego/logs.Info"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:18
+[[sink]]
+callee = "github.com/beego/beego/logs.Info"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:19
+[[sink]]
+callee = "github.com/beego/beego/logs.Informational"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:19
+[[sink]]
+callee = "github.com/beego/beego/logs.Informational"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:20
+[[sink]]
+callee = "github.com/beego/beego/logs.Notice"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:20
+[[sink]]
+callee = "github.com/beego/beego/logs.Notice"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:21
+[[sink]]
+callee = "github.com/beego/beego/logs.Trace"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:21
+[[sink]]
+callee = "github.com/beego/beego/logs.Trace"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:22
+[[sink]]
+callee = "github.com/beego/beego/logs.Warn"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:22
+[[sink]]
+callee = "github.com/beego/beego/logs.Warn"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:23
+[[sink]]
+callee = "github.com/beego/beego/logs.Warning"
+arg = 0
+class = "log"
+
+# github.com.beego.beego.core.logs.model.yml:23
+[[sink]]
+callee = "github.com/beego/beego/logs.Warning"
+arg = 1
+path = "[]"
+class = "log"
+
+# ---- github.com/beego/beego/orm ----
+
+# github.com.beego.beego.client.orm.model.yml:30
+[[sink]]
+callee = "(github.com/beego/beego/orm.Condition).Raw"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:31
+[[sink]]
+callee = "(github.com/beego/beego/orm.DB).Exec"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:32
+[[sink]]
+callee = "(github.com/beego/beego/orm.DB).ExecContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:33
+[[sink]]
+callee = "(github.com/beego/beego/orm.DB).Prepare"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:34
+[[sink]]
+callee = "(github.com/beego/beego/orm.DB).PrepareContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:35
+[[sink]]
+callee = "(github.com/beego/beego/orm.DB).Query"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:36
+[[sink]]
+callee = "(github.com/beego/beego/orm.DB).QueryContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:37
+[[sink]]
+callee = "(github.com/beego/beego/orm.DB).QueryRow"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:38
+[[sink]]
+callee = "(github.com/beego/beego/orm.DB).QueryRowContext"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:39
+[[sink]]
+callee = "(github.com/beego/beego/orm.Ormer).Raw"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:40
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).And"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:41
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).Delete"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:42
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).From"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:43
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).GroupBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:44
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).Having"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:45
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).In"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:46
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).InnerJoin"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:47
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).InsertInto"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:47
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).InsertInto"
+arg = 2
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:48
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).LeftJoin"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:49
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).On"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:50
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).Or"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:51
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).OrderBy"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:52
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).RightJoin"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:53
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).Select"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:54
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).Set"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:55
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).Subquery"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:55
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).Subquery"
+arg = 2
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:56
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).Update"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:57
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).Values"
+arg = 1
+path = "[]"
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:58
+[[sink]]
+callee = "(github.com/beego/beego/orm.QueryBuilder).Where"
+arg = 1
+class = "sql"
+
+# github.com.beego.beego.client.orm.model.yml:59
+[[sink]]
+callee = "(github.com/beego/beego/orm.QuerySeter).FilterRaw"
+arg = 2
+class = "sql"
+
+# ---- github.com/beego/beego/server/web ----
+
+# github.com.beego.beego.server.web.model.yml:27
+[[sink]]
+callee = "(github.com/beego/beego/server/web.Controller).SaveToFile"
+arg = 2
+class = "file"
+
+# github.com.beego.beego.server.web.model.yml:28
+[[sink]]
+callee = "(github.com/beego/beego/server/web.Controller).SaveToFileWithBuffer"
+arg = 2
+class = "file"
+
+# github.com.beego.beego.server.web.model.yml:29
+[[sink]]
+callee = "(github.com/beego/beego/server/web.FileSystem).Open"
+arg = 1
+class = "file"
+
+# github.com.beego.beego.server.web.model.yml:26
+[[sink]]
+callee = "github.com/beego/beego/server/web.Walk"
+arg = 1
+class = "file"
+
+# ---- github.com/beego/beego/server/web/context ----
+
+# github.com.beego.beego.server.web.context.model.yml:14
+[[sink]]
+callee = "(github.com/beego/beego/server/web/context.BeegoOutput).Download"
+arg = 1
+class = "file"
+
+# ---- github.com/beego/beego/utils ----
+
+# github.com.beego.beego.core.utils.model.yml:13
+[[sink]]
+callee = "github.com/beego/beego/utils.Display"
+arg = 0
+path = "[]"
+class = "log"
+
+# ---- github.com/codeskyblue/go-sh ----
+
+# github.com.codeskyblue.go-sh.model.yml:7
+[[sink]]
+callee = "(github.com/codeskyblue/go-sh.Session).Call"
+arg = 1
+class = "exec"
+
+# github.com.codeskyblue.go-sh.model.yml:8
+[[sink]]
+callee = "(github.com/codeskyblue/go-sh.Session).Command"
+arg = 1
+class = "exec"
+
+# github.com.codeskyblue.go-sh.model.yml:6
+[[sink]]
+callee = "github.com/codeskyblue/go-sh.Command"
+arg = 0
+class = "exec"
+
+# ---- github.com/davecgh/go-spew/spew ----
+
+# github.com.davecgh.go-spew.spew.model.yml:6
+[[sink]]
+callee = "github.com/davecgh/go-spew/spew.Dump"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.davecgh.go-spew.spew.model.yml:12
+[[sink]]
+callee = "github.com/davecgh/go-spew/spew.Print"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.davecgh.go-spew.spew.model.yml:13
+[[sink]]
+callee = "github.com/davecgh/go-spew/spew.Printf"
+arg = 0
+class = "log"
+
+# github.com.davecgh.go-spew.spew.model.yml:13
+[[sink]]
+callee = "github.com/davecgh/go-spew/spew.Printf"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.davecgh.go-spew.spew.model.yml:14
+[[sink]]
+callee = "github.com/davecgh/go-spew/spew.Println"
+arg = 0
+path = "[]"
+class = "log"
+
+# ---- github.com/elazarl/goproxy ----
+
+# github.com.elazarl.goproxy.model.yml:6
+[[sink]]
+callee = "(github.com/elazarl/goproxy.ProxyCtx).Logf"
+arg = 1
+class = "log"
+
+# github.com.elazarl.goproxy.model.yml:6
+[[sink]]
+callee = "(github.com/elazarl/goproxy.ProxyCtx).Logf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.elazarl.goproxy.model.yml:7
+[[sink]]
+callee = "(github.com/elazarl/goproxy.ProxyCtx).Warnf"
+arg = 1
+class = "log"
+
+# github.com.elazarl.goproxy.model.yml:7
+[[sink]]
+callee = "(github.com/elazarl/goproxy.ProxyCtx).Warnf"
+arg = 2
+path = "[]"
+class = "log"
+
+# ---- github.com/gin-gonic/gin ----
+
+# github.com.gin-gonic.gin.model.yml:6
+[[sink]]
+callee = "(github.com/gin-gonic/gin.Context).File"
+arg = 1
+class = "file"
+
+# github.com.gin-gonic.gin.model.yml:7
+[[sink]]
+callee = "(github.com/gin-gonic/gin.Context).FileAttachment"
+arg = 1
+class = "file"
+
+# github.com.gin-gonic.gin.model.yml:8
+[[sink]]
+callee = "(github.com/gin-gonic/gin.Context).SaveUploadedFile"
+arg = 2
+class = "file"
+
+# ---- github.com/go-xorm/xorm ----
+
+# xorm.io.xorm.model.yml:12
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).Alias"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:15
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).GroupBy"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:16
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).Having"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:17
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).In"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:18
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).Join"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:18
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).Join"
+arg = 2
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:18
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).Join"
+arg = 3
+class = "sql"
+
+# xorm.io.xorm.model.yml:19
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).NotIn"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:21
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).OrderBy"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:25
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).SQL"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:23
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).Select"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:24
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).SetExpr"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:26
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).Sum"
+arg = 2
+class = "sql"
+
+# xorm.io.xorm.model.yml:28
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).SumInt"
+arg = 2
+class = "sql"
+
+# xorm.io.xorm.model.yml:27
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).Sums"
+arg = 2
+path = "[]"
+class = "sql"
+
+# xorm.io.xorm.model.yml:29
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).SumsInt"
+arg = 2
+path = "[]"
+class = "sql"
+
+# xorm.io.xorm.model.yml:30
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Engine).Where"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:31
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).Alias"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:32
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).And"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:34
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).GroupBy"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:35
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).Having"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:36
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).In"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:37
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).Join"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:37
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).Join"
+arg = 2
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:37
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).Join"
+arg = 3
+class = "sql"
+
+# xorm.io.xorm.model.yml:38
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).NotIn"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:39
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).Or"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:40
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).OrderBy"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:44
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).SQL"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:42
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).Select"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:43
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).SetExpr"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:45
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).Sum"
+arg = 2
+class = "sql"
+
+# xorm.io.xorm.model.yml:47
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).SumInt"
+arg = 2
+class = "sql"
+
+# xorm.io.xorm.model.yml:46
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).Sums"
+arg = 2
+path = "[]"
+class = "sql"
+
+# xorm.io.xorm.model.yml:48
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).SumsInt"
+arg = 2
+path = "[]"
+class = "sql"
+
+# xorm.io.xorm.model.yml:49
+[[sink]]
+callee = "(github.com/go-xorm/xorm.Session).Where"
+arg = 1
+class = "sql"
+text_only = true
+
+# ---- github.com/gofiber/fiber ----
+
+# github.com.gofiber.fiber.model.yml:8
+[[sink]]
+callee = "(github.com/gofiber/fiber.Ctx).Download"
+arg = 1
+class = "file"
+
+# github.com.gofiber.fiber.model.yml:9
+[[sink]]
+callee = "(github.com/gofiber/fiber.Ctx).SaveFile"
+arg = 2
+class = "file"
+
+# github.com.gofiber.fiber.model.yml:10
+[[sink]]
+callee = "(github.com/gofiber/fiber.Ctx).SaveFileToStorage"
+arg = 2
+class = "file"
+
+# github.com.gofiber.fiber.model.yml:7
+[[sink]]
+callee = "(github.com/gofiber/fiber.Ctx).SendFile"
+arg = 1
+class = "file"
+
+# ---- github.com/gogf/gf/database/gdb ----
+
+# github.com.gogf.gf.database.gdb.model.yml:7
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoCommit"
+arg = 3
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:8
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoExec"
+arg = 3
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:9
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoGetAll"
+arg = 3
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:11
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoPrepare"
+arg = 3
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:10
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).DoQuery"
+arg = 3
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:12
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).Exec"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:13
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetAll"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:14
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetArray"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:15
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetCount"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:16
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetOne"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:17
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetScan"
+arg = 2
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:18
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetStruct"
+arg = 2
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:19
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetStructs"
+arg = 2
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:20
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).GetValue"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:21
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).Prepare"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:22
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).Query"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:23
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.Core).Raw"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:24
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoCommit"
+arg = 3
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:25
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoExec"
+arg = 3
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:26
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoGetAll"
+arg = 3
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:28
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoPrepare"
+arg = 3
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:27
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).DoQuery"
+arg = 3
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:29
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).Exec"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:30
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetAll"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:31
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetArray"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:32
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetCount"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:33
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetOne"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:34
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetScan"
+arg = 2
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:37
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).GetValue"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:38
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).Prepare"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:39
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).Query"
+arg = 1
+class = "sql"
+
+# github.com.gogf.gf.database.gdb.model.yml:40
+[[sink]]
+callee = "(github.com/gogf/gf/database/gdb.DB).Raw"
+arg = 1
+class = "sql"
+
+# ---- github.com/golang/glog ----
+
+# github.com.golang.glog.model.yml:85
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).Info"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:86
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).InfoContext"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:87
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).InfoContextDepth"
+arg = 3
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:88
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).InfoContextDepthf"
+arg = 3
+class = "log"
+
+# github.com.golang.glog.model.yml:88
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).InfoContextDepthf"
+arg = 4
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:89
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).InfoContextf"
+arg = 2
+class = "log"
+
+# github.com.golang.glog.model.yml:89
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).InfoContextf"
+arg = 3
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:90
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).InfoDepth"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:91
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).InfoDepthf"
+arg = 2
+class = "log"
+
+# github.com.golang.glog.model.yml:91
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).InfoDepthf"
+arg = 3
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:92
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).Infof"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:92
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).Infof"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:93
+[[sink]]
+callee = "(github.com/golang/glog.Verbose).Infoln"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:13
+[[sink]]
+callee = "github.com/golang/glog.Error"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:14
+[[sink]]
+callee = "github.com/golang/glog.ErrorContext"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:15
+[[sink]]
+callee = "github.com/golang/glog.ErrorContextDepth"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:16
+[[sink]]
+callee = "github.com/golang/glog.ErrorContextDepthf"
+arg = 2
+class = "log"
+
+# github.com.golang.glog.model.yml:16
+[[sink]]
+callee = "github.com/golang/glog.ErrorContextDepthf"
+arg = 3
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:17
+[[sink]]
+callee = "github.com/golang/glog.ErrorContextf"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:17
+[[sink]]
+callee = "github.com/golang/glog.ErrorContextf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:18
+[[sink]]
+callee = "github.com/golang/glog.ErrorDepth"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:19
+[[sink]]
+callee = "github.com/golang/glog.ErrorDepthf"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:19
+[[sink]]
+callee = "github.com/golang/glog.ErrorDepthf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:20
+[[sink]]
+callee = "github.com/golang/glog.Errorf"
+arg = 0
+class = "log"
+
+# github.com.golang.glog.model.yml:20
+[[sink]]
+callee = "github.com/golang/glog.Errorf"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:21
+[[sink]]
+callee = "github.com/golang/glog.Errorln"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:22
+[[sink]]
+callee = "github.com/golang/glog.Exit"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:23
+[[sink]]
+callee = "github.com/golang/glog.ExitContext"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:24
+[[sink]]
+callee = "github.com/golang/glog.ExitContextDepth"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:25
+[[sink]]
+callee = "github.com/golang/glog.ExitContextDepthf"
+arg = 2
+class = "log"
+
+# github.com.golang.glog.model.yml:25
+[[sink]]
+callee = "github.com/golang/glog.ExitContextDepthf"
+arg = 3
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:26
+[[sink]]
+callee = "github.com/golang/glog.ExitContextf"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:26
+[[sink]]
+callee = "github.com/golang/glog.ExitContextf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:27
+[[sink]]
+callee = "github.com/golang/glog.ExitDepth"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:28
+[[sink]]
+callee = "github.com/golang/glog.ExitDepthf"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:28
+[[sink]]
+callee = "github.com/golang/glog.ExitDepthf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:29
+[[sink]]
+callee = "github.com/golang/glog.Exitf"
+arg = 0
+class = "log"
+
+# github.com.golang.glog.model.yml:29
+[[sink]]
+callee = "github.com/golang/glog.Exitf"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:30
+[[sink]]
+callee = "github.com/golang/glog.Exitln"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:31
+[[sink]]
+callee = "github.com/golang/glog.Fatal"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:32
+[[sink]]
+callee = "github.com/golang/glog.FatalContext"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:33
+[[sink]]
+callee = "github.com/golang/glog.FatalContextDepth"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:34
+[[sink]]
+callee = "github.com/golang/glog.FatalContextDepthf"
+arg = 2
+class = "log"
+
+# github.com.golang.glog.model.yml:34
+[[sink]]
+callee = "github.com/golang/glog.FatalContextDepthf"
+arg = 3
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:35
+[[sink]]
+callee = "github.com/golang/glog.FatalContextf"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:35
+[[sink]]
+callee = "github.com/golang/glog.FatalContextf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:36
+[[sink]]
+callee = "github.com/golang/glog.FatalDepth"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:37
+[[sink]]
+callee = "github.com/golang/glog.FatalDepthf"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:37
+[[sink]]
+callee = "github.com/golang/glog.FatalDepthf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:38
+[[sink]]
+callee = "github.com/golang/glog.Fatalf"
+arg = 0
+class = "log"
+
+# github.com.golang.glog.model.yml:38
+[[sink]]
+callee = "github.com/golang/glog.Fatalf"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:39
+[[sink]]
+callee = "github.com/golang/glog.Fatalln"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:40
+[[sink]]
+callee = "github.com/golang/glog.Info"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:41
+[[sink]]
+callee = "github.com/golang/glog.InfoContext"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:42
+[[sink]]
+callee = "github.com/golang/glog.InfoContextDepth"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:43
+[[sink]]
+callee = "github.com/golang/glog.InfoContextDepthf"
+arg = 2
+class = "log"
+
+# github.com.golang.glog.model.yml:43
+[[sink]]
+callee = "github.com/golang/glog.InfoContextDepthf"
+arg = 3
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:44
+[[sink]]
+callee = "github.com/golang/glog.InfoContextf"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:44
+[[sink]]
+callee = "github.com/golang/glog.InfoContextf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:45
+[[sink]]
+callee = "github.com/golang/glog.InfoDepth"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:46
+[[sink]]
+callee = "github.com/golang/glog.InfoDepthf"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:46
+[[sink]]
+callee = "github.com/golang/glog.InfoDepthf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:47
+[[sink]]
+callee = "github.com/golang/glog.Infof"
+arg = 0
+class = "log"
+
+# github.com.golang.glog.model.yml:47
+[[sink]]
+callee = "github.com/golang/glog.Infof"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:48
+[[sink]]
+callee = "github.com/golang/glog.Infoln"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:49
+[[sink]]
+callee = "github.com/golang/glog.Warning"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:50
+[[sink]]
+callee = "github.com/golang/glog.WarningContext"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:51
+[[sink]]
+callee = "github.com/golang/glog.WarningContextDepth"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:52
+[[sink]]
+callee = "github.com/golang/glog.WarningContextDepthf"
+arg = 2
+class = "log"
+
+# github.com.golang.glog.model.yml:52
+[[sink]]
+callee = "github.com/golang/glog.WarningContextDepthf"
+arg = 3
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:53
+[[sink]]
+callee = "github.com/golang/glog.WarningContextf"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:53
+[[sink]]
+callee = "github.com/golang/glog.WarningContextf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:54
+[[sink]]
+callee = "github.com/golang/glog.WarningDepth"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:55
+[[sink]]
+callee = "github.com/golang/glog.WarningDepthf"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:55
+[[sink]]
+callee = "github.com/golang/glog.WarningDepthf"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:56
+[[sink]]
+callee = "github.com/golang/glog.Warningf"
+arg = 0
+class = "log"
+
+# github.com.golang.glog.model.yml:56
+[[sink]]
+callee = "github.com/golang/glog.Warningf"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:57
+[[sink]]
+callee = "github.com/golang/glog.Warningln"
+arg = 0
+path = "[]"
+class = "log"
+
+# ---- github.com/jinzhu/gorm ----
+
+# gorm.io.gorm.model.yml:42
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Exec"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:39
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Group"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:40
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Having"
+arg = 1
+class = "sql"
+text_only = true
+
+# gorm.io.gorm.model.yml:41
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Joins"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:35
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Not"
+arg = 1
+class = "sql"
+text_only = true
+
+# gorm.io.gorm.model.yml:36
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Or"
+arg = 1
+class = "sql"
+text_only = true
+
+# gorm.io.gorm.model.yml:34
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Order"
+arg = 1
+class = "sql"
+text_only = true
+
+# gorm.io.gorm.model.yml:44
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Pluck"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:33
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Raw"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:37
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Select"
+arg = 1
+class = "sql"
+text_only = true
+
+# gorm.io.gorm.model.yml:38
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Table"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:32
+[[sink]]
+callee = "(github.com/jinzhu/gorm.DB).Where"
+arg = 1
+class = "sql"
+text_only = true
+
+# ---- github.com/kataras/iris/context ----
+
+# github.com.kataras.iris.context.model.yml:17
+[[sink]]
+callee = "(github.com/kataras/iris/context.Context).SaveFormFile"
+arg = 2
+class = "file"
+
+# github.com.kataras.iris.context.model.yml:12
+[[sink]]
+callee = "(github.com/kataras/iris/context.Context).SendFile"
+arg = 1
+class = "file"
+
+# github.com.kataras.iris.context.model.yml:14
+[[sink]]
+callee = "(github.com/kataras/iris/context.Context).SendFileWithRate"
+arg = 1
+class = "file"
+
+# github.com.kataras.iris.context.model.yml:13
+[[sink]]
+callee = "(github.com/kataras/iris/context.Context).ServeFile"
+arg = 1
+class = "file"
+
+# github.com.kataras.iris.context.model.yml:15
+[[sink]]
+callee = "(github.com/kataras/iris/context.Context).ServeFileWithRate"
+arg = 1
+class = "file"
+
+# github.com.kataras.iris.context.model.yml:16
+[[sink]]
+callee = "(github.com/kataras/iris/context.Context).UploadFormFiles"
+arg = 1
+class = "file"
+
+# ---- github.com/labstack/echo ----
+
+# github.com.labstack.echo.model.yml:7
+[[sink]]
+callee = "(github.com/labstack/echo.Context).Attachment"
+arg = 1
+class = "file"
+
+# github.com.labstack.echo.model.yml:8
+[[sink]]
+callee = "(github.com/labstack/echo.Context).File"
+arg = 1
+class = "file"
+
+# ---- github.com/revel/revel ----
+
+# github.com.revel.revel.model.yml:44
+[[sink]]
+callee = "(github.com/revel/revel.Controller).RenderFileName"
+arg = 1
+class = "file"
+
+# ---- github.com/rqlite/gorqlite ----
+
+# github.com.rqlite.gorqlite.model.yml:25
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).Query"
+arg = 1
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:26
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryContext"
+arg = 2
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:27
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryOne"
+arg = 1
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:28
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryOneContext"
+arg = 2
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:29
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryOneParameterized"
+arg = 1
+path = "<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:30
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryOneParameterizedContext"
+arg = 2
+path = "<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:31
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryParameterized"
+arg = 1
+path = "[].<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:32
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueryParameterizedContext"
+arg = 2
+path = "[].<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:33
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).Queue"
+arg = 1
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:34
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueContext"
+arg = 2
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:35
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueOne"
+arg = 1
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:36
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueOneContext"
+arg = 2
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:37
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueOneParameterized"
+arg = 1
+path = "<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:38
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueOneParameterizedContext"
+arg = 2
+path = "<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:39
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueParameterized"
+arg = 1
+path = "[].<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:40
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).QueueParameterizedContext"
+arg = 2
+path = "[].<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:41
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).Write"
+arg = 1
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:42
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteContext"
+arg = 2
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:43
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteOne"
+arg = 1
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:44
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteOneContext"
+arg = 2
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:45
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteOneParameterized"
+arg = 1
+path = "<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:46
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteOneParameterizedContext"
+arg = 2
+path = "<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:47
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteParameterized"
+arg = 1
+path = "[].<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# github.com.rqlite.gorqlite.model.yml:48
+[[sink]]
+callee = "(github.com/rqlite/gorqlite.Connection).WriteParameterizedContext"
+arg = 2
+path = "[].<github.com/rqlite/gorqlite.ParameterizedStatement#Query>"
+class = "sql"
+
+# ---- github.com/spf13/afero ----
+
+# github.com.spf13.afero.model.yml:6
+[[sink]]
+callee = "(github.com/spf13/afero.HttpFs).Create"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:7
+[[sink]]
+callee = "(github.com/spf13/afero.HttpFs).Open"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:8
+[[sink]]
+callee = "(github.com/spf13/afero.HttpFs).OpenFile"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:9
+[[sink]]
+callee = "(github.com/spf13/afero.HttpFs).Remove"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:10
+[[sink]]
+callee = "(github.com/spf13/afero.HttpFs).RemoveAll"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:18
+[[sink]]
+callee = "(github.com/spf13/afero.OsFs).Create"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:24
+[[sink]]
+callee = "(github.com/spf13/afero.OsFs).Mkdir"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:25
+[[sink]]
+callee = "(github.com/spf13/afero.OsFs).MkdirAll"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:19
+[[sink]]
+callee = "(github.com/spf13/afero.OsFs).Open"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:20
+[[sink]]
+callee = "(github.com/spf13/afero.OsFs).OpenFile"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:21
+[[sink]]
+callee = "(github.com/spf13/afero.OsFs).ReadlinkIfPossible"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:22
+[[sink]]
+callee = "(github.com/spf13/afero.OsFs).Remove"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:23
+[[sink]]
+callee = "(github.com/spf13/afero.OsFs).RemoveAll"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:26
+[[sink]]
+callee = "(github.com/spf13/afero.ReadOnlyFs).Create"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:31
+[[sink]]
+callee = "(github.com/spf13/afero.ReadOnlyFs).Mkdir"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:32
+[[sink]]
+callee = "(github.com/spf13/afero.ReadOnlyFs).MkdirAll"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:27
+[[sink]]
+callee = "(github.com/spf13/afero.ReadOnlyFs).Open"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:28
+[[sink]]
+callee = "(github.com/spf13/afero.ReadOnlyFs).OpenFile"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:29
+[[sink]]
+callee = "(github.com/spf13/afero.ReadOnlyFs).ReadDir"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:30
+[[sink]]
+callee = "(github.com/spf13/afero.ReadOnlyFs).ReadlinkIfPossible"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:33
+[[sink]]
+callee = "(github.com/spf13/afero.RegexpFs).Create"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:38
+[[sink]]
+callee = "(github.com/spf13/afero.RegexpFs).Mkdir"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:39
+[[sink]]
+callee = "(github.com/spf13/afero.RegexpFs).MkdirAll"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:34
+[[sink]]
+callee = "(github.com/spf13/afero.RegexpFs).Open"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:35
+[[sink]]
+callee = "(github.com/spf13/afero.RegexpFs).OpenFile"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:36
+[[sink]]
+callee = "(github.com/spf13/afero.RegexpFs).Remove"
+arg = 1
+class = "file"
+
+# github.com.spf13.afero.model.yml:37
+[[sink]]
+callee = "(github.com/spf13/afero.RegexpFs).RemoveAll"
+arg = 1
+class = "file"
+
+# ---- github.com/uptrace/bun ----
+
+# github.com.uptrace.bun.model.yml:24
+[[sink]]
+callee = "(github.com/uptrace/bun.AddColumnQuery).ColumnExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:25
+[[sink]]
+callee = "(github.com/uptrace/bun.AddColumnQuery).ModelTableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:26
+[[sink]]
+callee = "(github.com/uptrace/bun.AddColumnQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:28
+[[sink]]
+callee = "(github.com/uptrace/bun.Conn).ExecContext"
+arg = 2
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:29
+[[sink]]
+callee = "(github.com/uptrace/bun.Conn).NewRaw"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:34
+[[sink]]
+callee = "(github.com/uptrace/bun.Conn).QueryContext"
+arg = 2
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:35
+[[sink]]
+callee = "(github.com/uptrace/bun.Conn).QueryRowContext"
+arg = 2
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:37
+[[sink]]
+callee = "(github.com/uptrace/bun.CreateIndexQuery).ColumnExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:38
+[[sink]]
+callee = "(github.com/uptrace/bun.CreateIndexQuery).ModelTableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:39
+[[sink]]
+callee = "(github.com/uptrace/bun.CreateIndexQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:40
+[[sink]]
+callee = "(github.com/uptrace/bun.CreateIndexQuery).Where"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:41
+[[sink]]
+callee = "(github.com/uptrace/bun.CreateIndexQuery).WhereOr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:42
+[[sink]]
+callee = "(github.com/uptrace/bun.CreateTableQuery).ColumnExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:43
+[[sink]]
+callee = "(github.com/uptrace/bun.CreateTableQuery).ModelTableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:44
+[[sink]]
+callee = "(github.com/uptrace/bun.CreateTableQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:45
+[[sink]]
+callee = "(github.com/uptrace/bun.DB).Exec"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:46
+[[sink]]
+callee = "(github.com/uptrace/bun.DB).ExecContext"
+arg = 2
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:47
+[[sink]]
+callee = "(github.com/uptrace/bun.DB).NewRaw"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:48
+[[sink]]
+callee = "(github.com/uptrace/bun.DB).Prepare"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:51
+[[sink]]
+callee = "(github.com/uptrace/bun.DB).PrepareContext"
+arg = 2
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:49
+[[sink]]
+callee = "(github.com/uptrace/bun.DB).Query"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:52
+[[sink]]
+callee = "(github.com/uptrace/bun.DB).QueryContext"
+arg = 2
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:50
+[[sink]]
+callee = "(github.com/uptrace/bun.DB).QueryRow"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:53
+[[sink]]
+callee = "(github.com/uptrace/bun.DB).QueryRowContext"
+arg = 2
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:55
+[[sink]]
+callee = "(github.com/uptrace/bun.DeleteQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:56
+[[sink]]
+callee = "(github.com/uptrace/bun.DeleteQuery).Where"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:57
+[[sink]]
+callee = "(github.com/uptrace/bun.DeleteQuery).WhereOr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:58
+[[sink]]
+callee = "(github.com/uptrace/bun.DropColumnQuery).ColumnExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:59
+[[sink]]
+callee = "(github.com/uptrace/bun.DropColumnQuery).ModelTableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:60
+[[sink]]
+callee = "(github.com/uptrace/bun.DropColumnQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:61
+[[sink]]
+callee = "(github.com/uptrace/bun.DropTableQuery).ModelTableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:62
+[[sink]]
+callee = "(github.com/uptrace/bun.DropTableQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:63
+[[sink]]
+callee = "(github.com/uptrace/bun.InsertQuery).ColumnExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:64
+[[sink]]
+callee = "(github.com/uptrace/bun.InsertQuery).ModelTableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:65
+[[sink]]
+callee = "(github.com/uptrace/bun.InsertQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:66
+[[sink]]
+callee = "(github.com/uptrace/bun.InsertQuery).Where"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:67
+[[sink]]
+callee = "(github.com/uptrace/bun.InsertQuery).WhereOr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:68
+[[sink]]
+callee = "(github.com/uptrace/bun.MergeQuery).ModelTableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:69
+[[sink]]
+callee = "(github.com/uptrace/bun.MergeQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:71
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).ColumnExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:72
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).DistinctOn"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:73
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).For"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:74
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).GroupExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:75
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).Having"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:76
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).ModelTableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:77
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).OrderExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:78
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:79
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).Where"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:80
+[[sink]]
+callee = "(github.com/uptrace/bun.SelectQuery).WhereOr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:81
+[[sink]]
+callee = "(github.com/uptrace/bun.TruncateTableQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:82
+[[sink]]
+callee = "(github.com/uptrace/bun.UpdateQuery).ModelTableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:83
+[[sink]]
+callee = "(github.com/uptrace/bun.UpdateQuery).TableExpr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:84
+[[sink]]
+callee = "(github.com/uptrace/bun.UpdateQuery).Where"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:85
+[[sink]]
+callee = "(github.com/uptrace/bun.UpdateQuery).WhereOr"
+arg = 1
+class = "sql"
+
+# github.com.uptrace.bun.model.yml:23
+[[sink]]
+callee = "github.com/uptrace/bun.NewRawQuery"
+arg = 1
+class = "sql"
+
+# ---- github.com/valyala/fasthttp ----
+
+# github.com.valyala.fasthttp.model.yml:15
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Client).Get"
+arg = 2
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:16
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Client).GetDeadline"
+arg = 2
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:17
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Client).GetTimeout"
+arg = 2
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:18
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Client).Post"
+arg = 2
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:19
+[[sink]]
+callee = "(github.com/valyala/fasthttp.HostClient).Get"
+arg = 2
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:20
+[[sink]]
+callee = "(github.com/valyala/fasthttp.HostClient).GetDeadline"
+arg = 2
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:21
+[[sink]]
+callee = "(github.com/valyala/fasthttp.HostClient).GetTimeout"
+arg = 2
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:22
+[[sink]]
+callee = "(github.com/valyala/fasthttp.HostClient).Post"
+arg = 2
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:23
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).SetHost"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:24
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).SetHostBytes"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:25
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).SetRequestURI"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:26
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).SetRequestURIBytes"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:27
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Request).SetURI"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:38
+[[sink]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).SendFile"
+arg = 1
+class = "file"
+
+# github.com.valyala.fasthttp.model.yml:39
+[[sink]]
+callee = "(github.com/valyala/fasthttp.RequestCtx).SendFileBytes"
+arg = 1
+class = "file"
+
+# github.com.valyala.fasthttp.model.yml:40
+[[sink]]
+callee = "(github.com/valyala/fasthttp.Response).SendFile"
+arg = 1
+class = "file"
+
+# github.com.valyala.fasthttp.model.yml:28
+[[sink]]
+callee = "(github.com/valyala/fasthttp.TCPDialer).Dial"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:29
+[[sink]]
+callee = "(github.com/valyala/fasthttp.TCPDialer).DialDualStack"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:30
+[[sink]]
+callee = "(github.com/valyala/fasthttp.TCPDialer).DialDualStackTimeout"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:31
+[[sink]]
+callee = "(github.com/valyala/fasthttp.TCPDialer).DialTimeout"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:11
+[[sink]]
+callee = "github.com/valyala/fasthttp.Dial"
+arg = 0
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:12
+[[sink]]
+callee = "github.com/valyala/fasthttp.DialDualStack"
+arg = 0
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:13
+[[sink]]
+callee = "github.com/valyala/fasthttp.DialDualStackTimeout"
+arg = 0
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:14
+[[sink]]
+callee = "github.com/valyala/fasthttp.DialTimeout"
+arg = 0
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:7
+[[sink]]
+callee = "github.com/valyala/fasthttp.Get"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:8
+[[sink]]
+callee = "github.com/valyala/fasthttp.GetDeadline"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:9
+[[sink]]
+callee = "github.com/valyala/fasthttp.GetTimeout"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:10
+[[sink]]
+callee = "github.com/valyala/fasthttp.Post"
+arg = 1
+class = "http"
+
+# github.com.valyala.fasthttp.model.yml:33
+[[sink]]
+callee = "github.com/valyala/fasthttp.SaveMultipartFile"
+arg = 1
+class = "file"
+
+# github.com.valyala.fasthttp.model.yml:34
+[[sink]]
+callee = "github.com/valyala/fasthttp.ServeFile"
+arg = 1
+class = "file"
+
+# github.com.valyala.fasthttp.model.yml:35
+[[sink]]
+callee = "github.com/valyala/fasthttp.ServeFileBytes"
+arg = 1
+class = "file"
+
+# github.com.valyala.fasthttp.model.yml:36
+[[sink]]
+callee = "github.com/valyala/fasthttp.ServeFileBytesUncompressed"
+arg = 1
+class = "file"
+
+# github.com.valyala.fasthttp.model.yml:37
+[[sink]]
+callee = "github.com/valyala/fasthttp.ServeFileUncompressed"
+arg = 1
+class = "file"
+
+# ---- golang.org/x/crypto/ssh ----
+
+# golang.org.x.crypto.ssh.model.yml:6
+[[sink]]
+callee = "(golang.org/x/crypto/ssh.Session).CombinedOutput"
+arg = 1
+class = "exec"
+
+# golang.org.x.crypto.ssh.model.yml:7
+[[sink]]
+callee = "(golang.org/x/crypto/ssh.Session).Output"
+arg = 1
+class = "exec"
+
+# golang.org.x.crypto.ssh.model.yml:8
+[[sink]]
+callee = "(golang.org/x/crypto/ssh.Session).Run"
+arg = 1
+class = "exec"
+
+# golang.org.x.crypto.ssh.model.yml:9
+[[sink]]
+callee = "(golang.org/x/crypto/ssh.Session).Start"
+arg = 1
+class = "exec"
+
+# ---- gorm.io/gorm ----
+
+# gorm.io.gorm.model.yml:43
+[[sink]]
+callee = "(gorm.io/gorm.DB).Distinct"
+arg = 1
+path = "[]"
+class = "sql"
+
+# gorm.io.gorm.model.yml:42
+[[sink]]
+callee = "(gorm.io/gorm.DB).Exec"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:39
+[[sink]]
+callee = "(gorm.io/gorm.DB).Group"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:40
+[[sink]]
+callee = "(gorm.io/gorm.DB).Having"
+arg = 1
+class = "sql"
+text_only = true
+
+# gorm.io.gorm.model.yml:41
+[[sink]]
+callee = "(gorm.io/gorm.DB).Joins"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:35
+[[sink]]
+callee = "(gorm.io/gorm.DB).Not"
+arg = 1
+class = "sql"
+text_only = true
+
+# gorm.io.gorm.model.yml:36
+[[sink]]
+callee = "(gorm.io/gorm.DB).Or"
+arg = 1
+class = "sql"
+text_only = true
+
+# gorm.io.gorm.model.yml:34
+[[sink]]
+callee = "(gorm.io/gorm.DB).Order"
+arg = 1
+class = "sql"
+text_only = true
+
+# gorm.io.gorm.model.yml:44
+[[sink]]
+callee = "(gorm.io/gorm.DB).Pluck"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:33
+[[sink]]
+callee = "(gorm.io/gorm.DB).Raw"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:37
+[[sink]]
+callee = "(gorm.io/gorm.DB).Select"
+arg = 1
+class = "sql"
+text_only = true
+
+# gorm.io.gorm.model.yml:38
+[[sink]]
+callee = "(gorm.io/gorm.DB).Table"
+arg = 1
+class = "sql"
+
+# gorm.io.gorm.model.yml:32
+[[sink]]
+callee = "(gorm.io/gorm.DB).Where"
+arg = 1
+class = "sql"
+text_only = true
+
+# ---- k8s.io/klog ----
+
+# github.com.golang.glog.model.yml:58
+[[sink]]
+callee = "(k8s.io/klog.Verbose).Error"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:85
+[[sink]]
+callee = "(k8s.io/klog.Verbose).Info"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:90
+[[sink]]
+callee = "(k8s.io/klog.Verbose).InfoDepth"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:92
+[[sink]]
+callee = "(k8s.io/klog.Verbose).Infof"
+arg = 1
+class = "log"
+
+# github.com.golang.glog.model.yml:92
+[[sink]]
+callee = "(k8s.io/klog.Verbose).Infof"
+arg = 2
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:93
+[[sink]]
+callee = "(k8s.io/klog.Verbose).Infoln"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:13
+[[sink]]
+callee = "k8s.io/klog.Error"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:18
+[[sink]]
+callee = "k8s.io/klog.ErrorDepth"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:20
+[[sink]]
+callee = "k8s.io/klog.Errorf"
+arg = 0
+class = "log"
+
+# github.com.golang.glog.model.yml:20
+[[sink]]
+callee = "k8s.io/klog.Errorf"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:21
+[[sink]]
+callee = "k8s.io/klog.Errorln"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:22
+[[sink]]
+callee = "k8s.io/klog.Exit"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:27
+[[sink]]
+callee = "k8s.io/klog.ExitDepth"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:29
+[[sink]]
+callee = "k8s.io/klog.Exitf"
+arg = 0
+class = "log"
+
+# github.com.golang.glog.model.yml:29
+[[sink]]
+callee = "k8s.io/klog.Exitf"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:30
+[[sink]]
+callee = "k8s.io/klog.Exitln"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:31
+[[sink]]
+callee = "k8s.io/klog.Fatal"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:36
+[[sink]]
+callee = "k8s.io/klog.FatalDepth"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:38
+[[sink]]
+callee = "k8s.io/klog.Fatalf"
+arg = 0
+class = "log"
+
+# github.com.golang.glog.model.yml:38
+[[sink]]
+callee = "k8s.io/klog.Fatalf"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:39
+[[sink]]
+callee = "k8s.io/klog.Fatalln"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:40
+[[sink]]
+callee = "k8s.io/klog.Info"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:45
+[[sink]]
+callee = "k8s.io/klog.InfoDepth"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:47
+[[sink]]
+callee = "k8s.io/klog.Infof"
+arg = 0
+class = "log"
+
+# github.com.golang.glog.model.yml:47
+[[sink]]
+callee = "k8s.io/klog.Infof"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:48
+[[sink]]
+callee = "k8s.io/klog.Infoln"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:49
+[[sink]]
+callee = "k8s.io/klog.Warning"
+arg = 0
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:54
+[[sink]]
+callee = "k8s.io/klog.WarningDepth"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:56
+[[sink]]
+callee = "k8s.io/klog.Warningf"
+arg = 0
+class = "log"
+
+# github.com.golang.glog.model.yml:56
+[[sink]]
+callee = "k8s.io/klog.Warningf"
+arg = 1
+path = "[]"
+class = "log"
+
+# github.com.golang.glog.model.yml:57
+[[sink]]
+callee = "k8s.io/klog.Warningln"
+arg = 0
+path = "[]"
+class = "log"
+
+# ---- xorm.io/xorm ----
+
+# xorm.io.xorm.model.yml:12
+[[sink]]
+callee = "(xorm.io/xorm.Engine).Alias"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:15
+[[sink]]
+callee = "(xorm.io/xorm.Engine).GroupBy"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:16
+[[sink]]
+callee = "(xorm.io/xorm.Engine).Having"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:17
+[[sink]]
+callee = "(xorm.io/xorm.Engine).In"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:18
+[[sink]]
+callee = "(xorm.io/xorm.Engine).Join"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:18
+[[sink]]
+callee = "(xorm.io/xorm.Engine).Join"
+arg = 2
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:18
+[[sink]]
+callee = "(xorm.io/xorm.Engine).Join"
+arg = 3
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:19
+[[sink]]
+callee = "(xorm.io/xorm.Engine).NotIn"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:21
+[[sink]]
+callee = "(xorm.io/xorm.Engine).OrderBy"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:25
+[[sink]]
+callee = "(xorm.io/xorm.Engine).SQL"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:23
+[[sink]]
+callee = "(xorm.io/xorm.Engine).Select"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:24
+[[sink]]
+callee = "(xorm.io/xorm.Engine).SetExpr"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:26
+[[sink]]
+callee = "(xorm.io/xorm.Engine).Sum"
+arg = 2
+class = "sql"
+
+# xorm.io.xorm.model.yml:28
+[[sink]]
+callee = "(xorm.io/xorm.Engine).SumInt"
+arg = 2
+class = "sql"
+
+# xorm.io.xorm.model.yml:27
+[[sink]]
+callee = "(xorm.io/xorm.Engine).Sums"
+arg = 2
+path = "[]"
+class = "sql"
+
+# xorm.io.xorm.model.yml:29
+[[sink]]
+callee = "(xorm.io/xorm.Engine).SumsInt"
+arg = 2
+path = "[]"
+class = "sql"
+
+# xorm.io.xorm.model.yml:30
+[[sink]]
+callee = "(xorm.io/xorm.Engine).Where"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:31
+[[sink]]
+callee = "(xorm.io/xorm.Session).Alias"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:32
+[[sink]]
+callee = "(xorm.io/xorm.Session).And"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:34
+[[sink]]
+callee = "(xorm.io/xorm.Session).GroupBy"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:35
+[[sink]]
+callee = "(xorm.io/xorm.Session).Having"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:36
+[[sink]]
+callee = "(xorm.io/xorm.Session).In"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:37
+[[sink]]
+callee = "(xorm.io/xorm.Session).Join"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:37
+[[sink]]
+callee = "(xorm.io/xorm.Session).Join"
+arg = 2
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:37
+[[sink]]
+callee = "(xorm.io/xorm.Session).Join"
+arg = 3
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:38
+[[sink]]
+callee = "(xorm.io/xorm.Session).NotIn"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:39
+[[sink]]
+callee = "(xorm.io/xorm.Session).Or"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:40
+[[sink]]
+callee = "(xorm.io/xorm.Session).OrderBy"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:44
+[[sink]]
+callee = "(xorm.io/xorm.Session).SQL"
+arg = 1
+class = "sql"
+text_only = true
+
+# xorm.io.xorm.model.yml:42
+[[sink]]
+callee = "(xorm.io/xorm.Session).Select"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:43
+[[sink]]
+callee = "(xorm.io/xorm.Session).SetExpr"
+arg = 1
+class = "sql"
+
+# xorm.io.xorm.model.yml:45
+[[sink]]
+callee = "(xorm.io/xorm.Session).Sum"
+arg = 2
+class = "sql"
+
+# xorm.io.xorm.model.yml:47
+[[sink]]
+callee = "(xorm.io/xorm.Session).SumInt"
+arg = 2
+class = "sql"
+
+# xorm.io.xorm.model.yml:46
+[[sink]]
+callee = "(xorm.io/xorm.Session).Sums"
+arg = 2
+path = "[]"
+class = "sql"
+
+# xorm.io.xorm.model.yml:48
+[[sink]]
+callee = "(xorm.io/xorm.Session).SumsInt"
+arg = 2
+path = "[]"
+class = "sql"
+
+# xorm.io.xorm.model.yml:49
+[[sink]]
+callee = "(xorm.io/xorm.Session).Where"
+arg = 1
+class = "sql"
+text_only = true

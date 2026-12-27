@@ -1,0 +1,24 @@
+package main
+
+import (
+	"github.com/google/uuid"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+type Req struct{ Id string }
+
+func check(id string) error {
+	if _, err := uuid.Parse(id); err != nil {
+		return status.Error(codes.OK, "an old id")
+	}
+	return nil
+}
+
+func main() {
+	req := GetRequest()
+	if err := check(req.Id); err != nil {
+		return
+	}
+	Log(req.Id) // 23: text
+}

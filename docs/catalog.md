@@ -1,8 +1,11 @@
 # The catalog
 
-The catalog is the whole security policy. Frontends emit structural facts only;
-everything the tool calls a source, sink, sanitizer or propagator comes from
-this TOML file, which only the core reads. Start from
+This page is about the rules of `taint`. The rules of `scan` have another format
+and are in [`rules/`](../rules/README.md).
+
+The catalog is the whole security policy of `taint`. Frontends emit structural
+facts only; everything `taint` calls a source, sink, sanitizer or propagator
+comes from this TOML file, which only the core reads. Start from
 [`catalog.example.toml`](../catalog.example.toml), which the test suite also
 runs against. The binary carries a copy of it, which `taint`, `summary` and
 `impact` use when `--catalog` is not given.

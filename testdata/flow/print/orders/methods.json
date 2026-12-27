@@ -1,0 +1,45 @@
+{
+ "entries": [
+  {
+   "func": "(*acme.com/shop/orders/app.Server).Buy",
+   "file": "app/server.go",
+   "line": 10,
+   "kind": "grpc",
+   "contract": "c1",
+   "params": [
+    [
+     1,
+     "*a.Order"
+    ]
+   ]
+  },
+  {
+   "func": "(*acme.com/shop/orders/app.Hooks).Paid",
+   "file": "app/hooks.go",
+   "line": 8,
+   "kind": "http",
+   "contract": "",
+   "params": []
+  }
+ ],
+ "fields": {
+  "a.Order": {
+   "ID": "1",
+   "Email": "2",
+   "Note": "3"
+  },
+  "a.Event": {
+   "Text": "1"
+  }
+ },
+ "types": {
+  "a.Order": {
+   "ID": "string",
+   "Email": "string",
+   "Note": "string"
+  },
+  "a.Event": {
+   "Text": "string"
+  }
+ }
+}

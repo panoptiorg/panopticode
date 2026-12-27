@@ -1,0 +1,19 @@
+{
+ "service": "orders",
+ "project": "example.com/shop",
+ "commit": "0123abcd",
+ "level": "all values",
+ "too_large": [
+  "(*acme.com/shop/orders/app.Server).Report"
+ ],
+ "classes": [
+  "cache",
+  "queue",
+  "exec",
+  "file",
+  "http",
+  "log",
+  "log_data",
+  "sql"
+ ]
+}

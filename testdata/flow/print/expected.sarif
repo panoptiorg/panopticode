@@ -1,0 +1,962 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "informationUri": "https://panopti.org",
+          "name": "panopticode",
+          "rules": [
+            {
+              "id": "exec",
+              "name": "exec",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Data from outside reaches a command"
+              }
+            },
+            {
+              "id": "file",
+              "name": "file",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Data from outside reaches the path of a file"
+              }
+            },
+            {
+              "id": "http",
+              "name": "http",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Data from outside reaches the address of an outgoing HTTP request"
+              }
+            },
+            {
+              "id": "log",
+              "name": "log",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Data from outside reaches a log line"
+              }
+            },
+            {
+              "id": "queue",
+              "name": "queue",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Data from outside reaches a message in a queue"
+              }
+            },
+            {
+              "id": "sql",
+              "name": "sql",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Data from outside reaches the text of an SQL statement"
+              }
+            }
+          ],
+          "version": "VERSION"
+        }
+      },
+      "automationDetails": {
+        "id": "panopticode/orders/"
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "the root of the git repository"
+          }
+        },
+        "GOMODCACHE": {
+          "description": {
+            "text": "the module cache of Go"
+          }
+        }
+      },
+      "results": [
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 39
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "lib.Trace: call log.Print"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "acme.com/lib@v1.2.0/trace.go",
+                            "uriBaseId": "GOMODCACHE"
+                          },
+                          "region": {
+                            "startLine": 12
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "acme.com/lib@v1.2.0/trace.go",
+                  "uriBaseId": "GOMODCACHE"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The field `Email` of the API method `app.Server.Buy` reaches a log line at acme.com/lib@v1.2.0/trace.go:12."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "f835938c502b51172183aa7c1d1797d4"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [],
+            "level": "sure"
+          },
+          "ruleId": "log"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 19
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: call log.Print"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 20
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/server.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The fields `Email`, `ID` of the API method `app.Server.Buy` reach a log line at app/server.go:20."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "46f8c0e97181993c3eef66284db2a168"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [],
+            "level": "sure"
+          },
+          "ruleId": "log"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 49
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: call log.Print"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 50
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/server.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The field `ID` of the API method `app.Server.Buy` reaches a log line at app/server.go:50."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "2f67d49f556d88256755c1aa84fb3ec7"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [],
+            "level": "sure"
+          },
+          "ruleId": "log"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 59
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: call log.Print"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 60
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/server.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 60
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The field `Note` of the API method `app.Server.Buy` reaches a log line at app/server.go:60."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "1bc3d0db0505d2e31c0b6f46769df03e"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [],
+            "level": "sure"
+          },
+          "ruleId": "log"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 60
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: call log.Print"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 61
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/server.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 61
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The field `Note` of the API method `app.Server.Buy` reaches a log line at app/server.go:61."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "70fea141c652a18aa685e68a5dd25e3d"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [],
+            "level": "sure"
+          },
+          "ruleId": "log"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 13
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.write: concat into the query"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/store.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 41
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/store.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The field `ID` of the API method `app.Server.Buy` reaches the text of an SQL statement at app/store.go:41."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "cd16be7ded01368ced2aa8b209efe18a"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [],
+            "level": "sure"
+          },
+          "ruleId": "sql"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 21
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.write: call os.Create"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/log%20file%20%231.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 7
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/log%20file%20%231.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The field `Note` of the API method `app.Server.Buy` reaches the path of a file at app/log file #1.go:7."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "11cbb0055d036cc077181e17f852738a"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [],
+            "level": "likely"
+          },
+          "ruleId": "file"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 34
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: call log.Print"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 35
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/server.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The field `ID` of the API method `app.Server.Buy` reaches the path of a file at app/server.go:35."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "8d6a05649a525aea3223a679e135694e"
+          },
+          "properties": {
+            "checked": true,
+            "checks": [
+              "github.com/google/uuid.UUID"
+            ],
+            "guesses": [],
+            "level": "likely"
+          },
+          "ruleId": "file"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 29
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Server.Buy: call log.Print"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/server.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 30
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/server.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The field `Email` of the API method `app.Server.Buy` reaches a command at app/server.go:30."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "a70f9973cdede213868f91e1ae153203"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [
+              "dispatch: acme.com/shop/orders/app.Runner.Run -> (*acme.com/shop/orders/app.Shell).Run (app/server.go:30)"
+            ],
+            "level": "guess"
+          },
+          "ruleId": "exec"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Hooks.Paid: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/hooks.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 11
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Hooks.Paid: call http.Redirect"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/hooks.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 12
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/hooks.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Data of the value of `http.Request.FormValue`, read in `app.Hooks.Paid`, reaches the address of an outgoing HTTP request at app/hooks.go:12."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "0a994a12d0251071e0ab873cfc224a52"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [],
+            "level": "sure"
+          },
+          "ruleId": "http"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Hooks.Paid: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/hooks.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 11
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.Hooks.Paid: call http.Redirect"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/hooks.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 12
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/hooks.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Data of the HTTP request of `app.Hooks.Paid` reaches the address of an outgoing HTTP request at app/hooks.go:14."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "ad43a3d41fbdc53d34525d6c7356e7d3"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [],
+            "level": "sure"
+          },
+          "ruleId": "http"
+        },
+        {
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.listen: read the field"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/listen.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 14
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "app.listen: call WriteMessages"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "app/listen.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 15
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/listen.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The field `Text` of the message `app.Event`, read in `app.listen`, reaches a message in a queue at app/listen.go:15."
+          },
+          "partialFingerprints": {
+            "panopticodeRoute/v2": "6feba854aad678c25c8199cd880fbf77"
+          },
+          "properties": {
+            "checked": false,
+            "checks": [],
+            "guesses": [],
+            "level": "sure"
+          },
+          "ruleId": "queue"
+        }
+      ]
+    }
+  ]
+}

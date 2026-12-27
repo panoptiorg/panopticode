@@ -1,0 +1,16 @@
+package main
+
+import "github.com/google/uuid"
+
+type Req struct{ Id string }
+
+func main() {
+	req := GetRequest()
+	var good *Req
+	if _, err := uuid.Parse(req.Id); err == nil {
+		good = req
+	}
+	if good == nil {
+		Log(req.Id) // 14: text
+	}
+}

@@ -1,0 +1,139 @@
+# Programs that the service starts (class `exec`).
+# The name of the program and its arguments.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- os ----
+
+[[sink]]
+callee = "os.StartProcess"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "os.StartProcess"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "os.StartProcess"
+arg = 2
+class = "exec"
+
+# ---- os/exec ----
+
+[[sink]]
+callee = "os/exec.Command"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "os/exec.Command"
+arg = 1
+path = "[]"
+class = "exec"
+
+[[sink]]
+callee = "os/exec.CommandContext"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "os/exec.CommandContext"
+arg = 2
+path = "[]"
+class = "exec"
+
+[[sink]]
+callee = "(os/exec.Cmd).Run"
+arg = 0
+path = "<os/exec.Cmd#Path>"
+class = "exec"
+
+[[sink]]
+callee = "(os/exec.Cmd).Start"
+arg = 0
+path = "<os/exec.Cmd#Path>"
+class = "exec"
+
+[[sink]]
+callee = "(os/exec.Cmd).Output"
+arg = 0
+path = "<os/exec.Cmd#Path>"
+class = "exec"
+
+[[sink]]
+callee = "(os/exec.Cmd).CombinedOutput"
+arg = 0
+path = "<os/exec.Cmd#Path>"
+class = "exec"
+
+[[sink]]
+callee = "(os/exec.Cmd).Run"
+arg = 0
+path = "<os/exec.Cmd#Args>.[]"
+class = "exec"
+
+[[sink]]
+callee = "(os/exec.Cmd).Start"
+arg = 0
+path = "<os/exec.Cmd#Args>.[]"
+class = "exec"
+
+[[sink]]
+callee = "(os/exec.Cmd).Output"
+arg = 0
+path = "<os/exec.Cmd#Args>.[]"
+class = "exec"
+
+[[sink]]
+callee = "(os/exec.Cmd).CombinedOutput"
+arg = 0
+path = "<os/exec.Cmd#Args>.[]"
+class = "exec"
+
+# ---- syscall ----
+
+[[sink]]
+callee = "syscall.Exec"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "syscall.Exec"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "syscall.Exec"
+arg = 2
+class = "exec"
+
+[[sink]]
+callee = "syscall.ForkExec"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "syscall.ForkExec"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "syscall.ForkExec"
+arg = 2
+class = "exec"
+
+[[sink]]
+callee = "syscall.StartProcess"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "syscall.StartProcess"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "syscall.StartProcess"
+arg = 2
+class = "exec"

@@ -1,0 +1,22 @@
+package main
+
+import (
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/google/uuid"
+)
+
+type Req struct{ Id, Note string }
+
+func (r *Req) Validate() error {
+	r.Id = r.Note
+	return nil
+}
+
+func main() {
+	req := GetRequest()
+	if _, err := uuid.Parse(req.Id); err != nil {
+		return
+	}
+	_ = validation.Validate(req)
+	Log(req.Id) // 21: text
+}

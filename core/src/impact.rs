@@ -1,4 +1,4 @@
-// MR impact mode (MVP-5, doc 08 §1 shape trimmed to boolean-taint MVP):
+// MR impact mode (boolean taint):
 // re-extract the MR repo at head (pc-fe --mode mr), reuse cached summaries for
 // unchanged functions via the summary store, re-tabulate the rest, and report
 // the chains the MR touches. Deferred: pii_categories, reachable_endpoints.
@@ -176,7 +176,7 @@ pub fn impact(
         prog.packages.extend(p.packages);
     }
     normalize_loaded(&mut prog);
-    // coverage wave 1 §4.3 — as in `taint`: after normalize, before phase 1
+    // HTTP links, as in `taint`: after normalize, before phase 1 (the summaries)
     crate::httplink::link_loaded(&mut prog, true);
 
     // The store namespace must match `taint`'s: env_hash mixes in the blob
@@ -186,7 +186,7 @@ pub fn impact(
         SummaryStore::open(Some(store_dir), &crate::summarystore::env_hash(&cat_hash, ""), 1_000_000)?;
     let mut eng = Engine::new(&prog, &cat);
     let stats = eng.run_with_store(&store);
-    // PG leaves for contracts no loaded CGF defines (doc 18 Part C) — explicit
+    // PG leaves for contracts no loaded CGF defines — explicit
     // --cgf dirs win automatically (their contracts are local to the run).
     let leaves = match pg {
         Some(url) => {
@@ -215,7 +215,7 @@ pub fn impact(
     Ok(())
 }
 
-/// Merge the PG upstream walk (doc 18 Part A CTE, seeded from the manifest's
+/// Merge the PG upstream walk (a recursive CTE, seeded from the manifest's
 /// changed files) into the chain-derived blast radius, tagging provenance.
 fn merge_pg_blast_radius(
     br: &mut BlastRadius,
@@ -295,7 +295,7 @@ pub fn build_report(
     let touches = |repo: &str, fqn: &str| touched_hops.contains(&(repo, fqn));
 
     // contract full_name -> was its handler re-tabulated this run? Covers
-    // GraphQL fields too (doc 36 §3.3): their handler is the resolver and
+    // GraphQL fields too: their handler is the resolver and
     // their full_name is the SDL type_field, which is what a boundary hop's
     // `detail` carries.
     let mut handler_recomputed: HashSet<String> = HashSet::new();
@@ -306,7 +306,7 @@ pub fn build_report(
             }
         }
     }
-    // Coverage wave 1 §4.3: a linked HTTP client's boundary hop carries the
+    // A linked HTTP client's boundary hop carries the
     // CLIENT's template (its `callee_fqn`), which need not be the route's name
     // (a suffix match, an unknown method). Map it through the link instead.
     let recomputed_keys: HashSet<String> = crate::graph::contracts(prog)

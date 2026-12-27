@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package shop.billing.v1;
+
+option go_package = "example.com/shop/api/billing/v1;billingv1";
+
+service BillingService {
+  rpc Charge(ChargeRequest) returns (ChargeResponse);
+  rpc Receipt(ReceiptRequest) returns (ReceiptResponse);
+}
+
+message ChargeRequest {
+  string order_id = 1;
+  int64 amount_cents = 2;
+  string customer_email = 3;
+  string comment = 4;
+}
+
+message ChargeResponse {
+  string charge_id = 1;
+  string message = 2;
+}
+
+message ReceiptRequest {
+  string order_id = 1;
+}
+
+message ReceiptResponse {
+  string text = 1;
+}

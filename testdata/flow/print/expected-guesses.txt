@@ -1,0 +1,25 @@
+orders: 13 routes, 12 strong, 1 API method
+
+gRPC app.Server.Buy  (app/server.go:10)
+  sql    app/store.go:41  <- ID
+  exec   app/server.go:30  <- Email  [guess]  guess: dispatch: app.Runner.Run -> (*app.Shell).Run (server.go:30)
+  file   app/log file #1.go:7  <- Note  [likely]
+  file   app/server.go:35  <- ID  [checked]
+  log    acme.com/lib@v1.2.0/trace.go:12  <- Email
+  log    app/server.go:20  <- Email, ID
+  log    app/server.go:50  <- ID
+  log    app/server.go:60  <- Note
+  log    app/server.go:61  <- Note
+  call   app/server.go:55  to pb.Billing/Charge: Payer <- Email
+
+value of http.Request.FormValue, read in app.Hooks.Paid  (app/hooks.go:8)
+  http   app/hooks.go:12
+
+HTTP handler app.Hooks.Paid  (app/hooks.go:8)
+  http   app/hooks.go:14
+
+message app.Event, read in app.listen  (app/listen.go:9)
+  queue  app/listen.go:15  <- Text
+
+[checked]: a check or a conversion on the way makes the data harmless for this place.
+1 function is too large for the limits, so routes through it can be missing: app.Server.Report.

@@ -1,0 +1,24 @@
+package main
+
+import (
+	"database/sql/driver"
+
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/go-ozzo/ozzo-validation/v4/is"
+)
+
+type Code struct{ Text, Raw string }
+
+func (c Code) Value() (driver.Value, error) { return c.Text, nil }
+
+type Req struct{ Codes []Code }
+
+func main() {
+	req := GetRequest()
+	if err := validation.Validate(req.Codes, validation.Each(is.UUID)); err != nil {
+		return
+	}
+	for _, c := range req.Codes {
+		Log(c.Raw) // 22: text
+	}
+}

@@ -1,0 +1,3236 @@
+# Web servers: which functions of a program they call, and where the data of a request is.
+# The rows entry, message, mount, is and parameter are for the frontend (see docs/rules.md).
+
+# ---- Node: http.createServer((request, response) => …) ----
+
+[[entry]]
+callee = "http.createServer"
+handler = "Arg(0)"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "https.createServer"
+handler = "Arg(0)"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "http2.createServer"
+handler = "Arg(0)"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "http2.createSecureServer"
+handler = "Arg(0)"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "http.Server"
+handler = "Arg(0)"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "https.Server"
+handler = "Arg(0)"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "http.Server.on"
+handler = "Arg(2)"
+event = "request"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "http.Server.addListener"
+handler = "Arg(2)"
+event = "request"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "http.Server.once"
+handler = "Arg(2)"
+event = "request"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "https.Server.on"
+handler = "Arg(2)"
+event = "request"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "https.Server.addListener"
+handler = "Arg(2)"
+event = "request"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[entry]]
+callee = "https.Server.once"
+handler = "Arg(2)"
+event = "request"
+kind = "http"
+gives = ["http.IncomingMessage", "http.ServerResponse"]
+
+[[message]]
+type = "http.IncomingMessage"
+parts = ["<object#url>", "<object#headers>", "<object#rawHeaders>", "<object#trailers>", '<object#events>["data"]']
+
+# ---- express ----
+
+[[is]]
+name = "express.Request"
+type = "express-serve-static-core.Request"
+
+[[is]]
+name = "express.default.Request"
+type = "express-serve-static-core.Request"
+
+[[is]]
+name = "express.Response"
+type = "express-serve-static-core.Response"
+
+[[is]]
+name = "express.default.Response"
+type = "express-serve-static-core.Response"
+
+[[is]]
+name = "express()"
+type = "express-serve-static-core.Application"
+
+[[is]]
+name = "express.Application"
+type = "express-serve-static-core.Application"
+
+[[is]]
+name = "express.Express"
+type = "express-serve-static-core.Application"
+
+[[is]]
+name = "express.Router"
+type = "express-serve-static-core.IRouter"
+
+[[is]]
+name = "express.Router()"
+type = "express-serve-static-core.IRouter"
+
+[[is]]
+name = "express.IRouter"
+type = "express-serve-static-core.IRouter"
+
+[[is]]
+name = "express-serve-static-core.IRouter()"
+type = "express-serve-static-core.IRouter"
+
+[[is]]
+name = "express-serve-static-core.Application.route()"
+type = "express-serve-static-core.IRoute"
+
+[[is]]
+name = "express-serve-static-core.IRouter.route()"
+type = "express-serve-static-core.IRoute"
+
+[[is]]
+name = "express-serve-static-core.IRoute.get()"
+type = "express-serve-static-core.IRoute"
+
+[[is]]
+name = "express-serve-static-core.IRoute.post()"
+type = "express-serve-static-core.IRoute"
+
+[[is]]
+name = "express-serve-static-core.IRoute.put()"
+type = "express-serve-static-core.IRoute"
+
+[[is]]
+name = "express-serve-static-core.IRoute.delete()"
+type = "express-serve-static-core.IRoute"
+
+[[is]]
+name = "express-serve-static-core.IRoute.patch()"
+type = "express-serve-static-core.IRoute"
+
+[[is]]
+name = "express-serve-static-core.IRoute.head()"
+type = "express-serve-static-core.IRoute"
+
+[[is]]
+name = "express-serve-static-core.IRoute.options()"
+type = "express-serve-static-core.IRoute"
+
+[[is]]
+name = "express-serve-static-core.IRoute.all()"
+type = "express-serve-static-core.IRoute"
+
+[[message]]
+type = "express-serve-static-core.Request"
+parts = ["<object#body>", "<object#query>", "<object#params>", "<object#headers>", "<object#rawHeaders>", "<object#cookies>", "<object#signedCookies>", "<object#url>", "<object#originalUrl>", "<object#path>", "<object#hostname>", "<object#host>", "<object#subdomains>", "<object#files>", "<object#file>", '<object#events>["data"]']
+kind = "http"
+
+[[entry]]
+callee = "express-serve-static-core.Application.use"
+handler = "Arg(1)"
+parameters = 4
+kind = "http"
+gives = ["", "express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.Application.use"
+handler = "Arg(1)"
+kind = "http"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+before = true
+
+[[entry]]
+callee = "express-serve-static-core.Application.param"
+handler = "Arg(2)"
+kind = "http"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response", "", ""]
+request = [3]
+before = true
+
+[[mount]]
+callee = "express-serve-static-core.Application.use"
+router = "Arg(1)"
+address = "Arg(1)"
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.use"
+handler = "Arg(1)"
+parameters = 4
+kind = "http"
+gives = ["", "express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.use"
+handler = "Arg(1)"
+kind = "http"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+before = true
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.param"
+handler = "Arg(2)"
+kind = "http"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response", "", ""]
+request = [3]
+before = true
+
+[[mount]]
+callee = "express-serve-static-core.IRouter.use"
+router = "Arg(1)"
+address = "Arg(1)"
+
+[[entry]]
+callee = "express-serve-static-core.Application.get"
+handler = "Arg(2)"
+kind = "http"
+method = "GET"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.Application.post"
+handler = "Arg(2)"
+kind = "http"
+method = "POST"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.Application.put"
+handler = "Arg(2)"
+kind = "http"
+method = "PUT"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.Application.delete"
+handler = "Arg(2)"
+kind = "http"
+method = "DELETE"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.Application.patch"
+handler = "Arg(2)"
+kind = "http"
+method = "PATCH"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.Application.head"
+handler = "Arg(2)"
+kind = "http"
+method = "HEAD"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.Application.options"
+handler = "Arg(2)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.Application.all"
+handler = "Arg(2)"
+kind = "http"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.get"
+handler = "Arg(2)"
+kind = "http"
+method = "GET"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.post"
+handler = "Arg(2)"
+kind = "http"
+method = "POST"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.put"
+handler = "Arg(2)"
+kind = "http"
+method = "PUT"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.delete"
+handler = "Arg(2)"
+kind = "http"
+method = "DELETE"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.patch"
+handler = "Arg(2)"
+kind = "http"
+method = "PATCH"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.head"
+handler = "Arg(2)"
+kind = "http"
+method = "HEAD"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.options"
+handler = "Arg(2)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRouter.all"
+handler = "Arg(2)"
+kind = "http"
+address = "Arg(1)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRoute.get"
+handler = "Arg(1)"
+kind = "http"
+method = "GET"
+address = "Arg(0)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRoute.post"
+handler = "Arg(1)"
+kind = "http"
+method = "POST"
+address = "Arg(0)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRoute.put"
+handler = "Arg(1)"
+kind = "http"
+method = "PUT"
+address = "Arg(0)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRoute.delete"
+handler = "Arg(1)"
+kind = "http"
+method = "DELETE"
+address = "Arg(0)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRoute.patch"
+handler = "Arg(1)"
+kind = "http"
+method = "PATCH"
+address = "Arg(0)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRoute.head"
+handler = "Arg(1)"
+kind = "http"
+method = "HEAD"
+address = "Arg(0)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRoute.options"
+handler = "Arg(1)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(0)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+callee = "express-serve-static-core.IRoute.all"
+handler = "Arg(1)"
+kind = "http"
+address = "Arg(0)"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+type = "express.RequestHandler"
+kind = "http"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+type = "express-serve-static-core.RequestHandler"
+kind = "http"
+gives = ["express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[entry]]
+type = "express.ErrorRequestHandler"
+kind = "http"
+gives = ["", "express-serve-static-core.Request", "express-serve-static-core.Response"]
+
+[[summary]]
+callee = "express-serve-static-core.Request.get"
+from = "Arg(0).<object#headers>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "express-serve-static-core.Request.header"
+from = "Arg(0).<object#headers>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "express-serve-static-core.Request.param"
+from = "Arg(0).<object#params>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "express-serve-static-core.Request.param"
+from = "Arg(0).<object#query>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "express-serve-static-core.Request.param"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "express-serve-static-core.Request.accepts"
+
+[[neutral]]
+callee = "express-serve-static-core.Request.acceptsCharsets"
+
+[[neutral]]
+callee = "express-serve-static-core.Request.acceptsEncodings"
+
+[[neutral]]
+callee = "express-serve-static-core.Request.acceptsLanguages"
+
+[[neutral]]
+callee = "express-serve-static-core.Request.is"
+
+[[neutral]]
+callee = "express-serve-static-core.Request.range"
+
+# ---- HTML in an answer: a text that the browser reads as a page ----
+
+# `answer.html` is each function that sends a text with the type text/html; `.untyped` is a call without a known type
+
+[[sink]]
+callee = "answer.html"
+arg = 0
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "answer.html"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "answer.html"
+arg = 1
+path = "[0]"
+class = "html"
+text_only = true
+
+[[neutral]]
+callee = "answer.body"
+
+[[sink]]
+callee = "express-serve-static-core.Response.send.untyped"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "http.ServerResponse.end.untyped"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "http.ServerResponse.write.untyped"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "express-serve-static-core.Response.end.untyped"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "express-serve-static-core.Response.write.untyped"
+arg = 1
+class = "html"
+text_only = true
+
+[[is]]
+name = "express-serve-static-core.Response.status()"
+type = "express-serve-static-core.Response"
+
+[[is]]
+name = "express-serve-static-core.Response.type()"
+type = "express-serve-static-core.Response"
+
+[[is]]
+name = "express-serve-static-core.Response.contentType()"
+type = "express-serve-static-core.Response"
+
+[[is]]
+name = "express-serve-static-core.Response.set()"
+type = "express-serve-static-core.Response"
+
+[[is]]
+name = "express-serve-static-core.Response.header()"
+type = "express-serve-static-core.Response"
+
+[[is]]
+name = "express-serve-static-core.Response.cookie()"
+type = "express-serve-static-core.Response"
+
+[[is]]
+name = "express-serve-static-core.Response.vary()"
+type = "express-serve-static-core.Response"
+
+[[is]]
+name = "express-serve-static-core.Response.attachment()"
+type = "express-serve-static-core.Response"
+
+[[is]]
+name = "http.ServerResponse.writeHead()"
+type = "http.ServerResponse"
+
+# redirect(address), or redirect(status, address)
+
+[[sink]]
+callee = "express-serve-static-core.Response.redirect"
+arg = 1
+class = "redirect"
+
+[[sink]]
+callee = "express-serve-static-core.Response.redirect"
+arg = 2
+class = "redirect"
+
+[[sink]]
+callee = "fastify.FastifyReply.redirect"
+arg = 1
+class = "redirect"
+
+[[sink]]
+callee = "fastify.FastifyReply.redirect"
+arg = 2
+class = "redirect"
+
+[[sink]]
+callee = "koa.Context.redirect"
+arg = 1
+class = "redirect"
+
+[[sink]]
+callee = "koa.ContextDelegatedResponse.redirect"
+arg = 1
+class = "redirect"
+
+[[sink]]
+callee = "koa.Response.redirect"
+arg = 1
+class = "redirect"
+
+[[sink]]
+callee = "hono.Context.redirect"
+arg = 1
+class = "redirect"
+
+# ---- koa ----
+
+[[is]]
+name = "koa.ParameterizedContext"
+type = "koa.Context"
+
+[[is]]
+name = "koa.DefaultContext"
+type = "koa.Context"
+
+[[is]]
+name = "koa.ExtendableContext"
+type = "koa.Context"
+
+[[is]]
+name = "koa.BaseContext"
+type = "koa.Context"
+
+[[is]]
+name = "@koa/router.RouterContext"
+type = "koa.Context"
+
+[[is]]
+name = "koa-router.RouterContext"
+type = "koa.Context"
+
+[[is]]
+name = "koa-router.IRouterContext"
+type = "koa.Context"
+
+[[is]]
+name = "koa.Context.request"
+type = "koa.Request"
+
+[[is]]
+name = "koa.Context.req"
+type = "http.IncomingMessage"
+
+[[is]]
+name = "koa.Context.cookies"
+type = "cookies.Cookies"
+
+[[message]]
+type = "koa.Context"
+parts = ["<object#url>", "<object#originalUrl>", "<object#href>", "<object#path>", "<object#querystring>", "<object#search>", "<object#query>", "<object#params>", "<object#headers>", "<object#header>", "<object#host>", "<object#hostname>", "<object#origin>", "<object#URL>", "<object#cookies>", "<object#request>.<object#body>", "<object#request>.<object#rawBody>", "<object#request>.<object#files>", "<object#request>.<object#url>", "<object#request>.<object#originalUrl>", "<object#request>.<object#href>", "<object#request>.<object#path>", "<object#request>.<object#querystring>", "<object#request>.<object#search>", "<object#request>.<object#query>", "<object#request>.<object#headers>", "<object#request>.<object#header>", "<object#request>.<object#host>", "<object#request>.<object#hostname>", "<object#request>.<object#origin>", "<object#request>.<object#URL>", "<object#req>.<object#url>", "<object#req>.<object#headers>", '<object#req>.<object#events>["data"]']
+kind = "http"
+
+[[entry]]
+callee = "koa.Application.use"
+handler = "Arg(1)"
+kind = "http"
+gives = ["koa.Context"]
+before = true
+
+[[entry]]
+callee = "koa.use"
+handler = "Arg(1)"
+kind = "http"
+gives = ["koa.Context"]
+before = true
+
+[[entry]]
+callee = "@koa/router.RouterVerbs.use"
+handler = "Arg(1)"
+kind = "http"
+address = "Arg(1)"
+gives = ["koa.Context"]
+before = true
+
+[[mount]]
+callee = "@koa/router.RouterVerbs.use"
+router = "Arg(1)"
+address = "Arg(1)"
+
+[[mount]]
+callee = "@koa/router.RouterVerbs.prefix"
+router = "Arg(0)"
+address = "Arg(1)"
+
+[[entry]]
+callee = "@koa/router.Router.use"
+handler = "Arg(1)"
+kind = "http"
+address = "Arg(1)"
+gives = ["koa.Context"]
+before = true
+
+[[mount]]
+callee = "@koa/router.Router.use"
+router = "Arg(1)"
+address = "Arg(1)"
+
+[[mount]]
+callee = "@koa/router.Router.prefix"
+router = "Arg(0)"
+address = "Arg(1)"
+
+[[entry]]
+callee = "@koa/router.use"
+handler = "Arg(1)"
+kind = "http"
+address = "Arg(1)"
+gives = ["koa.Context"]
+before = true
+
+[[mount]]
+callee = "@koa/router.use"
+router = "Arg(1)"
+address = "Arg(1)"
+
+[[mount]]
+callee = "@koa/router.prefix"
+router = "Arg(0)"
+address = "Arg(1)"
+
+[[entry]]
+callee = "koa-router.use"
+handler = "Arg(1)"
+kind = "http"
+address = "Arg(1)"
+gives = ["koa.Context"]
+before = true
+
+[[mount]]
+callee = "koa-router.use"
+router = "Arg(1)"
+address = "Arg(1)"
+
+[[mount]]
+callee = "koa-router.prefix"
+router = "Arg(0)"
+address = "Arg(1)"
+
+[[mount]]
+callee = "@koa/router.Router"
+router = "Return(0)"
+address = "Arg(0).<object#prefix>"
+
+[[mount]]
+callee = "@koa/router"
+router = "Return(0)"
+address = "Arg(0).<object#prefix>"
+
+[[mount]]
+callee = "koa-router"
+router = "Return(0)"
+address = "Arg(0).<object#prefix>"
+
+[[mount]]
+callee = "koa.Application.use"
+router = "Arg(1)"
+
+[[mount]]
+callee = "koa.use"
+router = "Arg(1)"
+
+[[mount]]
+callee = "koa-mount"
+router = "Arg(1)"
+address = "Arg(0)"
+
+[[entry]]
+callee = "@koa/router.RouterVerbs.get"
+handler = "Arg(2)"
+kind = "http"
+method = "GET"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.RouterVerbs.post"
+handler = "Arg(2)"
+kind = "http"
+method = "POST"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.RouterVerbs.put"
+handler = "Arg(2)"
+kind = "http"
+method = "PUT"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.RouterVerbs.delete"
+handler = "Arg(2)"
+kind = "http"
+method = "DELETE"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.RouterVerbs.patch"
+handler = "Arg(2)"
+kind = "http"
+method = "PATCH"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.RouterVerbs.head"
+handler = "Arg(2)"
+kind = "http"
+method = "HEAD"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.RouterVerbs.options"
+handler = "Arg(2)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.RouterVerbs.del"
+handler = "Arg(2)"
+kind = "http"
+method = "DEL"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.RouterVerbs.all"
+handler = "Arg(2)"
+kind = "http"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.Router.get"
+handler = "Arg(2)"
+kind = "http"
+method = "GET"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.Router.post"
+handler = "Arg(2)"
+kind = "http"
+method = "POST"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.Router.put"
+handler = "Arg(2)"
+kind = "http"
+method = "PUT"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.Router.delete"
+handler = "Arg(2)"
+kind = "http"
+method = "DELETE"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.Router.patch"
+handler = "Arg(2)"
+kind = "http"
+method = "PATCH"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.Router.head"
+handler = "Arg(2)"
+kind = "http"
+method = "HEAD"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.Router.options"
+handler = "Arg(2)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.Router.del"
+handler = "Arg(2)"
+kind = "http"
+method = "DEL"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.Router.all"
+handler = "Arg(2)"
+kind = "http"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.get"
+handler = "Arg(2)"
+kind = "http"
+method = "GET"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.post"
+handler = "Arg(2)"
+kind = "http"
+method = "POST"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.put"
+handler = "Arg(2)"
+kind = "http"
+method = "PUT"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.delete"
+handler = "Arg(2)"
+kind = "http"
+method = "DELETE"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.patch"
+handler = "Arg(2)"
+kind = "http"
+method = "PATCH"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.head"
+handler = "Arg(2)"
+kind = "http"
+method = "HEAD"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.options"
+handler = "Arg(2)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.del"
+handler = "Arg(2)"
+kind = "http"
+method = "DEL"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "@koa/router.all"
+handler = "Arg(2)"
+kind = "http"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "koa-router.get"
+handler = "Arg(2)"
+kind = "http"
+method = "GET"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "koa-router.post"
+handler = "Arg(2)"
+kind = "http"
+method = "POST"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "koa-router.put"
+handler = "Arg(2)"
+kind = "http"
+method = "PUT"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "koa-router.delete"
+handler = "Arg(2)"
+kind = "http"
+method = "DELETE"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "koa-router.patch"
+handler = "Arg(2)"
+kind = "http"
+method = "PATCH"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "koa-router.head"
+handler = "Arg(2)"
+kind = "http"
+method = "HEAD"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "koa-router.options"
+handler = "Arg(2)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "koa-router.del"
+handler = "Arg(2)"
+kind = "http"
+method = "DEL"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[entry]]
+callee = "koa-router.all"
+handler = "Arg(2)"
+kind = "http"
+address = "Arg(1)"
+gives = ["koa.Context"]
+
+[[summary]]
+callee = "koa.ContextDelegatedRequest.get"
+from = "Arg(0).<object#headers>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "koa.Request.get"
+from = "Arg(0).<object#headers>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "koa.Context.get"
+from = "Arg(0).<object#headers>"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "koa.Context.body.untyped"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "koa.DefaultContextExtends.body.untyped"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "koa.ContextDelegatedResponse.body.untyped"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "koa.Response.body.untyped"
+arg = 1
+class = "html"
+text_only = true
+
+[[sink]]
+callee = "koa.BaseResponse.body.untyped"
+arg = 1
+class = "html"
+text_only = true
+
+[[summary]]
+callee = "cookies.Cookies.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "cookies.Cookies.set"
+
+# ---- fastify ----
+
+[[is]]
+name = "fastify()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.fastify()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.default()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyReply.type()"
+type = "fastify.FastifyReply"
+
+[[is]]
+name = "fastify.FastifyReply.code()"
+type = "fastify.FastifyReply"
+
+[[is]]
+name = "fastify.FastifyReply.status()"
+type = "fastify.FastifyReply"
+
+[[is]]
+name = "fastify.FastifyReply.header()"
+type = "fastify.FastifyReply"
+
+[[is]]
+name = "fastify.FastifyReply.headers()"
+type = "fastify.FastifyReply"
+
+[[is]]
+name = "fastify.FastifyInstance.register()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyInstance.addHook()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyInstance.get()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyInstance.post()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyInstance.put()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyInstance.delete()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyInstance.patch()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyInstance.head()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyInstance.options()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyInstance.all()"
+type = "fastify.FastifyInstance"
+
+[[is]]
+name = "fastify.FastifyInstance.route()"
+type = "fastify.FastifyInstance"
+
+[[message]]
+type = "fastify.FastifyRequest"
+parts = ["<object#body>", "<object#query>", "<object#params>", "<object#headers>", "<object#url>", "<object#originalUrl>", "<object#hostname>", "<object#host>", "<object#cookies>", "<object#raw>.<object#url>", "<object#raw>.<object#headers>", "<object#req>.<object#url>", "<object#req>.<object#headers>"]
+kind = "http"
+
+[[entry]]
+callee = "fastify.FastifyInstance.get"
+handler = "Arg(2)"
+kind = "http"
+method = "GET"
+address = "Arg(1)"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.post"
+handler = "Arg(2)"
+kind = "http"
+method = "POST"
+address = "Arg(1)"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.put"
+handler = "Arg(2)"
+kind = "http"
+method = "PUT"
+address = "Arg(1)"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.delete"
+handler = "Arg(2)"
+kind = "http"
+method = "DELETE"
+address = "Arg(1)"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.patch"
+handler = "Arg(2)"
+kind = "http"
+method = "PATCH"
+address = "Arg(1)"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.head"
+handler = "Arg(2)"
+kind = "http"
+method = "HEAD"
+address = "Arg(1)"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.options"
+handler = "Arg(2)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(1)"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.all"
+handler = "Arg(2)"
+kind = "http"
+address = "Arg(1)"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.route"
+handler = "Arg(1).<object#handler>"
+kind = "http"
+method = "Arg(1).<object#method>"
+address = "Arg(1).<object#url>"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.route"
+handler = "Arg(1).<object#preHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.get"
+handler = "Arg(2).<object#preHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.post"
+handler = "Arg(2).<object#preHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.put"
+handler = "Arg(2).<object#preHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.delete"
+handler = "Arg(2).<object#preHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.patch"
+handler = "Arg(2).<object#preHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.head"
+handler = "Arg(2).<object#preHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.options"
+handler = "Arg(2).<object#preHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.all"
+handler = "Arg(2).<object#preHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.route"
+handler = "Arg(1).<object#preValidation>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.get"
+handler = "Arg(2).<object#preValidation>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.post"
+handler = "Arg(2).<object#preValidation>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.put"
+handler = "Arg(2).<object#preValidation>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.delete"
+handler = "Arg(2).<object#preValidation>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.patch"
+handler = "Arg(2).<object#preValidation>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.head"
+handler = "Arg(2).<object#preValidation>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.options"
+handler = "Arg(2).<object#preValidation>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.all"
+handler = "Arg(2).<object#preValidation>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.route"
+handler = "Arg(1).<object#preParsing>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.get"
+handler = "Arg(2).<object#preParsing>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.post"
+handler = "Arg(2).<object#preParsing>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.put"
+handler = "Arg(2).<object#preParsing>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.delete"
+handler = "Arg(2).<object#preParsing>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.patch"
+handler = "Arg(2).<object#preParsing>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.head"
+handler = "Arg(2).<object#preParsing>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.options"
+handler = "Arg(2).<object#preParsing>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.all"
+handler = "Arg(2).<object#preParsing>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.route"
+handler = "Arg(1).<object#onRequest>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.get"
+handler = "Arg(2).<object#onRequest>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.post"
+handler = "Arg(2).<object#onRequest>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.put"
+handler = "Arg(2).<object#onRequest>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.delete"
+handler = "Arg(2).<object#onRequest>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.patch"
+handler = "Arg(2).<object#onRequest>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.head"
+handler = "Arg(2).<object#onRequest>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.options"
+handler = "Arg(2).<object#onRequest>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.all"
+handler = "Arg(2).<object#onRequest>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.route"
+handler = "Arg(1).<object#preSerialization>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.get"
+handler = "Arg(2).<object#preSerialization>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.post"
+handler = "Arg(2).<object#preSerialization>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.put"
+handler = "Arg(2).<object#preSerialization>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.delete"
+handler = "Arg(2).<object#preSerialization>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.patch"
+handler = "Arg(2).<object#preSerialization>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.head"
+handler = "Arg(2).<object#preSerialization>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.options"
+handler = "Arg(2).<object#preSerialization>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.all"
+handler = "Arg(2).<object#preSerialization>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.route"
+handler = "Arg(1).<object#onSend>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.get"
+handler = "Arg(2).<object#onSend>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.post"
+handler = "Arg(2).<object#onSend>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.put"
+handler = "Arg(2).<object#onSend>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.delete"
+handler = "Arg(2).<object#onSend>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.patch"
+handler = "Arg(2).<object#onSend>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.head"
+handler = "Arg(2).<object#onSend>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.options"
+handler = "Arg(2).<object#onSend>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.all"
+handler = "Arg(2).<object#onSend>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.route"
+handler = "Arg(1).<object#onResponse>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.get"
+handler = "Arg(2).<object#onResponse>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.post"
+handler = "Arg(2).<object#onResponse>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.put"
+handler = "Arg(2).<object#onResponse>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.delete"
+handler = "Arg(2).<object#onResponse>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.patch"
+handler = "Arg(2).<object#onResponse>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.head"
+handler = "Arg(2).<object#onResponse>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.options"
+handler = "Arg(2).<object#onResponse>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.all"
+handler = "Arg(2).<object#onResponse>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.route"
+handler = "Arg(1).<object#onError>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.get"
+handler = "Arg(2).<object#onError>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.post"
+handler = "Arg(2).<object#onError>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.put"
+handler = "Arg(2).<object#onError>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.delete"
+handler = "Arg(2).<object#onError>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.patch"
+handler = "Arg(2).<object#onError>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.head"
+handler = "Arg(2).<object#onError>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.options"
+handler = "Arg(2).<object#onError>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.all"
+handler = "Arg(2).<object#onError>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.route"
+handler = "Arg(1).<object#errorHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.get"
+handler = "Arg(2).<object#errorHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.post"
+handler = "Arg(2).<object#errorHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.put"
+handler = "Arg(2).<object#errorHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.delete"
+handler = "Arg(2).<object#errorHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.patch"
+handler = "Arg(2).<object#errorHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.head"
+handler = "Arg(2).<object#errorHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.options"
+handler = "Arg(2).<object#errorHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.all"
+handler = "Arg(2).<object#errorHandler>"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.addHook"
+handler = "Arg(2)"
+event = "onRequest"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.addHook"
+handler = "Arg(2)"
+event = "preParsing"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.addHook"
+handler = "Arg(2)"
+event = "preValidation"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.addHook"
+handler = "Arg(2)"
+event = "preHandler"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+before = true
+
+[[entry]]
+callee = "fastify.FastifyInstance.addHook"
+handler = "Arg(2)"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.setErrorHandler"
+handler = "Arg(1)"
+kind = "http"
+gives = ["", "fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.setNotFoundHandler"
+handler = "Arg(1)"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+callee = "fastify.FastifyInstance.register"
+handler = "Arg(1)"
+gives = ["fastify.FastifyInstance"]
+
+# the plugin works on the instance outside: its hooks count there, and the prefix does not
+
+[[mount]]
+callee = "fastify-plugin"
+router = "Arg(0).Parameter(0)"
+
+[[mount]]
+callee = "fastify-plugin.default"
+router = "Arg(0).Parameter(0)"
+
+[[mount]]
+callee = "fastify-plugin.fastifyPlugin"
+router = "Arg(0).Parameter(0)"
+
+[[mount]]
+callee = "fastify.FastifyInstance.register"
+router = "Arg(1).Parameter(0)"
+address = "Arg(2).<object#prefix>"
+
+[[entry]]
+type = "fastify.FastifyPluginAsync"
+gives = ["fastify.FastifyInstance"]
+
+[[entry]]
+type = "fastify.FastifyPluginCallback"
+gives = ["fastify.FastifyInstance"]
+
+[[entry]]
+type = "fastify.FastifyPlugin"
+gives = ["fastify.FastifyInstance"]
+
+[[entry]]
+type = "fastify.RouteHandlerMethod"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+[[entry]]
+type = "fastify.RouteHandler"
+kind = "http"
+gives = ["fastify.FastifyRequest", "fastify.FastifyReply"]
+
+# ---- hono ----
+
+[[is]]
+name = "hono.Hono"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.get()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.post()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.put()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.delete()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.patch()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.options()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.all()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.on()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.use()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.route()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.basePath()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.notFound()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Hono.onError()"
+type = "hono.Hono"
+
+[[is]]
+name = "hono.Context.req"
+type = "hono.HonoRequest"
+
+[[message]]
+type = "hono.Context"
+parts = ["<object#req>.<object#body>", "<object#req>.<object#query>", "<object#req>.<object#params>", "<object#req>.<object#headers>", "<object#req>.<object#url>", "<object#req>.<object#path>", "<object#req>.<object#raw>"]
+kind = "http"
+
+[[entry]]
+callee = "hono.Hono.get"
+handler = "Arg(2)"
+kind = "http"
+method = "GET"
+address = "Arg(1)"
+gives = ["hono.Context"]
+
+[[entry]]
+callee = "hono.Hono.post"
+handler = "Arg(2)"
+kind = "http"
+method = "POST"
+address = "Arg(1)"
+gives = ["hono.Context"]
+
+[[entry]]
+callee = "hono.Hono.put"
+handler = "Arg(2)"
+kind = "http"
+method = "PUT"
+address = "Arg(1)"
+gives = ["hono.Context"]
+
+[[entry]]
+callee = "hono.Hono.delete"
+handler = "Arg(2)"
+kind = "http"
+method = "DELETE"
+address = "Arg(1)"
+gives = ["hono.Context"]
+
+[[entry]]
+callee = "hono.Hono.patch"
+handler = "Arg(2)"
+kind = "http"
+method = "PATCH"
+address = "Arg(1)"
+gives = ["hono.Context"]
+
+[[entry]]
+callee = "hono.Hono.head"
+handler = "Arg(2)"
+kind = "http"
+method = "HEAD"
+address = "Arg(1)"
+gives = ["hono.Context"]
+
+[[entry]]
+callee = "hono.Hono.options"
+handler = "Arg(2)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(1)"
+gives = ["hono.Context"]
+
+[[entry]]
+callee = "hono.Hono.all"
+handler = "Arg(2)"
+kind = "http"
+address = "Arg(1)"
+gives = ["hono.Context"]
+
+[[mount]]
+callee = "hono.Hono.route"
+router = "Arg(2)"
+address = "Arg(1)"
+
+[[mount]]
+callee = "hono.Hono.basePath"
+router = "Return(0)"
+address = "Arg(1)"
+
+[[entry]]
+callee = "hono.Hono.use"
+handler = "Arg(1)"
+kind = "http"
+address = "Arg(1)"
+gives = ["hono.Context"]
+before = true
+
+[[entry]]
+callee = "hono.Hono.notFound"
+handler = "Arg(1)"
+kind = "http"
+gives = ["hono.Context"]
+
+[[entry]]
+callee = "hono.Hono.on"
+handler = "Arg(3)"
+kind = "http"
+method = "Arg(1)"
+address = "Arg(2)"
+gives = ["hono.Context"]
+
+[[entry]]
+callee = "hono.Hono.onError"
+handler = "Arg(1)"
+kind = "http"
+gives = ["", "hono.Context"]
+
+[[entry]]
+type = "hono.Handler"
+kind = "http"
+gives = ["hono.Context"]
+
+[[entry]]
+type = "hono.MiddlewareHandler"
+kind = "http"
+gives = ["hono.Context"]
+
+[[summary]]
+callee = "hono.Context.set"
+from = "Arg(2)"
+to = "ArgOut(0).<object#var>.{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "hono.Context.get"
+from = "Arg(0).<object#var>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[sink]]
+callee = "hono.Context.html"
+arg = 1
+class = "html"
+text_only = true
+
+[[summary]]
+callee = "hono.Context.newResponse"
+from = "Arg(1)"
+to = "Return(0).<object#body>"
+flow = "taint"
+
+[[neutral]]
+callee = "hono.Context.status"
+
+[[neutral]]
+callee = "hono.Context.header"
+
+[[neutral]]
+callee = "hono.Context.notFound"
+
+[[neutral]]
+callee = "hono.Context.executionCtx"
+
+[[neutral]]
+callee = "hono.Context.env"
+
+[[neutral]]
+callee = "hono.Context.var"
+
+[[neutral]]
+callee = "hono.Context.render"
+
+[[neutral]]
+callee = "hono.Context.setLayout"
+
+[[neutral]]
+callee = "hono.Context.setRenderer"
+
+[[summary]]
+callee = "hono.HonoRequest.query"
+from = "Arg(0).<object#query>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "hono.HonoRequest.queries"
+from = "Arg(0).<object#query>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "hono.HonoRequest.param"
+from = "Arg(0).<object#params>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "hono.HonoRequest.header"
+from = "Arg(0).<object#headers>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "hono.HonoRequest.json"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "hono.HonoRequest.text"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "hono.HonoRequest.formData"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "hono.HonoRequest.parseBody"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "hono.HonoRequest.arrayBuffer"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "hono.HonoRequest.blob"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "hono.HonoRequest.valid"
+from = "Arg(0).<object#body>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "hono.HonoRequest.valid"
+from = "Arg(0).<object#query>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "hono.HonoRequest.valid"
+from = "Arg(0).<object#params>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "hono.HonoRequest.valid"
+from = "Arg(0).<object#headers>"
+to = "Return(0)"
+flow = "taint"
+
+# ---- NestJS ----
+
+[[is]]
+name = "@nestjs/common.Req"
+type = "@nestjs/common.Req"
+
+[[is]]
+name = "@nestjs/common.Request"
+type = "@nestjs/common.Req"
+
+[[entry]]
+decorator = "@nestjs/common.Get"
+under = "@nestjs/common.Controller"
+kind = "http"
+method = "GET"
+address = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/common.Post"
+under = "@nestjs/common.Controller"
+kind = "http"
+method = "POST"
+address = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/common.Put"
+under = "@nestjs/common.Controller"
+kind = "http"
+method = "PUT"
+address = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/common.Delete"
+under = "@nestjs/common.Controller"
+kind = "http"
+method = "DELETE"
+address = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/common.Patch"
+under = "@nestjs/common.Controller"
+kind = "http"
+method = "PATCH"
+address = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/common.Head"
+under = "@nestjs/common.Controller"
+kind = "http"
+method = "HEAD"
+address = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/common.Options"
+under = "@nestjs/common.Controller"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/common.All"
+under = "@nestjs/common.Controller"
+kind = "http"
+address = "Arg(0)"
+
+[[parameter]]
+decorator = "@nestjs/common.Body"
+request = true
+
+[[parameter]]
+decorator = "@nestjs/common.Query"
+request = true
+
+[[parameter]]
+decorator = "@nestjs/common.Param"
+request = true
+
+[[parameter]]
+decorator = "@nestjs/common.Headers"
+request = true
+
+[[parameter]]
+decorator = "@nestjs/common.RawBody"
+request = true
+
+[[parameter]]
+decorator = "@nestjs/common.UploadedFile"
+request = true
+
+[[parameter]]
+decorator = "@nestjs/common.UploadedFiles"
+request = true
+
+[[parameter]]
+decorator = "@nestjs/common.HostParam"
+request = true
+
+[[parameter]]
+decorator = "@nestjs/common.Req"
+type = "express-serve-static-core.Request"
+
+[[parameter]]
+decorator = "@nestjs/common.Request"
+type = "express-serve-static-core.Request"
+
+[[parameter]]
+decorator = "@nestjs/microservices.Payload"
+request = true
+
+[[parameter]]
+decorator = "@nestjs/websockets.MessageBody"
+request = true
+
+[[parameter]]
+decorator = "@nestjs/graphql.Args"
+request = true
+
+[[entry]]
+decorator = "@nestjs/microservices.MessagePattern"
+kind = "message"
+topic = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/microservices.EventPattern"
+kind = "message"
+topic = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/microservices.GrpcMethod"
+kind = "message"
+address = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/websockets.SubscribeMessage"
+kind = "message"
+address = "Arg(0)"
+
+[[entry]]
+decorator = "@nestjs/graphql.Query"
+kind = "graphql"
+
+[[entry]]
+decorator = "@nestjs/graphql.Mutation"
+kind = "graphql"
+
+[[entry]]
+decorator = "@nestjs/graphql.Subscription"
+kind = "graphql"
+
+[[entry]]
+decorator = "@nestjs/graphql.ResolveField"
+kind = "graphql"
+
+# ---- hapi ----
+
+[[is]]
+name = "@hapi/hapi.server()"
+type = "@hapi/hapi.Server"
+
+[[is]]
+name = "@hapi/hapi.Server"
+type = "@hapi/hapi.Server"
+
+[[message]]
+type = "@hapi/hapi.Request"
+parts = ["<object#payload>", "<object#query>", "<object#params>", "<object#headers>", "<object#url>", "<object#path>", "<object#orig>", "<object#state>"]
+kind = "http"
+
+[[entry]]
+callee = "@hapi/hapi.Server.route"
+handler = "Arg(1).<object#handler>"
+kind = "http"
+method = "Arg(1).<object#method>"
+address = "Arg(1).<object#path>"
+gives = ["@hapi/hapi.Request"]
+
+[[entry]]
+callee = "@hapi/hapi.Server.route"
+handler = "Arg(1).<object#options>.<object#handler>"
+kind = "http"
+method = "Arg(1).<object#method>"
+address = "Arg(1).<object#path>"
+gives = ["@hapi/hapi.Request"]
+
+[[entry]]
+callee = "@hapi/hapi.Server.route"
+handler = "Arg(1).<object#config>.<object#handler>"
+kind = "http"
+method = "Arg(1).<object#method>"
+address = "Arg(1).<object#path>"
+gives = ["@hapi/hapi.Request"]
+
+[[entry]]
+callee = "@hapi/hapi.Server.register"
+handler = "Arg(1).<object#plugin>.<object#register>"
+gives = ["@hapi/hapi.Server"]
+
+[[mount]]
+callee = "@hapi/hapi.Server.register"
+router = "Arg(1).<object#plugin>.<object#register>.Parameter(0)"
+address = "Arg(1).<object#routes>.<object#prefix>"
+
+[[entry]]
+callee = "@hapi/hapi.Server.ext"
+handler = "Arg(2)"
+event = "onRequest"
+kind = "http"
+gives = ["@hapi/hapi.Request"]
+before = true
+
+[[entry]]
+callee = "@hapi/hapi.Server.ext"
+handler = "Arg(2)"
+event = "onPreAuth"
+kind = "http"
+gives = ["@hapi/hapi.Request"]
+before = true
+
+[[entry]]
+callee = "@hapi/hapi.Server.ext"
+handler = "Arg(2)"
+event = "onCredentials"
+kind = "http"
+gives = ["@hapi/hapi.Request"]
+before = true
+
+[[entry]]
+callee = "@hapi/hapi.Server.ext"
+handler = "Arg(2)"
+event = "onPostAuth"
+kind = "http"
+gives = ["@hapi/hapi.Request"]
+before = true
+
+[[entry]]
+callee = "@hapi/hapi.Server.ext"
+handler = "Arg(2)"
+event = "onPreHandler"
+kind = "http"
+gives = ["@hapi/hapi.Request"]
+before = true
+
+[[entry]]
+callee = "@hapi/hapi.Server.ext"
+handler = "Arg(2)"
+kind = "http"
+gives = ["@hapi/hapi.Request"]
+
+# ---- h3 and Nitro: functions read the parts of the event ----
+
+[[message]]
+type = "h3.H3Event"
+parts = ["<object#request>.<object#body>", "<object#request>.<object#query>", "<object#request>.<object#params>", "<object#request>.<object#headers>", "<object#request>.<object#url>", "<object#path>"]
+kind = "http"
+
+[[entry]]
+callee = "h3.defineEventHandler"
+handler = "Arg(0)"
+kind = "http"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.eventHandler"
+handler = "Arg(0)"
+kind = "http"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.defineHandler"
+handler = "Arg(0)"
+kind = "http"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.lazyEventHandler"
+handler = "Arg(0)"
+kind = "http"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.defineCachedEventHandler"
+handler = "Arg(0)"
+kind = "http"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "nitropack.defineEventHandler"
+handler = "Arg(0)"
+kind = "http"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "defineEventHandler"
+handler = "Arg(0)"
+kind = "http"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "eventHandler"
+handler = "Arg(0)"
+kind = "http"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "defineCachedEventHandler"
+handler = "Arg(0)"
+kind = "http"
+gives = ["h3.H3Event"]
+
+[[is]]
+name = "h3.createRouter()"
+type = "h3.H3"
+
+[[is]]
+name = "h3.createApp()"
+type = "h3.H3"
+
+[[is]]
+name = "h3.H3"
+type = "h3.H3"
+
+[[is]]
+name = "h3.H3$1"
+type = "h3.H3"
+
+[[entry]]
+callee = "h3.H3.get"
+handler = "Arg(2)"
+kind = "http"
+method = "GET"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3.post"
+handler = "Arg(2)"
+kind = "http"
+method = "POST"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3.put"
+handler = "Arg(2)"
+kind = "http"
+method = "PUT"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3.delete"
+handler = "Arg(2)"
+kind = "http"
+method = "DELETE"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3.patch"
+handler = "Arg(2)"
+kind = "http"
+method = "PATCH"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3.head"
+handler = "Arg(2)"
+kind = "http"
+method = "HEAD"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3.options"
+handler = "Arg(2)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3.use"
+handler = "Arg(2)"
+kind = "http"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3$1.get"
+handler = "Arg(2)"
+kind = "http"
+method = "GET"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3$1.post"
+handler = "Arg(2)"
+kind = "http"
+method = "POST"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3$1.put"
+handler = "Arg(2)"
+kind = "http"
+method = "PUT"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3$1.delete"
+handler = "Arg(2)"
+kind = "http"
+method = "DELETE"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3$1.patch"
+handler = "Arg(2)"
+kind = "http"
+method = "PATCH"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3$1.head"
+handler = "Arg(2)"
+kind = "http"
+method = "HEAD"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3$1.options"
+handler = "Arg(2)"
+kind = "http"
+method = "OPTIONS"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[entry]]
+callee = "h3.H3$1.use"
+handler = "Arg(2)"
+kind = "http"
+address = "Arg(1)"
+gives = ["h3.H3Event"]
+
+[[mount]]
+callee = "h3.H3.mount"
+router = "Arg(2)"
+address = "Arg(1)"
+
+[[mount]]
+callee = "h3.H3$1.mount"
+router = "Arg(2)"
+address = "Arg(1)"
+
+[[summary]]
+callee = "h3.getQuery"
+from = "Arg(0).<object#request>.<object#query>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getValidatedQuery"
+from = "Arg(0).<object#request>.<object#query>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getQuery"
+from = "Arg(0).<object#request>.<object#query>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getValidatedQuery"
+from = "Arg(0).<object#request>.<object#query>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getRouterParams"
+from = "Arg(0).<object#request>.<object#params>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getRouterParams"
+from = "Arg(0).<object#request>.<object#params>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getHeaders"
+from = "Arg(0).<object#request>.<object#headers>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getRequestHeaders"
+from = "Arg(0).<object#request>.<object#headers>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getCookie"
+from = "Arg(0).<object#request>.<object#headers>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.parseCookies"
+from = "Arg(0).<object#request>.<object#headers>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getHeaders"
+from = "Arg(0).<object#request>.<object#headers>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getRequestHeaders"
+from = "Arg(0).<object#request>.<object#headers>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getCookie"
+from = "Arg(0).<object#request>.<object#headers>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "parseCookies"
+from = "Arg(0).<object#request>.<object#headers>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.readBody"
+from = "Arg(0).<object#request>.<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.readValidatedBody"
+from = "Arg(0).<object#request>.<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.readRawBody"
+from = "Arg(0).<object#request>.<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.readFormData"
+from = "Arg(0).<object#request>.<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.readMultipartFormData"
+from = "Arg(0).<object#request>.<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readBody"
+from = "Arg(0).<object#request>.<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readValidatedBody"
+from = "Arg(0).<object#request>.<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readRawBody"
+from = "Arg(0).<object#request>.<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readFormData"
+from = "Arg(0).<object#request>.<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "readMultipartFormData"
+from = "Arg(0).<object#request>.<object#body>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getRequestURL"
+from = "Arg(0).<object#request>.<object#url>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getRequestPath"
+from = "Arg(0).<object#request>.<object#url>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getRequestHost"
+from = "Arg(0).<object#request>.<object#url>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getRequestURL"
+from = "Arg(0).<object#request>.<object#url>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getRequestPath"
+from = "Arg(0).<object#request>.<object#url>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getRequestHost"
+from = "Arg(0).<object#request>.<object#url>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getRouterParam"
+from = "Arg(0).<object#request>.<object#params>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getRouterParam"
+from = "Arg(0).<object#request>.<object#params>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getHeader"
+from = "Arg(0).<object#request>.<object#headers>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.getRequestHeader"
+from = "Arg(0).<object#request>.<object#headers>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getHeader"
+from = "Arg(0).<object#request>.<object#headers>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "getRequestHeader"
+from = "Arg(0).<object#request>.<object#headers>.{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "h3.toWebRequest"
+from = "Arg(0).<object#request>"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "toWebRequest"
+from = "Arg(0).<object#request>"
+to = "Return(0)"
+flow = "value"
+
+# ---- tRPC ----
+
+[[is]]
+name = "@trpc/server.initTRPC.create()"
+type = "@trpc/server.TRPCRootObject"
+
+[[is]]
+name = "@trpc/server.initTRPC.context().create()"
+type = "@trpc/server.TRPCRootObject"
+
+[[is]]
+name = "@trpc/server.TRPCRootObject.procedure"
+type = "@trpc/server.ProcedureBuilder"
+
+[[is]]
+name = "@trpc/server.ProcedureBuilder.input()"
+type = "@trpc/server.ProcedureBuilder"
+
+[[is]]
+name = "@trpc/server.ProcedureBuilder.output()"
+type = "@trpc/server.ProcedureBuilder"
+
+[[is]]
+name = "@trpc/server.ProcedureBuilder.use()"
+type = "@trpc/server.ProcedureBuilder"
+
+[[is]]
+name = "@trpc/server.ProcedureBuilder.meta()"
+type = "@trpc/server.ProcedureBuilder"
+
+[[is]]
+name = "@trpc/server.ProcedureBuilder.concat()"
+type = "@trpc/server.ProcedureBuilder"
+
+[[is]]
+name = "@trpc/server.ProcedureBuilder.unstable_concat()"
+type = "@trpc/server.ProcedureBuilder"
+
+[[message]]
+type = "@trpc/server.ProcedureResolverOptions"
+parts = ["<object#input>"]
+
+[[entry]]
+callee = "@trpc/server.ProcedureBuilder.query"
+handler = "Arg(1)"
+kind = "trpc"
+gives = ["@trpc/server.ProcedureResolverOptions"]
+
+[[entry]]
+callee = "@trpc/server.ProcedureBuilder.mutation"
+handler = "Arg(1)"
+kind = "trpc"
+gives = ["@trpc/server.ProcedureResolverOptions"]
+
+[[entry]]
+callee = "@trpc/server.ProcedureBuilder.subscription"
+handler = "Arg(1)"
+kind = "trpc"
+gives = ["@trpc/server.ProcedureResolverOptions"]
+
+# ---- GraphQL servers: the arguments of a field are the parameter 1 of its function ----
+
+[[entry]]
+callee = "@apollo/server.ApolloServer"
+handler = "Arg(0).<object#resolvers>{}{}"
+kind = "graphql"
+request = [1]
+
+[[entry]]
+callee = "apollo-server.ApolloServer"
+handler = "Arg(0).<object#resolvers>{}{}"
+kind = "graphql"
+request = [1]
+
+[[entry]]
+callee = "apollo-server-express.ApolloServer"
+handler = "Arg(0).<object#resolvers>{}{}"
+kind = "graphql"
+request = [1]
+
+[[entry]]
+callee = "apollo-server-fastify.ApolloServer"
+handler = "Arg(0).<object#resolvers>{}{}"
+kind = "graphql"
+request = [1]
+
+[[entry]]
+callee = "apollo-server-koa.ApolloServer"
+handler = "Arg(0).<object#resolvers>{}{}"
+kind = "graphql"
+request = [1]
+
+[[entry]]
+callee = "@graphql-tools/schema.makeExecutableSchema"
+handler = "Arg(0).<object#resolvers>{}{}"
+kind = "graphql"
+request = [1]
+
+[[entry]]
+callee = "graphql-tools.makeExecutableSchema"
+handler = "Arg(0).<object#resolvers>{}{}"
+kind = "graphql"
+request = [1]
+
+[[entry]]
+callee = "graphql-yoga.createSchema"
+handler = "Arg(0).<object#resolvers>{}{}"
+kind = "graphql"
+request = [1]
+
+[[entry]]
+callee = "mercurius"
+handler = "Arg(0).<object#resolvers>{}{}"
+kind = "graphql"
+request = [1]
+
+# ---- web sockets ----
+
+[[is]]
+name = "socket.io.Server"
+type = "socket.io.Server"
+
+[[is]]
+name = "socket.io()"
+type = "socket.io.Server"
+
+[[message]]
+type = "socket.io.Socket"
+parts = ["<object#handshake>.<object#query>", "<object#handshake>.<object#headers>", "<object#handshake>.<object#auth>", "<object#handshake>.<object#url>"]
+kind = "socket"
+
+[[entry]]
+callee = "socket.io.Server.on"
+handler = "Arg(2)"
+event = "connection"
+kind = "socket"
+gives = ["socket.io.Socket"]
+
+[[entry]]
+callee = "socket.io.StrictEventEmitter.on"
+handler = "Arg(2)"
+event = "connection"
+kind = "socket"
+gives = ["socket.io.Socket"]
+
+[[entry]]
+callee = "socket.io.Namespace.on"
+handler = "Arg(2)"
+event = "connection"
+kind = "socket"
+gives = ["socket.io.Socket"]
+
+[[entry]]
+callee = "socket.io.Server.on"
+handler = "Arg(2)"
+event = "connect"
+kind = "socket"
+gives = ["socket.io.Socket"]
+
+[[entry]]
+callee = "socket.io.StrictEventEmitter.on"
+handler = "Arg(2)"
+event = "connect"
+kind = "socket"
+gives = ["socket.io.Socket"]
+
+[[entry]]
+callee = "socket.io.Namespace.on"
+handler = "Arg(2)"
+event = "connect"
+kind = "socket"
+gives = ["socket.io.Socket"]
+
+[[entry]]
+callee = "socket.io.Socket.on"
+handler = "Arg(2)"
+kind = "message"
+address = "Arg(1)"
+request = [0, 1, 2]
+
+[[entry]]
+callee = "socket.io.StrictEventEmitter.on"
+handler = "Arg(2)"
+kind = "message"
+address = "Arg(1)"
+request = [0, 1, 2]
+
+[[entry]]
+callee = "ws.WebSocketServer.on"
+handler = "Arg(2)"
+event = "connection"
+kind = "socket"
+gives = ["ws.WebSocket", "http.IncomingMessage"]
+
+[[entry]]
+callee = "ws.Server.on"
+handler = "Arg(2)"
+event = "connection"
+kind = "socket"
+gives = ["ws.WebSocket", "http.IncomingMessage"]
+
+[[is]]
+name = "ws.WebSocketServer"
+type = "ws.WebSocketServer"
+
+[[is]]
+name = "ws.Server"
+type = "ws.WebSocketServer"
+
+# only the messages of a socket that the server handed over, not of a socket that the program opened
+
+[[message]]
+type = "ws.WebSocket"
+parts = ['<object#events>["message"]']
+
+[[summary]]
+callee = "ws.WebSocket.on"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "ws.WebSocket.once"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "ws.WebSocket.addListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "ws.WebSocket.addEventListener"
+from = "Arg(0).<object#events>.{Arg(1)}"
+to = "Arg(2).Parameter(0).<object#data>"
+flow = "value"
+
+# ---- AWS Lambda ----
+
+[[is]]
+name = "aws-lambda.APIGatewayEvent"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[is]]
+name = "aws-lambda.APIGatewayProxyEventV2"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[is]]
+name = "aws-lambda.APIGatewayProxyEventBase"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[is]]
+name = "aws-lambda.APIGatewayProxyEventV2WithRequestContext"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[is]]
+name = "aws-lambda.LambdaFunctionURLEvent"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[is]]
+name = "aws-lambda.APIGatewayProxyWithCognitoAuthorizerEvent"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[is]]
+name = "aws-lambda.Event"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[message]]
+type = "aws-lambda.APIGatewayProxyEvent"
+parts = ["<object#body>", "<object#headers>", "<object#multiValueHeaders>", "<object#queryStringParameters>", "<object#multiValueQueryStringParameters>", "<object#pathParameters>", "<object#rawPath>", "<object#rawQueryString>", "<object#path>", "<object#cookies>", "<object#stageVariables>", "<object#detail>", "<object#Records>{}.<object#body>", "<object#Records>{}.<object#messageAttributes>", "<object#Records>{}.<object#Sns>.<object#Message>", "<object#Records>{}.<object#s3>.<object#object>.<object#key>", "<object#Records>{}.<object#dynamodb>.<object#NewImage>"]
+kind = "http"
+
+[[entry]]
+type = "aws-lambda.APIGatewayProxyHandler"
+kind = "http"
+gives = ["aws-lambda.APIGatewayProxyEvent"]
+
+[[entry]]
+type = "aws-lambda.APIGatewayProxyHandlerV2"
+kind = "http"
+gives = ["aws-lambda.APIGatewayProxyEvent"]
+
+[[entry]]
+type = "aws-lambda.APIGatewayProxyWithCognitoAuthorizerHandler"
+kind = "http"
+gives = ["aws-lambda.APIGatewayProxyEvent"]
+
+[[entry]]
+type = "aws-lambda.Handler"
+kind = "http"
+gives = ["aws-lambda.APIGatewayProxyEvent"]
+
+[[entry]]
+type = "aws-lambda.SQSHandler"
+kind = "http"
+gives = ["aws-lambda.APIGatewayProxyEvent"]
+
+[[entry]]
+type = "aws-lambda.SNSHandler"
+kind = "http"
+gives = ["aws-lambda.APIGatewayProxyEvent"]
+
+[[entry]]
+type = "aws-lambda.S3Handler"
+kind = "http"
+gives = ["aws-lambda.APIGatewayProxyEvent"]
+
+[[entry]]
+type = "aws-lambda.LambdaFunctionURLHandler"
+kind = "http"
+gives = ["aws-lambda.APIGatewayProxyEvent"]
+
+[[is]]
+name = "aws-lambda.SQSEvent"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[is]]
+name = "aws-lambda.SNSEvent"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[is]]
+name = "aws-lambda.S3Event"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[is]]
+name = "aws-lambda.DynamoDBStreamEvent"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+[[is]]
+name = "aws-lambda.EventBridgeEvent"
+type = "aws-lambda.APIGatewayProxyEvent"
+
+# ---- requests of the fetch API: workers, route files, middleware ----
+
+[[message]]
+type = "Request"
+parts = ["<object#url>", "<object#headers>", "<object#body>", "<object#cookies>", "<object#nextUrl>"]
+kind = "http"

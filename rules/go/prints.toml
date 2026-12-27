@@ -1,0 +1,795 @@
+# What a printing function shows of an object.
+# It is the text of the object's own method, when its type has one. A type that prints "***" hides its value.
+# `%#v` prints the fields; the engine looks at the format text.
+# To add a row of your own, do not change this file: put the row into a file of yours and give it with `--rules` (see README.md).
+
+# ---- encoding/json ----
+
+# JSON looks at the values in the fields too, and leaves out the fields with the tag json:"-".
+[[prints]]
+callee = "encoding/json.Marshal"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)", "AppendText([]byte) ([]byte, error)", "MarshalJSONTo(*jsontext.Encoder) error"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "encoding/json.MarshalIndent"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)", "AppendText([]byte) ([]byte, error)", "MarshalJSONTo(*jsontext.Encoder) error"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(encoding/json.Encoder).Encode"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)", "AppendText([]byte) ([]byte, error)", "MarshalJSONTo(*jsontext.Encoder) error"]
+skips = ["json:"]
+deep = true
+
+# ---- error) ----
+
+# A call through the interface: the method of the type that the value has.
+[[prints]]
+callee = "(error).Error"
+with = ["Error() string"]
+
+# ---- fmt ----
+
+[[prints]]
+callee = "fmt.Sprintf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# `%w` keeps the whole error in the new one, so its fields stay.
+[[prints]]
+callee = "fmt.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Printf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Fprintf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Appendf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Sprint"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Sprintln"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Print"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Println"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Fprint"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Fprintln"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Append"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "fmt.Appendln"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(fmt.Stringer).String"
+with = ["String() string"]
+
+# ---- log ----
+
+[[prints]]
+callee = "log.Printf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(log.Logger).Printf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "log.Fatalf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(log.Logger).Fatalf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "log.Panicf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(log.Logger).Panicf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "log.Print"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(log.Logger).Print"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "log.Println"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(log.Logger).Println"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "log.Fatal"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(log.Logger).Fatal"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "log.Fatalln"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(log.Logger).Fatalln"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "log.Panic"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(log.Logger).Panic"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "log.Panicln"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(log.Logger).Panicln"
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- log/slog ----
+
+# A handler shows the value that `LogValue` gives. It does not ask the values in a list or a map: it shows their fields.
+# The sinks take the elements of `...any`, so `lists = 0` is right for these too.
+[[prints]]
+callee = "(log/slog.Logger).Debug"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "(log/slog.Logger).DebugContext"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "(log/slog.Logger).Info"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "(log/slog.Logger).InfoContext"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "(log/slog.Logger).Warn"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "(log/slog.Logger).WarnContext"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "(log/slog.Logger).Error"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "(log/slog.Logger).ErrorContext"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "(log/slog.Logger).Log"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "(log/slog.Logger).LogAttrs"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.Debug"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.DebugContext"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.Info"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.InfoContext"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.Warn"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.WarnContext"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.Error"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.ErrorContext"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.Log"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.LogAttrs"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.Any"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.AnyValue"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+[[prints]]
+callee = "log/slog.Group"
+with = ["LogValue() slog.Value"]
+lists = 0
+
+# ---- emperror.dev/errors ----
+
+[[prints]]
+callee = "emperror.dev/errors.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "emperror.dev/errors.WithMessagef"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "emperror.dev/errors.WrapIff"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "emperror.dev/errors.Wrapf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- github.com/bytedance/sonic ----
+
+[[prints]]
+callee = "github.com/bytedance/sonic.Marshal"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/bytedance/sonic.MarshalIndent"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/bytedance/sonic.MarshalString"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/bytedance/sonic.API).Marshal"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/bytedance/sonic.API).MarshalIndent"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/bytedance/sonic.API).MarshalToString"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/bytedance/sonic.Encoder).Encode"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+# ---- github.com/cockroachdb/errors ----
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.AssertionFailedWithDepthf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.AssertionFailedf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.NewAssertionErrorWithWrappedErrf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.NewWithDepthf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.Newf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.UnimplementedErrorf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.WithDetailf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.WithHintf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.WithMessagef"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.WrapWithDepthf"
+format = 2
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors.Wrapf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- github.com/cockroachdb/errors/grpc/status ----
+
+[[prints]]
+callee = "github.com/cockroachdb/errors/grpc/status.Errorf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/cockroachdb/errors/grpc/status.WrapErrf"
+format = 2
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- github.com/friendsofgo/errors ----
+
+[[prints]]
+callee = "github.com/friendsofgo/errors.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/friendsofgo/errors.WithMessagef"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/friendsofgo/errors.Wrapf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- github.com/ghodss/yaml ----
+
+[[prints]]
+callee = "github.com/ghodss/yaml.Marshal"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+# ---- github.com/go-errors/errors ----
+
+[[prints]]
+callee = "github.com/go-errors/errors.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- github.com/go-faster/errors ----
+
+[[prints]]
+callee = "github.com/go-faster/errors.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/go-faster/errors.Wrapf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- github.com/goccy/go-json ----
+
+[[prints]]
+callee = "github.com/goccy/go-json.Marshal"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/goccy/go-json.MarshalContext"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/goccy/go-json.MarshalIndent"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/goccy/go-json.MarshalIndentWithOption"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/goccy/go-json.MarshalNoEscape"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/goccy/go-json.MarshalWithOption"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/goccy/go-json.Encoder).Encode"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/goccy/go-json.Encoder).EncodeContext"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/goccy/go-json.Encoder).EncodeWithOption"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+# ---- github.com/joomcode/errorx ----
+
+[[prints]]
+callee = "github.com/joomcode/errorx.Decorate"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/joomcode/errorx.EnhanceStackTrace"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(github.com/joomcode/errorx.ErrorBuilder).WithConditionallyFormattedMessage"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(github.com/joomcode/errorx.Type).New"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "(github.com/joomcode/errorx.Type).Wrap"
+format = 2
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- github.com/json-iterator/go ----
+
+[[prints]]
+callee = "github.com/json-iterator/go.Marshal"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/json-iterator/go.MarshalIndent"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/json-iterator/go.MarshalToString"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/json-iterator/go.API).Marshal"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/json-iterator/go.API).MarshalIndent"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/json-iterator/go.API).MarshalToString"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/json-iterator/go.Encoder).Encode"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+# ---- github.com/juju/errors ----
+
+[[prints]]
+callee = "github.com/juju/errors.AlreadyExistsf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.Annotatef"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.BadRequestf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.DeferredAnnotatef"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.Forbiddenf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.Maskf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.MethodNotAllowedf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.NewErr"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.NewErrWithCause"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.NotAssignedf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.NotFoundf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.NotImplementedf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.NotProvisionedf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.NotSupportedf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.NotValidf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.NotYetAvailablef"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.QuotaLimitExceededf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.Timeoutf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.Unauthorizedf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.UserNotFoundf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/juju/errors.Wrapf"
+format = 2
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- github.com/pkg/errors ----
+
+[[prints]]
+callee = "github.com/pkg/errors.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/pkg/errors.WithMessagef"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/pkg/errors.Wrapf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- github.com/rotisserie/eris ----
+
+[[prints]]
+callee = "github.com/rotisserie/eris.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+[[prints]]
+callee = "github.com/rotisserie/eris.Wrapf"
+format = 1
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- github.com/segmentio/encoding/json ----
+
+[[prints]]
+callee = "github.com/segmentio/encoding/json.Append"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/segmentio/encoding/json.Marshal"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "github.com/segmentio/encoding/json.MarshalIndent"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+[[prints]]
+callee = "(github.com/segmentio/encoding/json.Encoder).Encode"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true
+
+# ---- github.com/ztrue/tracerr ----
+
+[[prints]]
+callee = "github.com/ztrue/tracerr.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- golang.org/x/xerrors ----
+
+[[prints]]
+callee = "golang.org/x/xerrors.Errorf"
+format = 0
+with = ["Format(fmt.State, rune)", "Error() string", "String() string"]
+
+# ---- sigs.k8s.io/yaml ----
+
+[[prints]]
+callee = "sigs.k8s.io/yaml.Marshal"
+with = ["MarshalJSON() ([]byte, error)", "MarshalText() ([]byte, error)"]
+skips = ["json:"]
+deep = true

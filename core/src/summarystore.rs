@@ -1,5 +1,5 @@
 // Summary store: moka LRU in front of an optional FS content-addressed dir,
-// keyed by summary_key = H(bid ++ sorted callee contract_hashes) (doc 05).
+// keyed by summary_key = H(bid ++ sorted callee contract_hashes).
 // The FS namespace embeds a hash of catalog.toml: the catalog is an input to
 // summarize() but not to the key, so a catalog edit must cold-start the cache.
 use crate::ids;
@@ -64,9 +64,8 @@ pub struct SummaryStore {
 /// Namespace for the on-disk store: the catalog is an input to `summarize()`
 /// but not to `summary_key`, and so is every CORE SEMANTICS flag. Both must
 /// therefore namespace the cache, or a store warmed under one setting serves
-/// summaries computed under the other — silently, and it would make trap 1's
-/// 100.000% reuse figure meaningless. `env` is a short stable string per flag
-/// (B1, doc 31 §6).
+/// summaries computed under the other — silently, and it would make the
+/// cache-reuse figure meaningless. `env` is a short stable string per flag.
 ///
 /// `STORE_FMT` is the BLOB format version, always mixed in. Bumped when the
 /// StoredSummary projection changes shape so stores warmed by an older binary
@@ -304,7 +303,7 @@ mod tests {
         }
     }
 
-    // SPEC §8.3: contract_hash is behavior-only — two summaries with the same
+    // contract_hash is behavior-only — two summaries with the same
     // public taint behavior MUST hash identically (drives early-cutoff).
     // Exception: the sink's TERMINAL is included. It is body-derived, but a
     // caller's summary row carries it, so an edit that only moves a sink call

@@ -1,0 +1,2034 @@
+# Rules for databases.
+# Raw statement text ends in sql, saved values in database, document filters in search, cache writes in cache. Bound parameters and results never end anywhere.
+
+# ---- pg ----
+
+[[sink]]
+callee = "pg.Pool.query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "pg.ClientBase.query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "pg.Client.query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "pg.Pool.query"
+
+[[neutral]]
+callee = "pg.ClientBase.query"
+
+[[neutral]]
+callee = "pg.Client.query"
+
+[[sink]]
+callee = "pg.Pool.query"
+arg = 1
+path = "<object#text>"
+class = "sql"
+
+[[sink]]
+callee = "pg.ClientBase.query"
+arg = 1
+path = "<object#text>"
+class = "sql"
+
+[[sink]]
+callee = "pg.Client.query"
+arg = 1
+path = "<object#text>"
+class = "sql"
+
+[[summary]]
+callee = "pg.Pool.connect"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "pg.Pool.connect"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "pg.Pool"
+
+[[neutral]]
+callee = "pg.Client"
+
+[[neutral]]
+callee = "pg.Pool.end"
+
+[[neutral]]
+callee = "pg.Pool.on"
+
+[[neutral]]
+callee = "pg.Client.connect"
+
+[[neutral]]
+callee = "pg.Client.end"
+
+# ---- mysql2 ----
+
+[[sink]]
+callee = "mysql2.QueryableBase.query"
+arg = 0
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "mysql2.QueryableBase.query"
+
+[[sink]]
+callee = "mysql2.QueryableBase.query"
+arg = 0
+path = "<object#sql>"
+class = "sql"
+
+[[sink]]
+callee = "mysql2.ExecutableBase.execute"
+arg = 0
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "mysql2.ExecutableBase.execute"
+
+[[sink]]
+callee = "mysql2.ExecutableBase.execute"
+arg = 0
+path = "<object#sql>"
+class = "sql"
+
+[[sink]]
+callee = "mysql2.createConnection().query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "mysql2.createConnection().query"
+
+[[sink]]
+callee = "mysql2.createConnection().query"
+arg = 1
+path = "<object#sql>"
+class = "sql"
+
+[[sink]]
+callee = "mysql2.createConnection().execute"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "mysql2.createConnection().execute"
+
+[[sink]]
+callee = "mysql2.createConnection().execute"
+arg = 1
+path = "<object#sql>"
+class = "sql"
+
+[[sink]]
+callee = "mysql2.createPool().query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "mysql2.createPool().query"
+
+[[sink]]
+callee = "mysql2.createPool().query"
+arg = 1
+path = "<object#sql>"
+class = "sql"
+
+[[sink]]
+callee = "mysql2.createPool().execute"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "mysql2.createPool().execute"
+
+[[sink]]
+callee = "mysql2.createPool().execute"
+arg = 1
+path = "<object#sql>"
+class = "sql"
+
+[[neutral]]
+callee = "mysql2.createConnection"
+
+[[neutral]]
+callee = "mysql2.createPool"
+
+[[sink]]
+callee = "mysql2/promise.createConnection().query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "mysql2/promise.createConnection().query"
+
+[[sink]]
+callee = "mysql2/promise.createConnection().query"
+arg = 1
+path = "<object#sql>"
+class = "sql"
+
+[[sink]]
+callee = "mysql2/promise.createConnection().execute"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "mysql2/promise.createConnection().execute"
+
+[[sink]]
+callee = "mysql2/promise.createConnection().execute"
+arg = 1
+path = "<object#sql>"
+class = "sql"
+
+[[sink]]
+callee = "mysql2/promise.createPool().query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "mysql2/promise.createPool().query"
+
+[[sink]]
+callee = "mysql2/promise.createPool().query"
+arg = 1
+path = "<object#sql>"
+class = "sql"
+
+[[sink]]
+callee = "mysql2/promise.createPool().execute"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "mysql2/promise.createPool().execute"
+
+[[sink]]
+callee = "mysql2/promise.createPool().execute"
+arg = 1
+path = "<object#sql>"
+class = "sql"
+
+[[neutral]]
+callee = "mysql2/promise.createConnection"
+
+[[neutral]]
+callee = "mysql2/promise.createPool"
+
+# format puts the escaped values into the text that it returns.
+
+[[summary]]
+callee = "mysql2.format"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mysql2.format"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mysql2/promise.format"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mysql2/promise.format"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- better-sqlite3 ----
+
+[[sink]]
+callee = "better-sqlite3"
+arg = 0
+class = "file"
+
+[[neutral]]
+callee = "better-sqlite3"
+
+[[sink]]
+callee = "better-sqlite3.prepare"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "better-sqlite3.exec"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "better-sqlite3.pragma"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "better-sqlite3.prepare"
+
+[[neutral]]
+callee = "better-sqlite3.exec"
+
+[[neutral]]
+callee = "better-sqlite3.pragma"
+
+# transaction(f) returns a function that calls f with its own arguments.
+
+[[summary]]
+callee = "better-sqlite3.transaction"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "better-sqlite3.prepare().run"
+
+[[neutral]]
+callee = "better-sqlite3.prepare().all"
+
+[[neutral]]
+callee = "better-sqlite3.prepare().get"
+
+[[neutral]]
+callee = "better-sqlite3.prepare().iterate"
+
+# ---- sqlite3 ----
+
+[[sink]]
+callee = "sqlite3.Database"
+arg = 0
+class = "file"
+
+[[neutral]]
+callee = "sqlite3.Database"
+
+[[sink]]
+callee = "sqlite3.Database.run"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "sqlite3.Database.exec"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "sqlite3.Database.all"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "sqlite3.Database.get"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "sqlite3.Database.each"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "sqlite3.Database.prepare"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "sqlite3.Database.run"
+
+[[neutral]]
+callee = "sqlite3.Database.exec"
+
+[[neutral]]
+callee = "sqlite3.Database.all"
+
+[[neutral]]
+callee = "sqlite3.Database.get"
+
+[[neutral]]
+callee = "sqlite3.Database.each"
+
+[[neutral]]
+callee = "sqlite3.Database.prepare"
+
+# ---- knex ----
+
+[[sink]]
+callee = "knex"
+arg = 0
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex"
+arg = 0
+class = "sql"
+text_only = true
+
+[[is]]
+name = "knex()"
+type = "knex.Knex"
+
+[[is]]
+name = "knex.Knex()"
+type = "knex.Knex.QueryInterface"
+
+[[is]]
+name = "knex.Knex().where()"
+type = "knex.Knex.QueryInterface"
+
+[[is]]
+name = "knex.Knex().select()"
+type = "knex.Knex.QueryInterface"
+
+[[is]]
+name = "knex.Knex.schema"
+type = "knex.Knex.SchemaBuilder"
+
+[[sink]]
+callee = "knex.Knex.raw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "knex.Knex.raw"
+
+[[sink]]
+callee = "knex.Knex.QueryInterface.whereRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryInterface.andWhereRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryInterface.orWhereRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryInterface.orderByRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryInterface.havingRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryInterface.groupByRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryInterface.joinRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryBuilder.whereRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryBuilder.andWhereRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryBuilder.orWhereRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryBuilder.orderByRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryBuilder.havingRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryBuilder.groupByRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "knex.Knex.QueryBuilder.joinRaw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.whereRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.andWhereRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.orWhereRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.orderByRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.havingRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.groupByRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.joinRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.whereRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.andWhereRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.orWhereRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.orderByRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.havingRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.groupByRaw"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.joinRaw"
+
+[[sink]]
+callee = "knex.Knex.QueryInterface.insert"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "knex.Knex.QueryInterface.update"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "knex.Knex.QueryBuilder.insert"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "knex.Knex.QueryBuilder.update"
+arg = 1
+class = "database"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.insert"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.update"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.insert"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.update"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.select"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.from"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.where"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.select"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.from"
+
+[[neutral]]
+callee = "knex.Knex.QueryBuilder.where"
+
+[[neutral]]
+callee = "knex.Knex.QueryInterface.where().select"
+
+[[sink]]
+callee = "knex.Knex.SchemaBuilder.createTable"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "knex.Knex.SchemaBuilder.createTable"
+
+# ---- typeorm ----
+
+[[is]]
+name = "typeorm.DataSource.manager"
+type = "typeorm.EntityManager"
+
+[[is]]
+name = "typeorm.DataSource.getRepository()"
+type = "typeorm.Repository"
+
+[[is]]
+name = "typeorm.DataSource.createQueryBuilder()"
+type = "typeorm.SelectQueryBuilder"
+
+[[is]]
+name = "typeorm.DataSource.createQueryBuilder().select()"
+type = "typeorm.SelectQueryBuilder"
+
+[[is]]
+name = "typeorm.DataSource.createQueryBuilder().select().from()"
+type = "typeorm.SelectQueryBuilder"
+
+[[sink]]
+callee = "typeorm.DataSource.query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "typeorm.EntityManager.query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "typeorm.Repository.query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "typeorm.DataSource.query"
+
+[[neutral]]
+callee = "typeorm.EntityManager.query"
+
+[[neutral]]
+callee = "typeorm.Repository.query"
+
+[[sink]]
+callee = "typeorm.Repository.save"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "typeorm.Repository.insert"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "typeorm.Repository.upsert"
+arg = 1
+class = "database"
+
+[[neutral]]
+callee = "typeorm.Repository.save"
+
+[[neutral]]
+callee = "typeorm.Repository.insert"
+
+[[neutral]]
+callee = "typeorm.Repository.upsert"
+
+[[sink]]
+callee = "typeorm.Repository.update"
+arg = 2
+class = "database"
+
+[[neutral]]
+callee = "typeorm.Repository.update"
+
+# The manager takes the entity class first: save(Entity, value), insert(Entity, value).
+
+[[sink]]
+callee = "typeorm.EntityManager.save"
+arg = 1
+class = "database"
+
+[[neutral]]
+callee = "typeorm.EntityManager.save"
+
+[[sink]]
+callee = "typeorm.EntityManager.save"
+arg = 2
+class = "database"
+
+[[sink]]
+callee = "typeorm.EntityManager.insert"
+arg = 2
+class = "database"
+
+[[sink]]
+callee = "typeorm.EntityManager.upsert"
+arg = 2
+class = "database"
+
+[[neutral]]
+callee = "typeorm.EntityManager.insert"
+
+[[neutral]]
+callee = "typeorm.EntityManager.upsert"
+
+[[sink]]
+callee = "typeorm.EntityManager.update"
+arg = 3
+class = "database"
+
+[[neutral]]
+callee = "typeorm.EntityManager.update"
+
+[[sink]]
+callee = "typeorm.SelectQueryBuilder.select"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "typeorm.SelectQueryBuilder.addSelect"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "typeorm.SelectQueryBuilder.where"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "typeorm.SelectQueryBuilder.andWhere"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "typeorm.SelectQueryBuilder.orWhere"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "typeorm.SelectQueryBuilder.orderBy"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "typeorm.SelectQueryBuilder.addOrderBy"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "typeorm.SelectQueryBuilder.groupBy"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "typeorm.SelectQueryBuilder.having"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "typeorm.SelectQueryBuilder.select"
+
+[[neutral]]
+callee = "typeorm.SelectQueryBuilder.addSelect"
+
+[[neutral]]
+callee = "typeorm.SelectQueryBuilder.where"
+
+[[neutral]]
+callee = "typeorm.SelectQueryBuilder.andWhere"
+
+[[neutral]]
+callee = "typeorm.SelectQueryBuilder.orWhere"
+
+[[neutral]]
+callee = "typeorm.SelectQueryBuilder.orderBy"
+
+[[neutral]]
+callee = "typeorm.SelectQueryBuilder.addOrderBy"
+
+[[neutral]]
+callee = "typeorm.SelectQueryBuilder.groupBy"
+
+[[neutral]]
+callee = "typeorm.SelectQueryBuilder.having"
+
+[[neutral]]
+callee = "typeorm.DataSource"
+
+[[neutral]]
+callee = "typeorm.DataSource.initialize"
+
+[[neutral]]
+callee = "typeorm.DataSource.getRepository"
+
+[[neutral]]
+callee = "typeorm.DataSource.createQueryBuilder"
+
+[[neutral]]
+callee = "typeorm.SelectQueryBuilder.from"
+
+[[neutral]]
+callee = "typeorm.EntityManager.find"
+
+# ---- @prisma/client ----
+
+[[sink]]
+callee = "@prisma/client.PrismaClient.$queryRawUnsafe"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "@prisma/client.PrismaClient.$executeRawUnsafe"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "@prisma/client.PrismaClient.$queryRawUnsafe"
+
+[[neutral]]
+callee = "@prisma/client.PrismaClient.$executeRawUnsafe"
+
+# The tagged forms send the values as parameters.
+
+[[neutral]]
+callee = "@prisma/client.PrismaClient.$queryRaw"
+
+[[neutral]]
+callee = "@prisma/client.PrismaClient.$executeRaw"
+
+[[neutral]]
+callee = "@prisma/client.PrismaClient.$connect"
+
+[[neutral]]
+callee = "@prisma/client.PrismaClient.$disconnect"
+
+# ---- sequelize ----
+
+[[sink]]
+callee = "sequelize.Sequelize.query"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "sequelize.Sequelize.query"
+
+[[sink]]
+callee = "sequelize.Sequelize.query"
+arg = 1
+path = "<object#query>"
+class = "sql"
+
+# The static methods of a model have no object argument with types.
+
+[[sink]]
+callee = "sequelize.Model.create"
+arg = 0
+class = "database"
+
+[[sink]]
+callee = "sequelize.Model.update"
+arg = 0
+class = "database"
+
+[[sink]]
+callee = "sequelize.Model.bulkCreate"
+arg = 0
+class = "database"
+
+[[sink]]
+callee = "sequelize.Model.upsert"
+arg = 0
+class = "database"
+
+[[neutral]]
+callee = "sequelize.Model.create"
+
+[[neutral]]
+callee = "sequelize.Model.update"
+
+[[neutral]]
+callee = "sequelize.Model.bulkCreate"
+
+[[neutral]]
+callee = "sequelize.Model.upsert"
+
+# With types, a model that define made is an object.
+
+[[sink]]
+callee = "sequelize.Model.create"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "sequelize.Model.bulkCreate"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "sequelize.Model.upsert"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "sequelize.Sequelize.define().create"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "sequelize.Sequelize.define().update"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "sequelize.Sequelize.define().bulkCreate"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "sequelize.Sequelize.define().upsert"
+arg = 1
+class = "database"
+
+[[neutral]]
+callee = "sequelize.Sequelize.define().create"
+
+[[neutral]]
+callee = "sequelize.Sequelize.define().update"
+
+[[neutral]]
+callee = "sequelize.Sequelize.define().bulkCreate"
+
+[[neutral]]
+callee = "sequelize.Sequelize.define().upsert"
+
+[[sink]]
+callee = "sequelize.literal"
+arg = 0
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "sequelize.Sequelize.literal"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "sequelize.Sequelize"
+
+[[neutral]]
+callee = "sequelize.Sequelize.define"
+
+[[neutral]]
+callee = "sequelize.Sequelize.transaction"
+
+[[neutral]]
+callee = "sequelize.Model.findAll"
+
+[[neutral]]
+callee = "sequelize.where"
+
+[[neutral]]
+callee = "sequelize.Sequelize.where"
+
+# ---- drizzle-orm ----
+
+[[sink]]
+callee = "drizzle-orm.sql.raw"
+arg = 0
+class = "sql"
+text_only = true
+
+[[is]]
+name = "drizzle-orm/node-postgres.drizzle()"
+type = "drizzle-orm.PgDatabase"
+
+[[is]]
+name = "drizzle-orm.PgDatabase.insert()"
+type = "drizzle-orm.PgInsertBuilder"
+
+[[is]]
+name = "drizzle-orm.PgDatabase.update()"
+type = "drizzle-orm.PgUpdateBuilder"
+
+[[sink]]
+callee = "drizzle-orm.PgDatabase.execute"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "drizzle-orm.MySqlDatabase.execute"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "drizzle-orm.PgDatabase.execute"
+
+[[neutral]]
+callee = "drizzle-orm.MySqlDatabase.execute"
+
+[[sink]]
+callee = "drizzle-orm.BaseSQLiteDatabase.run"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "drizzle-orm.BaseSQLiteDatabase.all"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "drizzle-orm.BaseSQLiteDatabase.get"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "drizzle-orm.BaseSQLiteDatabase.values"
+arg = 1
+class = "sql"
+text_only = true
+
+[[neutral]]
+callee = "drizzle-orm.BaseSQLiteDatabase.run"
+
+[[neutral]]
+callee = "drizzle-orm.BaseSQLiteDatabase.all"
+
+[[neutral]]
+callee = "drizzle-orm.BaseSQLiteDatabase.get"
+
+[[neutral]]
+callee = "drizzle-orm.BaseSQLiteDatabase.values"
+
+[[sink]]
+callee = "drizzle-orm.PgInsertBuilder.values"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "drizzle-orm.PgUpdateBuilder.set"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "drizzle-orm.MySqlInsertBuilder.values"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "drizzle-orm.MySqlUpdateBuilder.set"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "drizzle-orm.SQLiteInsertBuilder.values"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "drizzle-orm.SQLiteUpdateBuilder.set"
+arg = 1
+class = "database"
+
+[[neutral]]
+callee = "drizzle-orm.PgInsertBuilder.values"
+
+[[neutral]]
+callee = "drizzle-orm.PgUpdateBuilder.set"
+
+[[neutral]]
+callee = "drizzle-orm.MySqlInsertBuilder.values"
+
+[[neutral]]
+callee = "drizzle-orm.MySqlUpdateBuilder.set"
+
+[[neutral]]
+callee = "drizzle-orm.SQLiteInsertBuilder.values"
+
+[[neutral]]
+callee = "drizzle-orm.SQLiteUpdateBuilder.set"
+
+[[neutral]]
+callee = "drizzle-orm.sql"
+
+[[neutral]]
+callee = "drizzle-orm.eq"
+
+[[neutral]]
+callee = "drizzle-orm.BinaryOperator"
+
+[[neutral]]
+callee = "drizzle-orm.PgDatabase.insert"
+
+[[neutral]]
+callee = "drizzle-orm.PgDatabase.select"
+
+[[neutral]]
+callee = "drizzle-orm.PgDatabase.update"
+
+[[neutral]]
+callee = "drizzle-orm.PgDatabase.delete"
+
+[[neutral]]
+callee = "drizzle-orm.PgSelectBuilder.from"
+
+[[neutral]]
+callee = "drizzle-orm.PgSelectQueryBuilderBase.where"
+
+[[neutral]]
+callee = "drizzle-orm.PgDeleteBase.where"
+
+[[neutral]]
+callee = "drizzle-orm.PgDatabase.select().from"
+
+[[neutral]]
+callee = "drizzle-orm.PgDatabase.select().from().where"
+
+[[neutral]]
+callee = "drizzle-orm.PgDatabase.delete().where"
+
+# ---- kysely ----
+
+[[sink]]
+callee = "kysely.sql.raw"
+arg = 0
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "kysely.sql.ref"
+arg = 0
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "kysely.Sql.raw"
+arg = 1
+class = "sql"
+text_only = true
+
+[[sink]]
+callee = "kysely.Sql.ref"
+arg = 1
+class = "sql"
+text_only = true
+
+[[is]]
+name = "kysely.Kysely.insertInto()"
+type = "kysely.InsertQueryBuilder"
+
+[[is]]
+name = "kysely.Kysely.updateTable()"
+type = "kysely.UpdateQueryBuilder"
+
+[[sink]]
+callee = "kysely.InsertQueryBuilder.values"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "kysely.UpdateQueryBuilder.set"
+arg = 1
+class = "database"
+
+[[neutral]]
+callee = "kysely.InsertQueryBuilder.values"
+
+[[neutral]]
+callee = "kysely.UpdateQueryBuilder.set"
+
+[[neutral]]
+callee = "kysely.QueryCreator.selectFrom"
+
+[[neutral]]
+callee = "kysely.QueryCreator.insertInto"
+
+[[neutral]]
+callee = "kysely.QueryCreator.updateTable"
+
+[[neutral]]
+callee = "kysely.QueryCreator.deleteFrom"
+
+[[neutral]]
+callee = "kysely.Kysely.selectFrom"
+
+[[neutral]]
+callee = "kysely.Kysely.insertInto"
+
+[[neutral]]
+callee = "kysely.Kysely.updateTable"
+
+[[neutral]]
+callee = "kysely.Kysely.deleteFrom"
+
+[[neutral]]
+callee = "kysely.SelectQueryBuilder.selectAll"
+
+[[neutral]]
+callee = "kysely.SelectQueryBuilder.where"
+
+[[neutral]]
+callee = "kysely.DeleteQueryBuilder.where"
+
+[[neutral]]
+callee = "kysely.InsertQueryBuilder.execute"
+
+[[neutral]]
+callee = "kysely.UpdateQueryBuilder.execute"
+
+[[neutral]]
+callee = "kysely.DeleteQueryBuilder.execute"
+
+[[neutral]]
+callee = "kysely.SelectQueryBuilder.execute"
+
+# ---- mongodb ----
+
+[[is]]
+name = "mongodb.MongoClient.db()"
+type = "mongodb.Db"
+
+[[is]]
+name = "mongodb.Db.collection()"
+type = "mongodb.Collection"
+
+[[sink]]
+callee = "mongodb.Collection.insertOne"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "mongodb.Collection.insertMany"
+arg = 1
+class = "database"
+
+[[neutral]]
+callee = "mongodb.Collection.insertOne"
+
+[[neutral]]
+callee = "mongodb.Collection.insertMany"
+
+[[sink]]
+callee = "mongodb.Collection.find"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongodb.Collection.findOne"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongodb.Collection.deleteMany"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongodb.Collection.deleteOne"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongodb.Collection.aggregate"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongodb.Collection.countDocuments"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongodb.Collection.findOneAndDelete"
+arg = 1
+class = "search"
+
+[[neutral]]
+callee = "mongodb.Collection.find"
+
+[[neutral]]
+callee = "mongodb.Collection.findOne"
+
+[[neutral]]
+callee = "mongodb.Collection.deleteMany"
+
+[[neutral]]
+callee = "mongodb.Collection.deleteOne"
+
+[[neutral]]
+callee = "mongodb.Collection.aggregate"
+
+[[neutral]]
+callee = "mongodb.Collection.countDocuments"
+
+[[neutral]]
+callee = "mongodb.Collection.findOneAndDelete"
+
+[[sink]]
+callee = "mongodb.Collection.distinct"
+arg = 2
+class = "search"
+
+[[neutral]]
+callee = "mongodb.Collection.distinct"
+
+[[sink]]
+callee = "mongodb.Collection.updateOne"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongodb.Collection.updateMany"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongodb.Collection.replaceOne"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongodb.Collection.findOneAndUpdate"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongodb.Collection.findOneAndReplace"
+arg = 1
+class = "search"
+
+[[neutral]]
+callee = "mongodb.Collection.updateOne"
+
+[[neutral]]
+callee = "mongodb.Collection.updateMany"
+
+[[neutral]]
+callee = "mongodb.Collection.replaceOne"
+
+[[neutral]]
+callee = "mongodb.Collection.findOneAndUpdate"
+
+[[neutral]]
+callee = "mongodb.Collection.findOneAndReplace"
+
+[[sink]]
+callee = "mongodb.Collection.updateOne"
+arg = 2
+class = "database"
+
+[[sink]]
+callee = "mongodb.Collection.updateMany"
+arg = 2
+class = "database"
+
+[[sink]]
+callee = "mongodb.Collection.replaceOne"
+arg = 2
+class = "database"
+
+[[sink]]
+callee = "mongodb.Collection.findOneAndUpdate"
+arg = 2
+class = "database"
+
+[[sink]]
+callee = "mongodb.Collection.findOneAndReplace"
+arg = 2
+class = "database"
+
+[[neutral]]
+callee = "mongodb.MongoClient"
+
+[[neutral]]
+callee = "mongodb.MongoClient.db"
+
+[[neutral]]
+callee = "mongodb.Db.collection"
+
+[[neutral]]
+callee = "mongodb.Db.command"
+
+[[neutral]]
+callee = "mongodb.AbstractCursor.toArray"
+
+[[neutral]]
+callee = "mongodb.Collection.find().toArray"
+
+[[neutral]]
+callee = "mongodb.Collection.aggregate().toArray"
+
+# ---- mongoose ----
+
+[[is]]
+name = "mongoose.model()"
+type = "mongoose.Model"
+
+[[sink]]
+callee = "mongoose.Model.create"
+arg = 1
+class = "database"
+
+[[sink]]
+callee = "mongoose.Model.insertMany"
+arg = 1
+class = "database"
+
+[[neutral]]
+callee = "mongoose.Model.create"
+
+[[neutral]]
+callee = "mongoose.Model.insertMany"
+
+[[sink]]
+callee = "mongoose.Model.find"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.findOne"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.deleteMany"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.deleteOne"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.countDocuments"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.exists"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.findById"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.findOneAndDelete"
+arg = 1
+class = "search"
+
+[[neutral]]
+callee = "mongoose.Model.find"
+
+[[neutral]]
+callee = "mongoose.Model.findOne"
+
+[[neutral]]
+callee = "mongoose.Model.deleteMany"
+
+[[neutral]]
+callee = "mongoose.Model.deleteOne"
+
+[[neutral]]
+callee = "mongoose.Model.countDocuments"
+
+[[neutral]]
+callee = "mongoose.Model.exists"
+
+[[neutral]]
+callee = "mongoose.Model.findById"
+
+[[neutral]]
+callee = "mongoose.Model.findOneAndDelete"
+
+[[sink]]
+callee = "mongoose.Model.updateOne"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.updateMany"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.replaceOne"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.findOneAndUpdate"
+arg = 1
+class = "search"
+
+[[sink]]
+callee = "mongoose.Model.findByIdAndUpdate"
+arg = 1
+class = "search"
+
+[[neutral]]
+callee = "mongoose.Model.updateOne"
+
+[[neutral]]
+callee = "mongoose.Model.updateMany"
+
+[[neutral]]
+callee = "mongoose.Model.replaceOne"
+
+[[neutral]]
+callee = "mongoose.Model.findOneAndUpdate"
+
+[[neutral]]
+callee = "mongoose.Model.findByIdAndUpdate"
+
+[[sink]]
+callee = "mongoose.Model.updateOne"
+arg = 2
+class = "database"
+
+[[sink]]
+callee = "mongoose.Model.updateMany"
+arg = 2
+class = "database"
+
+[[sink]]
+callee = "mongoose.Model.replaceOne"
+arg = 2
+class = "database"
+
+[[sink]]
+callee = "mongoose.Model.findOneAndUpdate"
+arg = 2
+class = "database"
+
+[[sink]]
+callee = "mongoose.Model.findByIdAndUpdate"
+arg = 2
+class = "database"
+
+# save() stores the document itself.
+
+[[sink]]
+callee = "mongoose.Model.save"
+arg = 0
+class = "database"
+
+[[sink]]
+callee = "mongoose.Document.save"
+arg = 0
+class = "database"
+
+[[neutral]]
+callee = "mongoose.Model.save"
+
+[[neutral]]
+callee = "mongoose.Document.save"
+
+# new Model(value) makes a document from the value.
+
+[[summary]]
+callee = "mongoose.Model"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[summary]]
+callee = "mongoose.model()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[neutral]]
+callee = "mongoose.connect"
+
+[[neutral]]
+callee = "mongoose.Schema"
+
+[[neutral]]
+callee = "mongoose.model"
+
+[[neutral]]
+callee = "mongoose.Model.where"
+
+[[neutral]]
+callee = "mongoose.Query.where"
+
+[[neutral]]
+callee = "mongoose.Query.equals"
+
+# ---- ioredis ----
+
+# With types a command gets its arguments as one list in argument 1.
+
+[[sink]]
+callee = "ioredis.RedisCommander.setex"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "ioredis.RedisCommander.setnx"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "ioredis.RedisCommander.mset"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "ioredis.RedisCommander.hset"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "ioredis.RedisCommander.hmset"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "ioredis.RedisCommander.lpush"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "ioredis.RedisCommander.rpush"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "ioredis.RedisCommander.sadd"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "ioredis.RedisCommander.zadd"
+arg = 1
+class = "cache"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.setex"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.setnx"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.mset"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.hset"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.hmset"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.lpush"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.rpush"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.sadd"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.zadd"
+
+[[sink]]
+callee = "ioredis.RedisCommander.set"
+arg = 1
+class = "cache"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.set"
+
+[[sink]]
+callee = "ioredis.RedisCommander.set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "ioredis.RedisCommander.publish"
+arg = 2
+class = "queue"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.publish"
+
+# call(command, ...) runs any command; its arguments go to the cache.
+
+[[sink]]
+callee = "ioredis.RedisCommander.call"
+arg = 1
+class = "cache"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.call"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.get"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.del"
+
+[[neutral]]
+callee = "ioredis.RedisCommander.keys"
+
+# Without types the arguments are apart.
+
+[[sink]]
+callee = "ioredis.set"
+arg = 1
+class = "cache"
+
+[[neutral]]
+callee = "ioredis.set"
+
+[[sink]]
+callee = "ioredis.set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "ioredis.hset"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "ioredis.call"
+arg = 2
+class = "cache"
+
+[[neutral]]
+callee = "ioredis.hset"
+
+[[neutral]]
+callee = "ioredis.call"
+
+[[sink]]
+callee = "ioredis.hset"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "ioredis.call"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "ioredis.publish"
+arg = 2
+class = "queue"
+
+[[neutral]]
+callee = "ioredis.publish"
+
+[[neutral]]
+callee = "ioredis"
+
+[[neutral]]
+callee = "ioredis.Redis"
+
+[[neutral]]
+callee = "ioredis.get"
+
+[[neutral]]
+callee = "ioredis.del"
+
+[[neutral]]
+callee = "ioredis.keys"
+
+# ---- redis ----
+
+# With types a command of the client gets all arguments as one list in argument 0.
+
+[[sink]]
+callee = "@redis/client._default.set"
+arg = 0
+class = "cache"
+
+[[sink]]
+callee = "@redis/client._default.setEx"
+arg = 0
+class = "cache"
+
+[[sink]]
+callee = "@redis/client._default.setNX"
+arg = 0
+class = "cache"
+
+[[sink]]
+callee = "@redis/client._default.mSet"
+arg = 0
+class = "cache"
+
+[[sink]]
+callee = "@redis/client._default.hSet"
+arg = 0
+class = "cache"
+
+[[sink]]
+callee = "@redis/client._default.lPush"
+arg = 0
+class = "cache"
+
+[[sink]]
+callee = "@redis/client._default.rPush"
+arg = 0
+class = "cache"
+
+[[sink]]
+callee = "@redis/client._default.sAdd"
+arg = 0
+class = "cache"
+
+[[sink]]
+callee = "@redis/client._default.zAdd"
+arg = 0
+class = "cache"
+
+[[neutral]]
+callee = "@redis/client._default.set"
+
+[[neutral]]
+callee = "@redis/client._default.setEx"
+
+[[neutral]]
+callee = "@redis/client._default.setNX"
+
+[[neutral]]
+callee = "@redis/client._default.mSet"
+
+[[neutral]]
+callee = "@redis/client._default.hSet"
+
+[[neutral]]
+callee = "@redis/client._default.lPush"
+
+[[neutral]]
+callee = "@redis/client._default.rPush"
+
+[[neutral]]
+callee = "@redis/client._default.sAdd"
+
+[[neutral]]
+callee = "@redis/client._default.zAdd"
+
+[[sink]]
+callee = "@redis/client._default.publish"
+arg = 0
+class = "queue"
+
+[[neutral]]
+callee = "@redis/client._default.publish"
+
+[[neutral]]
+callee = "@redis/client._default.get"
+
+[[neutral]]
+callee = "@redis/client._default.del"
+
+[[neutral]]
+callee = "@redis/client._default.keys"
+
+[[is]]
+name = "redis.createClient()"
+type = "redis.RedisClient"
+
+[[sink]]
+callee = "redis.RedisClient.set"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.setEx"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.setNX"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.mSet"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.hSet"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.lPush"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.rPush"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.sAdd"
+arg = 1
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.zAdd"
+arg = 1
+class = "cache"
+
+[[neutral]]
+callee = "redis.RedisClient.set"
+
+[[neutral]]
+callee = "redis.RedisClient.setEx"
+
+[[neutral]]
+callee = "redis.RedisClient.setNX"
+
+[[neutral]]
+callee = "redis.RedisClient.mSet"
+
+[[neutral]]
+callee = "redis.RedisClient.hSet"
+
+[[neutral]]
+callee = "redis.RedisClient.lPush"
+
+[[neutral]]
+callee = "redis.RedisClient.rPush"
+
+[[neutral]]
+callee = "redis.RedisClient.sAdd"
+
+[[neutral]]
+callee = "redis.RedisClient.zAdd"
+
+[[sink]]
+callee = "redis.RedisClient.set"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.setEx"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.hSet"
+arg = 2
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.setEx"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.hSet"
+arg = 3
+class = "cache"
+
+[[sink]]
+callee = "redis.RedisClient.publish"
+arg = 2
+class = "queue"
+
+[[neutral]]
+callee = "redis.RedisClient.publish"
+
+[[neutral]]
+callee = "redis.createClient"
+
+[[neutral]]
+callee = "redis.RedisClient.get"
+
+[[neutral]]
+callee = "redis.RedisClient.del"
+
+[[neutral]]
+callee = "redis.RedisClient.keys"
+
+[[neutral]]
+callee = "redis.RedisClient.connect"

@@ -1,4 +1,4 @@
-// Witness reconstruction (doc 24 §5 WS-A / finding N2).
+// Witness reconstruction.
 //
 // A summary records "dirty in -> dirty out"; the witness path that justified it
 // lives in `propagate`'s local `pred` map and dies when propagate returns. So
@@ -9,7 +9,7 @@
 //
 // This module re-derives the route TOP-DOWN after the fixpoint. The key enabler
 // is that `SinkHit` already carries the callee-internal callsite and its span
-// (ifds.rs:148-154): at a call site we know the tainted arg, hence the callee's
+// (see ifds.rs): at a call site we know the tainted arg, hence the callee's
 // in-slot, hence which of the callee's summary rows fired. So we can descend:
 //
 //   propagate(F, seeds) -> the local vertex path to the arg port that fired
@@ -22,8 +22,8 @@
 //
 // Cost is O(path length x per-function propagation), NOT O(program). Every
 // summary is already in memory and LocalFlow edges are pre-closed in the Go
-// frontend, so each level is cheap. Nothing is recorded during phase 1, so the
-// cache-soundness discipline of ifds.rs:207-215 is untouched.
+// frontend, so each level is cheap. Nothing is recorded during phase 1 (the
+// summaries), so the summary cache stays sound.
 use crate::compose::ContractShape;
 use crate::graph::{hexid, IidHex, Program};
 use crate::ifds::{
@@ -72,9 +72,10 @@ pub enum HopKind {
     Boundary,
     /// the sink itself, at its real location
     Sink,
-    /// W1F: the value is parked in an abstract heap cell here and picked up by
-    /// a function this frame never calls (the epool `Submit` ⇢ `runBatcher`
-    /// shape). `func`/`file`/`line` are the WRITE site, `callee` names the cell,
+    /// Heap crossing: the value is parked in an abstract heap cell here and picked up by
+    /// a function this frame never calls (a producer `Submit` ⇢ consumer
+    /// `runBatcher` shape). `func`/`file`/`line` are the WRITE
+    /// site, `callee` names the cell,
     /// and the next hop is inside the reader. Distinct from Call on purpose: a
     /// consumer must be able to tell "control flows here" from "a goroutine
     /// picks this up later", and an LLM auditing the route must not read it as
@@ -99,11 +100,11 @@ pub struct RouteHop {
     pub callee: String,
     /// field path of the fact at this hop — names when the frontend emitted
     /// them, else numeric ("3.1"). This is what lets a consumer classify the
-    /// data (doc 24 §5: the LLM labels the field, we only identify it).
+    /// data (the LLM labels the field, we only identify it).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub field: Option<String>,
     /// Every field variant seen at this hop across the chains merged into this
-    /// one (doc 24 N12 dedupe). Empty unless a merge found more than one — then
+    /// one (dedupe). Empty unless a merge found more than one — then
     /// `field` is the narrowest of these, and this is the complete set, so
     /// collapsing duplicates never loses field identity.
     #[serde(skip_serializing_if = "Vec::is_empty", default)]
@@ -133,7 +134,7 @@ pub enum Incomplete {
 pub struct Route {
     /// Content id of the hop sequence — stable across runs for an unchanged
     /// route, so a consumer can cache it, diff two analyses, or let an LLM
-    /// reference one route out of many (doc 24 WS-A).
+    /// reference one route out of many.
     pub id: String,
     /// Like `id` but without line and column: the flow's shape, which survives
     /// edits that only move code. For dedup and baselines across commits.
@@ -169,7 +170,7 @@ pub struct SinkTarget {
 
 /// The tail of a caller's field path that the summary row it fired did not
 /// consume (`ifds::residual_after`). Carrying it is what stops a fact from
-/// reading as whole-object after a pass-through frame — doc 25 §3 R1.
+/// reading as whole-object after a pass-through frame.
 ///
 /// `names` is reporting-only and follows the proto's own convention: either the
 /// same length as `path`, or empty, in which case the path renders numerically.
@@ -210,10 +211,10 @@ impl Residual {
     }
 }
 
-/// B3: how many callees of one dispatch fan-out a descent will try before it
+/// How many callees of one dispatch fan-out a descent will try before it
 /// gives up. Interface sites can carry dozens of implementations and each
 /// candidate costs a full sub-descent, so the retry is bounded rather than
-/// exhaustive. 8 is well past every fan-out the golden corpus produces; when it
+/// exhaustive. 8 is well past every fan-out the test fixtures produce; when it
 /// bites, `WalkStats::cand_capped` says so instead of the run going quiet.
 pub const MAX_DISPATCH_CANDIDATES: usize = 8;
 
@@ -245,11 +246,11 @@ pub struct Walk<'a, 'e> {
     widened: Cell<usize>,
     /// Set by the descent that emits the Sink hop; read back by `route`.
     terminal: RefCell<Option<(IidHex, usize)>>,
-    /// B1 memo: `FnCtx` is a pure function of (function, catalog), both fixed
+    /// Memo: `FnCtx` is a pure function of (function, catalog), both fixed
     /// for the life of a `Walk`, yet every level of every chain rebuilt it.
     /// Same shape as `backward.rs`'s `ctxs`.
     ctxs: RefCell<HashMap<IidHex, Rc<FnCtx>>>,
-    /// B1 memo: `propagate` is a pure function of (function, ctx, seeds) plus
+    /// Memo: `propagate` is a pure function of (function, ctx, seeds) plus
     /// the engine's summaries and heap cells, which a `Walk` never mutates.
     ///
     /// Keyed on the seed sequence EXACTLY as given, not on the seed set: seeds
@@ -264,8 +265,7 @@ pub struct Walk<'a, 'e> {
     report: bool,
     /// HTTP contract key -> how its crossing renders (`http GET /x/{id} (chi)`).
     /// The client site's own `callee_fqn` is its TEMPLATE, which after a suffix
-    /// or fan-out link is not the route the descent actually enters
-    /// (coverage wave 1 §4.4).
+    /// or fan-out link is not the route the descent actually enters.
     http_labels: HashMap<IidHex, String>,
 }
 
@@ -458,7 +458,7 @@ impl<'a, 'e> Walk<'a, 'e> {
 
     /// Cycle guard + one level of descent.
     ///
-    /// B2: `visited` is a PATH stack, not a run-global set — the key is pushed
+    /// `visited` is a PATH stack, not a run-global set — the key is pushed
     /// on entry and popped on every exit. A run-global set made a diamond
     /// (A→B→D and A→C→D within one route) report `Incomplete::Cycle` at D,
     /// because the sibling branch had already "visited" it. Only re-entering a
@@ -569,8 +569,7 @@ impl<'a, 'e> Walk<'a, 'e> {
         }
 
         // Local hops: backtrace pred from the firing vertex to a seed, then
-        // label each distinct call site along it (report.rs:82-120 did this for
-        // the source function only; here it runs at every level).
+        // label each distinct call site along it, at every level.
         let path = backtrace(&r.pred, ps.last);
         let mut vcs: HashMap<u32, usize> = HashMap::new();
         for v in &flow.vertices {
@@ -605,9 +604,10 @@ impl<'a, 'e> Walk<'a, 'e> {
             });
         }
 
-        // W1F: the fact does not leave this frame through a call — it is written
+        // Heap crossing: the fact does not leave this frame through a call — it
+        // is written
         // into an abstract heap cell here and picked up by a function this frame
-        // never calls (the epool `Submit` ⇢ `runBatcher` shape). Render the
+        // never calls (a producer `Submit` ⇢ consumer `runBatcher` shape). Render the
         // crossing at the WRITE site and resume the descent inside the reader.
         // Must precede the callsite lookup: `ps.callsite` is usize::MAX here.
         //
@@ -616,7 +616,7 @@ impl<'a, 'e> Walk<'a, 'e> {
         // site — and that route must descend into the callee normally so the
         // frame that actually writes the cell appears in the route. Branching on
         // `via_heap` alone renders the crossing at the caller and silently drops
-        // the writer's frame (`Submit` vanished from the epool route).
+        // the writer's frame.
         if let (Some(via), usize::MAX) = (&ps.via_heap, ps.callsite) {
             out.push(RouteHop {
                 repo: repo.clone(),
@@ -738,7 +738,7 @@ impl<'a, 'e> Walk<'a, 'e> {
         // The arg port's own path is only what THIS frame projected; anything
         // the caller's fact still carried unconsumed rides on top of it. That
         // composition is what keeps a k=2 path alive across a pass-through
-        // frame, whose only in-slot is the whole-object one (doc 25 §3 R1).
+        // frame, whose only in-slot is the whole-object one.
         let (arg_full, arg_names) = resid.compose(arg_path, field_names_of(flow, ps.last));
         let mut callee_slot = arg_to_callee_slot(cs, arg_idx, &arg_full);
         if let Some((cgf::call_site::StreamOp::Send, true)) = stream_of(cs) {
@@ -790,17 +790,16 @@ impl<'a, 'e> Walk<'a, 'e> {
             self.bump(|s| s.cand_capped += 1);
         }
 
-        // B3: try the candidates in that order and keep the FIRST that
-        // reproduces the sink. Taking only `cands[0]` made the whole route
-        // incomplete whenever that one callee could not reproduce it, even
-        // though a sibling implementation of the same interface could.
+        // Try the candidates in that order and keep the FIRST that
+        // reproduces the sink. To take only `cands[0]` would make the whole
+        // route incomplete whenever that one callee cannot reproduce it, even
+        // though a sibling implementation of the same interface can.
         //
-        // Stability: the order is unchanged and candidate 0 is still tried
-        // first, so every route that completes today completes through the same
-        // callee, with the same hops and the same content-addressed id. If NO
-        // candidate reproduces, the first candidate's partial hops and its
-        // reason are restored, so incomplete routes are byte-identical too.
-        // The only new outcomes are completions that used to be failures.
+        // Stability: candidate 0 is tried first, so a route that it can
+        // complete goes through it, with the same hops and the same
+        // content-addressed id. If NO candidate reproduces, the first
+        // candidate's partial hops and its reason are restored, so incomplete
+        // routes are stable too.
         let boundary = is_boundary(cs);
         let base = out.len();
         let mut first_fail: Option<(Vec<RouteHop>, Option<Incomplete>)> = None;
@@ -863,8 +862,7 @@ impl<'a, 'e> Walk<'a, 'e> {
                 };
                 // Seed the callee with the COMPOSED path, not the row's: that is
                 // what stops its propagation from wandering into sibling fields
-                // of the same struct, which is where the wrong branches in doc 25
-                // §3 R1 come from.
+                // of the same struct, which is where wrong branches come from.
                 let seed_slot = SlotP {
                     slot: target_slot.slot.clone(),
                     path: compose_path(&target_slot.path, &next_resid.path),
@@ -877,8 +875,8 @@ impl<'a, 'e> Walk<'a, 'e> {
                 // so this shares the fallback below rather than returning early.
                 let next_seeds = seeds_for_slot(&tctx, &seed_slot);
                 let mark = out.len();
-                // No `visited` snapshot is needed any more: `descend` pops its
-                // own key on every exit (B2), so a failed sub-descent leaves the
+                // No `visited` snapshot is needed: `descend` pops its
+                // own key on every exit, so a failed sub-descent leaves the
                 // path stack exactly as it found it.
                 let r = if next_seeds.is_empty() {
                     Some(Incomplete::NotReproduced)
@@ -950,7 +948,7 @@ impl<'a, 'e> Walk<'a, 'e> {
         }
 
         // Nothing reproduced: hand back exactly what the first candidate left,
-        // which is what this function returned before B3.
+        // as if there were no retry.
         let (hops, reason) = first_fail.expect("cands is non-empty");
         out.extend(hops);
         reason
@@ -985,7 +983,7 @@ impl<'a, 'e> Walk<'a, 'e> {
     }
 }
 
-/// B4: one line per run, on stderr, next to `report.rs`'s `route-warn:`.
+/// Walk statistics: one line per run, on stderr, next to `report.rs`'s `route-warn:`.
 /// Emitted from `Drop` because the counters are only final once every route of
 /// the walk has been built, and a `Walk` is created once per reporting pass.
 /// Silent when the walk did nothing (no routes, e.g. the unit tests that only
@@ -1057,7 +1055,7 @@ fn is_boundary(cs: &cgf::CallSite) -> bool {
 
 fn conf_of(cs: &cgf::CallSite) -> f32 {
     // 0.0 = unset (legacy CGF / proto3 default) => treat as certain, as
-    // report.rs:107 does.
+    // report.rs does.
     if cs.dispatch_confidence > 0.0 {
         cs.dispatch_confidence
     } else {
@@ -1074,7 +1072,7 @@ fn field_names_of(flow: &cgf::LocalFlow, v: u32) -> &[String] {
     }
 }
 
-/// Field path of the fact at vertex `v`, rendered like report.rs:130-144:
+/// Field path of the fact at vertex `v`, rendered like report.rs does:
 /// names when the frontend emitted a full set, else numeric.
 ///
 /// `resid` is what the caller's fact still carried unconsumed, so the rendered
@@ -1281,8 +1279,8 @@ arg = "any"
     ///
     /// Both dispatch candidates descend through the SAME X with the SAME seeds:
     /// a diamond inside one route. With a run-global `visited` the first
-    /// branch left X marked, so the second reported `Cycle` at X and the route
-    /// stayed incomplete. X is not on the second branch''s path, so it is not a
+    /// branch would leave X marked, the second would report `Cycle` at X and the
+    /// route would stay incomplete. X is not on the second branch''s path, so it is not a
     /// cycle — the path stack must let it through.
     #[test]
     fn a_diamond_is_not_a_cycle() {
@@ -1451,9 +1449,8 @@ arg = "any"
 
     /// Dispatch fan-out with two candidates where the FIRST cannot be
     /// descended into — a summary loaded for a callee whose body is not in this
-    /// analysis, which is exactly what `HandlerNotLoaded` names. Before B3 the
-    /// route stopped there; now the sibling implementation is tried and the
-    /// route completes.
+    /// analysis, which is exactly what `HandlerNotLoaded` names. The sibling
+    /// implementation is tried and the route completes.
     #[test]
     fn a_dispatch_site_falls_through_to_the_candidate_that_reproduces() {
         let cat = Catalog::load_str(CAT).unwrap();
@@ -1544,7 +1541,7 @@ mod tests {
     // No fixture covers a STREAMING chain that continues past the boundary, so
     // this is the only guard on the streaming descent.
 
-    /// Coverage wave 1 §4.4: the client's one port re-enters the handler at
+    /// HTTP route view: the client's one port re-enters the handler at
     /// its first request param.
     #[test]
     fn unview_http_maps_the_port_to_the_first_request_param() {
@@ -1618,7 +1615,7 @@ mod tests {
         // whole-object fact: every Param(0) variant is comparable (mutual prefix)
         assert_eq!(seeds_for_slot(&ctx, &sp(Slot::Param(0), &[])), vec![3, 4, 5]);
         // field-specific fact: the disjoint sibling [7] must NOT be seeded —
-        // this is the field-path precision doc 20 buys, preserved in descent.
+        // this is the precision that field paths give, preserved in descent.
         assert_eq!(seeds_for_slot(&ctx, &sp(Slot::Param(0), &[3])), vec![3, 5]);
         assert_eq!(seeds_for_slot(&ctx, &sp(Slot::Param(1), &[])), vec![8]);
         assert_eq!(seeds_for_slot(&ctx, &sp(Slot::Receiver, &[])), vec![2]);
@@ -1787,7 +1784,7 @@ mod tests {
         assert_eq!(hs[1].1, ContractShape::Graphql(vec![1]));
     }
 
-    // --- GraphQL contracts (doc 36 §3.2)
+    // --- GraphQL contracts
 
     #[test]
     fn contract_handlers_indexes_graphql_fields_with_their_arg_frame() {

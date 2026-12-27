@@ -1,0 +1,8063 @@
+# Rules for loggers and monitoring libraries.
+# Each line of a logger, event of a monitoring service and attribute of a span is a log end.
+
+# ---- console ----
+
+# console.log, error, warn, info and debug are in globals.toml.
+
+[[sink]]
+callee = "console.trace"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.group"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.groupCollapsed"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.timeLog"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "console.group"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "console.groupCollapsed"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "console.timeLog"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "console.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "console.group"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "console.groupCollapsed"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "console.timeLog"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "console.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "console.group"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "console.groupCollapsed"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "console.timeLog"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "console.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "console.group"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "console.groupCollapsed"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "console.timeLog"
+arg = 4
+class = "log"
+
+[[neutral]]
+callee = "console.trace"
+
+[[neutral]]
+callee = "console.group"
+
+[[neutral]]
+callee = "console.groupCollapsed"
+
+[[neutral]]
+callee = "console.timeLog"
+
+[[sink]]
+callee = "console.dir"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.dirxml"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.table"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.count"
+arg = 0
+class = "log"
+
+[[neutral]]
+callee = "console.dir"
+
+[[neutral]]
+callee = "console.dirxml"
+
+[[neutral]]
+callee = "console.table"
+
+[[neutral]]
+callee = "console.count"
+
+# Without types the values are separate arguments, not one list.
+
+[[sink]]
+callee = "console.log"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.error"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.warn"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.info"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.debug"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "console.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "console.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "console.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "console.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "console.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "console.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "console.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "console.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "console.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "console.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "console.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "console.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "console.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "console.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "console.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "console.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "console.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "console.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "console.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "console.debug"
+arg = 4
+class = "log"
+
+# assert prints the values behind the condition.
+
+[[sink]]
+callee = "console.assert"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "console.assert"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "console.assert"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "console.assert"
+arg = 4
+class = "log"
+
+[[neutral]]
+callee = "console.assert"
+
+[[neutral]]
+callee = "console.countReset"
+
+[[neutral]]
+callee = "console.time"
+
+[[neutral]]
+callee = "console.timeEnd"
+
+[[neutral]]
+callee = "console.groupEnd"
+
+# ---- pino ----
+
+[[sink]]
+callee = "pino.Logger.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.silent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.silent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.silent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.silent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.silent"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.silent"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.silent"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.silent"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.trace"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.fatal"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.silent"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.trace"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.fatal"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.silent"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.trace"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.fatal"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.silent"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.trace"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.fatal"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.silent"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[neutral]]
+callee = "pino.Logger.trace"
+
+[[neutral]]
+callee = "pino.Logger.debug"
+
+[[neutral]]
+callee = "pino.Logger.info"
+
+[[neutral]]
+callee = "pino.Logger.warn"
+
+[[neutral]]
+callee = "pino.Logger.error"
+
+[[neutral]]
+callee = "pino.Logger.fatal"
+
+[[neutral]]
+callee = "pino.Logger.silent"
+
+[[neutral]]
+callee = "pino.BaseLogger.trace"
+
+[[neutral]]
+callee = "pino.BaseLogger.debug"
+
+[[neutral]]
+callee = "pino.BaseLogger.info"
+
+[[neutral]]
+callee = "pino.BaseLogger.warn"
+
+[[neutral]]
+callee = "pino.BaseLogger.error"
+
+[[neutral]]
+callee = "pino.BaseLogger.fatal"
+
+[[neutral]]
+callee = "pino.BaseLogger.silent"
+
+[[sink]]
+callee = "pino.LoggerExtras.child"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.Logger.child"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "pino.BaseLogger.child"
+arg = 1
+class = "log"
+
+[[summary]]
+callee = "pino.LoggerExtras.child"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "pino.Logger.child"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "pino.BaseLogger.child"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "pino.LoggerExtras.child"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "pino.Logger.child"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "pino.BaseLogger.child"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "pino"
+from = "Arg(0).<object#base>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "pino.pino"
+from = "Arg(0).<object#base>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "pino.default"
+from = "Arg(0).<object#base>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[neutral]]
+callee = "pino.LoggerExtras.bindings"
+
+[[neutral]]
+callee = "pino.Logger.bindings"
+
+[[is]]
+name = "pino()"
+type = "pino.Logger"
+
+[[is]]
+name = "pino.pino()"
+type = "pino.Logger"
+
+[[is]]
+name = "pino.default()"
+type = "pino.Logger"
+
+[[is]]
+name = "pino().child()"
+type = "pino.Logger"
+
+[[is]]
+name = "pino.Logger.child()"
+type = "pino.Logger"
+
+# ---- bunyan ----
+
+[[sink]]
+callee = "bunyan.Logger.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.trace"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.fatal"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.trace"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "bunyan.Logger.fatal"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[neutral]]
+callee = "bunyan.Logger.trace"
+
+[[neutral]]
+callee = "bunyan.Logger.debug"
+
+[[neutral]]
+callee = "bunyan.Logger.info"
+
+[[neutral]]
+callee = "bunyan.Logger.warn"
+
+[[neutral]]
+callee = "bunyan.Logger.error"
+
+[[neutral]]
+callee = "bunyan.Logger.fatal"
+
+[[sink]]
+callee = "bunyan.Logger.child"
+arg = 1
+class = "log"
+
+[[summary]]
+callee = "bunyan.Logger.child"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "bunyan.Logger.child"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+# The other fields of the options are in each line.
+
+[[summary]]
+callee = "bunyan.createLogger"
+from = "Arg(0)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[is]]
+name = "bunyan.createLogger()"
+type = "bunyan.Logger"
+
+[[is]]
+name = "bunyan.createLogger().child()"
+type = "bunyan.Logger"
+
+[[is]]
+name = "bunyan.Logger.child()"
+type = "bunyan.Logger"
+
+# ---- winston ----
+
+[[sink]]
+callee = "winston.Logger.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.http"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.verbose"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.silly"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.help"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.data"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.prompt"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.input"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.emerg"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.alert"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.crit"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warning"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.notice"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.http"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.verbose"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.silly"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.help"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.data"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.prompt"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.input"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.emerg"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.alert"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.crit"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warning"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.notice"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.http"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.verbose"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.silly"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.help"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.data"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.prompt"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.input"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.emerg"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.alert"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.crit"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warning"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.notice"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.http"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.verbose"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.silly"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.help"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.data"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.prompt"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.input"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.emerg"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.alert"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.crit"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warning"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.notice"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.http"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.verbose"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.silly"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.log"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.help"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.data"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.prompt"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.input"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.emerg"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.alert"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.crit"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warning"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.notice"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.http"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.verbose"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.silly"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.log"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.help"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.data"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.prompt"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.input"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.emerg"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.alert"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.crit"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.warning"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "winston.Logger.notice"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[neutral]]
+callee = "winston.Logger.error"
+
+[[neutral]]
+callee = "winston.Logger.warn"
+
+[[neutral]]
+callee = "winston.Logger.info"
+
+[[neutral]]
+callee = "winston.Logger.http"
+
+[[neutral]]
+callee = "winston.Logger.verbose"
+
+[[neutral]]
+callee = "winston.Logger.debug"
+
+[[neutral]]
+callee = "winston.Logger.silly"
+
+[[neutral]]
+callee = "winston.Logger.log"
+
+[[neutral]]
+callee = "winston.Logger.help"
+
+[[neutral]]
+callee = "winston.Logger.data"
+
+[[neutral]]
+callee = "winston.Logger.prompt"
+
+[[neutral]]
+callee = "winston.Logger.input"
+
+[[neutral]]
+callee = "winston.Logger.emerg"
+
+[[neutral]]
+callee = "winston.Logger.alert"
+
+[[neutral]]
+callee = "winston.Logger.crit"
+
+[[neutral]]
+callee = "winston.Logger.warning"
+
+[[neutral]]
+callee = "winston.Logger.notice"
+
+[[sink]]
+callee = "winston.error"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "winston.warn"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "winston.info"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "winston.http"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "winston.verbose"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "winston.debug"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "winston.silly"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "winston.log"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "winston.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.http"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.verbose"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.silly"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "winston.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.http"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.verbose"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.silly"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "winston.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.http"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.verbose"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.silly"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "winston.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.http"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.verbose"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.silly"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "winston.log"
+arg = 4
+class = "log"
+
+[[neutral]]
+callee = "winston.error"
+
+[[neutral]]
+callee = "winston.warn"
+
+[[neutral]]
+callee = "winston.info"
+
+[[neutral]]
+callee = "winston.http"
+
+[[neutral]]
+callee = "winston.verbose"
+
+[[neutral]]
+callee = "winston.debug"
+
+[[neutral]]
+callee = "winston.silly"
+
+[[neutral]]
+callee = "winston.log"
+
+[[sink]]
+callee = "winston.Logger.child"
+arg = 1
+class = "log"
+
+[[summary]]
+callee = "winston.Logger.child"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "winston.Logger.child"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "winston.createLogger"
+from = "Arg(0).<object#defaultMeta>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[is]]
+name = "winston.createLogger()"
+type = "winston.Logger"
+
+[[is]]
+name = "winston.createLogger().child()"
+type = "winston.Logger"
+
+[[is]]
+name = "winston.Logger.child()"
+type = "winston.Logger"
+
+# ---- log4js ----
+
+[[sink]]
+callee = "log4js.Logger.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.mark"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.mark"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.mark"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.mark"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.trace"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.fatal"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.mark"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.log"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.trace"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.fatal"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.mark"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "log4js.Logger.log"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[neutral]]
+callee = "log4js.Logger.trace"
+
+[[neutral]]
+callee = "log4js.Logger.debug"
+
+[[neutral]]
+callee = "log4js.Logger.info"
+
+[[neutral]]
+callee = "log4js.Logger.warn"
+
+[[neutral]]
+callee = "log4js.Logger.error"
+
+[[neutral]]
+callee = "log4js.Logger.fatal"
+
+[[neutral]]
+callee = "log4js.Logger.mark"
+
+[[neutral]]
+callee = "log4js.Logger.log"
+
+# The category name and the context are in each line of the logger.
+
+[[summary]]
+callee = "log4js.getLogger"
+from = "Arg(0)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "log4js.Logger.addContext"
+from = "Arg(2)"
+to = "ArgOut(0).<object#bindings>"
+flow = "value"
+
+[[is]]
+name = "log4js.getLogger()"
+type = "log4js.Logger"
+
+# ---- loglevel ----
+
+[[sink]]
+callee = "loglevel.Logger.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.trace"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.log"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "loglevel.Logger.error"
+arg = 5
+class = "log"
+
+[[neutral]]
+callee = "loglevel.Logger.trace"
+
+[[neutral]]
+callee = "loglevel.Logger.debug"
+
+[[neutral]]
+callee = "loglevel.Logger.log"
+
+[[neutral]]
+callee = "loglevel.Logger.info"
+
+[[neutral]]
+callee = "loglevel.Logger.warn"
+
+[[neutral]]
+callee = "loglevel.Logger.error"
+
+[[sink]]
+callee = "loglevel.trace"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "loglevel.debug"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "loglevel.log"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "loglevel.info"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "loglevel.warn"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "loglevel.error"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "loglevel.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "loglevel.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "loglevel.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "loglevel.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "loglevel.error"
+arg = 4
+class = "log"
+
+[[neutral]]
+callee = "loglevel.trace"
+
+[[neutral]]
+callee = "loglevel.debug"
+
+[[neutral]]
+callee = "loglevel.log"
+
+[[neutral]]
+callee = "loglevel.info"
+
+[[neutral]]
+callee = "loglevel.warn"
+
+[[neutral]]
+callee = "loglevel.error"
+
+[[neutral]]
+callee = "loglevel.getLogger"
+
+[[neutral]]
+callee = "loglevel.Logger.setLevel"
+
+[[neutral]]
+callee = "loglevel.Logger.getLevel"
+
+[[is]]
+name = "loglevel.getLogger()"
+type = "loglevel.Logger"
+
+# ---- consola ----
+
+[[sink]]
+callee = "consola.consola.silent"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.fatal"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.error"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.warn"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.log"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.info"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.success"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.fail"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.ready"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.start"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.box"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.debug"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.trace"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.verbose"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "consola.consola.silent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.success"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.fail"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.ready"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.start"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.box"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.verbose"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.consola.silent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.success"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.fail"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.ready"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.start"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.box"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.verbose"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.consola.silent"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.success"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.fail"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.ready"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.start"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.box"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.verbose"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.consola.silent"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.success"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.fail"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.ready"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.start"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.box"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.consola.verbose"
+arg = 4
+class = "log"
+
+[[neutral]]
+callee = "consola.consola.silent"
+
+[[neutral]]
+callee = "consola.consola.fatal"
+
+[[neutral]]
+callee = "consola.consola.error"
+
+[[neutral]]
+callee = "consola.consola.warn"
+
+[[neutral]]
+callee = "consola.consola.log"
+
+[[neutral]]
+callee = "consola.consola.info"
+
+[[neutral]]
+callee = "consola.consola.success"
+
+[[neutral]]
+callee = "consola.consola.fail"
+
+[[neutral]]
+callee = "consola.consola.ready"
+
+[[neutral]]
+callee = "consola.consola.start"
+
+[[neutral]]
+callee = "consola.consola.box"
+
+[[neutral]]
+callee = "consola.consola.debug"
+
+[[neutral]]
+callee = "consola.consola.trace"
+
+[[neutral]]
+callee = "consola.consola.verbose"
+
+[[sink]]
+callee = "consola.Consola.silent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.success"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fail"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.ready"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.start"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.box"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.verbose"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.silent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.success"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fail"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.ready"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.start"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.box"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.verbose"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.silent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.success"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fail"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.ready"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.start"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.box"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.verbose"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.silent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.success"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fail"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.ready"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.start"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.box"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.verbose"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.silent"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.success"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fail"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.ready"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.start"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.box"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.verbose"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.silent"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.success"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fail"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.ready"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.start"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.box"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.verbose"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.silent"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.success"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fail"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.ready"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.start"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.box"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.verbose"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.silent"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.success"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fail"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.ready"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.start"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.box"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.verbose"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.silent"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fatal"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.log"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.success"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fail"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.ready"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.start"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.box"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.trace"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.verbose"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.silent"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fatal"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.log"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.success"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fail"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.ready"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.start"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.box"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.trace"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.verbose"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.silent"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fatal"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.log"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.success"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.fail"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.ready"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.start"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.box"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.trace"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.Consola.verbose"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.silent"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fatal"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.log"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.success"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.fail"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.ready"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.start"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.box"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.trace"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "consola.ConsolaInstance.verbose"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[neutral]]
+callee = "consola.Consola.silent"
+
+[[neutral]]
+callee = "consola.Consola.fatal"
+
+[[neutral]]
+callee = "consola.Consola.error"
+
+[[neutral]]
+callee = "consola.Consola.warn"
+
+[[neutral]]
+callee = "consola.Consola.log"
+
+[[neutral]]
+callee = "consola.Consola.info"
+
+[[neutral]]
+callee = "consola.Consola.success"
+
+[[neutral]]
+callee = "consola.Consola.fail"
+
+[[neutral]]
+callee = "consola.Consola.ready"
+
+[[neutral]]
+callee = "consola.Consola.start"
+
+[[neutral]]
+callee = "consola.Consola.box"
+
+[[neutral]]
+callee = "consola.Consola.debug"
+
+[[neutral]]
+callee = "consola.Consola.trace"
+
+[[neutral]]
+callee = "consola.Consola.verbose"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.silent"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.fatal"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.error"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.warn"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.log"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.info"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.success"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.fail"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.ready"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.start"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.box"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.debug"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.trace"
+
+[[neutral]]
+callee = "consola.ConsolaInstance.verbose"
+
+[[sink]]
+callee = "consola.Consola.withTag"
+arg = 1
+class = "log"
+
+[[summary]]
+callee = "consola.Consola.withTag"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "consola.Consola.withTag"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[sink]]
+callee = "consola.consola.withTag"
+arg = 0
+class = "log"
+
+[[summary]]
+callee = "consola.consola.withTag"
+from = "Arg(0)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[sink]]
+callee = "consola.Consola.withDefaults"
+arg = 1
+class = "log"
+
+[[summary]]
+callee = "consola.Consola.withDefaults"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "consola.Consola.withDefaults"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[sink]]
+callee = "consola.consola.withDefaults"
+arg = 0
+class = "log"
+
+[[summary]]
+callee = "consola.consola.withDefaults"
+from = "Arg(0)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[neutral]]
+callee = "consola.createConsola"
+
+[[is]]
+name = "consola.createConsola()"
+type = "consola.Consola"
+
+[[is]]
+name = "consola.createConsola().withDefaults()"
+type = "consola.Consola"
+
+[[is]]
+name = "consola.consola.withTag()"
+type = "consola.Consola"
+
+[[is]]
+name = "consola.Consola.withTag()"
+type = "consola.Consola"
+
+[[is]]
+name = "consola.Consola.withDefaults()"
+type = "consola.Consola"
+
+# ---- debug ----
+
+# A debugger is a function: the format and the values behind it.
+
+[[sink]]
+callee = "debug.Debugger"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "debug.Debugger"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "debug.Debugger"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "debug.Debugger"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "debug.Debugger"
+arg = 4
+class = "log"
+
+[[neutral]]
+callee = "debug.Debugger"
+
+[[neutral]]
+callee = "debug"
+
+[[neutral]]
+callee = "debug.Debug"
+
+[[neutral]]
+callee = "debug.Debugger.extend"
+
+[[neutral]]
+callee = "debug.Debug.enable"
+
+[[neutral]]
+callee = "debug.enable"
+
+[[is]]
+name = "debug()"
+type = "debug.Debugger"
+
+[[is]]
+name = "debug.Debug()"
+type = "debug.Debugger"
+
+[[is]]
+name = "debug().extend()"
+type = "debug.Debugger"
+
+[[is]]
+name = "debug.Debugger.extend()"
+type = "debug.Debugger"
+
+# ---- signale ----
+
+[[sink]]
+callee = "signale.await"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.complete"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.error"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.debug"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.fatal"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.fav"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.info"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.note"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.pause"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.pending"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.star"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.start"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.success"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.wait"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.warn"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.watch"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.log"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "signale.await"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.complete"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.fav"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.note"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.pause"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.pending"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.star"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.start"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.success"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.wait"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.watch"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.await"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.complete"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.fav"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.note"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.pause"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.pending"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.star"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.start"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.success"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.wait"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.watch"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.await"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.complete"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.fav"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.note"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.pause"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.pending"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.star"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.start"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.success"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.wait"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.watch"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.await"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.complete"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.fav"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.note"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.pause"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.pending"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.star"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.start"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.success"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.wait"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.watch"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.log"
+arg = 4
+class = "log"
+
+[[neutral]]
+callee = "signale.await"
+
+[[neutral]]
+callee = "signale.complete"
+
+[[neutral]]
+callee = "signale.error"
+
+[[neutral]]
+callee = "signale.debug"
+
+[[neutral]]
+callee = "signale.fatal"
+
+[[neutral]]
+callee = "signale.fav"
+
+[[neutral]]
+callee = "signale.info"
+
+[[neutral]]
+callee = "signale.note"
+
+[[neutral]]
+callee = "signale.pause"
+
+[[neutral]]
+callee = "signale.pending"
+
+[[neutral]]
+callee = "signale.star"
+
+[[neutral]]
+callee = "signale.start"
+
+[[neutral]]
+callee = "signale.success"
+
+[[neutral]]
+callee = "signale.wait"
+
+[[neutral]]
+callee = "signale.warn"
+
+[[neutral]]
+callee = "signale.watch"
+
+[[neutral]]
+callee = "signale.log"
+
+[[sink]]
+callee = "signale.Signale.await"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.complete"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fav"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.note"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pause"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pending"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.star"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.start"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.success"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.wait"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.watch"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.await"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.complete"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fav"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.note"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pause"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pending"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.star"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.start"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.success"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.wait"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.watch"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.await"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.complete"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fav"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.note"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pause"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pending"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.star"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.start"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.success"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.wait"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.watch"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.await"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.complete"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fav"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.note"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pause"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pending"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.star"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.start"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.success"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.wait"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.watch"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.await"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.complete"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fav"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.note"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pause"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pending"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.star"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.start"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.success"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.wait"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.watch"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.await"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.complete"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fav"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.note"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pause"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pending"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.star"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.start"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.success"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.wait"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.watch"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.await"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.complete"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fav"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.note"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pause"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pending"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.star"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.start"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.success"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.wait"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.watch"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.await"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.complete"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fav"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.note"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pause"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pending"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.star"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.start"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.success"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.wait"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.watch"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.await"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.complete"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fatal"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fav"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.note"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pause"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pending"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.star"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.start"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.success"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.wait"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.watch"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.log"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.await"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.complete"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fatal"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fav"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.note"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pause"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pending"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.star"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.start"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.success"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.wait"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.watch"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.log"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.await"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.complete"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fatal"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.fav"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.note"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pause"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.pending"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.star"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.start"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.success"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.wait"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.watch"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.log"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.await"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.complete"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fatal"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.fav"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.note"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pause"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.pending"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.star"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.start"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.success"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.wait"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.watch"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "signale.SignaleBase.log"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[neutral]]
+callee = "signale.Signale.await"
+
+[[neutral]]
+callee = "signale.Signale.complete"
+
+[[neutral]]
+callee = "signale.Signale.error"
+
+[[neutral]]
+callee = "signale.Signale.debug"
+
+[[neutral]]
+callee = "signale.Signale.fatal"
+
+[[neutral]]
+callee = "signale.Signale.fav"
+
+[[neutral]]
+callee = "signale.Signale.info"
+
+[[neutral]]
+callee = "signale.Signale.note"
+
+[[neutral]]
+callee = "signale.Signale.pause"
+
+[[neutral]]
+callee = "signale.Signale.pending"
+
+[[neutral]]
+callee = "signale.Signale.star"
+
+[[neutral]]
+callee = "signale.Signale.start"
+
+[[neutral]]
+callee = "signale.Signale.success"
+
+[[neutral]]
+callee = "signale.Signale.wait"
+
+[[neutral]]
+callee = "signale.Signale.warn"
+
+[[neutral]]
+callee = "signale.Signale.watch"
+
+[[neutral]]
+callee = "signale.Signale.log"
+
+[[neutral]]
+callee = "signale.SignaleBase.await"
+
+[[neutral]]
+callee = "signale.SignaleBase.complete"
+
+[[neutral]]
+callee = "signale.SignaleBase.error"
+
+[[neutral]]
+callee = "signale.SignaleBase.debug"
+
+[[neutral]]
+callee = "signale.SignaleBase.fatal"
+
+[[neutral]]
+callee = "signale.SignaleBase.fav"
+
+[[neutral]]
+callee = "signale.SignaleBase.info"
+
+[[neutral]]
+callee = "signale.SignaleBase.note"
+
+[[neutral]]
+callee = "signale.SignaleBase.pause"
+
+[[neutral]]
+callee = "signale.SignaleBase.pending"
+
+[[neutral]]
+callee = "signale.SignaleBase.star"
+
+[[neutral]]
+callee = "signale.SignaleBase.start"
+
+[[neutral]]
+callee = "signale.SignaleBase.success"
+
+[[neutral]]
+callee = "signale.SignaleBase.wait"
+
+[[neutral]]
+callee = "signale.SignaleBase.warn"
+
+[[neutral]]
+callee = "signale.SignaleBase.watch"
+
+[[neutral]]
+callee = "signale.SignaleBase.log"
+
+[[sink]]
+callee = "signale.scope"
+arg = 0
+class = "log"
+
+[[summary]]
+callee = "signale.scope"
+from = "Arg(0)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[sink]]
+callee = "signale.SignaleBase.scope"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "signale.Signale.scope"
+arg = 1
+class = "log"
+
+[[summary]]
+callee = "signale.SignaleBase.scope"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "signale.Signale.scope"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "signale.SignaleBase.scope"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "signale.Signale.scope"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[neutral]]
+callee = "signale.SignaleConstructor"
+
+[[neutral]]
+callee = "signale.Signale"
+
+[[neutral]]
+callee = "signale.isEnabled"
+
+[[neutral]]
+callee = "signale.SignaleBase.isEnabled"
+
+[[neutral]]
+callee = "signale.time"
+
+[[neutral]]
+callee = "signale.timeEnd"
+
+[[neutral]]
+callee = "signale.SignaleBase.time"
+
+[[neutral]]
+callee = "signale.SignaleBase.timeEnd"
+
+[[neutral]]
+callee = "signale.Signale.time"
+
+[[neutral]]
+callee = "signale.Signale.timeEnd"
+
+[[is]]
+name = "signale.scope()"
+type = "signale.Signale"
+
+[[is]]
+name = "signale.SignaleBase.scope()"
+type = "signale.Signale"
+
+# ---- tslog ----
+
+[[sink]]
+callee = "tslog.Logger.silly"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.silly"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.silly"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.silly"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.silly"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.trace"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.fatal"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.silly"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.trace"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.fatal"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[neutral]]
+callee = "tslog.Logger.silly"
+
+[[neutral]]
+callee = "tslog.Logger.trace"
+
+[[neutral]]
+callee = "tslog.Logger.debug"
+
+[[neutral]]
+callee = "tslog.Logger.info"
+
+[[neutral]]
+callee = "tslog.Logger.warn"
+
+[[neutral]]
+callee = "tslog.Logger.error"
+
+[[neutral]]
+callee = "tslog.Logger.fatal"
+
+[[sink]]
+callee = "tslog.Logger.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.log"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "tslog.Logger.log"
+arg = 6
+class = "log"
+
+[[neutral]]
+callee = "tslog.Logger.log"
+
+[[sink]]
+callee = "tslog.Logger.getSubLogger"
+arg = 1
+class = "log"
+
+[[summary]]
+callee = "tslog.Logger.getSubLogger"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "tslog.Logger.getSubLogger"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[neutral]]
+callee = "tslog.Logger"
+
+[[is]]
+name = "tslog.Logger.getSubLogger()"
+type = "tslog.Logger"
+
+# ---- npmlog ----
+
+# The first argument of a level method is the prefix.
+
+[[sink]]
+callee = "npmlog.silly"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "npmlog.verbose"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "npmlog.info"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "npmlog.timing"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "npmlog.http"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "npmlog.notice"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "npmlog.warn"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "npmlog.error"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "npmlog.silent"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "npmlog.log"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "npmlog.silly"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "npmlog.verbose"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "npmlog.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "npmlog.timing"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "npmlog.http"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "npmlog.notice"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "npmlog.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "npmlog.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "npmlog.silent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "npmlog.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "npmlog.silly"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "npmlog.verbose"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "npmlog.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "npmlog.timing"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "npmlog.http"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "npmlog.notice"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "npmlog.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "npmlog.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "npmlog.silent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "npmlog.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "npmlog.silly"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "npmlog.verbose"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "npmlog.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "npmlog.timing"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "npmlog.http"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "npmlog.notice"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "npmlog.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "npmlog.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "npmlog.silent"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "npmlog.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "npmlog.silly"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "npmlog.verbose"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "npmlog.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "npmlog.timing"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "npmlog.http"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "npmlog.notice"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "npmlog.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "npmlog.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "npmlog.silent"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "npmlog.log"
+arg = 4
+class = "log"
+
+[[neutral]]
+callee = "npmlog.silly"
+
+[[neutral]]
+callee = "npmlog.verbose"
+
+[[neutral]]
+callee = "npmlog.info"
+
+[[neutral]]
+callee = "npmlog.timing"
+
+[[neutral]]
+callee = "npmlog.http"
+
+[[neutral]]
+callee = "npmlog.notice"
+
+[[neutral]]
+callee = "npmlog.warn"
+
+[[neutral]]
+callee = "npmlog.error"
+
+[[neutral]]
+callee = "npmlog.silent"
+
+[[neutral]]
+callee = "npmlog.log"
+
+# ---- roarr ----
+
+[[sink]]
+callee = "roarr.trace"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "roarr.debug"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "roarr.info"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "roarr.warn"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "roarr.error"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "roarr.fatal"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "roarr.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.fatal"
+arg = 4
+class = "log"
+
+[[neutral]]
+callee = "roarr.trace"
+
+[[neutral]]
+callee = "roarr.debug"
+
+[[neutral]]
+callee = "roarr.info"
+
+[[neutral]]
+callee = "roarr.warn"
+
+[[neutral]]
+callee = "roarr.error"
+
+[[neutral]]
+callee = "roarr.fatal"
+
+[[sink]]
+callee = "roarr.Logger.trace"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.info"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.trace"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.info"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.trace"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.info"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.trace"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.info"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.trace"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.info"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.fatal"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.trace"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.debug"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.info"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.warn"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.error"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[sink]]
+callee = "roarr.Logger.fatal"
+arg = 0
+path = "<object#bindings>"
+class = "log"
+
+[[neutral]]
+callee = "roarr.Logger.trace"
+
+[[neutral]]
+callee = "roarr.Logger.debug"
+
+[[neutral]]
+callee = "roarr.Logger.info"
+
+[[neutral]]
+callee = "roarr.Logger.warn"
+
+[[neutral]]
+callee = "roarr.Logger.error"
+
+[[neutral]]
+callee = "roarr.Logger.fatal"
+
+[[sink]]
+callee = "roarr.child"
+arg = 0
+class = "log"
+
+[[summary]]
+callee = "roarr.child"
+from = "Arg(0)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[sink]]
+callee = "roarr.Logger.child"
+arg = 1
+class = "log"
+
+[[summary]]
+callee = "roarr.Logger.child"
+from = "Arg(1)"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[summary]]
+callee = "roarr.Logger.child"
+from = "Arg(0).<object#bindings>"
+to = "Return(0).<object#bindings>"
+flow = "value"
+
+[[is]]
+name = "roarr.child()"
+type = "roarr.Logger"
+
+[[is]]
+name = "roarr.child().child()"
+type = "roarr.Logger"
+
+# ---- nestjs ----
+
+[[sink]]
+callee = "@nestjs/common.Logger.log"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.error"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.warn"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.debug"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.verbose"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.fatal"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.log"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.error"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.warn"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.debug"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.verbose"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.fatal"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.log"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.error"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.warn"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.debug"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.verbose"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.fatal"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.log"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.error"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.warn"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.debug"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.verbose"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.fatal"
+arg = 4
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.log"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.error"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.warn"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.debug"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.verbose"
+arg = 5
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.fatal"
+arg = 5
+class = "log"
+
+[[neutral]]
+callee = "@nestjs/common.Logger.log"
+
+[[neutral]]
+callee = "@nestjs/common.Logger.error"
+
+[[neutral]]
+callee = "@nestjs/common.Logger.warn"
+
+[[neutral]]
+callee = "@nestjs/common.Logger.debug"
+
+[[neutral]]
+callee = "@nestjs/common.Logger.verbose"
+
+[[neutral]]
+callee = "@nestjs/common.Logger.fatal"
+
+[[sink]]
+callee = "@nestjs/common.Logger.log"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.error"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.warn"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.debug"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.verbose"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@nestjs/common.Logger.fatal"
+arg = 0
+class = "log"
+
+[[neutral]]
+callee = "@nestjs/common.Logger"
+
+[[neutral]]
+callee = "@nestjs/common.Logger.isLevelEnabled"
+
+# ---- sentry ----
+
+[[sink]]
+callee = "@sentry/core.captureException"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureMessage"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureEvent"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureFeedback"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.addBreadcrumb"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setUser"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setExtra"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setExtras"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setTag"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setTags"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setContext"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureException"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureMessage"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureEvent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureFeedback"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.addBreadcrumb"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setUser"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setExtra"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setExtras"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setTag"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setTags"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setContext"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureException"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureMessage"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureEvent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.captureFeedback"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.addBreadcrumb"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setUser"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setExtra"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setExtras"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setTag"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setTags"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.setContext"
+arg = 2
+class = "log"
+
+[[neutral]]
+callee = "@sentry/core.captureException"
+
+[[neutral]]
+callee = "@sentry/core.captureMessage"
+
+[[neutral]]
+callee = "@sentry/core.captureEvent"
+
+[[neutral]]
+callee = "@sentry/core.captureFeedback"
+
+[[neutral]]
+callee = "@sentry/core.addBreadcrumb"
+
+[[neutral]]
+callee = "@sentry/core.setUser"
+
+[[neutral]]
+callee = "@sentry/core.setExtra"
+
+[[neutral]]
+callee = "@sentry/core.setExtras"
+
+[[neutral]]
+callee = "@sentry/core.setTag"
+
+[[neutral]]
+callee = "@sentry/core.setTags"
+
+[[neutral]]
+callee = "@sentry/core.setContext"
+
+[[sink]]
+callee = "@sentry/core.startSpan"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.startSpanManual"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.startInactiveSpan"
+arg = 0
+class = "log"
+
+[[neutral]]
+callee = "@sentry/core.init"
+
+[[neutral]]
+callee = "@sentry/core.isEnabled"
+
+[[neutral]]
+callee = "@sentry/core.lastEventId"
+
+[[neutral]]
+callee = "@sentry/core.startInactiveSpan"
+
+[[entry]]
+callee = "@sentry/core.startSpan"
+handler = "Arg(1)"
+gives = ["@sentry/core.Span"]
+
+[[entry]]
+callee = "@sentry/core.startSpanManual"
+handler = "Arg(1)"
+gives = ["@sentry/core.Span"]
+
+[[sink]]
+callee = "@sentry/node.captureException"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureMessage"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureEvent"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureFeedback"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.addBreadcrumb"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setUser"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setExtra"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setExtras"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setTag"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setTags"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setContext"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureException"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureMessage"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureEvent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureFeedback"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.addBreadcrumb"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setUser"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setExtra"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setExtras"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setTag"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setTags"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setContext"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureException"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureMessage"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureEvent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.captureFeedback"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.addBreadcrumb"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setUser"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setExtra"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setExtras"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setTag"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setTags"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.setContext"
+arg = 2
+class = "log"
+
+[[neutral]]
+callee = "@sentry/node.captureException"
+
+[[neutral]]
+callee = "@sentry/node.captureMessage"
+
+[[neutral]]
+callee = "@sentry/node.captureEvent"
+
+[[neutral]]
+callee = "@sentry/node.captureFeedback"
+
+[[neutral]]
+callee = "@sentry/node.addBreadcrumb"
+
+[[neutral]]
+callee = "@sentry/node.setUser"
+
+[[neutral]]
+callee = "@sentry/node.setExtra"
+
+[[neutral]]
+callee = "@sentry/node.setExtras"
+
+[[neutral]]
+callee = "@sentry/node.setTag"
+
+[[neutral]]
+callee = "@sentry/node.setTags"
+
+[[neutral]]
+callee = "@sentry/node.setContext"
+
+[[sink]]
+callee = "@sentry/node.startSpan"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.startSpanManual"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/node.startInactiveSpan"
+arg = 0
+class = "log"
+
+[[neutral]]
+callee = "@sentry/node.init"
+
+[[neutral]]
+callee = "@sentry/node.isEnabled"
+
+[[neutral]]
+callee = "@sentry/node.lastEventId"
+
+[[neutral]]
+callee = "@sentry/node.startInactiveSpan"
+
+[[entry]]
+callee = "@sentry/node.startSpan"
+handler = "Arg(1)"
+gives = ["@sentry/core.Span"]
+
+[[entry]]
+callee = "@sentry/node.startSpanManual"
+handler = "Arg(1)"
+gives = ["@sentry/core.Span"]
+
+[[sink]]
+callee = "@sentry/browser.captureException"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureMessage"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureEvent"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureFeedback"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.addBreadcrumb"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setUser"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setExtra"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setExtras"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setTag"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setTags"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setContext"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureException"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureMessage"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureEvent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureFeedback"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.addBreadcrumb"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setUser"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setExtra"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setExtras"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setTag"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setTags"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setContext"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureException"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureMessage"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureEvent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.captureFeedback"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.addBreadcrumb"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setUser"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setExtra"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setExtras"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setTag"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setTags"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.setContext"
+arg = 2
+class = "log"
+
+[[neutral]]
+callee = "@sentry/browser.captureException"
+
+[[neutral]]
+callee = "@sentry/browser.captureMessage"
+
+[[neutral]]
+callee = "@sentry/browser.captureEvent"
+
+[[neutral]]
+callee = "@sentry/browser.captureFeedback"
+
+[[neutral]]
+callee = "@sentry/browser.addBreadcrumb"
+
+[[neutral]]
+callee = "@sentry/browser.setUser"
+
+[[neutral]]
+callee = "@sentry/browser.setExtra"
+
+[[neutral]]
+callee = "@sentry/browser.setExtras"
+
+[[neutral]]
+callee = "@sentry/browser.setTag"
+
+[[neutral]]
+callee = "@sentry/browser.setTags"
+
+[[neutral]]
+callee = "@sentry/browser.setContext"
+
+[[sink]]
+callee = "@sentry/browser.startSpan"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.startSpanManual"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "@sentry/browser.startInactiveSpan"
+arg = 0
+class = "log"
+
+[[neutral]]
+callee = "@sentry/browser.init"
+
+[[neutral]]
+callee = "@sentry/browser.isEnabled"
+
+[[neutral]]
+callee = "@sentry/browser.lastEventId"
+
+[[neutral]]
+callee = "@sentry/browser.startInactiveSpan"
+
+[[entry]]
+callee = "@sentry/browser.startSpan"
+handler = "Arg(1)"
+gives = ["@sentry/core.Span"]
+
+[[entry]]
+callee = "@sentry/browser.startSpanManual"
+handler = "Arg(1)"
+gives = ["@sentry/core.Span"]
+
+# ---- spans ----
+
+[[sink]]
+callee = "@sentry/core.Span.setAttribute"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.setAttributes"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.addEvent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.recordException"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.setStatus"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.updateName"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.addLink"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.setAttribute"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.setAttributes"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.addEvent"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.recordException"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.setStatus"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.updateName"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.addLink"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.setAttribute"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.setAttributes"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.addEvent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.recordException"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.setStatus"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.updateName"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.addLink"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.setAttribute"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.setAttributes"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.addEvent"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.recordException"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.setStatus"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.updateName"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.addLink"
+arg = 2
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.setAttribute"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.setAttributes"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.addEvent"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.recordException"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.setStatus"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.updateName"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@sentry/core.Span.addLink"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.setAttribute"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.setAttributes"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.addEvent"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.recordException"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.setStatus"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.updateName"
+arg = 3
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Span.addLink"
+arg = 3
+class = "log"
+
+[[neutral]]
+callee = "@sentry/core.Span.setAttribute"
+
+[[neutral]]
+callee = "@sentry/core.Span.setAttributes"
+
+[[neutral]]
+callee = "@sentry/core.Span.addEvent"
+
+[[neutral]]
+callee = "@sentry/core.Span.recordException"
+
+[[neutral]]
+callee = "@sentry/core.Span.setStatus"
+
+[[neutral]]
+callee = "@sentry/core.Span.updateName"
+
+[[neutral]]
+callee = "@sentry/core.Span.addLink"
+
+[[neutral]]
+callee = "@opentelemetry/api.Span.setAttribute"
+
+[[neutral]]
+callee = "@opentelemetry/api.Span.setAttributes"
+
+[[neutral]]
+callee = "@opentelemetry/api.Span.addEvent"
+
+[[neutral]]
+callee = "@opentelemetry/api.Span.recordException"
+
+[[neutral]]
+callee = "@opentelemetry/api.Span.setStatus"
+
+[[neutral]]
+callee = "@opentelemetry/api.Span.updateName"
+
+[[neutral]]
+callee = "@opentelemetry/api.Span.addLink"
+
+[[neutral]]
+callee = "@sentry/core.Span.end"
+
+[[neutral]]
+callee = "@opentelemetry/api.Span.end"
+
+[[neutral]]
+callee = "@opentelemetry/api.Span.isRecording"
+
+# ---- opentelemetry ----
+
+# The name and the options of a new span are sent to the monitoring service.
+
+[[sink]]
+callee = "@opentelemetry/api.Tracer.startSpan"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Tracer.startSpan"
+arg = 2
+class = "log"
+
+[[neutral]]
+callee = "@opentelemetry/api.Tracer.startSpan"
+
+[[sink]]
+callee = "@opentelemetry/api.Tracer.startActiveSpan"
+arg = 1
+class = "log"
+
+[[sink]]
+callee = "@opentelemetry/api.Tracer.startActiveSpan"
+arg = 2
+class = "log"
+
+[[neutral]]
+callee = "@opentelemetry/api.Tracer.startActiveSpan"
+
+[[entry]]
+callee = "@opentelemetry/api.Tracer.startActiveSpan"
+handler = "Arg(2)"
+gives = ["@opentelemetry/api.Span"]
+
+[[entry]]
+callee = "@opentelemetry/api.Tracer.startActiveSpan"
+handler = "Arg(3)"
+gives = ["@opentelemetry/api.Span"]
+
+[[neutral]]
+callee = "@opentelemetry/api.trace.getTracer"
+
+[[neutral]]
+callee = "@opentelemetry/api.trace.getActiveSpan"
+
+[[neutral]]
+callee = "@opentelemetry/api.getActiveSpan"
+
+[[neutral]]
+callee = "@opentelemetry/api.TraceAPI.getTracer"
+
+[[neutral]]
+callee = "@opentelemetry/api.TraceAPI.getActiveSpan"
+
+[[is]]
+name = "@opentelemetry/api.trace.getTracer()"
+type = "@opentelemetry/api.Tracer"
+
+[[is]]
+name = "@opentelemetry/api.TraceAPI.getTracer()"
+type = "@opentelemetry/api.Tracer"
+
+[[is]]
+name = "@opentelemetry/api.trace.getActiveSpan()"
+type = "@opentelemetry/api.Span"
+
+[[is]]
+name = "@opentelemetry/api.getActiveSpan()"
+type = "@opentelemetry/api.Span"
+
+[[is]]
+name = "@opentelemetry/api.trace.getTracer().startSpan()"
+type = "@opentelemetry/api.Span"
+
+[[is]]
+name = "@opentelemetry/api.Tracer.startSpan()"
+type = "@opentelemetry/api.Span"

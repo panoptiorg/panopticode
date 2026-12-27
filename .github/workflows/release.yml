@@ -55,15 +55,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Linux builds run on 22.04 so the binaries need glibc >= 2.35
-          # rather than whatever the newest runner ships.
-          - { target: x86_64-unknown-linux-gnu, os: ubuntu-22.04 }
-          - { target: aarch64-unknown-linux-gnu, os: ubuntu-22.04 }
+          # The Linux binaries are static (musl): they run on every distribution.
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-latest }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-latest }
           - { target: aarch64-apple-darwin, os: macos-latest }
           - { target: x86_64-apple-darwin, os: macos-latest }
     env:
       TAG: ${{ needs.release-please.outputs.tag_name }}
-      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+      # No dependency has C code, so the linker of the Rust toolchain is enough.
+      CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER: rust-lld
+      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: rust-lld
     steps:
       - uses: actions/checkout@v7
         with:
@@ -73,8 +74,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends protobuf-compiler \
-            ${{ matrix.target == 'aarch64-unknown-linux-gnu' && 'gcc-aarch64-linux-gnu libc6-dev-arm64-cross' || '' }}
+          sudo apt-get install -y --no-install-recommends protobuf-compiler
 
       - name: install protoc (macOS)
         if: runner.os == 'macOS'
@@ -94,6 +94,9 @@ jobs:
           name=panopticode-${version:-dev}-${{ matrix.target }}
           mkdir -p "dist/$name"
           cp "core/target/${{ matrix.target }}/release/panopticode" LICENSE README.md catalog.example.toml "dist/$name/"
+          # the built-in rules contain rows from github/codeql (MIT)
+          cp rules/LICENSE-codeql "dist/$name/"
+          scripts/third-party-licenses.py ${{ matrix.target }} > "dist/$name/THIRD-PARTY-LICENSES.txt"
           tar -C dist -czf "dist/$name.tar.gz" "$name"
           cd dist && shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256" && cat "$name.tar.gz.sha256"
 

@@ -1,0 +1,8564 @@
+# Rules for programs, files, browsers, object storage and message queues.
+#
+# A command or the code that runs is `exec`, a path or a key of an object is `file`, a content is `file_data`,
+# a message that is sent is `queue`. A library that calls the program with a message or with an upload has entry rows.
+
+# ---- execa: the file, or with a shell the whole text; the arguments of a program without a shell are no end ----
+
+[[sink]]
+callee = "execa.ExecaArrayLong"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaArrayShort"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaMethod"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaSyncArrayLong"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaSyncArrayShort"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaSyncMethod"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaNodeArrayLong"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaNodeArrayShort"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaNodeMethod"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaScriptArrayLong"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaScriptArrayShort"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaScriptMethod"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaScriptSyncArrayLong"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaScriptSyncArrayShort"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.ExecaScriptSyncMethod"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.execa"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.execaSync"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.execaNode"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "execa.$"
+arg = 0
+class = "exec"
+text_only = true
+
+[[summary]]
+callee = "execa.ExecaArrayLong"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaArrayLong"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaArrayShort"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaArrayShort"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaMethod"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaMethod"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaSyncArrayLong"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaSyncArrayLong"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaSyncArrayShort"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaSyncArrayShort"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaSyncMethod"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaSyncMethod"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaNodeArrayLong"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaNodeArrayLong"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaNodeArrayShort"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaNodeArrayShort"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaNodeMethod"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaNodeMethod"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptArrayLong"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptArrayLong"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptArrayShort"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptArrayShort"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptMethod"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptMethod"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptSyncArrayLong"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptSyncArrayLong"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptSyncArrayShort"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptSyncArrayShort"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptSyncMethod"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.ExecaScriptSyncMethod"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.execa"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.execa"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.execaSync"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.execaSync"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.execaNode"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.execaNode"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.$"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "execa.$"
+from = "Arg(1).{}"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+# the values of a template are quoted arguments of the program
+
+[[neutral]]
+callee = "execa.ExecaBind"
+
+[[neutral]]
+callee = "execa.ExecaTemplate"
+
+[[neutral]]
+callee = "execa.ExecaSyncBind"
+
+[[neutral]]
+callee = "execa.ExecaSyncTemplate"
+
+[[neutral]]
+callee = "execa.ExecaNodeBind"
+
+[[neutral]]
+callee = "execa.ExecaNodeTemplate"
+
+[[neutral]]
+callee = "execa.ExecaScriptBind"
+
+[[neutral]]
+callee = "execa.ExecaScriptTemplate"
+
+[[neutral]]
+callee = "execa.ExecaScriptSyncBind"
+
+[[neutral]]
+callee = "execa.ExecaScriptSyncTemplate"
+
+# without types: the function that execa({ options }) makes
+
+[[sink]]
+callee = "execa.execa()"
+arg = 0
+class = "exec"
+text_only = true
+
+[[summary]]
+callee = "execa.parseCommandString"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+# ---- child_process: a text for a shell, or the program ----
+
+# the arguments of spawn and execFile are no end: no shell reads them
+
+[[sink]]
+callee = "child_process.exec"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "child_process.execSync"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "child_process.exec.__promisify__"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "child_process.spawn"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "child_process.execFile"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "child_process.execFileSync"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "child_process.execFile.__promisify__"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "child_process.fork"
+arg = 0
+class = "exec"
+
+# ---- shelljs ----
+
+[[sink]]
+callee = "shelljs.exec"
+arg = 0
+class = "exec"
+
+[[neutral]]
+callee = "shelljs.exec"
+
+[[neutral]]
+callee = "shelljs.which"
+
+[[neutral]]
+callee = "shelljs.cd"
+
+[[sink]]
+callee = "shelljs.cat"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.cd"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.pushd"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.touch"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.cat"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.cd"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.pushd"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.touch"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.rm"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.mkdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.ls"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.find"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.rm"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.mkdir"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.ls"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.find"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.cp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.mv"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.ln"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "shelljs.cp"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.mv"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.ln"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.cp"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "shelljs.mv"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "shelljs.ln"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "shelljs.test"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.chmod"
+arg = 1
+class = "file"
+
+# sed(options, regex, replacement, files), grep(options, regex, files): the forms with options
+
+[[sink]]
+callee = "shelljs.sed"
+arg = 2
+class = "file_data"
+
+[[sink]]
+callee = "shelljs.sed"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "shelljs.grep"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "shelljs.echo"
+arg = 0
+class = "log"
+
+[[sink]]
+callee = "shelljs.echo"
+arg = 1
+class = "log"
+
+[[summary]]
+callee = "shelljs.ShellString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[sink]]
+callee = "shelljs.ShellReturnValue.to"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.ShellReturnValue.toEnd"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.ShellString.to"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.ShellString.toEnd"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.ShellArray.to"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.ShellArray.toEnd"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.ShellString().to"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.ShellString().toEnd"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "shelljs.ShellReturnValue.to"
+arg = 0
+class = "file_data"
+
+[[sink]]
+callee = "shelljs.ShellReturnValue.toEnd"
+arg = 0
+class = "file_data"
+
+[[sink]]
+callee = "shelljs.ShellString.to"
+arg = 0
+class = "file_data"
+
+[[sink]]
+callee = "shelljs.ShellString.toEnd"
+arg = 0
+class = "file_data"
+
+[[sink]]
+callee = "shelljs.ShellArray.to"
+arg = 0
+class = "file_data"
+
+[[sink]]
+callee = "shelljs.ShellArray.toEnd"
+arg = 0
+class = "file_data"
+
+[[sink]]
+callee = "shelljs.ShellString().to"
+arg = 0
+class = "file_data"
+
+[[sink]]
+callee = "shelljs.ShellString().toEnd"
+arg = 0
+class = "file_data"
+
+# ---- cross-spawn ----
+
+[[sink]]
+callee = "cross-spawn"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "cross-spawn.sync"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "cross-spawn.spawn"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "cross-spawn.spawnSync"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "cross-spawn.default"
+arg = 0
+class = "exec"
+
+[[neutral]]
+callee = "cross-spawn"
+
+[[neutral]]
+callee = "cross-spawn.sync"
+
+[[neutral]]
+callee = "cross-spawn.spawn"
+
+[[neutral]]
+callee = "cross-spawn.spawnSync"
+
+[[neutral]]
+callee = "cross-spawn.default"
+
+# with types, cross-spawn.sync is the function of the library of Node.js
+
+[[sink]]
+callee = "child_process.spawnSync"
+arg = 0
+class = "exec"
+
+# ---- zx: the values of $`…` are quoted ----
+
+[[neutral]]
+callee = "zx.$"
+
+[[neutral]]
+callee = "zx.Shell"
+
+[[neutral]]
+callee = "zx.ProcessPromise.pipe"
+
+[[neutral]]
+callee = "zx.$().pipe"
+
+[[sink]]
+callee = "zx.cd"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.echo"
+arg = 0
+class = "log"
+
+[[summary]]
+callee = "zx.within"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zx.retry"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "zx.retry"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+# ---- node-cmd ----
+
+[[sink]]
+callee = "node-cmd.run"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "node-cmd.runSync"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "node-cmd.runPromise"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "node-cmd.runPromisified"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "node-cmd.runFile"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "node-cmd.runFileSync"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "node-cmd.runFilePromise"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "node-cmd.runFilePromisified"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "node-cmd.runStream"
+arg = 0
+class = "exec"
+
+[[neutral]]
+callee = "node-cmd.runSync"
+
+[[neutral]]
+callee = "node-cmd.runPromise"
+
+[[neutral]]
+callee = "node-cmd.runPromisified"
+
+[[neutral]]
+callee = "node-cmd.runFile"
+
+[[neutral]]
+callee = "node-cmd.runFileSync"
+
+[[neutral]]
+callee = "node-cmd.runFilePromise"
+
+[[neutral]]
+callee = "node-cmd.runFilePromisified"
+
+[[neutral]]
+callee = "node-cmd.runStream"
+
+[[summary]]
+callee = "node-cmd.run"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+# ---- files: fs-extra and graceful-fs add to fs; with types some of their functions have the names of fs and jsonfile ----
+
+[[sink]]
+callee = "fs.readFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.readFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.writeFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.writeFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.appendFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.appendFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.open"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.openSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.unlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.unlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.rm"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.rmSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.rmdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.rmdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.mkdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.mkdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.readdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.readdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.truncate"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.truncateSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.opendir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.opendirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.createReadStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.createReadStreamSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.createWriteStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.createWriteStreamSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.remove"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.removeSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.emptyDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.emptyDirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.ensureDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.ensureDirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.ensureFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.ensureFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.mkdirp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.mkdirpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.mkdirs"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.mkdirsSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.outputFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.outputFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.outputJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.outputJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.outputJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.outputJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.readJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.readJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.readJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.readJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.writeJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.writeJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.writeJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.writeJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.pathExists"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.pathExistsSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.rename"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.renameSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.copyFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.copyFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.cp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.cpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.copy"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.copySync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.move"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.moveSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.link"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.linkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.symlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.symlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.ensureLink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.ensureLinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.ensureSymlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.ensureSymlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.readFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.readFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.writeFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.writeFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.appendFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.appendFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.open"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.openSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.unlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.unlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.rm"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.rmSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.rmdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.rmdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.mkdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.mkdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.readdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.readdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.truncate"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.truncateSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.opendir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.opendirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.createReadStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.createReadStreamSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.createWriteStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.createWriteStreamSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.remove"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.removeSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.emptyDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.emptyDirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureDirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.mkdirp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.mkdirpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.mkdirs"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.mkdirsSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.outputFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.outputFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.outputJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.outputJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.outputJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.outputJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.readJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.readJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.readJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.readJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.writeJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.writeJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.writeJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.writeJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.pathExists"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.pathExistsSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.rename"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.renameSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.copyFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.copyFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.cp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.cpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.copy"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.copySync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.move"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.moveSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.link"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.linkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.symlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.symlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureLink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureLinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureSymlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureSymlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.readFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.readFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.writeFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.writeFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.appendFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.appendFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.open"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.openSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.unlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.unlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.rm"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.rmSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.rmdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.rmdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.mkdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.mkdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.readdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.readdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.truncate"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.truncateSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.opendir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.opendirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.createReadStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.createReadStreamSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.createWriteStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.createWriteStreamSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.remove"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.removeSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.emptyDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.emptyDirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureDirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.mkdirp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.mkdirpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.mkdirs"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.mkdirsSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.outputFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.outputFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.outputJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.outputJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.outputJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.outputJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.readJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.readJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.readJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.readJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.writeJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.writeJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.writeJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.writeJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.pathExists"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.pathExistsSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.rename"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.renameSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.copyFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.copyFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.cp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.cpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.copy"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.copySync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.move"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.moveSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.link"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.linkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.symlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.symlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureLink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureLinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureSymlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureSymlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.readFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.readFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.writeFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.writeFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.appendFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.appendFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.open"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.openSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.unlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.unlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.rm"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.rmSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.rmdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.rmdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.mkdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.mkdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.readdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.readdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.truncate"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.truncateSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.opendir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.opendirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.createReadStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.createReadStreamSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.createWriteStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.createWriteStreamSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.remove"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.removeSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.emptyDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.emptyDirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureDirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.mkdirp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.mkdirpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.mkdirs"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.mkdirsSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.outputFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.outputFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.outputJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.outputJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.outputJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.outputJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.readJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.readJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.readJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.readJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.writeJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.writeJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.writeJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.writeJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.pathExists"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.pathExistsSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.rename"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.renameSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.copyFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.copyFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.cp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.cpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.copy"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.copySync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.move"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.moveSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.link"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.linkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.symlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.symlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureLink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureLinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureSymlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureSymlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.readFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.readFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.writeFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.writeFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.appendFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.appendFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.open"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.openSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.unlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.unlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.rm"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.rmSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.rmdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.rmdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.mkdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.mkdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.readdir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.readdirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.truncate"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.truncateSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.opendir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.opendirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.createReadStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.createReadStreamSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.createWriteStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.createWriteStreamSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.remove"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.removeSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.emptyDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.emptyDirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureDir"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureDirSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.mkdirp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.mkdirpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.mkdirs"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.mkdirsSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.outputFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.outputFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.outputJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.outputJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.outputJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.outputJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.readJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.readJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.readJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.readJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.writeJson"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.writeJsonSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.writeJSON"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.writeJSONSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.pathExists"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.pathExistsSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.rename"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.renameSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.copyFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.copyFileSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.cp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.cpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.copy"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.copySync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.move"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.moveSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.link"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.linkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.symlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.symlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureLink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureLinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureSymlink"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureSymlinkSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.writeFile.__promisify__"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "jsonfile.readFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "jsonfile.writeFile"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fs.rename"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.renameSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.copyFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.copyFileSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.cp"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.cpSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.copy"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.copySync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.move"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.moveSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.link"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.linkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.symlinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.ensureLink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.ensureLinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.ensureSymlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.ensureSymlinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.rename"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.renameSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.copyFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.copyFileSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.cp"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.cpSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.copy"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.copySync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.move"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.moveSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.link"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.linkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.symlinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureLink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureLinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureSymlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs/promises.ensureSymlinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.rename"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.renameSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.copyFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.copyFileSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.cp"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.cpSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.copy"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.copySync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.move"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.moveSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.link"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.linkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.symlinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureLink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureLinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureSymlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs-extra.ensureSymlinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.rename"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.renameSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.copyFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.copyFileSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.cp"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.cpSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.copy"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.copySync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.move"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.moveSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.link"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.linkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.symlinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureLink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureLinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureSymlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "graceful-fs.ensureSymlinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.rename"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.renameSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.copyFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.copyFileSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.cp"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.cpSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.copy"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.copySync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.move"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.moveSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.link"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.linkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.symlinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureLink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureLinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureSymlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "zx.fs.ensureSymlinkSync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "fs.writeFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.writeFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.appendFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.appendFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.outputFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.outputFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.outputJson"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.outputJsonSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.outputJSON"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.outputJSONSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.writeJson"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.writeJsonSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.writeJSON"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.writeJSONSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.writeFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.writeFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.appendFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.appendFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.outputFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.outputFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.outputJson"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.outputJsonSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.outputJSON"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.outputJSONSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.writeJson"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.writeJsonSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.writeJSON"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs/promises.writeJSONSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.writeFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.writeFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.appendFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.appendFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.outputFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.outputFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.outputJson"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.outputJsonSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.outputJSON"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.outputJSONSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.writeJson"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.writeJsonSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.writeJSON"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs-extra.writeJSONSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.writeFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.writeFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.appendFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.appendFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.outputFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.outputFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.outputJson"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.outputJsonSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.outputJSON"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.outputJSONSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.writeJson"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.writeJsonSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.writeJSON"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "graceful-fs.writeJSONSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.writeFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.writeFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.appendFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.appendFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.outputFile"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.outputFileSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.outputJson"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.outputJsonSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.outputJSON"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.outputJSONSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.writeJson"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.writeJsonSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.writeJSON"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "zx.fs.writeJSONSync"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "fs.writeFile.__promisify__"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "jsonfile.writeFile"
+arg = 1
+class = "file_data"
+
+[[summary]]
+callee = "fs-extra.ensureDir"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs-extra.ensureFile"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs-extra.remove"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs-extra.emptyDir"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs-extra.mkdirp"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs-extra.readFile"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs-extra.readJson"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "fs-extra.readJSON"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[neutral]]
+callee = "fs-extra.copy"
+
+[[neutral]]
+callee = "fs-extra.copySync"
+
+[[neutral]]
+callee = "fs-extra.move"
+
+[[neutral]]
+callee = "fs-extra.moveSync"
+
+[[neutral]]
+callee = "fs-extra.removeSync"
+
+[[neutral]]
+callee = "fs-extra.emptyDirSync"
+
+[[neutral]]
+callee = "fs-extra.ensureDirSync"
+
+[[neutral]]
+callee = "fs-extra.ensureFileSync"
+
+[[neutral]]
+callee = "fs-extra.outputFile"
+
+[[neutral]]
+callee = "fs-extra.outputFileSync"
+
+[[neutral]]
+callee = "fs-extra.outputJson"
+
+[[neutral]]
+callee = "fs-extra.outputJsonSync"
+
+[[neutral]]
+callee = "fs-extra.writeJson"
+
+[[neutral]]
+callee = "fs-extra.writeJsonSync"
+
+[[neutral]]
+callee = "fs-extra.pathExists"
+
+[[neutral]]
+callee = "fs-extra.pathExistsSync"
+
+# ---- search for files and removal of files: the pattern or the path, and the folder of the search ----
+
+[[sink]]
+callee = "glob.glob"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "glob.glob_"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "glob.globSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "glob.globIterate"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "glob.globIterateSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "glob.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "glob.iterate"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "glob.glob.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "glob.glob.iterate"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "glob.Glob"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fast-glob"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fast-glob.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fast-glob.stream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fast-glob.async"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fast-glob.glob"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fast-glob.globSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "fast-glob.globStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "globby.globby"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "globby.globbySync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "globby.globbyStream"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "del.deleteAsync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "del.deleteSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "glob.glob"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "glob.glob_"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "glob.globSync"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "glob.globIterate"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "glob.globIterateSync"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "glob.sync"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "glob.iterate"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "glob.glob.sync"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "glob.glob.iterate"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "glob.Glob"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "fast-glob"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "fast-glob.sync"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "fast-glob.stream"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "fast-glob.async"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "fast-glob.glob"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "fast-glob.globSync"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "fast-glob.globStream"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "globby.globby"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "globby.globbySync"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "globby.globbyStream"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "del.deleteAsync"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[sink]]
+callee = "del.deleteSync"
+arg = 1
+path = "<object#cwd>"
+class = "file"
+
+[[summary]]
+callee = "glob.glob"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "glob.glob_"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "glob.globSync"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "glob.globIterate"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "glob.globIterateSync"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "glob.sync"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "glob.iterate"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "glob.glob.sync"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "glob.glob.iterate"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "glob.Glob"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "fast-glob"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "fast-glob.sync"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "fast-glob.stream"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "fast-glob.async"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "fast-glob.glob"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "fast-glob.globSync"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "fast-glob.globStream"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "globby.globby"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "globby.globbySync"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "globby.globbyStream"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "del.deleteAsync"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "del.deleteSync"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "fast-glob.escapePath"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "fast-glob.convertPathToPattern"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "globby.convertPathToPattern"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "globby.isDynamicPattern"
+
+[[neutral]]
+callee = "fast-glob.isDynamicPattern"
+
+[[sink]]
+callee = "rimraf.rimraf"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.manual"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.manual.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.native"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.native.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.moveRemove"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.moveRemove.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.windows"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.windows.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.posix"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimraf.posix.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.rimrafSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.manual"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.manualSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.native"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.nativeSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.moveRemove"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "rimraf.moveRemoveSync"
+arg = 0
+class = "file"
+
+[[neutral]]
+callee = "rimraf.rimraf"
+
+[[neutral]]
+callee = "rimraf.rimraf.sync"
+
+[[neutral]]
+callee = "rimraf.rimraf.manual"
+
+[[neutral]]
+callee = "rimraf.rimraf.manual.sync"
+
+[[neutral]]
+callee = "rimraf.rimraf.native"
+
+[[neutral]]
+callee = "rimraf.rimraf.native.sync"
+
+[[neutral]]
+callee = "rimraf.rimraf.moveRemove"
+
+[[neutral]]
+callee = "rimraf.rimraf.moveRemove.sync"
+
+[[neutral]]
+callee = "rimraf.rimraf.windows"
+
+[[neutral]]
+callee = "rimraf.rimraf.windows.sync"
+
+[[neutral]]
+callee = "rimraf.rimraf.posix"
+
+[[neutral]]
+callee = "rimraf.rimraf.posix.sync"
+
+[[neutral]]
+callee = "rimraf.rimrafSync"
+
+[[neutral]]
+callee = "rimraf.sync"
+
+[[neutral]]
+callee = "rimraf.manual"
+
+[[neutral]]
+callee = "rimraf.manualSync"
+
+[[neutral]]
+callee = "rimraf.native"
+
+[[neutral]]
+callee = "rimraf.nativeSync"
+
+[[neutral]]
+callee = "rimraf.moveRemove"
+
+[[neutral]]
+callee = "rimraf.moveRemoveSync"
+
+[[sink]]
+callee = "mkdirp.mkdirp"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "mkdirp.mkdirpSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "mkdirp.mkdirp.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "mkdirp.mkdirp.manual"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "mkdirp.mkdirp.manualSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "mkdirp.mkdirp.native"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "mkdirp.mkdirp.nativeSync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "mkdirp.sync"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "mkdirp.manual"
+arg = 0
+class = "file"
+
+[[sink]]
+callee = "mkdirp.native"
+arg = 0
+class = "file"
+
+[[summary]]
+callee = "mkdirp.mkdirp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mkdirp.mkdirpSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mkdirp.mkdirp.sync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mkdirp.mkdirp.manual"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mkdirp.mkdirp.manualSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mkdirp.mkdirp.native"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mkdirp.mkdirp.nativeSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mkdirp.sync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mkdirp.manual"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "mkdirp.native"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- archives ----
+
+[[sink]]
+callee = "archiver.Archiver.file"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.Archiver.directory"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.Archiver.glob"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.Archiver.symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.ZipArchive.file"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.ZipArchive.directory"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.ZipArchive.glob"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.ZipArchive.symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.TarArchive.file"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.TarArchive.directory"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.TarArchive.glob"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.TarArchive.symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.JsonArchive.file"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.JsonArchive.directory"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.JsonArchive.glob"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.JsonArchive.symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver().file"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver().directory"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver().glob"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver().symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.default().file"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.default().directory"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.default().glob"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.default().symlink"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "archiver.Archiver.symlink"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "archiver.ZipArchive.symlink"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "archiver.TarArchive.symlink"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "archiver.JsonArchive.symlink"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "archiver().symlink"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "archiver.default().symlink"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "archiver.Archiver.append"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "archiver.ZipArchive.append"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "archiver.TarArchive.append"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "archiver.JsonArchive.append"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "archiver().append"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "archiver.default().append"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "archiver.Archiver.append"
+arg = 2
+path = "<object#name>"
+class = "file"
+
+[[sink]]
+callee = "archiver.ZipArchive.append"
+arg = 2
+path = "<object#name>"
+class = "file"
+
+[[sink]]
+callee = "archiver.TarArchive.append"
+arg = 2
+path = "<object#name>"
+class = "file"
+
+[[sink]]
+callee = "archiver.JsonArchive.append"
+arg = 2
+path = "<object#name>"
+class = "file"
+
+[[sink]]
+callee = "archiver().append"
+arg = 2
+path = "<object#name>"
+class = "file"
+
+[[sink]]
+callee = "archiver.default().append"
+arg = 2
+path = "<object#name>"
+class = "file"
+
+[[neutral]]
+callee = "archiver.Archiver.file"
+
+[[neutral]]
+callee = "archiver.Archiver.directory"
+
+[[neutral]]
+callee = "archiver.Archiver.glob"
+
+[[neutral]]
+callee = "archiver.Archiver.symlink"
+
+[[neutral]]
+callee = "archiver.Archiver.finalize"
+
+[[neutral]]
+callee = "archiver.ZipArchive.file"
+
+[[neutral]]
+callee = "archiver.ZipArchive.directory"
+
+[[neutral]]
+callee = "archiver.ZipArchive.glob"
+
+[[neutral]]
+callee = "archiver.ZipArchive.symlink"
+
+[[neutral]]
+callee = "archiver.ZipArchive.finalize"
+
+[[neutral]]
+callee = "archiver.TarArchive.file"
+
+[[neutral]]
+callee = "archiver.TarArchive.directory"
+
+[[neutral]]
+callee = "archiver.TarArchive.glob"
+
+[[neutral]]
+callee = "archiver.TarArchive.symlink"
+
+[[neutral]]
+callee = "archiver.TarArchive.finalize"
+
+[[neutral]]
+callee = "archiver.JsonArchive.file"
+
+[[neutral]]
+callee = "archiver.JsonArchive.directory"
+
+[[neutral]]
+callee = "archiver.JsonArchive.glob"
+
+[[neutral]]
+callee = "archiver.JsonArchive.symlink"
+
+[[neutral]]
+callee = "archiver.JsonArchive.finalize"
+
+[[neutral]]
+callee = "archiver().file"
+
+[[neutral]]
+callee = "archiver().directory"
+
+[[neutral]]
+callee = "archiver().glob"
+
+[[neutral]]
+callee = "archiver().symlink"
+
+[[neutral]]
+callee = "archiver().finalize"
+
+[[neutral]]
+callee = "archiver.default().file"
+
+[[neutral]]
+callee = "archiver.default().directory"
+
+[[neutral]]
+callee = "archiver.default().glob"
+
+[[neutral]]
+callee = "archiver.default().symlink"
+
+[[neutral]]
+callee = "archiver.default().finalize"
+
+[[sink]]
+callee = "adm-zip.AdmZip"
+arg = 0
+class = "file"
+text_only = true
+
+[[sink]]
+callee = "adm-zip"
+arg = 0
+class = "file"
+text_only = true
+
+[[summary]]
+callee = "adm-zip.AdmZip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "adm-zip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "adm-zip.AdmZip.extractAllTo"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.AdmZip.extractAllToAsync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.AdmZip.addLocalFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.AdmZip.addLocalFolder"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.AdmZip.writeZip"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.AdmZip.writeZipPromise"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.extractAllTo"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.extractAllToAsync"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.addLocalFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.addLocalFolder"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.writeZip"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.writeZipPromise"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "adm-zip.AdmZip.extractEntryTo"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "adm-zip.extractEntryTo"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "adm-zip.AdmZip.addFile"
+arg = 2
+class = "file_data"
+
+[[sink]]
+callee = "adm-zip.addFile"
+arg = 2
+class = "file_data"
+
+[[summary]]
+callee = "adm-zip.AdmZip.getEntries"
+from = "Arg(0)"
+to = "Return(0).{}.<object#entryName>"
+flow = "taint"
+
+[[summary]]
+callee = "adm-zip.getEntries"
+from = "Arg(0)"
+to = "Return(0).{}.<object#entryName>"
+flow = "taint"
+
+[[summary]]
+callee = "adm-zip.AdmZip.readAsText"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "adm-zip.AdmZip.readFile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "adm-zip.AdmZip.toBuffer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "adm-zip.readAsText"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "adm-zip.readFile"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "adm-zip.toBuffer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[sink]]
+callee = "tar.x"
+arg = 0
+path = "<object#file>"
+class = "file"
+
+[[sink]]
+callee = "tar.x"
+arg = 0
+path = "<object#cwd>"
+class = "file"
+
+[[neutral]]
+callee = "tar.x"
+
+[[sink]]
+callee = "tar.extract"
+arg = 0
+path = "<object#file>"
+class = "file"
+
+[[sink]]
+callee = "tar.extract"
+arg = 0
+path = "<object#cwd>"
+class = "file"
+
+[[neutral]]
+callee = "tar.extract"
+
+[[sink]]
+callee = "tar.c"
+arg = 0
+path = "<object#file>"
+class = "file"
+
+[[sink]]
+callee = "tar.c"
+arg = 0
+path = "<object#cwd>"
+class = "file"
+
+[[neutral]]
+callee = "tar.c"
+
+[[sink]]
+callee = "tar.create"
+arg = 0
+path = "<object#file>"
+class = "file"
+
+[[sink]]
+callee = "tar.create"
+arg = 0
+path = "<object#cwd>"
+class = "file"
+
+[[neutral]]
+callee = "tar.create"
+
+[[sink]]
+callee = "tar.t"
+arg = 0
+path = "<object#file>"
+class = "file"
+
+[[sink]]
+callee = "tar.t"
+arg = 0
+path = "<object#cwd>"
+class = "file"
+
+[[neutral]]
+callee = "tar.t"
+
+[[sink]]
+callee = "tar.list"
+arg = 0
+path = "<object#file>"
+class = "file"
+
+[[sink]]
+callee = "tar.list"
+arg = 0
+path = "<object#cwd>"
+class = "file"
+
+[[neutral]]
+callee = "tar.list"
+
+[[sink]]
+callee = "tar.r"
+arg = 0
+path = "<object#file>"
+class = "file"
+
+[[sink]]
+callee = "tar.r"
+arg = 0
+path = "<object#cwd>"
+class = "file"
+
+[[neutral]]
+callee = "tar.r"
+
+[[sink]]
+callee = "tar.replace"
+arg = 0
+path = "<object#file>"
+class = "file"
+
+[[sink]]
+callee = "tar.replace"
+arg = 0
+path = "<object#cwd>"
+class = "file"
+
+[[neutral]]
+callee = "tar.replace"
+
+[[sink]]
+callee = "tar.u"
+arg = 0
+path = "<object#file>"
+class = "file"
+
+[[sink]]
+callee = "tar.u"
+arg = 0
+path = "<object#cwd>"
+class = "file"
+
+[[neutral]]
+callee = "tar.u"
+
+[[sink]]
+callee = "tar.update"
+arg = 0
+path = "<object#file>"
+class = "file"
+
+[[sink]]
+callee = "tar.update"
+arg = 0
+path = "<object#cwd>"
+class = "file"
+
+[[neutral]]
+callee = "tar.update"
+
+# the list of files that go into an archive; for extract and list it is only a filter
+
+[[sink]]
+callee = "tar.c"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "tar.create"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "tar.r"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "tar.replace"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "tar.u"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "tar.update"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "unzipper.Extract"
+arg = 0
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "unzipper.Open.file"
+arg = 0
+class = "file"
+
+[[summary]]
+callee = "unzipper.Open.file"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[sink]]
+callee = "unzipper.CentralDirectory.extract"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "unzipper.Open.file().extract"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "unzipper.Open.url"
+arg = 1
+class = "http"
+text_only = true
+
+[[summary]]
+callee = "unzipper.Open.buffer"
+from = "Arg(0)"
+to = "Return(0).<object#files>.{}.<object#path>"
+flow = "taint"
+
+[[neutral]]
+callee = "unzipper.Parse"
+
+[[neutral]]
+callee = "unzipper.File.buffer"
+
+# ---- uploads: the names and the content of a file come from the client ----
+
+[[message]]
+type = "Express.Multer.File"
+parts = ["<object#originalname>", "<object#mimetype>", "<object#buffer>"]
+kind = "http"
+
+[[entry]]
+callee = "multer"
+handler = "Arg(0).<object#fileFilter>"
+kind = "http"
+gives = ["express.Request", "Express.Multer.File", ""]
+
+[[entry]]
+callee = "multer.diskStorage"
+handler = "Arg(0).<object#filename>"
+kind = "http"
+gives = ["express.Request", "Express.Multer.File", "multer.StoreCallback"]
+
+[[entry]]
+callee = "multer.diskStorage"
+handler = "Arg(0).<object#destination>"
+kind = "http"
+gives = ["express.Request", "Express.Multer.File", "multer.StoreCallback"]
+
+[[sink]]
+callee = "multer"
+arg = 0
+path = "<object#dest>"
+class = "file"
+
+# the functions of the program give the folder and the name to their last parameter
+
+[[sink]]
+callee = "multer.StoreCallback"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "multer.diskStorage"
+arg = 0
+path = "<object#destination>"
+class = "file"
+
+[[sink]]
+callee = "formidable.IncomingForm"
+arg = 0
+path = "<object#uploadDir>"
+class = "file"
+
+[[entry]]
+callee = "formidable.IncomingForm"
+handler = "Arg(0).<object#filename>"
+kind = "http"
+gives = ["", "", "formidable.Part"]
+request = [0, 1]
+
+[[sink]]
+callee = "formidable"
+arg = 0
+path = "<object#uploadDir>"
+class = "file"
+
+[[entry]]
+callee = "formidable"
+handler = "Arg(0).<object#filename>"
+kind = "http"
+gives = ["", "", "formidable.Part"]
+request = [0, 1]
+
+[[message]]
+type = "formidable.Part"
+parts = ["<object#originalFilename>", "<object#mimetype>", "<object#name>"]
+kind = "http"
+
+[[entry]]
+callee = "formidable.IncomingForm.parse"
+handler = "Arg(2)"
+kind = "http"
+gives = ["", "", ""]
+request = [1, 2]
+
+[[entry]]
+callee = "formidable().parse"
+handler = "Arg(2)"
+kind = "http"
+gives = ["", "", ""]
+request = [1, 2]
+
+[[source]]
+callee = "formidable.IncomingForm.parse"
+out = "Return(0)"
+request = true
+
+[[source]]
+callee = "formidable().parse"
+out = "Return(0)"
+request = true
+
+[[entry]]
+callee = "formidable.IncomingForm.on"
+handler = "Arg(2)"
+event = "field"
+kind = "http"
+gives = ["", ""]
+request = [0, 1]
+
+[[entry]]
+callee = "formidable().on"
+handler = "Arg(2)"
+event = "field"
+kind = "http"
+gives = ["", ""]
+request = [0, 1]
+
+[[entry]]
+callee = "formidable.IncomingForm.on"
+handler = "Arg(2)"
+event = "file"
+kind = "http"
+gives = ["", ""]
+request = [0, 1]
+
+[[entry]]
+callee = "formidable().on"
+handler = "Arg(2)"
+event = "file"
+kind = "http"
+gives = ["", ""]
+request = [0, 1]
+
+[[entry]]
+callee = "busboy.Busboy.on"
+handler = "Arg(2)"
+event = "file"
+kind = "http"
+gives = ["", "", "busboy.FileInfo"]
+request = [0, 1, 2]
+
+[[entry]]
+callee = "busboy.Busboy.on"
+handler = "Arg(2)"
+event = "field"
+kind = "http"
+gives = ["", "", ""]
+request = [0, 1]
+
+[[is]]
+name = "busboy()"
+type = "busboy.Busboy"
+
+[[is]]
+name = "busboy.default()"
+type = "busboy.Busboy"
+
+# ---- object storage: the key is `file`, the body `file_data` ----
+
+[[sink]]
+callee = "@aws-sdk/client-s3.PutObjectCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.PutObjectCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.PutObjectCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.PutObjectCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.PutObjectCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.PutObjectCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.PutObjectCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.PutObjectCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.putObject"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.putObject"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.putObject"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.putObject"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.GetObjectCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.GetObjectCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.GetObjectCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.GetObjectCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.GetObjectCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.GetObjectCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.GetObjectCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.GetObjectCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.getObject"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.getObject"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.getObject"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.getObject"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.HeadObjectCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.HeadObjectCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.HeadObjectCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.HeadObjectCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.HeadObjectCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.HeadObjectCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.HeadObjectCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.HeadObjectCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.headObject"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.headObject"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.headObject"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.headObject"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.DeleteObjectCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.DeleteObjectCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.DeleteObjectCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.DeleteObjectCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.DeleteObjectCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.DeleteObjectCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.DeleteObjectCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.DeleteObjectCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.deleteObject"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.deleteObject"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.deleteObject"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.deleteObject"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CopyObjectCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CopyObjectCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CopyObjectCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CopyObjectCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CopyObjectCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CopyObjectCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CopyObjectCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CopyObjectCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.copyObject"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.copyObject"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.copyObject"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.copyObject"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.listObjects"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.listObjects"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.listObjects"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.listObjects"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsV2Command"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsV2Command"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsV2Command"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsV2Command"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsV2Command_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsV2Command_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsV2Command_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.ListObjectsV2Command_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.listObjectsV2"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.listObjectsV2"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.listObjectsV2"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.listObjectsV2"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CreateMultipartUploadCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CreateMultipartUploadCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CreateMultipartUploadCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CreateMultipartUploadCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CreateMultipartUploadCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CreateMultipartUploadCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CreateMultipartUploadCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CreateMultipartUploadCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.createMultipartUpload"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.createMultipartUpload"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.createMultipartUpload"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.createMultipartUpload"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.uploadPart"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.uploadPart"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.uploadPart"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.uploadPart"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CompleteMultipartUploadCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CompleteMultipartUploadCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CompleteMultipartUploadCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CompleteMultipartUploadCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CompleteMultipartUploadCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CompleteMultipartUploadCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CompleteMultipartUploadCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.CompleteMultipartUploadCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.completeMultipartUpload"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.completeMultipartUpload"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.completeMultipartUpload"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.completeMultipartUpload"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.AbortMultipartUploadCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.AbortMultipartUploadCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.AbortMultipartUploadCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.AbortMultipartUploadCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.AbortMultipartUploadCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.AbortMultipartUploadCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.AbortMultipartUploadCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.AbortMultipartUploadCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.abortMultipartUpload"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.abortMultipartUpload"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.abortMultipartUpload"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.abortMultipartUpload"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCopyCommand"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCopyCommand"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCopyCommand"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCopyCommand"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCopyCommand_base"
+arg = 0
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCopyCommand_base"
+arg = 0
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCopyCommand_base"
+arg = 0
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.UploadPartCopyCommand_base"
+arg = 0
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.uploadPartCopy"
+arg = 1
+path = "<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.uploadPartCopy"
+arg = 1
+path = "<object#Prefix>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.uploadPartCopy"
+arg = 1
+path = "<object#CopySource>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.S3.uploadPartCopy"
+arg = 1
+path = "<object#Body>"
+class = "file_data"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.DeleteObjectsCommand"
+arg = 0
+path = "<object#Delete>.<object#Objects>.{}.<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/client-s3.DeleteObjectsCommand_base"
+arg = 0
+path = "<object#Delete>.<object#Objects>.{}.<object#Key>"
+class = "file"
+
+[[neutral]]
+callee = "@aws-sdk/client-s3.S3Client.send"
+
+[[neutral]]
+callee = "@aws-sdk/client-s3.S3Client"
+
+[[neutral]]
+callee = "@aws-sdk/client-s3.S3"
+
+[[sink]]
+callee = "@aws-sdk/lib-storage.Upload"
+arg = 0
+path = "<object#params>.<object#Key>"
+class = "file"
+
+[[sink]]
+callee = "@aws-sdk/lib-storage.Upload"
+arg = 0
+path = "<object#params>.<object#Body>"
+class = "file_data"
+
+[[neutral]]
+callee = "@aws-sdk/lib-storage.Upload.done"
+
+[[is]]
+name = "@google-cloud/storage.Storage.bucket()"
+type = "@google-cloud/storage.Bucket"
+
+[[is]]
+name = "@google-cloud/storage.Bucket.file()"
+type = "@google-cloud/storage.File"
+
+[[sink]]
+callee = "@google-cloud/storage.Bucket.file"
+arg = 1
+class = "file"
+
+[[summary]]
+callee = "@google-cloud/storage.Bucket.file"
+from = "Arg(1)"
+to = "Return(0).<object#name>"
+flow = "taint"
+
+[[sink]]
+callee = "@google-cloud/storage.Bucket.upload"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "@google-cloud/storage.Bucket.upload"
+arg = 2
+path = "<object#destination>"
+class = "file"
+
+[[sink]]
+callee = "@google-cloud/storage.Bucket.getFiles"
+arg = 1
+path = "<object#prefix>"
+class = "file"
+
+[[sink]]
+callee = "@google-cloud/storage.Bucket.deleteFiles"
+arg = 1
+path = "<object#prefix>"
+class = "file"
+
+[[sink]]
+callee = "@google-cloud/storage.File.download"
+arg = 1
+path = "<object#destination>"
+class = "file"
+
+[[sink]]
+callee = "@google-cloud/storage.File.copy"
+arg = 1
+class = "file"
+text_only = true
+
+[[sink]]
+callee = "@google-cloud/storage.File.move"
+arg = 1
+class = "file"
+text_only = true
+
+[[sink]]
+callee = "@google-cloud/storage.File.rename"
+arg = 1
+class = "file"
+text_only = true
+
+[[sink]]
+callee = "@google-cloud/storage.File.save"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "@google-cloud/storage.File.createWriteStream().write"
+arg = 1
+class = "file_data"
+
+[[sink]]
+callee = "@google-cloud/storage.File.createWriteStream().end"
+arg = 1
+class = "file_data"
+
+[[summary]]
+callee = "@google-cloud/storage.File.getSignedUrl"
+from = "Arg(0).<object#name>"
+to = "Return(0).[0]"
+flow = "taint"
+
+[[neutral]]
+callee = "@google-cloud/storage.File.save"
+
+[[neutral]]
+callee = "@google-cloud/storage.File.delete"
+
+[[neutral]]
+callee = "@google-cloud/storage.File.download"
+
+[[neutral]]
+callee = "@google-cloud/storage.File.createWriteStream"
+
+[[neutral]]
+callee = "@google-cloud/storage.File.createReadStream"
+
+[[neutral]]
+callee = "@google-cloud/storage.Bucket.upload"
+
+[[neutral]]
+callee = "@google-cloud/storage.Bucket.getFiles"
+
+[[sink]]
+callee = "minio.TypedClient.putObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.getObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.getPartialObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.fGetObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.fPutObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.statObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.removeObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.presignedGetObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.presignedPutObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.listObjects"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.listObjectsV2"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.putObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.getObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.getPartialObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.fGetObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.fPutObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.statObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.removeObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.presignedGetObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.presignedPutObject"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.listObjects"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.Client.listObjectsV2"
+arg = 2
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.fGetObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.fPutObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.presignedUrl"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "minio.Client.fGetObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "minio.Client.fPutObject"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "minio.Client.presignedUrl"
+arg = 3
+class = "file"
+
+[[sink]]
+callee = "minio.TypedClient.putObject"
+arg = 3
+class = "file_data"
+
+[[sink]]
+callee = "minio.Client.putObject"
+arg = 3
+class = "file_data"
+
+[[summary]]
+callee = "minio.TypedClient.presignedGetObject"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "minio.TypedClient.presignedPutObject"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "minio.Client.presignedGetObject"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "minio.Client.presignedPutObject"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "minio.TypedClient.putObject"
+
+[[neutral]]
+callee = "minio.TypedClient.getObject"
+
+[[neutral]]
+callee = "minio.TypedClient.fGetObject"
+
+[[neutral]]
+callee = "minio.TypedClient.fPutObject"
+
+[[neutral]]
+callee = "minio.TypedClient.statObject"
+
+[[neutral]]
+callee = "minio.TypedClient.removeObject"
+
+[[neutral]]
+callee = "minio.TypedClient.listObjects"
+
+[[neutral]]
+callee = "minio.TypedClient.listObjectsV2"
+
+[[neutral]]
+callee = "minio.Client.putObject"
+
+[[neutral]]
+callee = "minio.Client.getObject"
+
+[[neutral]]
+callee = "minio.Client.fGetObject"
+
+[[neutral]]
+callee = "minio.Client.fPutObject"
+
+[[neutral]]
+callee = "minio.Client.statObject"
+
+[[neutral]]
+callee = "minio.Client.removeObject"
+
+[[neutral]]
+callee = "minio.Client.listObjects"
+
+[[neutral]]
+callee = "minio.Client.listObjectsV2"
+
+# ---- images: a text input is a path ----
+
+[[is]]
+name = "sharp()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.default()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.resize()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.rotate()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.png()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.jpeg()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.webp()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.composite()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.flip()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.flop()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.grayscale()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.extract()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.trim()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.blur()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.sharpen()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.withMetadata()"
+type = "sharp.Sharp"
+
+[[is]]
+name = "sharp.Sharp.toFormat()"
+type = "sharp.Sharp"
+
+[[sink]]
+callee = "sharp.SharpConstructor"
+arg = 0
+class = "file"
+text_only = true
+
+[[sink]]
+callee = "sharp"
+arg = 0
+class = "file"
+text_only = true
+
+[[summary]]
+callee = "sharp.SharpConstructor"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "sharp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "sharp.Sharp.resize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.rotate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.png"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.jpeg"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.webp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.composite"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.flip"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.flop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.grayscale"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.extract"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.blur"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.sharpen"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.withMetadata"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "sharp.Sharp.toFormat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[sink]]
+callee = "sharp.Sharp.toFile"
+arg = 1
+class = "file"
+
+[[sink]]
+callee = "sharp.Sharp.composite"
+arg = 1
+path = "{}.<object#input>"
+class = "file"
+
+[[summary]]
+callee = "sharp.Sharp.toBuffer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "sharp.Sharp.metadata"
+
+# ---- browsers under the control of the program ----
+
+[[is]]
+name = "puppeteer.launch()"
+type = "puppeteer-core.Browser"
+
+[[is]]
+name = "puppeteer.default.launch()"
+type = "puppeteer-core.Browser"
+
+[[is]]
+name = "puppeteer.connect()"
+type = "puppeteer-core.Browser"
+
+[[is]]
+name = "puppeteer-core.Browser.newPage()"
+type = "puppeteer-core.Page"
+
+[[is]]
+name = "playwright.chromium.launch()"
+type = "playwright-core.Browser"
+
+[[is]]
+name = "playwright.firefox.launch()"
+type = "playwright-core.Browser"
+
+[[is]]
+name = "playwright.webkit.launch()"
+type = "playwright-core.Browser"
+
+[[is]]
+name = "playwright-core.Browser.newContext()"
+type = "playwright-core.BrowserContext"
+
+[[is]]
+name = "playwright-core.BrowserContext.newPage()"
+type = "playwright-core.Page"
+
+[[is]]
+name = "playwright-core.Browser.newPage()"
+type = "playwright-core.Page"
+
+[[sink]]
+callee = "puppeteer-core.Page.goto"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "puppeteer-core.Frame.goto"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "playwright-core.Page.goto"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "playwright-core.Frame.goto"
+arg = 1
+class = "http"
+
+[[sink]]
+callee = "puppeteer-core.Page.evaluate"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "puppeteer-core.Page.evaluateHandle"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "puppeteer-core.Page.evaluateOnNewDocument"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "puppeteer-core.Page.addInitScript"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "puppeteer-core.Page.waitForFunction"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "puppeteer-core.Frame.evaluate"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "puppeteer-core.Frame.evaluateHandle"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "puppeteer-core.Frame.evaluateOnNewDocument"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "puppeteer-core.Frame.addInitScript"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "puppeteer-core.Frame.waitForFunction"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.Page.evaluate"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.Page.evaluateHandle"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.Page.evaluateOnNewDocument"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.Page.addInitScript"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.Page.waitForFunction"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.Frame.evaluate"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.Frame.evaluateHandle"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.Frame.evaluateOnNewDocument"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.Frame.addInitScript"
+arg = 1
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.Frame.waitForFunction"
+arg = 1
+class = "exec"
+text_only = true
+
+[[summary]]
+callee = "puppeteer-core.Page.evaluate"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "puppeteer-core.Page.evaluate"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "puppeteer-core.Page.evaluateHandle"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "puppeteer-core.Page.evaluateHandle"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "puppeteer-core.Frame.evaluate"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "puppeteer-core.Frame.evaluate"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "puppeteer-core.Frame.evaluateHandle"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "puppeteer-core.Frame.evaluateHandle"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "playwright-core.Page.evaluate"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "playwright-core.Page.evaluate"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "playwright-core.Page.evaluateHandle"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "playwright-core.Page.evaluateHandle"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "playwright-core.Frame.evaluate"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "playwright-core.Frame.evaluate"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "playwright-core.Frame.evaluateHandle"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "playwright-core.Frame.evaluateHandle"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[sink]]
+callee = "puppeteer-core.Page.setContent"
+arg = 1
+class = "html"
+
+[[sink]]
+callee = "puppeteer-core.Frame.setContent"
+arg = 1
+class = "html"
+
+[[sink]]
+callee = "playwright-core.Page.setContent"
+arg = 1
+class = "html"
+
+[[sink]]
+callee = "playwright-core.Frame.setContent"
+arg = 1
+class = "html"
+
+[[sink]]
+callee = "puppeteer-core.Page.screenshot"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "puppeteer-core.Page.pdf"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "puppeteer-core.Frame.screenshot"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "puppeteer-core.Frame.pdf"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "playwright-core.Page.screenshot"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "playwright-core.Page.pdf"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "playwright-core.Frame.screenshot"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "playwright-core.Frame.pdf"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "puppeteer-core.Page.addScriptTag"
+arg = 1
+path = "<object#content>"
+class = "exec"
+
+[[sink]]
+callee = "puppeteer-core.Page.addScriptTag"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "puppeteer-core.Page.addScriptTag"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "puppeteer-core.Frame.addScriptTag"
+arg = 1
+path = "<object#content>"
+class = "exec"
+
+[[sink]]
+callee = "puppeteer-core.Frame.addScriptTag"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "puppeteer-core.Frame.addScriptTag"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "playwright-core.Page.addScriptTag"
+arg = 1
+path = "<object#content>"
+class = "exec"
+
+[[sink]]
+callee = "playwright-core.Page.addScriptTag"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "playwright-core.Page.addScriptTag"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "playwright-core.Frame.addScriptTag"
+arg = 1
+path = "<object#content>"
+class = "exec"
+
+[[sink]]
+callee = "playwright-core.Frame.addScriptTag"
+arg = 1
+path = "<object#url>"
+class = "http"
+
+[[sink]]
+callee = "playwright-core.Frame.addScriptTag"
+arg = 1
+path = "<object#path>"
+class = "file"
+
+[[sink]]
+callee = "puppeteer-core.Page.setExtraHTTPHeaders"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "puppeteer-core.Frame.setExtraHTTPHeaders"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.Page.setExtraHTTPHeaders"
+arg = 1
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.Frame.setExtraHTTPHeaders"
+arg = 1
+class = "http_data"
+
+[[neutral]]
+callee = "puppeteer-core.Page.goto"
+
+[[neutral]]
+callee = "puppeteer-core.Page.setContent"
+
+[[neutral]]
+callee = "puppeteer-core.Page.screenshot"
+
+[[neutral]]
+callee = "puppeteer-core.Page.pdf"
+
+[[neutral]]
+callee = "puppeteer-core.Page.type"
+
+[[neutral]]
+callee = "puppeteer-core.Page.fill"
+
+[[neutral]]
+callee = "puppeteer-core.Page.locator"
+
+[[neutral]]
+callee = "puppeteer-core.Page.waitForEvent"
+
+[[neutral]]
+callee = "puppeteer-core.Frame.goto"
+
+[[neutral]]
+callee = "puppeteer-core.Frame.setContent"
+
+[[neutral]]
+callee = "puppeteer-core.Frame.screenshot"
+
+[[neutral]]
+callee = "puppeteer-core.Frame.pdf"
+
+[[neutral]]
+callee = "puppeteer-core.Frame.type"
+
+[[neutral]]
+callee = "puppeteer-core.Frame.fill"
+
+[[neutral]]
+callee = "puppeteer-core.Frame.locator"
+
+[[neutral]]
+callee = "puppeteer-core.Frame.waitForEvent"
+
+[[neutral]]
+callee = "playwright-core.Page.goto"
+
+[[neutral]]
+callee = "playwright-core.Page.setContent"
+
+[[neutral]]
+callee = "playwright-core.Page.screenshot"
+
+[[neutral]]
+callee = "playwright-core.Page.pdf"
+
+[[neutral]]
+callee = "playwright-core.Page.type"
+
+[[neutral]]
+callee = "playwright-core.Page.fill"
+
+[[neutral]]
+callee = "playwright-core.Page.locator"
+
+[[neutral]]
+callee = "playwright-core.Page.waitForEvent"
+
+[[neutral]]
+callee = "playwright-core.Frame.goto"
+
+[[neutral]]
+callee = "playwright-core.Frame.setContent"
+
+[[neutral]]
+callee = "playwright-core.Frame.screenshot"
+
+[[neutral]]
+callee = "playwright-core.Frame.pdf"
+
+[[neutral]]
+callee = "playwright-core.Frame.type"
+
+[[neutral]]
+callee = "playwright-core.Frame.fill"
+
+[[neutral]]
+callee = "playwright-core.Frame.locator"
+
+[[neutral]]
+callee = "playwright-core.Frame.waitForEvent"
+
+[[neutral]]
+callee = "playwright-core.Locator.fill"
+
+[[sink]]
+callee = "puppeteer-core.PuppeteerNode.launch"
+arg = 1
+path = "<object#executablePath>"
+class = "exec"
+
+[[sink]]
+callee = "playwright-core.BrowserType.launch"
+arg = 1
+path = "<object#executablePath>"
+class = "exec"
+
+[[sink]]
+callee = "puppeteer.launch"
+arg = 0
+path = "<object#executablePath>"
+class = "exec"
+
+[[sink]]
+callee = "playwright.chromium.launch"
+arg = 0
+path = "<object#executablePath>"
+class = "exec"
+
+[[sink]]
+callee = "playwright.firefox.launch"
+arg = 0
+path = "<object#executablePath>"
+class = "exec"
+
+[[sink]]
+callee = "playwright.webkit.launch"
+arg = 0
+path = "<object#executablePath>"
+class = "exec"
+
+[[is]]
+name = "playwright-core.Page.request"
+type = "playwright-core.APIRequestContext"
+
+[[is]]
+name = "playwright-core.Page.waitForEvent()"
+type = "playwright-core.Download"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.get"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.get"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.get"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.get"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.get"
+arg = 2
+path = "<object#params>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.post"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.post"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.post"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.post"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.post"
+arg = 2
+path = "<object#params>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.put"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.put"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.put"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.put"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.put"
+arg = 2
+path = "<object#params>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.patch"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.patch"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.patch"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.patch"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.patch"
+arg = 2
+path = "<object#params>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.delete"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.delete"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.delete"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.delete"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.delete"
+arg = 2
+path = "<object#params>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.head"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.head"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.head"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.head"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.head"
+arg = 2
+path = "<object#params>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.fetch"
+arg = 1
+class = "http"
+text_only = true
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.fetch"
+arg = 2
+path = "<object#data>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.fetch"
+arg = 2
+path = "<object#headers>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.fetch"
+arg = 2
+path = "<object#form>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.APIRequestContext.fetch"
+arg = 2
+path = "<object#params>"
+class = "http_data"
+
+[[sink]]
+callee = "playwright-core.Download.saveAs"
+arg = 1
+class = "file"
+
+# ---- code that runs as code ----
+
+[[sink]]
+callee = "vm2.VM.run"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "vm2.NodeVM.run"
+arg = 1
+class = "exec"
+
+[[sink]]
+callee = "vm2.VMScript"
+arg = 0
+class = "exec"
+
+[[sink]]
+callee = "vm2.NodeVM.runFile"
+arg = 1
+class = "file"
+
+[[neutral]]
+callee = "vm2.VM"
+
+[[neutral]]
+callee = "vm2.NodeVM"
+
+[[neutral]]
+callee = "vm2.VM.freeze"
+
+[[neutral]]
+callee = "vm2.VM.run"
+
+[[neutral]]
+callee = "vm2.NodeVM.run"
+
+# the text is a value in the form of code: it can stand in a script, but not in a command
+
+[[summary]]
+callee = "serialize-javascript"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "script_safe"
+
+[[sink]]
+callee = "node-serialize.unserialize"
+arg = 0
+class = "exec"
+
+[[summary]]
+callee = "node-serialize.unserialize"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "taint"
+
+[[summary]]
+callee = "node-serialize.serialize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- kafkajs, and the client of Confluent with the same functions ----
+
+# the list of messages is the end as a whole: the engine stops at a longer path to the headers of a message
+
+[[is]]
+name = "kafkajs.Kafka.producer()"
+type = "kafkajs.Sender"
+
+[[is]]
+name = "kafkajs.Sender.transaction()"
+type = "kafkajs.Sender"
+
+[[is]]
+name = "kafkajs.Producer"
+type = "kafkajs.Sender"
+
+[[is]]
+name = "kafkajs.Transaction"
+type = "kafkajs.Sender"
+
+[[is]]
+name = "kafkajs.Kafka.consumer()"
+type = "kafkajs.Consumer"
+
+[[sink]]
+callee = "kafkajs.Sender.send"
+arg = 1
+path = "<object#messages>"
+class = "queue"
+
+[[sink]]
+callee = "kafkajs.Sender.sendBatch"
+arg = 1
+path = "<object#topicMessages>"
+class = "queue"
+
+[[neutral]]
+callee = "kafkajs.Sender.send"
+
+[[neutral]]
+callee = "kafkajs.Sender.sendBatch"
+
+[[entry]]
+callee = "kafkajs.Consumer.run"
+handler = "Arg(1).<object#eachMessage>"
+kind = "message"
+gives = ["kafkajs.EachMessagePayload"]
+topic = ["Arg(1).<object#topic>", "Arg(1).<object#topics>.{}"]
+subscribe = "kafkajs.Consumer.subscribe"
+
+[[entry]]
+callee = "kafkajs.Consumer.run"
+handler = "Arg(1).<object#eachBatch>"
+kind = "message"
+gives = ["kafkajs.EachBatchPayload"]
+topic = ["Arg(1).<object#topic>", "Arg(1).<object#topics>.{}"]
+subscribe = "kafkajs.Consumer.subscribe"
+
+[[message]]
+type = "kafkajs.EachMessagePayload"
+parts = ["<object#message>.<object#value>", "<object#message>.<object#key>", "<object#message>.<object#headers>"]
+places = { value = "<object#message>.<object#value>", key = "<object#message>.<object#key>", headers = "<object#message>.<object#headers>" }
+
+[[message]]
+type = "kafkajs.EachBatchPayload"
+parts = ["<object#batch>.<object#messages>.{}.<object#value>", "<object#batch>.<object#messages>.{}.<object#key>", "<object#batch>.<object#messages>.{}.<object#headers>"]
+places = { value = "<object#batch>.<object#messages>.{}.<object#value>", key = "<object#batch>.<object#messages>.{}.<object#key>", headers = "<object#batch>.<object#messages>.{}.<object#headers>" }
+
+[[is]]
+name = "@confluentinc/kafka-javascript.KafkaJS.Kafka.producer()"
+type = "@confluentinc/kafka-javascript.KafkaJS.Sender"
+
+[[is]]
+name = "@confluentinc/kafka-javascript.KafkaJS.Sender.transaction()"
+type = "@confluentinc/kafka-javascript.KafkaJS.Sender"
+
+[[is]]
+name = "@confluentinc/kafka-javascript.KafkaJS.Producer"
+type = "@confluentinc/kafka-javascript.KafkaJS.Sender"
+
+[[is]]
+name = "@confluentinc/kafka-javascript.KafkaJS.Transaction"
+type = "@confluentinc/kafka-javascript.KafkaJS.Sender"
+
+[[is]]
+name = "@confluentinc/kafka-javascript.KafkaJS.Kafka.consumer()"
+type = "@confluentinc/kafka-javascript.KafkaJS.Consumer"
+
+[[sink]]
+callee = "@confluentinc/kafka-javascript.KafkaJS.Sender.send"
+arg = 1
+path = "<object#messages>"
+class = "queue"
+
+[[sink]]
+callee = "@confluentinc/kafka-javascript.KafkaJS.Sender.sendBatch"
+arg = 1
+path = "<object#topicMessages>"
+class = "queue"
+
+[[neutral]]
+callee = "@confluentinc/kafka-javascript.KafkaJS.Sender.send"
+
+[[neutral]]
+callee = "@confluentinc/kafka-javascript.KafkaJS.Sender.sendBatch"
+
+[[entry]]
+callee = "@confluentinc/kafka-javascript.KafkaJS.Consumer.run"
+handler = "Arg(1).<object#eachMessage>"
+kind = "message"
+gives = ["@confluentinc/kafka-javascript.KafkaJS.EachMessagePayload"]
+topic = ["Arg(1).<object#topic>", "Arg(1).<object#topics>.{}"]
+subscribe = "@confluentinc/kafka-javascript.KafkaJS.Consumer.subscribe"
+
+[[entry]]
+callee = "@confluentinc/kafka-javascript.KafkaJS.Consumer.run"
+handler = "Arg(1).<object#eachBatch>"
+kind = "message"
+gives = ["@confluentinc/kafka-javascript.KafkaJS.EachBatchPayload"]
+topic = ["Arg(1).<object#topic>", "Arg(1).<object#topics>.{}"]
+subscribe = "@confluentinc/kafka-javascript.KafkaJS.Consumer.subscribe"
+
+[[message]]
+type = "@confluentinc/kafka-javascript.KafkaJS.EachMessagePayload"
+parts = ["<object#message>.<object#value>", "<object#message>.<object#key>", "<object#message>.<object#headers>"]
+places = { value = "<object#message>.<object#value>", key = "<object#message>.<object#key>", headers = "<object#message>.<object#headers>" }
+
+[[message]]
+type = "@confluentinc/kafka-javascript.KafkaJS.EachBatchPayload"
+parts = ["<object#batch>.<object#messages>.{}.<object#value>", "<object#batch>.<object#messages>.{}.<object#key>", "<object#batch>.<object#messages>.{}.<object#headers>"]
+places = { value = "<object#batch>.<object#messages>.{}.<object#value>", key = "<object#batch>.<object#messages>.{}.<object#key>", headers = "<object#batch>.<object#messages>.{}.<object#headers>" }
+
+# ---- node-rdkafka ----
+
+[[is]]
+name = "node-rdkafka.HighLevelProducer"
+type = "node-rdkafka.Producer"
+
+[[is]]
+name = "node-rdkafka.KafkaConsumer"
+type = "node-rdkafka.KafkaConsumer"
+
+[[sink]]
+callee = "node-rdkafka.Producer.produce"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "node-rdkafka.Producer.produce"
+arg = 4
+class = "queue"
+
+[[neutral]]
+callee = "node-rdkafka.Producer.produce"
+
+[[entry]]
+callee = "node-rdkafka.KafkaConsumer.on"
+handler = "Arg(2)"
+event = "data"
+kind = "message"
+gives = ["node-rdkafka.Message"]
+topic = "Arg(1).{}"
+subscribe = "node-rdkafka.KafkaConsumer.subscribe"
+
+[[message]]
+type = "node-rdkafka.Message"
+parts = ["<object#value>", "<object#key>", "<object#headers>"]
+places = { value = "<object#value>", key = "<object#key>", headers = "<object#headers>" }
+
+# ---- amqp: the routing key, the content and the headers are the message ----
+
+[[is]]
+name = "amqplib.connect()"
+type = "amqplib.ChannelModel"
+
+[[is]]
+name = "amqplib.ChannelModel.createChannel()"
+type = "amqplib.Channel"
+
+[[is]]
+name = "amqplib.ChannelModel.createConfirmChannel()"
+type = "amqplib.ConfirmChannel"
+
+[[is]]
+name = "amqp-connection-manager.connect()"
+type = "amqp-connection-manager.IAmqpConnectionManager"
+
+[[is]]
+name = "amqp-connection-manager.IAmqpConnectionManager.createChannel()"
+type = "amqp-connection-manager.ChannelWrapper"
+
+[[sink]]
+callee = "amqplib.Channel.sendToQueue"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "amqplib.ConfirmChannel.sendToQueue"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "amqp-connection-manager.ChannelWrapper.sendToQueue"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "amqplib.Channel.sendToQueue"
+arg = 3
+path = "<object#headers>"
+class = "queue"
+
+[[sink]]
+callee = "amqplib.ConfirmChannel.sendToQueue"
+arg = 3
+path = "<object#headers>"
+class = "queue"
+
+[[sink]]
+callee = "amqp-connection-manager.ChannelWrapper.sendToQueue"
+arg = 3
+path = "<object#headers>"
+class = "queue"
+
+[[sink]]
+callee = "amqplib.Channel.publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "amqplib.ConfirmChannel.publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "amqp-connection-manager.ChannelWrapper.publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "amqplib.Channel.publish"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "amqplib.ConfirmChannel.publish"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "amqp-connection-manager.ChannelWrapper.publish"
+arg = 3
+class = "queue"
+
+[[sink]]
+callee = "amqplib.Channel.publish"
+arg = 4
+path = "<object#headers>"
+class = "queue"
+
+[[sink]]
+callee = "amqplib.ConfirmChannel.publish"
+arg = 4
+path = "<object#headers>"
+class = "queue"
+
+[[sink]]
+callee = "amqp-connection-manager.ChannelWrapper.publish"
+arg = 4
+path = "<object#headers>"
+class = "queue"
+
+[[neutral]]
+callee = "amqplib.Channel.sendToQueue"
+
+[[neutral]]
+callee = "amqplib.Channel.publish"
+
+[[neutral]]
+callee = "amqplib.Channel.ack"
+
+[[neutral]]
+callee = "amqplib.Channel.nack"
+
+[[neutral]]
+callee = "amqplib.Channel.assertQueue"
+
+[[neutral]]
+callee = "amqplib.Channel.assertExchange"
+
+[[neutral]]
+callee = "amqplib.Channel.bindQueue"
+
+[[neutral]]
+callee = "amqplib.Channel.get"
+
+[[neutral]]
+callee = "amqplib.Channel.prefetch"
+
+[[neutral]]
+callee = "amqplib.ConfirmChannel.sendToQueue"
+
+[[neutral]]
+callee = "amqplib.ConfirmChannel.publish"
+
+[[neutral]]
+callee = "amqplib.ConfirmChannel.ack"
+
+[[neutral]]
+callee = "amqplib.ConfirmChannel.nack"
+
+[[neutral]]
+callee = "amqplib.ConfirmChannel.assertQueue"
+
+[[neutral]]
+callee = "amqplib.ConfirmChannel.assertExchange"
+
+[[neutral]]
+callee = "amqplib.ConfirmChannel.bindQueue"
+
+[[neutral]]
+callee = "amqplib.ConfirmChannel.get"
+
+[[neutral]]
+callee = "amqplib.ConfirmChannel.prefetch"
+
+[[neutral]]
+callee = "amqp-connection-manager.ChannelWrapper.sendToQueue"
+
+[[neutral]]
+callee = "amqp-connection-manager.ChannelWrapper.publish"
+
+[[neutral]]
+callee = "amqp-connection-manager.ChannelWrapper.ack"
+
+[[neutral]]
+callee = "amqp-connection-manager.ChannelWrapper.nack"
+
+[[neutral]]
+callee = "amqp-connection-manager.ChannelWrapper.assertQueue"
+
+[[neutral]]
+callee = "amqp-connection-manager.ChannelWrapper.assertExchange"
+
+[[neutral]]
+callee = "amqp-connection-manager.ChannelWrapper.bindQueue"
+
+[[neutral]]
+callee = "amqp-connection-manager.ChannelWrapper.get"
+
+[[neutral]]
+callee = "amqp-connection-manager.ChannelWrapper.prefetch"
+
+[[entry]]
+callee = "amqplib.Channel.consume"
+handler = "Arg(2)"
+kind = "message"
+gives = ["amqplib.ConsumeMessage"]
+
+[[entry]]
+callee = "amqplib.ConfirmChannel.consume"
+handler = "Arg(2)"
+kind = "message"
+gives = ["amqplib.ConsumeMessage"]
+
+[[entry]]
+callee = "amqp-connection-manager.ChannelWrapper.consume"
+handler = "Arg(2)"
+kind = "message"
+gives = ["amqplib.ConsumeMessage"]
+
+[[message]]
+type = "amqplib.ConsumeMessage"
+parts = ["<object#content>", "<object#properties>.<object#headers>", "<object#fields>.<object#routingKey>"]
+
+# ---- bullmq and bull ----
+
+[[sink]]
+callee = "bullmq.Queue.add"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "bullmq.Queue.addBulk"
+arg = 1
+path = "{}.<object#data>"
+class = "queue"
+
+[[sink]]
+callee = "bullmq.FlowProducer.add"
+arg = 1
+path = "<object#data>"
+class = "queue"
+
+[[sink]]
+callee = "bullmq.FlowProducer.add"
+arg = 1
+path = "<object#children>.{}.<object#data>"
+class = "queue"
+
+[[sink]]
+callee = "bullmq.Job.updateData"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "bullmq.Job.log"
+arg = 1
+class = "log"
+
+[[neutral]]
+callee = "bullmq.Queue.add"
+
+[[neutral]]
+callee = "bullmq.Queue.addBulk"
+
+[[neutral]]
+callee = "bullmq.Queue.getJob"
+
+[[entry]]
+callee = "bullmq.Worker"
+handler = "Arg(1)"
+kind = "message"
+gives = ["bullmq.Job"]
+
+[[message]]
+type = "bullmq.Job"
+parts = ["<object#data>", "<object#name>"]
+
+# add(data, options) or add(name, data, options)
+
+[[sink]]
+callee = "bull.Queue.add"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "bull.add"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "bull.Queue.add"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "bull.add"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "bull.Queue.addBulk"
+arg = 1
+path = "{}.<object#data>"
+class = "queue"
+
+[[sink]]
+callee = "bull.addBulk"
+arg = 1
+path = "{}.<object#data>"
+class = "queue"
+
+[[neutral]]
+callee = "bull.Queue.add"
+
+[[neutral]]
+callee = "bull.Queue.addBulk"
+
+[[neutral]]
+callee = "bull.add"
+
+[[neutral]]
+callee = "bull.addBulk"
+
+[[entry]]
+callee = "bull.Queue.process"
+handler = "Arg(1)"
+kind = "message"
+gives = ["bull.Job", ""]
+
+[[entry]]
+callee = "bull.process"
+handler = "Arg(1)"
+kind = "message"
+gives = ["bull.Job", ""]
+
+[[message]]
+type = "bull.Job"
+parts = ["<object#data>"]
+
+# ---- nats ----
+
+[[is]]
+name = "nats.connect()"
+type = "nats.NatsConnection"
+
+[[is]]
+name = "nats.NatsConnection.jetstream()"
+type = "nats.JetStreamClient"
+
+[[sink]]
+callee = "nats.NatsConnection.publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "nats.NatsConnection.request"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "nats.NatsConnection.publish"
+arg = 3
+path = "<object#headers>"
+class = "queue"
+
+[[sink]]
+callee = "nats.NatsConnection.request"
+arg = 3
+path = "<object#headers>"
+class = "queue"
+
+[[sink]]
+callee = "nats.Msg.respond"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "nats.JetStreamClient.publish"
+arg = 2
+class = "queue"
+
+[[neutral]]
+callee = "nats.NatsConnection.publish"
+
+[[neutral]]
+callee = "nats.NatsConnection.request"
+
+[[neutral]]
+callee = "nats.NatsConnection.subscribe"
+
+[[neutral]]
+callee = "nats.JetStreamClient.publish"
+
+[[neutral]]
+callee = "nats.Msg.respond"
+
+[[summary]]
+callee = "nats.Codec.encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.Codec.decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.StringCodec().encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.StringCodec().decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.JSONCodec().encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.JSONCodec().decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.MsgHdrs.set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.MsgHdrs.append"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.headers().set"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.headers().append"
+from = "Arg(2)"
+to = "ArgOut(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.Msg.string"
+from = "Arg(0).<object#data>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.Msg.json"
+from = "Arg(0).<object#data>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "nats.Msg.json"
+from = "Arg(0).<object#data>"
+to = "Return(0).?"
+flow = "taint"
+
+[[entry]]
+callee = "nats.NatsConnection.subscribe"
+handler = "Arg(2).<object#callback>"
+kind = "message"
+gives = ["", "nats.Msg"]
+
+# the messages of `for await (const m of subscription)`
+
+[[source]]
+callee = "nats.NatsConnection.subscribe"
+out = "Return(0).{}.<object#data>"
+request = true
+
+[[message]]
+type = "nats.Msg"
+parts = ["<object#data>", "<object#headers>"]
+
+# ---- aws queues and topics ----
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageCommand"
+arg = 0
+path = "<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageCommand"
+arg = 0
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageCommand"
+arg = 0
+path = "<object#Entries>.{}.<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageCommand"
+arg = 0
+path = "<object#Entries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageCommand_base"
+arg = 0
+path = "<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageCommand_base"
+arg = 0
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageCommand_base"
+arg = 0
+path = "<object#Entries>.{}.<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageCommand_base"
+arg = 0
+path = "<object#Entries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SQS.sendMessage"
+arg = 1
+path = "<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SQS.sendMessage"
+arg = 1
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SQS.sendMessage"
+arg = 1
+path = "<object#Entries>.{}.<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SQS.sendMessage"
+arg = 1
+path = "<object#Entries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageBatchCommand"
+arg = 0
+path = "<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageBatchCommand"
+arg = 0
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageBatchCommand"
+arg = 0
+path = "<object#Entries>.{}.<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageBatchCommand"
+arg = 0
+path = "<object#Entries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageBatchCommand_base"
+arg = 0
+path = "<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageBatchCommand_base"
+arg = 0
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageBatchCommand_base"
+arg = 0
+path = "<object#Entries>.{}.<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SendMessageBatchCommand_base"
+arg = 0
+path = "<object#Entries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SQS.sendMessageBatch"
+arg = 1
+path = "<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SQS.sendMessageBatch"
+arg = 1
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SQS.sendMessageBatch"
+arg = 1
+path = "<object#Entries>.{}.<object#MessageBody>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sqs.SQS.sendMessageBatch"
+arg = 1
+path = "<object#Entries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[neutral]]
+callee = "@aws-sdk/client-sqs.SQSClient.send"
+
+[[neutral]]
+callee = "@aws-sdk/client-sqs.SQSClient"
+
+[[neutral]]
+callee = "@aws-sdk/client-sqs.SQS"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishCommand"
+arg = 0
+path = "<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishCommand"
+arg = 0
+path = "<object#Subject>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishCommand"
+arg = 0
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishCommand"
+arg = 0
+path = "<object#PublishBatchRequestEntries>.{}.<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishCommand"
+arg = 0
+path = "<object#PublishBatchRequestEntries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishCommand_base"
+arg = 0
+path = "<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishCommand_base"
+arg = 0
+path = "<object#Subject>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishCommand_base"
+arg = 0
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishCommand_base"
+arg = 0
+path = "<object#PublishBatchRequestEntries>.{}.<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishCommand_base"
+arg = 0
+path = "<object#PublishBatchRequestEntries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.SNS.publish"
+arg = 1
+path = "<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.SNS.publish"
+arg = 1
+path = "<object#Subject>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.SNS.publish"
+arg = 1
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.SNS.publish"
+arg = 1
+path = "<object#PublishBatchRequestEntries>.{}.<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.SNS.publish"
+arg = 1
+path = "<object#PublishBatchRequestEntries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishBatchCommand"
+arg = 0
+path = "<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishBatchCommand"
+arg = 0
+path = "<object#Subject>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishBatchCommand"
+arg = 0
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishBatchCommand"
+arg = 0
+path = "<object#PublishBatchRequestEntries>.{}.<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishBatchCommand"
+arg = 0
+path = "<object#PublishBatchRequestEntries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishBatchCommand_base"
+arg = 0
+path = "<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishBatchCommand_base"
+arg = 0
+path = "<object#Subject>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishBatchCommand_base"
+arg = 0
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishBatchCommand_base"
+arg = 0
+path = "<object#PublishBatchRequestEntries>.{}.<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.PublishBatchCommand_base"
+arg = 0
+path = "<object#PublishBatchRequestEntries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.SNS.publishBatch"
+arg = 1
+path = "<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.SNS.publishBatch"
+arg = 1
+path = "<object#Subject>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.SNS.publishBatch"
+arg = 1
+path = "<object#MessageAttributes>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.SNS.publishBatch"
+arg = 1
+path = "<object#PublishBatchRequestEntries>.{}.<object#Message>"
+class = "queue"
+
+[[sink]]
+callee = "@aws-sdk/client-sns.SNS.publishBatch"
+arg = 1
+path = "<object#PublishBatchRequestEntries>.{}.<object#MessageAttributes>"
+class = "queue"
+
+[[neutral]]
+callee = "@aws-sdk/client-sns.SNSClient.send"
+
+[[neutral]]
+callee = "@aws-sdk/client-sns.SNSClient"
+
+[[neutral]]
+callee = "@aws-sdk/client-sns.SNS"
+
+# ---- mqtt: the topic, the payload and the user properties ----
+
+[[is]]
+name = "mqtt.connect()"
+type = "mqtt.MqttClient"
+
+[[is]]
+name = "mqtt.default.connect()"
+type = "mqtt.MqttClient"
+
+[[is]]
+name = "mqtt.connectAsync()"
+type = "mqtt.MqttClient"
+
+[[sink]]
+callee = "mqtt.MqttClient.publish"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "mqtt.MqttClient.publishAsync"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "mqtt.MqttClient.publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "mqtt.MqttClient.publishAsync"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "mqtt.MqttClient.publish"
+arg = 3
+path = "<object#properties>.<object#userProperties>"
+class = "queue"
+
+[[sink]]
+callee = "mqtt.MqttClient.publishAsync"
+arg = 3
+path = "<object#properties>.<object#userProperties>"
+class = "queue"
+
+[[neutral]]
+callee = "mqtt.MqttClient.publish"
+
+[[neutral]]
+callee = "mqtt.MqttClient.publishAsync"
+
+[[neutral]]
+callee = "mqtt.MqttClient.subscribe"
+
+[[sink]]
+callee = "mqtt.connect"
+arg = 0
+path = "<object#will>.<object#payload>"
+class = "queue"
+
+[[sink]]
+callee = "mqtt.connect"
+arg = 1
+path = "<object#will>.<object#payload>"
+class = "queue"
+
+[[sink]]
+callee = "mqtt.connectAsync"
+arg = 0
+path = "<object#will>.<object#payload>"
+class = "queue"
+
+[[sink]]
+callee = "mqtt.connectAsync"
+arg = 1
+path = "<object#will>.<object#payload>"
+class = "queue"
+
+[[sink]]
+callee = "mqtt.default.connect"
+arg = 0
+path = "<object#will>.<object#payload>"
+class = "queue"
+
+[[sink]]
+callee = "mqtt.default.connect"
+arg = 1
+path = "<object#will>.<object#payload>"
+class = "queue"
+
+[[entry]]
+callee = "mqtt.TypedEventEmitter.on"
+handler = "Arg(2)"
+event = "message"
+kind = "message"
+gives = ["", ""]
+request = [0, 1]
+
+[[entry]]
+callee = "mqtt.MqttClient.on"
+handler = "Arg(2)"
+event = "message"
+kind = "message"
+gives = ["", ""]
+request = [0, 1]
+
+# ---- pubsub ----
+
+[[is]]
+name = "@google-cloud/pubsub.PubSub.topic()"
+type = "@google-cloud/pubsub.Topic"
+
+[[is]]
+name = "@google-cloud/pubsub.PubSub.subscription()"
+type = "@google-cloud/pubsub.Subscription"
+
+[[sink]]
+callee = "@google-cloud/pubsub.Topic.publishMessage"
+arg = 1
+path = "<object#data>"
+class = "queue"
+
+[[sink]]
+callee = "@google-cloud/pubsub.Topic.publishMessage"
+arg = 1
+path = "<object#json>"
+class = "queue"
+
+[[sink]]
+callee = "@google-cloud/pubsub.Topic.publishMessage"
+arg = 1
+path = "<object#attributes>"
+class = "queue"
+
+[[sink]]
+callee = "@google-cloud/pubsub.Topic.publish"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "@google-cloud/pubsub.Topic.publishJSON"
+arg = 1
+class = "queue"
+
+[[sink]]
+callee = "@google-cloud/pubsub.Topic.publish"
+arg = 2
+class = "queue"
+
+[[sink]]
+callee = "@google-cloud/pubsub.Topic.publishJSON"
+arg = 2
+class = "queue"
+
+[[neutral]]
+callee = "@google-cloud/pubsub.Topic.publish"
+
+[[neutral]]
+callee = "@google-cloud/pubsub.Topic.publishJSON"
+
+[[neutral]]
+callee = "@google-cloud/pubsub.Topic.publishMessage"
+
+[[entry]]
+callee = "@google-cloud/pubsub.Subscription.on"
+handler = "Arg(2)"
+event = "message"
+kind = "message"
+gives = ["@google-cloud/pubsub.Message"]
+
+[[message]]
+type = "@google-cloud/pubsub.Message"
+parts = ["<object#data>", "<object#attributes>"]

@@ -1,0 +1,9060 @@
+# Rules for utility libraries: lodash, es-toolkit, ramda, dates, rxjs, formats, tokens, hashes and others.
+
+# ---- lodash: parts and copies of an argument ----
+
+[[summary]]
+callee = "lodash.cloneDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.cloneDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/cloneDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/cloneDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.cloneDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.cloneDeep"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.clone"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.uniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.uniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/uniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/uniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.uniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.uniq"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.uniqBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.uniqBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/uniqBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/uniqBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.uniqBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.uniqBy"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.sortBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.sortBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/sortBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/sortBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.sortBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.sortBy"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.orderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.orderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/orderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/orderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.orderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.orderBy"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.reverse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.reverse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/reverse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/reverse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reverse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reverse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.compact"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.slice"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.take"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.take"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/take"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/take"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.take"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.take"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.takeRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.takeRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/takeRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/takeRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.takeRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.takeRight"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.drop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.drop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/drop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/drop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.drop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.drop"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.dropRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.dropRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/dropRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/dropRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.dropRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.dropRight"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.flatten"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.flatten"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/flatten"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/flatten"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.flatten"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.flatten"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.flattenDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.flattenDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/flattenDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/flattenDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.flattenDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.flattenDeep"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.castArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.castArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/castArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/castArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.castArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.castArray"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.toArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.toArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/toArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/toArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.toArray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.toArray"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.values"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.values"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/values"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/values"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.values"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.values"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.freeze"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.freeze"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/freeze"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/freeze"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.freeze"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.freeze"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.sortedUniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.sortedUniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/sortedUniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/sortedUniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.sortedUniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.sortedUniq"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.shuffle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.shuffle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/shuffle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/shuffle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.shuffle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.shuffle"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.sampleSize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.sampleSize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/sampleSize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/sampleSize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.sampleSize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.sampleSize"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.pick"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.pickBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.pickBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/pickBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/pickBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.pickBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.pickBy"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.omit"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.omitBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.omitBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/omitBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/omitBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.omitBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.omitBy"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.mapKeys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.mapKeys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/mapKeys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/mapKeys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.mapKeys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.mapKeys"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.head"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.head"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/head"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/head"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.head"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.head"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.first"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.first"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/first"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/first"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.first"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.first"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.last"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.last"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/last"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/last"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.last"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.last"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.nth"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.nth"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/nth"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/nth"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.nth"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.nth"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.sample"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.sample"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/sample"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/sample"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.sample"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.sample"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+# get: a path can have more than one step, so the result is made from the object; argument 2 is the default
+
+[[summary]]
+callee = "lodash.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.get"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.get"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/get"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/get"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.get"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.get"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.get"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.result"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.result"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.result"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.result"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/result"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/result"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/result"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/result"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.result"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.result"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.result"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.result"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.chunk"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.chunk"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash/chunk"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/chunk"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.chunk"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.chunk"
+from = "Arg(1).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash.partition"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.partition"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash/partition"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/partition"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.partition"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.partition"
+from = "Arg(1).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.concat"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.union"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.union"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/union"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/union"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.union"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.union"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.difference"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.difference"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/difference"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/difference"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.difference"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.difference"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.intersection"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.intersection"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/intersection"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/intersection"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.intersection"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.intersection"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.without"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.without"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/without"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/without"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.without"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.without"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.concat"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.concat"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/concat"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/concat"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.concat"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.union"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.union"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/union"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/union"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.union"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.defaults"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.defaults"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.defaults"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.defaults"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/defaults"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/defaults"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/defaults"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/defaults"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.defaults"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.defaults"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.defaults"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.defaultsDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.defaultsDeep"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.defaultsDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.defaultsDeep"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/defaultsDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/defaultsDeep"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/defaultsDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/defaultsDeep"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.defaultsDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.defaultsDeep"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.defaultsDeep"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+# ---- lodash: texts ----
+
+[[summary]]
+callee = "lodash.camelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.camelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/camelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/camelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.camelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.camelCase"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.kebabCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.kebabCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/kebabCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/kebabCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.kebabCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.kebabCase"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.snakeCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.snakeCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/snakeCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/snakeCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.snakeCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.snakeCase"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.startCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.startCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/startCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/startCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.startCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.startCase"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.lowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.lowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/lowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/lowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.lowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.lowerCase"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.upperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.upperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/upperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/upperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.upperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.upperCase"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.toLower"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.toLower"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/toLower"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/toLower"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.toLower"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.toLower"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.toUpper"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.toUpper"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/toUpper"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/toUpper"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.toUpper"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.toUpper"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.capitalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.capitalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/capitalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/capitalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.capitalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.capitalize"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.upperFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.upperFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/upperFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/upperFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.upperFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.upperFirst"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.lowerFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.lowerFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/lowerFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/lowerFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.lowerFirst"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.lowerFirst"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.trim"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.trimStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.trimStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/trimStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/trimStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.trimStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.trimStart"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.trimEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.trimEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/trimEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/trimEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.trimEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.trimEnd"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.pad"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.pad"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/pad"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/pad"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.pad"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.pad"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.padStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.padStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/padStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/padStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.padStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.padStart"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.padEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.padEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/padEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/padEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.padEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.padEnd"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.repeat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.repeat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/repeat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/repeat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.repeat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.repeat"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.truncate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.truncate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/truncate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/truncate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.truncate"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.truncate"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.deburr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.deburr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/deburr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/deburr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.deburr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.deburr"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.escape"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.unescape"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.escapeRegExp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.escapeRegExp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/escapeRegExp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/escapeRegExp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.escapeRegExp"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.escapeRegExp"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.toString"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.split"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.words"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.words"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/words"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/words"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.words"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.words"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.join"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.join"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/join"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/join"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.join"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.join"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.replace"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es.replace"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash/replace"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash-es/replace"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.replace"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.replace"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.LoDashStatic.replace"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+# template(text) compiles the text into a function: the text is code
+
+[[sink]]
+callee = "lodash.template"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "lodash-es.template"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "lodash/template"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "lodash-es/template"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "../index.LoDashStatic.template"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "../index.LoDashStatic.template"
+arg = 1
+class = "exec"
+text_only = true
+
+# ---- lodash: callbacks ----
+
+[[summary]]
+callee = "lodash.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash/map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.map"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.map"
+from = "Arg(2).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash.flatMap"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.flatMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.flatMap"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.flatMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash/flatMap"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/flatMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/flatMap"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/flatMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.flatMap"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.flatMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.flatMap"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.flatMap"
+from = "Arg(2).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.forEach"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.each"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.each"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/each"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/each"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.each"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.each"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.filter"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.filter"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/filter"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/filter"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.filter"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.filter"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.filter"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.reject"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.reject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.reject"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.reject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/reject"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/reject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/reject"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/reject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reject"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reject"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reject"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.find"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.find"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.find"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.find"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/find"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/find"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/find"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/find"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.find"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.find"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.find"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.find"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.findLast"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.findLast"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.findLast"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.findLast"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/findLast"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/findLast"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/findLast"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/findLast"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.findLast"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.findLast"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.findLast"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.findLast"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.some"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.some"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/some"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/some"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.some"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.some"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.every"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.every"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/every"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/every"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.every"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.every"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.findIndex"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.findIndex"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/findIndex"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/findIndex"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.findIndex"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.findIndex"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.countBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.countBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/countBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/countBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.countBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.countBy"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.sumBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.sumBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/sumBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/sumBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.sumBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.sumBy"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.maxBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.maxBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/maxBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/maxBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.maxBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.maxBy"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.minBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.minBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/minBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/minBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.minBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.minBy"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.maxBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.maxBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/maxBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/maxBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.maxBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.maxBy"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.minBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.minBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/minBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/minBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.minBy"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.minBy"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.groupBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.groupBy"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash.groupBy"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.groupBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.groupBy"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.groupBy"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "lodash/groupBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/groupBy"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash/groupBy"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/groupBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/groupBy"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/groupBy"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.groupBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.groupBy"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.groupBy"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.groupBy"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.groupBy"
+from = "Arg(1).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.groupBy"
+from = "Arg(1)"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "lodash.keyBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.keyBy"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.keyBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.keyBy"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash/keyBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/keyBy"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/keyBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/keyBy"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.keyBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.keyBy"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.keyBy"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.keyBy"
+from = "Arg(1).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash.mapValues"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.mapValues"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash.mapValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.mapValues"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.mapValues"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.mapValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/mapValues"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/mapValues"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash/mapValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/mapValues"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/mapValues"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/mapValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.mapValues"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.mapValues"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.mapValues"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.mapValues"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.mapValues"
+from = "Arg(2).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.mapValues"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.reduce"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.reduce"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.reduce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.reduce"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.reduce"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.reduce"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.reduce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.reduce"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/reduce"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/reduce"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/reduce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/reduce"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/reduce"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/reduce"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/reduce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/reduce"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reduce"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reduce"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reduce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reduce"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reduce"
+from = "Arg(1).{}"
+to = "Arg(2).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reduce"
+from = "Arg(3)"
+to = "Arg(2).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reduce"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.reduce"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "value"
+
+# the result of debounce, throttle, memoize and once is a function that calls the argument
+
+[[summary]]
+callee = "lodash.debounce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.debounce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/debounce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/debounce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.debounce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.debounce"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.throttle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.throttle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/throttle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/throttle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.throttle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.throttle"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.memoize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.memoize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/memoize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/memoize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.memoize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.memoize"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.once"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# ---- lodash: writes into an argument ----
+
+[[summary]]
+callee = "lodash.merge"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash.merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.merge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.merge"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash-es.merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.merge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/merge"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash/merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/merge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/merge"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash-es/merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/merge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.merge"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "../index.LoDashStatic.merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.merge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.merge"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "copy"
+
+[[summary]]
+callee = "../index.LoDashStatic.merge"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.assign"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash.assign"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.assign"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.assign"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash-es.assign"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.assign"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/assign"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash/assign"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/assign"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/assign"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash-es/assign"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/assign"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.assign"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "../index.LoDashStatic.assign"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.assign"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.assign"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "copy"
+
+[[summary]]
+callee = "../index.LoDashStatic.assign"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.extend"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash.extend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.extend"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.extend"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash-es.extend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.extend"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/extend"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash/extend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/extend"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/extend"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "lodash-es/extend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/extend"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.extend"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "../index.LoDashStatic.extend"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.extend"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.extend"
+from = "Arg(2)"
+to = "ArgOut(1)"
+flow = "copy"
+
+[[summary]]
+callee = "../index.LoDashStatic.extend"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.set"
+from = "Arg(2)"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "lodash.set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.set"
+from = "Arg(2)"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash/set"
+from = "Arg(2)"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "lodash/set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/set"
+from = "Arg(2)"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es/set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.set"
+from = "Arg(2)"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.set"
+from = "Arg(3)"
+to = "ArgOut(1).?"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.set"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+# ---- lodash: chains ----
+
+[[summary]]
+callee = "lodash"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.chain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash-es.chain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.chain"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashStatic.chain"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.CollectionChain.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.CollectionChain.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.CollectionChain.value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.CollectionChain.head"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.CollectionChain.first"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.CollectionChain.split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.CollectionChain.filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashExplicitWrapper.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashExplicitWrapper.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashExplicitWrapper.value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashExplicitWrapper.head"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashExplicitWrapper.first"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashExplicitWrapper.split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashExplicitWrapper.filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashImplicitWrapper.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashImplicitWrapper.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashImplicitWrapper.value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashImplicitWrapper.head"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashImplicitWrapper.first"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashImplicitWrapper.split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.LoDashImplicitWrapper.filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.Collection.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.Collection.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "../index.Collection.value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.Collection.head"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.Collection.first"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.Collection.split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "../index.Collection.filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.chain().map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.chain().map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash.chain().value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.chain().head"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.chain().first"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.chain().split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.chain().filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash().map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash().map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "lodash().value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash().head"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash().first"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash().split"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash().filter"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash.chain().map().value"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "lodash().split().head"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "lodash.size"
+
+[[neutral]]
+callee = "lodash-es.size"
+
+[[neutral]]
+callee = "lodash/size"
+
+[[neutral]]
+callee = "lodash-es/size"
+
+[[neutral]]
+callee = "../index.LoDashStatic.size"
+
+[[neutral]]
+callee = "lodash.toNumber"
+
+[[neutral]]
+callee = "lodash-es.toNumber"
+
+[[neutral]]
+callee = "lodash/toNumber"
+
+[[neutral]]
+callee = "lodash-es/toNumber"
+
+[[neutral]]
+callee = "../index.LoDashStatic.toNumber"
+
+[[neutral]]
+callee = "lodash.toInteger"
+
+[[neutral]]
+callee = "lodash-es.toInteger"
+
+[[neutral]]
+callee = "lodash/toInteger"
+
+[[neutral]]
+callee = "lodash-es/toInteger"
+
+[[neutral]]
+callee = "../index.LoDashStatic.toInteger"
+
+[[neutral]]
+callee = "lodash.isString"
+
+[[neutral]]
+callee = "lodash-es.isString"
+
+[[neutral]]
+callee = "lodash/isString"
+
+[[neutral]]
+callee = "lodash-es/isString"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isString"
+
+[[neutral]]
+callee = "lodash.isEmpty"
+
+[[neutral]]
+callee = "lodash-es.isEmpty"
+
+[[neutral]]
+callee = "lodash/isEmpty"
+
+[[neutral]]
+callee = "lodash-es/isEmpty"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isEmpty"
+
+[[neutral]]
+callee = "lodash.isNil"
+
+[[neutral]]
+callee = "lodash-es.isNil"
+
+[[neutral]]
+callee = "lodash/isNil"
+
+[[neutral]]
+callee = "lodash-es/isNil"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isNil"
+
+[[neutral]]
+callee = "lodash.isNull"
+
+[[neutral]]
+callee = "lodash-es.isNull"
+
+[[neutral]]
+callee = "lodash/isNull"
+
+[[neutral]]
+callee = "lodash-es/isNull"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isNull"
+
+[[neutral]]
+callee = "lodash.isUndefined"
+
+[[neutral]]
+callee = "lodash-es.isUndefined"
+
+[[neutral]]
+callee = "lodash/isUndefined"
+
+[[neutral]]
+callee = "lodash-es/isUndefined"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isUndefined"
+
+[[neutral]]
+callee = "lodash.isNumber"
+
+[[neutral]]
+callee = "lodash-es.isNumber"
+
+[[neutral]]
+callee = "lodash/isNumber"
+
+[[neutral]]
+callee = "lodash-es/isNumber"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isNumber"
+
+[[neutral]]
+callee = "lodash.isArray"
+
+[[neutral]]
+callee = "lodash-es.isArray"
+
+[[neutral]]
+callee = "lodash/isArray"
+
+[[neutral]]
+callee = "lodash-es/isArray"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isArray"
+
+[[neutral]]
+callee = "lodash.isObject"
+
+[[neutral]]
+callee = "lodash-es.isObject"
+
+[[neutral]]
+callee = "lodash/isObject"
+
+[[neutral]]
+callee = "lodash-es/isObject"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isObject"
+
+[[neutral]]
+callee = "lodash.isPlainObject"
+
+[[neutral]]
+callee = "lodash-es.isPlainObject"
+
+[[neutral]]
+callee = "lodash/isPlainObject"
+
+[[neutral]]
+callee = "lodash-es/isPlainObject"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isPlainObject"
+
+[[neutral]]
+callee = "lodash.isEqual"
+
+[[neutral]]
+callee = "lodash-es.isEqual"
+
+[[neutral]]
+callee = "lodash/isEqual"
+
+[[neutral]]
+callee = "lodash-es/isEqual"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isEqual"
+
+[[neutral]]
+callee = "lodash.isFunction"
+
+[[neutral]]
+callee = "lodash-es.isFunction"
+
+[[neutral]]
+callee = "lodash/isFunction"
+
+[[neutral]]
+callee = "lodash-es/isFunction"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isFunction"
+
+[[neutral]]
+callee = "lodash.isBoolean"
+
+[[neutral]]
+callee = "lodash-es.isBoolean"
+
+[[neutral]]
+callee = "lodash/isBoolean"
+
+[[neutral]]
+callee = "lodash-es/isBoolean"
+
+[[neutral]]
+callee = "../index.LoDashStatic.isBoolean"
+
+[[neutral]]
+callee = "lodash.includes"
+
+[[neutral]]
+callee = "lodash-es.includes"
+
+[[neutral]]
+callee = "lodash/includes"
+
+[[neutral]]
+callee = "lodash-es/includes"
+
+[[neutral]]
+callee = "../index.LoDashStatic.includes"
+
+[[neutral]]
+callee = "lodash.indexOf"
+
+[[neutral]]
+callee = "lodash-es.indexOf"
+
+[[neutral]]
+callee = "lodash/indexOf"
+
+[[neutral]]
+callee = "lodash-es/indexOf"
+
+[[neutral]]
+callee = "../index.LoDashStatic.indexOf"
+
+[[neutral]]
+callee = "lodash.sum"
+
+[[neutral]]
+callee = "lodash-es.sum"
+
+[[neutral]]
+callee = "lodash/sum"
+
+[[neutral]]
+callee = "lodash-es/sum"
+
+[[neutral]]
+callee = "../index.LoDashStatic.sum"
+
+[[neutral]]
+callee = "lodash.max"
+
+[[neutral]]
+callee = "lodash-es.max"
+
+[[neutral]]
+callee = "lodash/max"
+
+[[neutral]]
+callee = "lodash-es/max"
+
+[[neutral]]
+callee = "../index.LoDashStatic.max"
+
+[[neutral]]
+callee = "lodash.min"
+
+[[neutral]]
+callee = "lodash-es.min"
+
+[[neutral]]
+callee = "lodash/min"
+
+[[neutral]]
+callee = "lodash-es/min"
+
+[[neutral]]
+callee = "../index.LoDashStatic.min"
+
+[[neutral]]
+callee = "lodash.range"
+
+[[neutral]]
+callee = "lodash-es.range"
+
+[[neutral]]
+callee = "lodash/range"
+
+[[neutral]]
+callee = "lodash-es/range"
+
+[[neutral]]
+callee = "../index.LoDashStatic.range"
+
+[[neutral]]
+callee = "lodash.random"
+
+[[neutral]]
+callee = "lodash-es.random"
+
+[[neutral]]
+callee = "lodash/random"
+
+[[neutral]]
+callee = "lodash-es/random"
+
+[[neutral]]
+callee = "../index.LoDashStatic.random"
+
+[[neutral]]
+callee = "lodash.uniqueId"
+
+[[neutral]]
+callee = "lodash-es.uniqueId"
+
+[[neutral]]
+callee = "lodash/uniqueId"
+
+[[neutral]]
+callee = "lodash-es/uniqueId"
+
+[[neutral]]
+callee = "../index.LoDashStatic.uniqueId"
+
+[[neutral]]
+callee = "lodash.noop"
+
+[[neutral]]
+callee = "lodash-es.noop"
+
+[[neutral]]
+callee = "lodash/noop"
+
+[[neutral]]
+callee = "lodash-es/noop"
+
+[[neutral]]
+callee = "../index.LoDashStatic.noop"
+
+# ---- es-toolkit ----
+
+[[summary]]
+callee = "es-toolkit.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.pickBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.pickBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.omit"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.omitBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.omitBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.uniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.uniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.uniqBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.uniqBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.sortBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.sortBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.orderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.orderBy"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.compact"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.cloneDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.cloneDeep"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.flatten"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.flatten"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.take"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.take"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.drop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.drop"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.mapKeys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.mapKeys"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.head"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.head"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.first"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.first"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.last"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.last"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.chunk"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.chunk"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.camelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.camelCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.kebabCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.kebabCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.snakeCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.snakeCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.startCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.startCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.lowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.lowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.upperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.upperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.capitalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.capitalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.pad"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.pad"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.debounce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.debounce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.throttle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.throttle"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.memoize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.memoize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.once"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.merge"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "es-toolkit.merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.merge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.merge"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "es-toolkit/compat.merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.merge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.assign"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "es-toolkit.assign"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.assign"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.assign"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "copy"
+
+[[summary]]
+callee = "es-toolkit/compat.assign"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.assign"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.set"
+from = "Arg(2)"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.set"
+from = "Arg(2)"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit.get"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.get"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "es-toolkit/compat.get"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.flatMap"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.flatMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.flatMap"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.flatMap"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.groupBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.groupBy"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.groupBy"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.groupBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.groupBy"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.groupBy"
+from = "Arg(0)"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.keyBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit.keyBy"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.keyBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "es-toolkit/compat.keyBy"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[sink]]
+callee = "es-toolkit.template"
+arg = 0
+class = "exec"
+text_only = true
+
+[[sink]]
+callee = "es-toolkit/compat.template"
+arg = 0
+class = "exec"
+text_only = true
+
+[[neutral]]
+callee = "es-toolkit.isString"
+
+[[neutral]]
+callee = "es-toolkit/compat.isString"
+
+[[neutral]]
+callee = "es-toolkit.delay"
+
+[[neutral]]
+callee = "es-toolkit.isNil"
+
+[[neutral]]
+callee = "es-toolkit.isEqual"
+
+# ---- ramda ----
+
+# only calls with all arguments; a partial call gives a function that these rows do not follow
+
+[[summary]]
+callee = "types-ramda.map"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.map"
+from = "Arg(0).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "ramda.map"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.map"
+from = "Arg(0).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.forEach"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.forEach"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.forEach"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.forEach"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.filter"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.filter"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.filter"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.filter"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.find"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.find"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.find"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.find"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.sortBy"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.sortBy"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.sortBy"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.sortBy"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.groupBy"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.groupBy"
+from = "Arg(1).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "ramda.groupBy"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.groupBy"
+from = "Arg(1).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.reduce"
+from = "Arg(2).{}"
+to = "Arg(0).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.reduce"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.reduce"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.reduce"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.reduce"
+from = "Arg(2).{}"
+to = "Arg(0).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.reduce"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.reduce"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.reduce"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.prop"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ramda.prop"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "types-ramda.path"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ramda.path"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "types-ramda.pick"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.pick"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.omit"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.omit"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.head"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.head"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.last"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.last"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.uniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.uniq"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.flatten"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.flatten"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.clone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.split"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ramda.split"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "types-ramda.join"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ramda.join"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "types-ramda.assoc"
+from = "Arg(1)"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.assoc"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.assoc"
+from = "Arg(1)"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "ramda.assoc"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.merge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.merge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.merge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.mergeRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.mergeRight"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.mergeRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.mergeRight"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.mergeLeft"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.mergeLeft"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.mergeLeft"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.mergeLeft"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.pipe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.pipe"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "types-ramda.compose"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "ramda.compose"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "types-ramda.isNil"
+
+[[neutral]]
+callee = "ramda.isNil"
+
+[[neutral]]
+callee = "types-ramda.length"
+
+[[neutral]]
+callee = "ramda.length"
+
+# ---- date libraries: the result is a date or a number, it holds no text ----
+
+[[neutral]]
+callee = "date-fns.format"
+
+[[neutral]]
+callee = "date-fns/format.format"
+
+[[neutral]]
+callee = "date-fns/format"
+
+[[neutral]]
+callee = "date-fns.formatISO"
+
+[[neutral]]
+callee = "date-fns/formatISO.formatISO"
+
+[[neutral]]
+callee = "date-fns/formatISO"
+
+[[neutral]]
+callee = "date-fns.formatRFC3339"
+
+[[neutral]]
+callee = "date-fns/formatRFC3339.formatRFC3339"
+
+[[neutral]]
+callee = "date-fns/formatRFC3339"
+
+[[neutral]]
+callee = "date-fns.parse"
+
+[[neutral]]
+callee = "date-fns/parse.parse"
+
+[[neutral]]
+callee = "date-fns/parse"
+
+[[neutral]]
+callee = "date-fns.parseISO"
+
+[[neutral]]
+callee = "date-fns/parseISO.parseISO"
+
+[[neutral]]
+callee = "date-fns/parseISO"
+
+[[neutral]]
+callee = "date-fns/addDays.addDays"
+
+[[neutral]]
+callee = "date-fns/addDays"
+
+[[neutral]]
+callee = "date-fns.addHours"
+
+[[neutral]]
+callee = "date-fns/addHours.addHours"
+
+[[neutral]]
+callee = "date-fns/addHours"
+
+[[neutral]]
+callee = "date-fns.addMinutes"
+
+[[neutral]]
+callee = "date-fns/addMinutes.addMinutes"
+
+[[neutral]]
+callee = "date-fns/addMinutes"
+
+[[neutral]]
+callee = "date-fns.addMonths"
+
+[[neutral]]
+callee = "date-fns/addMonths.addMonths"
+
+[[neutral]]
+callee = "date-fns/addMonths"
+
+[[neutral]]
+callee = "date-fns.addWeeks"
+
+[[neutral]]
+callee = "date-fns/addWeeks.addWeeks"
+
+[[neutral]]
+callee = "date-fns/addWeeks"
+
+[[neutral]]
+callee = "date-fns.addYears"
+
+[[neutral]]
+callee = "date-fns/addYears.addYears"
+
+[[neutral]]
+callee = "date-fns/addYears"
+
+[[neutral]]
+callee = "date-fns/subDays.subDays"
+
+[[neutral]]
+callee = "date-fns/subDays"
+
+[[neutral]]
+callee = "date-fns.subMonths"
+
+[[neutral]]
+callee = "date-fns/subMonths.subMonths"
+
+[[neutral]]
+callee = "date-fns/subMonths"
+
+[[neutral]]
+callee = "date-fns.differenceInDays"
+
+[[neutral]]
+callee = "date-fns/differenceInDays.differenceInDays"
+
+[[neutral]]
+callee = "date-fns/differenceInDays"
+
+[[neutral]]
+callee = "date-fns.differenceInMinutes"
+
+[[neutral]]
+callee = "date-fns/differenceInMinutes.differenceInMinutes"
+
+[[neutral]]
+callee = "date-fns/differenceInMinutes"
+
+[[neutral]]
+callee = "date-fns.differenceInSeconds"
+
+[[neutral]]
+callee = "date-fns/differenceInSeconds.differenceInSeconds"
+
+[[neutral]]
+callee = "date-fns/differenceInSeconds"
+
+[[neutral]]
+callee = "date-fns.isValid"
+
+[[neutral]]
+callee = "date-fns/isValid.isValid"
+
+[[neutral]]
+callee = "date-fns/isValid"
+
+[[neutral]]
+callee = "date-fns.isAfter"
+
+[[neutral]]
+callee = "date-fns/isAfter.isAfter"
+
+[[neutral]]
+callee = "date-fns/isAfter"
+
+[[neutral]]
+callee = "date-fns.isBefore"
+
+[[neutral]]
+callee = "date-fns/isBefore.isBefore"
+
+[[neutral]]
+callee = "date-fns/isBefore"
+
+[[neutral]]
+callee = "date-fns.formatDistance"
+
+[[neutral]]
+callee = "date-fns/formatDistance.formatDistance"
+
+[[neutral]]
+callee = "date-fns/formatDistance"
+
+[[neutral]]
+callee = "date-fns.formatDistanceToNow"
+
+[[neutral]]
+callee = "date-fns/formatDistanceToNow.formatDistanceToNow"
+
+[[neutral]]
+callee = "date-fns/formatDistanceToNow"
+
+[[neutral]]
+callee = "date-fns.startOfDay"
+
+[[neutral]]
+callee = "date-fns/startOfDay.startOfDay"
+
+[[neutral]]
+callee = "date-fns/startOfDay"
+
+[[neutral]]
+callee = "date-fns.endOfDay"
+
+[[neutral]]
+callee = "date-fns/endOfDay.endOfDay"
+
+[[neutral]]
+callee = "date-fns/endOfDay"
+
+[[neutral]]
+callee = "date-fns.max"
+
+[[neutral]]
+callee = "date-fns/max.max"
+
+[[neutral]]
+callee = "date-fns/max"
+
+[[neutral]]
+callee = "date-fns.min"
+
+[[neutral]]
+callee = "date-fns/min.min"
+
+[[neutral]]
+callee = "date-fns/min"
+
+[[neutral]]
+callee = "date-fns.getTime"
+
+[[neutral]]
+callee = "date-fns/getTime.getTime"
+
+[[neutral]]
+callee = "date-fns/getTime"
+
+[[neutral]]
+callee = "date-fns.toDate"
+
+[[neutral]]
+callee = "date-fns/toDate.toDate"
+
+[[neutral]]
+callee = "date-fns/toDate"
+
+[[neutral]]
+callee = "date-fns.addDays().toISOString"
+
+[[neutral]]
+callee = "dayjs"
+
+[[neutral]]
+callee = "dayjs.extend"
+
+[[neutral]]
+callee = "dayjs.unix"
+
+[[neutral]]
+callee = "dayjs.utc"
+
+[[neutral]]
+callee = "dayjs.tz"
+
+[[neutral]]
+callee = "dayjs.Dayjs.add"
+
+[[neutral]]
+callee = "dayjs.Dayjs.subtract"
+
+[[neutral]]
+callee = "dayjs.Dayjs.diff"
+
+[[neutral]]
+callee = "dayjs.Dayjs.format"
+
+[[neutral]]
+callee = "dayjs.Dayjs.isValid"
+
+[[neutral]]
+callee = "dayjs.Dayjs.startOf"
+
+[[neutral]]
+callee = "dayjs.Dayjs.endOf"
+
+[[neutral]]
+callee = "dayjs.Dayjs.toDate"
+
+[[neutral]]
+callee = "dayjs.Dayjs.toISOString"
+
+[[neutral]]
+callee = "dayjs.Dayjs.valueOf"
+
+[[neutral]]
+callee = "dayjs.Dayjs.unix"
+
+[[neutral]]
+callee = "dayjs.Dayjs.toString"
+
+[[neutral]]
+callee = "dayjs.Dayjs.toJSON"
+
+[[neutral]]
+callee = "dayjs.Dayjs.isBefore"
+
+[[neutral]]
+callee = "dayjs.Dayjs.isAfter"
+
+[[neutral]]
+callee = "dayjs.Dayjs.isSame"
+
+[[neutral]]
+callee = "dayjs.Dayjs.utc"
+
+[[neutral]]
+callee = "dayjs.Dayjs.tz"
+
+[[neutral]]
+callee = "dayjs.Dayjs.locale"
+
+[[neutral]]
+callee = "dayjs.Dayjs.fromNow"
+
+[[neutral]]
+callee = "dayjs().add"
+
+[[neutral]]
+callee = "dayjs().subtract"
+
+[[neutral]]
+callee = "dayjs().diff"
+
+[[neutral]]
+callee = "dayjs().format"
+
+[[neutral]]
+callee = "dayjs().isValid"
+
+[[neutral]]
+callee = "dayjs().startOf"
+
+[[neutral]]
+callee = "dayjs().endOf"
+
+[[neutral]]
+callee = "dayjs().toDate"
+
+[[neutral]]
+callee = "dayjs().toISOString"
+
+[[neutral]]
+callee = "dayjs().valueOf"
+
+[[neutral]]
+callee = "dayjs().unix"
+
+[[neutral]]
+callee = "dayjs().toString"
+
+[[neutral]]
+callee = "dayjs().toJSON"
+
+[[neutral]]
+callee = "dayjs().isBefore"
+
+[[neutral]]
+callee = "dayjs().isAfter"
+
+[[neutral]]
+callee = "dayjs().isSame"
+
+[[neutral]]
+callee = "dayjs().utc"
+
+[[neutral]]
+callee = "dayjs().tz"
+
+[[neutral]]
+callee = "dayjs().locale"
+
+[[neutral]]
+callee = "dayjs().fromNow"
+
+[[neutral]]
+callee = "dayjs().add().toISOString"
+
+[[neutral]]
+callee = "dayjs.unix().valueOf"
+
+[[neutral]]
+callee = "dayjs.utc().startOf"
+
+[[neutral]]
+callee = "dayjs.utc().startOf().toDate"
+
+[[neutral]]
+callee = "moment"
+
+[[neutral]]
+callee = "moment.utc"
+
+[[neutral]]
+callee = "moment.unix"
+
+[[neutral]]
+callee = "moment.Moment.add"
+
+[[neutral]]
+callee = "moment.Moment.subtract"
+
+[[neutral]]
+callee = "moment.Moment.diff"
+
+[[neutral]]
+callee = "moment.Moment.format"
+
+[[neutral]]
+callee = "moment.Moment.isValid"
+
+[[neutral]]
+callee = "moment.Moment.startOf"
+
+[[neutral]]
+callee = "moment.Moment.endOf"
+
+[[neutral]]
+callee = "moment.Moment.toDate"
+
+[[neutral]]
+callee = "moment.Moment.toISOString"
+
+[[neutral]]
+callee = "moment.Moment.valueOf"
+
+[[neutral]]
+callee = "moment.Moment.unix"
+
+[[neutral]]
+callee = "moment.Moment.toString"
+
+[[neutral]]
+callee = "moment.Moment.toJSON"
+
+[[neutral]]
+callee = "moment.Moment.isBefore"
+
+[[neutral]]
+callee = "moment.Moment.isAfter"
+
+[[neutral]]
+callee = "moment.Moment.isSame"
+
+[[neutral]]
+callee = "moment.Moment.utc"
+
+[[neutral]]
+callee = "moment.Moment.tz"
+
+[[neutral]]
+callee = "moment.Moment.locale"
+
+[[neutral]]
+callee = "moment.Moment.fromNow"
+
+[[neutral]]
+callee = "moment().add"
+
+[[neutral]]
+callee = "moment().subtract"
+
+[[neutral]]
+callee = "moment().diff"
+
+[[neutral]]
+callee = "moment().format"
+
+[[neutral]]
+callee = "moment().isValid"
+
+[[neutral]]
+callee = "moment().startOf"
+
+[[neutral]]
+callee = "moment().endOf"
+
+[[neutral]]
+callee = "moment().toDate"
+
+[[neutral]]
+callee = "moment().toISOString"
+
+[[neutral]]
+callee = "moment().valueOf"
+
+[[neutral]]
+callee = "moment().unix"
+
+[[neutral]]
+callee = "moment().toString"
+
+[[neutral]]
+callee = "moment().toJSON"
+
+[[neutral]]
+callee = "moment().isBefore"
+
+[[neutral]]
+callee = "moment().isAfter"
+
+[[neutral]]
+callee = "moment().isSame"
+
+[[neutral]]
+callee = "moment().utc"
+
+[[neutral]]
+callee = "moment().tz"
+
+[[neutral]]
+callee = "moment().locale"
+
+[[neutral]]
+callee = "moment().fromNow"
+
+[[neutral]]
+callee = "moment().add().toISOString"
+
+[[neutral]]
+callee = "moment.utc().valueOf"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate"
+
+[[neutral]]
+callee = "luxon.DateTime.fromMillis"
+
+[[neutral]]
+callee = "luxon.DateTime.fromSeconds"
+
+[[neutral]]
+callee = "luxon.DateTime.fromSQL"
+
+[[neutral]]
+callee = "luxon.DateTime.now"
+
+[[neutral]]
+callee = "luxon.DateTime.local"
+
+[[neutral]]
+callee = "luxon.DateTime.utc"
+
+[[neutral]]
+callee = "luxon.Duration.fromISO"
+
+[[neutral]]
+callee = "luxon.DateTime.plus"
+
+[[neutral]]
+callee = "luxon.DateTime.minus"
+
+[[neutral]]
+callee = "luxon.DateTime.toFormat"
+
+[[neutral]]
+callee = "luxon.DateTime.toISO"
+
+[[neutral]]
+callee = "luxon.DateTime.toISODate"
+
+[[neutral]]
+callee = "luxon.DateTime.toLocaleString"
+
+[[neutral]]
+callee = "luxon.DateTime.toMillis"
+
+[[neutral]]
+callee = "luxon.DateTime.toSQL"
+
+[[neutral]]
+callee = "luxon.DateTime.toJSDate"
+
+[[neutral]]
+callee = "luxon.DateTime.setZone"
+
+[[neutral]]
+callee = "luxon.DateTime.startOf"
+
+[[neutral]]
+callee = "luxon.DateTime.endOf"
+
+[[neutral]]
+callee = "luxon.DateTime.diff"
+
+[[neutral]]
+callee = "luxon.DateTime.toString"
+
+[[neutral]]
+callee = "luxon.Duration.plus"
+
+[[neutral]]
+callee = "luxon.Duration.minus"
+
+[[neutral]]
+callee = "luxon.Duration.toFormat"
+
+[[neutral]]
+callee = "luxon.Duration.toISO"
+
+[[neutral]]
+callee = "luxon.Duration.toISODate"
+
+[[neutral]]
+callee = "luxon.Duration.toLocaleString"
+
+[[neutral]]
+callee = "luxon.Duration.toMillis"
+
+[[neutral]]
+callee = "luxon.Duration.toSQL"
+
+[[neutral]]
+callee = "luxon.Duration.toJSDate"
+
+[[neutral]]
+callee = "luxon.Duration.setZone"
+
+[[neutral]]
+callee = "luxon.Duration.startOf"
+
+[[neutral]]
+callee = "luxon.Duration.endOf"
+
+[[neutral]]
+callee = "luxon.Duration.diff"
+
+[[neutral]]
+callee = "luxon.Duration.toString"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().plus"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().minus"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().toFormat"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().toISO"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().toISODate"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().toLocaleString"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().toMillis"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().toSQL"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().toJSDate"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().setZone"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().startOf"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().endOf"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().diff"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().toString"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().plus"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().minus"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().toFormat"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().toISO"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().toISODate"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().toLocaleString"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().toMillis"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().toSQL"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().toJSDate"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().setZone"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().startOf"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().endOf"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().diff"
+
+[[neutral]]
+callee = "luxon.DateTime.fromFormat().toString"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().plus"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().minus"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().toFormat"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().toISO"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().toISODate"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().toLocaleString"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().toMillis"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().toSQL"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().toJSDate"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().setZone"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().startOf"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().endOf"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().diff"
+
+[[neutral]]
+callee = "luxon.DateTime.fromJSDate().toString"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().plus().toMillis"
+
+[[neutral]]
+callee = "luxon.DateTime.fromISO().setZone().toLocaleString"
+
+[[neutral]]
+callee = "luxon.Duration.fromISO().toFormat"
+
+# ---- big.js and decimal.js: numbers ----
+
+[[neutral]]
+callee = "big.js"
+
+[[neutral]]
+callee = "big.js.Big"
+
+[[neutral]]
+callee = "decimal.js"
+
+[[neutral]]
+callee = "decimal.js.Decimal"
+
+[[neutral]]
+callee = "big.js.Big.plus"
+
+[[neutral]]
+callee = "big.js.Big.minus"
+
+[[neutral]]
+callee = "big.js.Big.times"
+
+[[neutral]]
+callee = "big.js.Big.div"
+
+[[neutral]]
+callee = "big.js.Big.mod"
+
+[[neutral]]
+callee = "big.js.Big.pow"
+
+[[neutral]]
+callee = "big.js.Big.sqrt"
+
+[[neutral]]
+callee = "big.js.Big.abs"
+
+[[neutral]]
+callee = "big.js.Big.round"
+
+[[neutral]]
+callee = "big.js.Big.toFixed"
+
+[[neutral]]
+callee = "big.js.Big.toNumber"
+
+[[neutral]]
+callee = "big.js.Big.toString"
+
+[[neutral]]
+callee = "big.js.Big.valueOf"
+
+[[neutral]]
+callee = "big.js.Big.toPrecision"
+
+[[neutral]]
+callee = "big.js.Big.eq"
+
+[[neutral]]
+callee = "big.js.Big.gt"
+
+[[neutral]]
+callee = "big.js.Big.lt"
+
+[[neutral]]
+callee = "big.js.Big.gte"
+
+[[neutral]]
+callee = "big.js.Big.lte"
+
+[[neutral]]
+callee = "big.js.Big.cmp"
+
+[[neutral]]
+callee = "big.js.Big.max"
+
+[[neutral]]
+callee = "big.js.Big.min"
+
+[[neutral]]
+callee = "big.js().plus"
+
+[[neutral]]
+callee = "big.js().minus"
+
+[[neutral]]
+callee = "big.js().times"
+
+[[neutral]]
+callee = "big.js().div"
+
+[[neutral]]
+callee = "big.js().mod"
+
+[[neutral]]
+callee = "big.js().pow"
+
+[[neutral]]
+callee = "big.js().sqrt"
+
+[[neutral]]
+callee = "big.js().abs"
+
+[[neutral]]
+callee = "big.js().round"
+
+[[neutral]]
+callee = "big.js().toFixed"
+
+[[neutral]]
+callee = "big.js().toNumber"
+
+[[neutral]]
+callee = "big.js().toString"
+
+[[neutral]]
+callee = "big.js().valueOf"
+
+[[neutral]]
+callee = "big.js().toPrecision"
+
+[[neutral]]
+callee = "big.js().eq"
+
+[[neutral]]
+callee = "big.js().gt"
+
+[[neutral]]
+callee = "big.js().lt"
+
+[[neutral]]
+callee = "big.js().gte"
+
+[[neutral]]
+callee = "big.js().lte"
+
+[[neutral]]
+callee = "big.js().cmp"
+
+[[neutral]]
+callee = "big.js().max"
+
+[[neutral]]
+callee = "big.js().min"
+
+[[neutral]]
+callee = "decimal.js.Decimal.plus"
+
+[[neutral]]
+callee = "decimal.js.Decimal.minus"
+
+[[neutral]]
+callee = "decimal.js.Decimal.times"
+
+[[neutral]]
+callee = "decimal.js.Decimal.div"
+
+[[neutral]]
+callee = "decimal.js.Decimal.mod"
+
+[[neutral]]
+callee = "decimal.js.Decimal.pow"
+
+[[neutral]]
+callee = "decimal.js.Decimal.sqrt"
+
+[[neutral]]
+callee = "decimal.js.Decimal.abs"
+
+[[neutral]]
+callee = "decimal.js.Decimal.round"
+
+[[neutral]]
+callee = "decimal.js.Decimal.toFixed"
+
+[[neutral]]
+callee = "decimal.js.Decimal.toNumber"
+
+[[neutral]]
+callee = "decimal.js.Decimal.toString"
+
+[[neutral]]
+callee = "decimal.js.Decimal.valueOf"
+
+[[neutral]]
+callee = "decimal.js.Decimal.toPrecision"
+
+[[neutral]]
+callee = "decimal.js.Decimal.eq"
+
+[[neutral]]
+callee = "decimal.js.Decimal.gt"
+
+[[neutral]]
+callee = "decimal.js.Decimal.lt"
+
+[[neutral]]
+callee = "decimal.js.Decimal.gte"
+
+[[neutral]]
+callee = "decimal.js.Decimal.lte"
+
+[[neutral]]
+callee = "decimal.js.Decimal.cmp"
+
+[[neutral]]
+callee = "decimal.js.Decimal.max"
+
+[[neutral]]
+callee = "decimal.js.Decimal.min"
+
+[[neutral]]
+callee = "decimal.js.plus"
+
+[[neutral]]
+callee = "decimal.js.minus"
+
+[[neutral]]
+callee = "decimal.js.times"
+
+[[neutral]]
+callee = "decimal.js.div"
+
+[[neutral]]
+callee = "decimal.js.mod"
+
+[[neutral]]
+callee = "decimal.js.pow"
+
+[[neutral]]
+callee = "decimal.js.sqrt"
+
+[[neutral]]
+callee = "decimal.js.abs"
+
+[[neutral]]
+callee = "decimal.js.round"
+
+[[neutral]]
+callee = "decimal.js.toFixed"
+
+[[neutral]]
+callee = "decimal.js.toNumber"
+
+[[neutral]]
+callee = "decimal.js.toString"
+
+[[neutral]]
+callee = "decimal.js.valueOf"
+
+[[neutral]]
+callee = "decimal.js.toPrecision"
+
+[[neutral]]
+callee = "decimal.js.eq"
+
+[[neutral]]
+callee = "decimal.js.gt"
+
+[[neutral]]
+callee = "decimal.js.lt"
+
+[[neutral]]
+callee = "decimal.js.gte"
+
+[[neutral]]
+callee = "decimal.js.lte"
+
+[[neutral]]
+callee = "decimal.js.cmp"
+
+[[neutral]]
+callee = "decimal.js.max"
+
+[[neutral]]
+callee = "decimal.js.min"
+
+[[neutral]]
+callee = "big.js.plus"
+
+[[neutral]]
+callee = "big.js.plus().toFixed"
+
+[[neutral]]
+callee = "big.js.toString"
+
+[[neutral]]
+callee = "decimal.js.times().toFixed"
+
+[[neutral]]
+callee = "decimal.js.max().valueOf"
+
+# ---- uuid and nanoid ----
+
+[[neutral]]
+callee = "uuid.v1"
+
+[[neutral]]
+callee = "uuid.v4"
+
+[[neutral]]
+callee = "uuid.v6"
+
+[[neutral]]
+callee = "uuid.v7"
+
+[[neutral]]
+callee = "uuid.version"
+
+[[neutral]]
+callee = "uuid.validate"
+
+[[neutral]]
+callee = "nanoid.nanoid"
+
+[[neutral]]
+callee = "nanoid.customAlphabet"
+
+[[summary]]
+callee = "uuid.v3"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "uuid.v5"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "uuid.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "uuid.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[guard]]
+callee = "uuid.validate"
+arg = 0
+outcome = "true"
+label = "digest"
+
+# ---- query strings ----
+
+[[summary]]
+callee = "qs.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "qs.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "query-string.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "query-string.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "query-string.parseUrl"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "query-string.stringifyUrl"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "query-string.extract"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "query-string.pick"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "query-string.exclude"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- rxjs: an observable counts as the value that it gives, like a promise ----
+
+[[summary]]
+callee = "rxjs.of"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.of"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.from"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.BehaviorSubject"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.firstValueFrom"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.lastValueFrom"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.from"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.Observable.subscribe"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.Observable.subscribe"
+from = "Arg(0)"
+to = "Arg(1).<object#next>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.Subject.subscribe"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.Subject.subscribe"
+from = "Arg(0)"
+to = "Arg(1).<object#next>.Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.Subject.next"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.BehaviorSubject.next"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.Subscriber.next"
+from = "Arg(1)"
+to = "ArgOut(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.Subject.asObservable"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.BehaviorSubject.getValue"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "rxjs.Observable.toPromise"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "rxjs.Subject"
+
+[[is]]
+name = "rxjs.of()"
+type = "rxjs.Observable"
+
+[[is]]
+name = "rxjs.from()"
+type = "rxjs.Observable"
+
+[[is]]
+name = "rxjs.of().pipe()"
+type = "rxjs.Observable"
+
+[[is]]
+name = "rxjs.from().pipe()"
+type = "rxjs.Observable"
+
+[[is]]
+name = "rxjs.Subject.asObservable()"
+type = "rxjs.Observable"
+
+[[is]]
+name = "rxjs.Subject.asObservable().pipe()"
+type = "rxjs.Observable"
+
+[[is]]
+name = "rxjs.Observable.pipe()"
+type = "rxjs.Observable"
+
+[[summary]]
+callee = "rxjs.Observable"
+from = "Arg(0).Parameter(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- yaml, ini and csv ----
+
+[[summary]]
+callee = "js-yaml.load"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "js-yaml.dump"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "js-yaml.loadAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "yaml.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "yaml.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "yaml.parseDocument"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "yaml.parseAllDocuments"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ini.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ini.decode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ini.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "ini.encode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "csv-parse.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "csv-parse/sync.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "papaparse.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "papaparse.unparse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "js-yaml.loadAll"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "csv-parse.parse"
+from = "Arg(0)"
+to = "Arg(1).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "csv-parse.parse"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "papaparse.parse"
+from = "Arg(0)"
+to = "Arg(1).<object#complete>.Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "papaparse.parse"
+from = "Arg(0)"
+to = "Arg(1).<object#step>.Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "yaml.Document.toJS"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "yaml.parseDocument().toJS"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- jsonwebtoken and bcrypt ----
+
+# only the payload and the token go to the result; the key does not
+
+[[summary]]
+callee = "jsonwebtoken.sign"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "jsonwebtoken.verify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "jsonwebtoken.decode"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "jsonwebtoken.sign"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "jsonwebtoken.sign"
+from = "Arg(0)"
+to = "Arg(3).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "jsonwebtoken.verify"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "jsonwebtoken.verify"
+from = "Arg(0)"
+to = "Arg(3).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "bcrypt.hash"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "bcrypt.hash"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "bcrypt.hashSync"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[neutral]]
+callee = "bcrypt.compare"
+
+[[neutral]]
+callee = "bcrypt.compareSync"
+
+[[neutral]]
+callee = "bcrypt.genSalt"
+
+[[neutral]]
+callee = "bcrypt.genSaltSync"
+
+# ---- crypto-js ----
+
+[[summary]]
+callee = "CryptoJS.MD5"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.MD5"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js/md5"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.MD5().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js/md5().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "CryptoJS.SHA1"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.SHA1"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js/sha1"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.SHA1().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js/sha1().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "CryptoJS.SHA256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.SHA256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js/sha256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.SHA256().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js/sha256().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "CryptoJS.SHA512"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.SHA512"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js/sha512"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.SHA512().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js/sha512().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "CryptoJS.SHA3"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.SHA3"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js/sha3"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.SHA3().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js/sha3().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "CryptoJS.HmacSHA1"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.HmacSHA1"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js/hmac-sha1"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.HmacSHA1().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js/hmacsha1().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "CryptoJS.HmacSHA256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.HmacSHA256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js/hmac-sha256"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.HmacSHA256().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js/hmacsha256().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "CryptoJS.HmacSHA512"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.HmacSHA512"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js/hmac-sha512"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+[[summary]]
+callee = "crypto-js.HmacSHA512().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js/hmacsha512().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.HasherHelper"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "digest"
+
+# a ciphertext shows nothing of the text; with a typed import the object AES is argument 0
+
+[[summary]]
+callee = "crypto-js.CipherHelper.encrypt"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+label = "content_free"
+
+[[summary]]
+callee = "crypto-js.CipherHelper.decrypt"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.AES.encrypt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "content_free"
+
+[[summary]]
+callee = "crypto-js.AES.decrypt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "CryptoJS.lib.CipherParams.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "CryptoJS.lib.WordArray.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.AES.encrypt().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.AES.decrypt().toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.Encoder.parse"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.Encoder.stringify"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.enc.Utf8.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.enc.Utf8.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.enc.Base64.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.enc.Base64.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.enc.Hex.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "crypto-js.enc.Hex.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- cookie ----
+
+[[summary]]
+callee = "cookie.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cookie.serialize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "cookie.serialize"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- i18next: the values are put into the translated text ----
+
+[[summary]]
+callee = "i18next.TFunctionNonStrict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunctionNonStrict"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunctionNonStrict"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunctionNonStrict"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunctionStrict"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunctionStrict"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunctionStrict"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunctionStrict"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunction"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunction"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunction"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.TFunction"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.getFixedT()()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.getFixedT()()"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.getFixedT()()"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.getFixedT()()"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.t"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.t"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.i18n.t"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.i18n.t"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.i18n.t"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.createInstance().t"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.createInstance().t"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "i18next.createInstance().t"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "i18next.i18n.exists"
+
+[[neutral]]
+callee = "i18next.exists"
+
+[[neutral]]
+callee = "i18next.createInstance"
+
+[[neutral]]
+callee = "i18next.i18n.createInstance"
+
+[[neutral]]
+callee = "i18next.i18n.init"
+
+[[neutral]]
+callee = "i18next.init"
+
+[[neutral]]
+callee = "i18next.i18n.getFixedT"
+
+[[neutral]]
+callee = "i18next.getFixedT"
+
+# ---- async, p-queue and bluebird ----
+
+[[summary]]
+callee = "p-queue.PQueue.add"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "p-queue.add"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "p-queue.PQueue.addAll"
+from = "Arg(1).{}.ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "p-queue.addAll"
+from = "Arg(1).{}.ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[neutral]]
+callee = "p-queue"
+
+[[neutral]]
+callee = "p-queue.PQueue"
+
+[[neutral]]
+callee = "p-limit"
+
+[[neutral]]
+callee = "p-limit.pLimit"
+
+[[summary]]
+callee = "p-limit.LimitFunction"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "p-limit()()"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "p-limit.LimitFunction"
+from = "Arg(1).[0]"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "p-limit.LimitFunction"
+from = "Arg(1).[1]"
+to = "Arg(0).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "p-limit.LimitFunction"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "p-limit.LimitFunction"
+from = "Arg(2)"
+to = "Arg(0).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "p-limit()()"
+from = "Arg(1)"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "p-limit()()"
+from = "Arg(2)"
+to = "Arg(0).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "bluebird.resolve"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "bluebird.all"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "bluebird.promisify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "bluebird.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "bluebird.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "bluebird.each"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "bluebird.each"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- immer: the recipe changes a draft of the base ----
+
+[[summary]]
+callee = "immer.IProduce"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.IProduce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.IProduce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.produce"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.produce"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.produce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.IProduce"
+from = "Arg(1).Parameter(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.produce"
+from = "Arg(1).Parameter(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.createDraft"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.current"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.finishDraft"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.freeze"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "immer.original"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+# ---- merge, class names, serializers, html entities, addresses ----
+
+[[summary]]
+callee = "deepmerge"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "deepmerge"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "deepmerge.all"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "clsx"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx.clsx"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx.clsx"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx.clsx"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx.clsx"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx.clsx"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "clsx.clsx"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames.classNames"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames.classNames"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames.classNames"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames.classNames"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames.classNames"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "classnames.classNames"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join.urlJoin"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join.urlJoin"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join.urlJoin"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join.urlJoin"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join.urlJoin"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "url-join.urlJoin"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "fast-json-stable-stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "superjson.SuperJSON.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "superjson.SuperJSON.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "superjson.SuperJSON.serialize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "superjson.SuperJSON.deserialize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "superjson.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "superjson.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "superjson.serialize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "superjson.deserialize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "path-to-regexp.pathToRegexp"
+
+[[summary]]
+callee = "path-to-regexp.PathFunction"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "url_escaped"
+
+[[summary]]
+callee = "path-to-regexp.compile()()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "url_escaped"
+
+[[summary]]
+callee = "path-to-regexp.MatchFunction"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "path-to-regexp.match()()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "../index.TemplateExecutor"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.TemplateExecutor"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "lodash.template()()"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"

@@ -1,0 +1,3706 @@
+# The functions of the JavaScript language and the ones that a browser and Node.js share.
+#
+# A list or a set keeps its elements under `{}`, and `[1]` is the element at one
+# known place. A map keeps its values under `{}` and its keys under `{key}`.
+# `?` is any part of an object. The receiver of a method is argument 0. The last
+# parameter of a function like `push(...items)` is one list. The result after
+# the declared one is the exception of the call.
+
+# ---- lists ----
+
+[[summary]]
+callee = "Array.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.map"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "Array.filter"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "Array.forEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "Array.find"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "Array.some"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "Array.every"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "Array.flatMap"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "Array.flatMap"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.flatMap"
+from = "Arg(1).ReturnValue.{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.flatMap"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.flatMap"
+from = "Arg(1).ReturnValue.{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.filter"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.filter"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.filter"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.filter"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.filter"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.filter"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.find"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.find"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.find"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.find"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.find"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.find"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.findLast"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.findLast"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.findLast"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.forEach"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.some"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.some"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.every"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.every"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.forEach"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.some"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.some"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.every"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.every"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.findIndex"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.findIndex"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.findLastIndex"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.findLastIndex"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Set.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Set.forEach"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+# reduce(f, first): the frontend gives the first element when the call has no first value
+
+[[summary]]
+callee = "Array.reduce"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.reduce"
+from = "Arg(1).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.reduce"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.reduce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.reduce"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.reduce"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.reduce"
+from = "Arg(1).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.reduce"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.reduce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.reduce"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.reduceRight"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.reduceRight"
+from = "Arg(1).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.reduceRight"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.reduceRight"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.reduceRight"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.sort"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.sort"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.sort"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.sort"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.toSorted"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.toSorted"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.toSorted"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.toSorted"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Array.reverse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.toReversed"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.slice"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.values"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.toArray"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.take"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.drop"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.push"
+from = "Arg(1).{}"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.unshift"
+from = "Arg(1).{}"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.pop"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.shift"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.at"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.splice"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.toSpliced"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.splice"
+from = "Arg(3).{}"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.toSpliced"
+from = "Arg(3).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.with"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.with"
+from = "Arg(2)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.concat"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.concat"
+from = "Arg(1).{}.{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.concat"
+from = "Arg(1).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.join"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Array.join"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Array.toString"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Array.toLocaleString"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Array.fill"
+from = "Arg(1)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.fill"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.fill"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.copyWithin"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Array.flat"
+from = "Arg(0).{}.{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.flat"
+from = "Arg(0).{}.{}.{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Iterator.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Iterator.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Generator.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Generator.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "AsyncGenerator.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "AsyncGenerator.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "IteratorObject.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Iterable.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Iterable.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "AsyncIterable.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "AsyncIterable.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "AsyncIterator.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "AsyncIterator.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "IterableIterator.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "IterableIterator.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "AsyncIterableIterator.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "AsyncIterableIterator.[Symbol.asyncIterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "String.[Symbol.iterator]"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "Array.entries"
+from = "Arg(0).{}"
+to = "Return(0).{}.[1]"
+flow = "value"
+
+[[summary]]
+callee = "Array.from"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.fromAsync"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array.of"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Array"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[neutral]]
+callee = "Array.includes"
+
+[[neutral]]
+callee = "Array.indexOf"
+
+[[neutral]]
+callee = "Array.lastIndexOf"
+
+[[neutral]]
+callee = "Array.keys"
+
+[[neutral]]
+callee = "Array.isArray"
+
+# ---- maps and sets ----
+
+[[summary]]
+callee = "Map.get"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "WeakMap.get"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Map.set"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "Map.set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "Map.set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Map.set"
+from = "Arg(2)"
+to = "Return(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "Map.set"
+from = "Arg(1)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "WeakMap.set"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "WeakMap.set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "WeakMap.set"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "WeakMap.set"
+from = "Arg(2)"
+to = "Return(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "WeakMap.set"
+from = "Arg(1)"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "Map.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Map.forEach"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "Map.forEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "Map.forEach"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.forEach"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.forEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.forEach"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Headers.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Headers.forEach"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "Headers.forEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "Headers.forEach"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "FormData.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "FormData.forEach"
+from = "Arg(0).{key}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "FormData.forEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "FormData.forEach"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Map.values"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.values"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.keys"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.values"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Headers.values"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "FormData.values"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Map.keys"
+from = "Arg(0).{key}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.keys"
+from = "Arg(0).{key}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Headers.keys"
+from = "Arg(0).{key}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "FormData.keys"
+from = "Arg(0).{key}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Map.entries"
+from = "Arg(0).{}"
+to = "Return(0).{}.[1]"
+flow = "value"
+
+[[summary]]
+callee = "Map.entries"
+from = "Arg(0).{key}"
+to = "Return(0).{}.[0]"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.entries"
+from = "Arg(0).{}"
+to = "Return(0).{}.[1]"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.entries"
+from = "Arg(0).{key}"
+to = "Return(0).{}.[0]"
+flow = "value"
+
+[[summary]]
+callee = "Headers.entries"
+from = "Arg(0).{}"
+to = "Return(0).{}.[1]"
+flow = "value"
+
+[[summary]]
+callee = "Headers.entries"
+from = "Arg(0).{key}"
+to = "Return(0).{}.[0]"
+flow = "value"
+
+[[summary]]
+callee = "FormData.entries"
+from = "Arg(0).{}"
+to = "Return(0).{}.[1]"
+flow = "value"
+
+[[summary]]
+callee = "FormData.entries"
+from = "Arg(0).{key}"
+to = "Return(0).{}.[0]"
+flow = "value"
+
+[[summary]]
+callee = "Map.[Symbol.iterator]"
+from = "Arg(0).{}"
+to = "Return(0).{}.[1]"
+flow = "value"
+
+[[summary]]
+callee = "Map.[Symbol.iterator]"
+from = "Arg(0).{key}"
+to = "Return(0).{}.[0]"
+flow = "value"
+
+[[summary]]
+callee = "Set.entries"
+from = "Arg(0).{}"
+to = "Return(0).{}.[1]"
+flow = "value"
+
+[[summary]]
+callee = "Set.entries"
+from = "Arg(0).{}"
+to = "Return(0).{}.[0]"
+flow = "value"
+
+[[summary]]
+callee = "Map"
+from = "Arg(0).{}.[1]"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Map"
+from = "Arg(0).{}.[0]"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "WeakMap"
+from = "Arg(0).{}.[1]"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "WeakMap"
+from = "Arg(0).{}.[0]"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "Set"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "WeakSet"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.add"
+from = "Arg(1)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.add"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Set.add"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "WeakSet.add"
+from = "Arg(1)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "WeakSet.add"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "WeakSet.add"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.union"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.union"
+from = "Arg(1).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.symmetricDifference"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.symmetricDifference"
+from = "Arg(1).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.intersection"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Set.difference"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Map.groupBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Map.groupBy"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "Map.groupBy"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "Object.groupBy"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Object.groupBy"
+from = "Arg(0).{}"
+to = "Return(0).{}.{}"
+flow = "value"
+
+[[summary]]
+callee = "Object.groupBy"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "WeakRef"
+from = "Arg(0)"
+to = "Return(0).^"
+flow = "value"
+
+[[summary]]
+callee = "WeakRef.deref"
+from = "Arg(0).^"
+to = "Return(0)"
+flow = "value"
+
+[[neutral]]
+callee = "Map.has"
+
+[[neutral]]
+callee = "Map.delete"
+
+[[neutral]]
+callee = "WeakMap.has"
+
+[[neutral]]
+callee = "WeakMap.delete"
+
+[[neutral]]
+callee = "Set.has"
+
+[[neutral]]
+callee = "Set.delete"
+
+[[neutral]]
+callee = "WeakSet.has"
+
+[[neutral]]
+callee = "WeakSet.delete"
+
+[[neutral]]
+callee = "URLSearchParams.has"
+
+[[neutral]]
+callee = "URLSearchParams.delete"
+
+[[neutral]]
+callee = "Headers.has"
+
+[[neutral]]
+callee = "Headers.delete"
+
+[[neutral]]
+callee = "FormData.has"
+
+[[neutral]]
+callee = "FormData.delete"
+
+[[neutral]]
+callee = "Map.clear"
+
+[[neutral]]
+callee = "Set.clear"
+
+[[neutral]]
+callee = "Set.isSubsetOf"
+
+[[neutral]]
+callee = "Set.isSupersetOf"
+
+[[neutral]]
+callee = "Set.isDisjointFrom"
+
+[[neutral]]
+callee = "URLSearchParams.sort"
+
+# ---- texts ----
+
+[[summary]]
+callee = "String.toUpperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.toLowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.toLocaleUpperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.toLocaleLowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.trimStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.trimEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.trimLeft"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.trimRight"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.substring"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.substr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.repeat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.normalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.charAt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.at"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.toLocaleString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.valueOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.toWellFormed"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.anchor"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.link"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.padStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.padStart"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.padEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.padEnd"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.concat"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.split"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "String.match"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "String.match"
+from = "Arg(0)"
+to = "Return(0).<object#groups>.?"
+flow = "taint"
+
+[[summary]]
+callee = "String.match"
+from = "Arg(0)"
+to = "Return(0).<object#input>"
+flow = "taint"
+
+[[summary]]
+callee = "RegExp.exec"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "RegExp.exec"
+from = "Arg(1)"
+to = "Return(0).<object#groups>.?"
+flow = "taint"
+
+[[summary]]
+callee = "RegExp.exec"
+from = "Arg(1)"
+to = "Return(0).<object#input>"
+flow = "taint"
+
+[[summary]]
+callee = "String.matchAll"
+from = "Arg(0)"
+to = "Return(0).{}.{}"
+flow = "taint"
+
+[[summary]]
+callee = "String.matchAll"
+from = "Arg(0)"
+to = "Return(0).{}.<object#groups>.?"
+flow = "taint"
+
+# replace(old, new): the new text, or a function that makes it
+
+[[summary]]
+callee = "String.replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replace"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replace"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replace"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replace"
+from = "Arg(0)"
+to = "Arg(2).Parameter(2)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replace"
+from = "Arg(0)"
+to = "Arg(2).Parameter(3)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replace"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replaceAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replaceAll"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replaceAll"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replaceAll"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replaceAll"
+from = "Arg(0)"
+to = "Arg(2).Parameter(2)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replaceAll"
+from = "Arg(0)"
+to = "Arg(2).Parameter(3)"
+flow = "taint"
+
+[[summary]]
+callee = "String.replaceAll"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.raw"
+from = "Arg(1).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "String.raw"
+from = "Arg(0).<object#raw>.{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "RegExp"
+from = "Arg(0)"
+to = "Return(0).<object#source>"
+flow = "taint"
+
+[[neutral]]
+callee = "String.includes"
+
+[[neutral]]
+callee = "String.startsWith"
+
+[[neutral]]
+callee = "String.endsWith"
+
+[[neutral]]
+callee = "String.indexOf"
+
+[[neutral]]
+callee = "String.lastIndexOf"
+
+[[neutral]]
+callee = "String.search"
+
+[[neutral]]
+callee = "String.localeCompare"
+
+[[neutral]]
+callee = "String.charCodeAt"
+
+[[neutral]]
+callee = "String.codePointAt"
+
+[[neutral]]
+callee = "String.isWellFormed"
+
+[[neutral]]
+callee = "String.fromCharCode"
+
+[[neutral]]
+callee = "String.fromCodePoint"
+
+[[neutral]]
+callee = "RegExp.test"
+
+[[summary]]
+callee = "encodeURIComponent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "url_escaped"
+
+[[summary]]
+callee = "encodeURI"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "escape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "unescape"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "decodeURI"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "decodeURIComponent"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "btoa"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "atob"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# ---- numbers and dates ----
+
+[[summary]]
+callee = "Number"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "parseInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "parseFloat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "Number.parseInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "Number.parseFloat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "BigInt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "Number.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "Number.toFixed"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "Number.toPrecision"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "Number.toExponential"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "Number.toLocaleString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "Number.valueOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "BigInt.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "BigInt.toFixed"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "BigInt.toPrecision"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "BigInt.toExponential"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "BigInt.toLocaleString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "BigInt.valueOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "Boolean"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "bool"
+
+[[neutral]]
+callee = "isNaN"
+
+[[neutral]]
+callee = "isFinite"
+
+[[neutral]]
+callee = "Number.isNaN"
+
+[[neutral]]
+callee = "Number.isFinite"
+
+[[neutral]]
+callee = "Number.isInteger"
+
+[[neutral]]
+callee = "Number.isSafeInteger"
+
+[[neutral]]
+callee = "Date.now"
+
+[[neutral]]
+callee = "Date.UTC"
+
+[[neutral]]
+callee = "Date.parse"
+
+[[neutral]]
+callee = "Math.random"
+
+[[neutral]]
+callee = "performance.now"
+
+[[summary]]
+callee = "Date"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+# ---- objects and JSON ----
+
+[[summary]]
+callee = "Object.keys"
+from = "Arg(0).{key}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Object.getOwnPropertyNames"
+from = "Arg(0).{key}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Reflect.ownKeys"
+from = "Arg(0).{key}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Object.values"
+from = "Arg(0).?"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Object.entries"
+from = "Arg(0).?"
+to = "Return(0).{}.[1]"
+flow = "value"
+
+[[summary]]
+callee = "Object.entries"
+from = "Arg(0).{key}"
+to = "Return(0).{}.[0]"
+flow = "value"
+
+[[summary]]
+callee = "Object.fromEntries"
+from = "Arg(0).{}.[1]"
+to = "Return(0).?"
+flow = "value"
+
+[[summary]]
+callee = "Object.fromEntries"
+from = "Arg(0).{}.[0]"
+to = "Return(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "Object.freeze"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Object.seal"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Object.preventExtensions"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Object.setPrototypeOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Object.getPrototypeOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Object.defineProperty"
+from = "Arg(2).<object#value>"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "Object.defineProperty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Reflect.defineProperty"
+from = "Arg(2).<object#value>"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "Reflect.defineProperty"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "structuredClone"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "copy"
+
+[[summary]]
+callee = "Reflect.get"
+from = "Arg(0).?"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Reflect.set"
+from = "Arg(2)"
+to = "ArgOut(0).?"
+flow = "value"
+
+[[summary]]
+callee = "JSON.stringify"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+# the message of the exception shows a part of the text
+
+[[summary]]
+callee = "JSON.parse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "JSON.parse"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[neutral]]
+callee = "Object.hasOwn"
+
+[[neutral]]
+callee = "Object.is"
+
+[[neutral]]
+callee = "Object.isFrozen"
+
+[[neutral]]
+callee = "Object.isSealed"
+
+[[neutral]]
+callee = "Object.hasOwnProperty"
+
+[[neutral]]
+callee = "Object.isPrototypeOf"
+
+[[neutral]]
+callee = "Object.propertyIsEnumerable"
+
+[[neutral]]
+callee = "Reflect.has"
+
+[[neutral]]
+callee = "Object.getOwnPropertyDescriptor"
+
+# ---- exceptions ----
+
+[[summary]]
+callee = "Error"
+from = "Arg(0)"
+to = "Return(0).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "Error"
+from = "Arg(0)"
+to = "Return(0).<object#stack>"
+flow = "taint"
+
+[[summary]]
+callee = "Error"
+from = "Arg(1).<object#cause>"
+to = "Return(0).<object#cause>"
+flow = "value"
+
+[[summary]]
+callee = "TypeError"
+from = "Arg(0)"
+to = "Return(0).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "TypeError"
+from = "Arg(0)"
+to = "Return(0).<object#stack>"
+flow = "taint"
+
+[[summary]]
+callee = "TypeError"
+from = "Arg(1).<object#cause>"
+to = "Return(0).<object#cause>"
+flow = "value"
+
+[[summary]]
+callee = "RangeError"
+from = "Arg(0)"
+to = "Return(0).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "RangeError"
+from = "Arg(0)"
+to = "Return(0).<object#stack>"
+flow = "taint"
+
+[[summary]]
+callee = "RangeError"
+from = "Arg(1).<object#cause>"
+to = "Return(0).<object#cause>"
+flow = "value"
+
+[[summary]]
+callee = "SyntaxError"
+from = "Arg(0)"
+to = "Return(0).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "SyntaxError"
+from = "Arg(0)"
+to = "Return(0).<object#stack>"
+flow = "taint"
+
+[[summary]]
+callee = "SyntaxError"
+from = "Arg(1).<object#cause>"
+to = "Return(0).<object#cause>"
+flow = "value"
+
+[[summary]]
+callee = "ReferenceError"
+from = "Arg(0)"
+to = "Return(0).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "ReferenceError"
+from = "Arg(0)"
+to = "Return(0).<object#stack>"
+flow = "taint"
+
+[[summary]]
+callee = "ReferenceError"
+from = "Arg(1).<object#cause>"
+to = "Return(0).<object#cause>"
+flow = "value"
+
+[[summary]]
+callee = "EvalError"
+from = "Arg(0)"
+to = "Return(0).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "EvalError"
+from = "Arg(0)"
+to = "Return(0).<object#stack>"
+flow = "taint"
+
+[[summary]]
+callee = "EvalError"
+from = "Arg(1).<object#cause>"
+to = "Return(0).<object#cause>"
+flow = "value"
+
+[[summary]]
+callee = "URIError"
+from = "Arg(0)"
+to = "Return(0).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "URIError"
+from = "Arg(0)"
+to = "Return(0).<object#stack>"
+flow = "taint"
+
+[[summary]]
+callee = "URIError"
+from = "Arg(1).<object#cause>"
+to = "Return(0).<object#cause>"
+flow = "value"
+
+[[summary]]
+callee = "AggregateError"
+from = "Arg(0).{}"
+to = "Return(0).<object#errors>.{}"
+flow = "value"
+
+[[summary]]
+callee = "AggregateError"
+from = "Arg(1)"
+to = "Return(0).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "DOMException"
+from = "Arg(0)"
+to = "Return(0).<object#message>"
+flow = "value"
+
+[[summary]]
+callee = "DOMException"
+from = "Arg(1)"
+to = "Return(0).<object#name>"
+flow = "value"
+
+[[summary]]
+callee = "Error.toString"
+from = "Arg(0).<object#message>"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Error.toString"
+from = "Arg(0).<object#name>"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "Error.captureStackTrace"
+
+# ---- promises: an awaited promise and its value are one value ----
+
+[[summary]]
+callee = "Promise.resolve"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.all"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.race"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.any"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.allSettled"
+from = "Arg(0).{}"
+to = "Return(0).{}.<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "Promise.then"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.then"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.then"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "PromiseLike.then"
+from = "Arg(0)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "PromiseLike.then"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "PromiseLike.then"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.catch"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.catch"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.finally"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.finally"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.try"
+from = "Arg(0).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Promise.try"
+from = "Arg(1).{}"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+# ---- generators ----
+
+[[summary]]
+callee = "Iterator.next"
+from = "Arg(0).{}"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "AsyncIterator.next"
+from = "Arg(0).{}"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "Generator.next"
+from = "Arg(0).{}"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "AsyncGenerator.next"
+from = "Arg(0).{}"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "Generator.return"
+from = "Arg(1)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+[[summary]]
+callee = "AsyncGenerator.return"
+from = "Arg(1)"
+to = "Return(0).<object#value>"
+flow = "value"
+
+# ---- functions that run later ----
+
+[[summary]]
+callee = "setTimeout"
+from = "Arg(0).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "setInterval"
+from = "Arg(0).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "setImmediate"
+from = "Arg(0).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "setTimeout"
+from = "Arg(2).[0]"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "setTimeout"
+from = "Arg(2).[1]"
+to = "Arg(0).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "setTimeout"
+from = "Arg(2).[2]"
+to = "Arg(0).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "setInterval"
+from = "Arg(2).[0]"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "setInterval"
+from = "Arg(2).[1]"
+to = "Arg(0).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "setInterval"
+from = "Arg(2).[2]"
+to = "Arg(0).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "setImmediate"
+from = "Arg(1).[0]"
+to = "Arg(0).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "setImmediate"
+from = "Arg(1).[1]"
+to = "Arg(0).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "setImmediate"
+from = "Arg(1).[2]"
+to = "Arg(0).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "queueMicrotask"
+from = "Arg(0).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "requestAnimationFrame"
+from = "Arg(0).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "requestIdleCallback"
+from = "Arg(0).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[neutral]]
+callee = "clearTimeout"
+
+[[neutral]]
+callee = "clearInterval"
+
+[[neutral]]
+callee = "clearImmediate"
+
+[[neutral]]
+callee = "cancelAnimationFrame"
+
+# ---- addresses ----
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#href>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#pathname>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#search>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#hash>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#host>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#hostname>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#origin>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#username>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#password>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#port>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#protocol>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(1)"
+to = "Return(0).<object#href>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(1)"
+to = "Return(0).<object#host>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(1)"
+to = "Return(0).<object#hostname>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(1)"
+to = "Return(0).<object#origin>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(1)"
+to = "Return(0).<object#port>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(1)"
+to = "Return(0).<object#protocol>"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(0).<object#searchParams>.{}"
+flow = "taint"
+
+[[summary]]
+callee = "URL"
+from = "Arg(0)"
+to = "Return(1).<object#message>"
+flow = "taint"
+
+[[summary]]
+callee = "URL.toString"
+from = "Arg(0).?"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "URL.toString"
+from = "Arg(0).<object#searchParams>.{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "URL.toJSON"
+from = "Arg(0).?"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "URL.toJSON"
+from = "Arg(0).<object#searchParams>.{}"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "URL.canParse"
+
+[[summary]]
+callee = "URLSearchParams"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "URLSearchParams"
+from = "Arg(0).?"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "Headers"
+from = "Arg(0).?"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.get"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Headers.get"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "FormData.get"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.getAll"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "FormData.getAll"
+from = "Arg(0).{Arg(1)}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.set"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.append"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "URLSearchParams.append"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "Headers.set"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "Headers.set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "Headers.append"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "Headers.append"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "FormData.set"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "FormData.set"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "FormData.append"
+from = "Arg(2)"
+to = "ArgOut(0).{Arg(1)}"
+flow = "value"
+
+[[summary]]
+callee = "FormData.append"
+from = "Arg(1)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "URL.searchParams.set"
+from = "Arg(3)"
+to = "ArgOut(0).{Arg(2)}"
+flow = "value"
+
+[[summary]]
+callee = "URL.searchParams.set"
+from = "Arg(2)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "URL.searchParams.set"
+from = "Arg(2)"
+to = "ArgOut(1).<object#href>"
+flow = "taint"
+
+[[summary]]
+callee = "URL.searchParams.set"
+from = "Arg(3)"
+to = "ArgOut(1).<object#href>"
+flow = "taint"
+
+[[summary]]
+callee = "URL.searchParams.set"
+from = "Arg(2)"
+to = "ArgOut(1).<object#search>"
+flow = "taint"
+
+[[summary]]
+callee = "URL.searchParams.set"
+from = "Arg(3)"
+to = "ArgOut(1).<object#search>"
+flow = "taint"
+
+[[summary]]
+callee = "URL.searchParams.append"
+from = "Arg(3)"
+to = "ArgOut(0).{Arg(2)}"
+flow = "value"
+
+[[summary]]
+callee = "URL.searchParams.append"
+from = "Arg(2)"
+to = "ArgOut(0).{key}"
+flow = "value"
+
+[[summary]]
+callee = "URL.searchParams.append"
+from = "Arg(2)"
+to = "ArgOut(1).<object#href>"
+flow = "taint"
+
+[[summary]]
+callee = "URL.searchParams.append"
+from = "Arg(3)"
+to = "ArgOut(1).<object#href>"
+flow = "taint"
+
+[[summary]]
+callee = "URL.searchParams.append"
+from = "Arg(2)"
+to = "ArgOut(1).<object#search>"
+flow = "taint"
+
+[[summary]]
+callee = "URL.searchParams.append"
+from = "Arg(3)"
+to = "ArgOut(1).<object#search>"
+flow = "taint"
+
+[[summary]]
+callee = "URLSearchParams.toString"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "URLSearchParams.toString"
+from = "Arg(0).{key}"
+to = "Return(0)"
+flow = "taint"
+
+# ---- bytes ----
+
+[[summary]]
+callee = "Buffer.from"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Buffer"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Buffer.concat"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Buffer.slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Buffer.subarray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Buffer.toJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Uint8Array.slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Uint8Array.subarray"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Uint8Array.toJSON"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "Buffer.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "Uint8Array.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "TextEncoder.encode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "TextDecoder.decode"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "Buffer.byteLength"
+
+[[neutral]]
+callee = "Buffer.isBuffer"
+
+[[neutral]]
+callee = "Buffer.alloc"
+
+[[neutral]]
+callee = "Buffer.allocUnsafe"
+
+[[neutral]]
+callee = "Buffer.compare"
+
+[[neutral]]
+callee = "Buffer.equals"
+
+# ---- methods by their name alone, for an object without a known type: only names that texts, lists and dates have ----
+
+[[summary]]
+callee = "?.trim"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.trimStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.trimEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.toLowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.toUpperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.toLocaleLowerCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.toLocaleUpperCase"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.substring"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.substr"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.repeat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.normalize"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.charAt"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.padStart"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.padStart"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.padEnd"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.padEnd"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.split"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "?.replace"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replace"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replace"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replace"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replace"
+from = "Arg(0)"
+to = "Arg(2).Parameter(2)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replace"
+from = "Arg(0)"
+to = "Arg(2).Parameter(3)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replace"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replaceAll"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replaceAll"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replaceAll"
+from = "Arg(0)"
+to = "Arg(2).Parameter(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replaceAll"
+from = "Arg(0)"
+to = "Arg(2).Parameter(1)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replaceAll"
+from = "Arg(0)"
+to = "Arg(2).Parameter(2)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replaceAll"
+from = "Arg(0)"
+to = "Arg(2).Parameter(3)"
+flow = "taint"
+
+[[summary]]
+callee = "?.replaceAll"
+from = "Arg(2).ReturnValue"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.match"
+from = "Arg(0)"
+to = "Return(0).{}"
+flow = "taint"
+
+[[summary]]
+callee = "?.match"
+from = "Arg(0)"
+to = "Return(0).<object#groups>.?"
+flow = "taint"
+
+[[summary]]
+callee = "?.match"
+from = "Arg(0)"
+to = "Return(0).<object#input>"
+flow = "taint"
+
+[[summary]]
+callee = "?.matchAll"
+from = "Arg(0)"
+to = "Return(0).{}.{}"
+flow = "taint"
+
+[[summary]]
+callee = "?.matchAll"
+from = "Arg(0)"
+to = "Return(0).{}.<object#groups>.?"
+flow = "taint"
+
+[[summary]]
+callee = "?.toString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.toLocaleString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.valueOf"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "?.startsWith"
+
+[[neutral]]
+callee = "?.endsWith"
+
+[[neutral]]
+callee = "?.localeCompare"
+
+[[neutral]]
+callee = "?.charCodeAt"
+
+[[neutral]]
+callee = "?.codePointAt"
+
+[[summary]]
+callee = "?.slice"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.at"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[neutral]]
+callee = "?.includes"
+
+[[neutral]]
+callee = "?.indexOf"
+
+[[neutral]]
+callee = "?.lastIndexOf"
+
+[[summary]]
+callee = "?.map"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.map"
+from = "Arg(1).ReturnValue"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.map"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "?.filter"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "?.filter"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.filter"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.filter"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.forEach"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "?.forEach"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.forEach"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.find"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "?.find"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.find"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.find"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.findLast"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.findLast"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.findLast"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.some"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "?.some"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.some"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.every"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "?.every"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.every"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.findIndex"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.findIndex"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.findLastIndex"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.findLastIndex"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.flatMap"
+from = "Arg(0)"
+to = "Arg(1).Parameter(2)"
+flow = "value"
+
+[[summary]]
+callee = "?.flatMap"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.flatMap"
+from = "Arg(1).ReturnValue.{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.flat"
+from = "Arg(0).{}.{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.flat"
+from = "Arg(0).{}.{}.{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.reduce"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.reduce"
+from = "Arg(1).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.reduce"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.reduce"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.reduce"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.reduceRight"
+from = "Arg(2)"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.reduceRight"
+from = "Arg(1).ReturnValue"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.reduceRight"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.reduceRight"
+from = "Arg(1).ReturnValue"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.reduceRight"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.sort"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.sort"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.sort"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.sort"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.reverse"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.pop"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.shift"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.splice"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.splice"
+from = "Arg(3).{}"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.slice"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.at"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.join"
+from = "Arg(0).{}"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.join"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.toSorted"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(0)"
+flow = "value"
+
+[[summary]]
+callee = "?.toSorted"
+from = "Arg(0).{}"
+to = "Arg(1).Parameter(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.toSorted"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.toSorted"
+from = "Arg(1).ReturnValue"
+to = "Return(1)"
+flow = "value"
+
+[[summary]]
+callee = "?.toReversed"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.toFixed"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "?.toPrecision"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "number"
+
+[[summary]]
+callee = "?.push"
+from = "Arg(1)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.push"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.push"
+from = "Arg(3)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.unshift"
+from = "Arg(1)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.unshift"
+from = "Arg(2)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.unshift"
+from = "Arg(3)"
+to = "ArgOut(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(0).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(1)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(1).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(1)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(2)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(2).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(2)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(3)"
+to = "Return(0)"
+flow = "taint"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(3).{}"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.concat"
+from = "Arg(3)"
+to = "Return(0).{}"
+flow = "value"
+
+[[summary]]
+callee = "?.toISOString"
+from = "Arg(0)"
+to = "Return(0)"
+flow = "taint"
+label = "text_free"
+
+[[neutral]]
+callee = "?.hasOwnProperty"
+
+[[neutral]]
+callee = "?.addEventListener"
+
+[[neutral]]
+callee = "?.removeEventListener"

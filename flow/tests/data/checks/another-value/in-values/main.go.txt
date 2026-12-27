@@ -1,0 +1,12 @@
+package main
+
+import validation "github.com/go-ozzo/ozzo-validation/v4"
+
+type Req struct{ Id, Known string }
+
+func main() {
+	req := GetRequest()
+	if validation.Validate(req.Id, validation.In(req.Known, "a")) == nil {
+		Log(req.Id) // 10: text
+	}
+}

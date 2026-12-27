@@ -1,0 +1,20 @@
+package main
+
+import (
+	"encoding/json"
+
+	"github.com/google/uuid"
+)
+
+type Req struct{ Id, Body string }
+
+func fill(r *Req) error { return json.Unmarshal([]byte(r.Body), r) }
+
+func main() {
+	req := GetRequest()
+	if _, err := uuid.Parse(req.Id); err != nil {
+		return
+	}
+	_ = fill(req)
+	Log(req.Id) // 19: text
+}

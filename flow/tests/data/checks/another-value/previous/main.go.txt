@@ -1,0 +1,16 @@
+package main
+
+import "github.com/google/uuid"
+
+type Item struct{ Id string }
+type Req struct{ List []*Item }
+
+func main() {
+	var last *Item
+	for _, it := range GetRequest().List {
+		if _, err := uuid.Parse(it.Id); err == nil && last != nil {
+			Log(last.Id) // 12: text
+		}
+		last = it
+	}
+}

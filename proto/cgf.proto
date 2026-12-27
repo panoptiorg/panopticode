@@ -3,7 +3,7 @@ syntax = "proto3";
 // CGF — Code Graph Facts. The language-neutral contract between the frontends
 // (extraction, Go and TypeScript) and the Rust core (taint summaries). One
 // CgfPackage is emitted per Go package or TypeScript directory. See
-// docs/cgf.md. Boolean-taint MVP; additive-only schema.
+// docs/cgf.md. Boolean taint; additive-only schema.
 package panopticode.cgf;
 
 option go_package = "github.com/panoptiorg/panoptife-go/internal/cgfpb;cgfpb";
@@ -172,7 +172,7 @@ message FlowVertex {
   // human names for field_path elements (index-aligned; reporting only —
   // identity is field_path: proto field number when tagged, else struct index)
   repeated string field_names = 9;
-  // human name of the heap cell `sym` addresses, e.g. "epool.Pool.incoming".
+  // human name of the heap cell `sym` addresses, e.g. "pool.Pool.incoming".
   // Reporting only — witness renders it as the route hop that crosses the cell,
   // so a heap-mediated chain still opens against source.
   string sym_name = 10;
@@ -181,7 +181,7 @@ message FlowVertex {
   // (the core's filter is then inert). Emitted only under --heap-slots
   // --heap-iface-narrow.
   //   IN_GLOBAL:  the CONCRETE type the reader asserts the cell's value to
-  //               (`event.EventSrc.(domain.SBPParam)`). The vertex sits on the
+  //               (`event.Payload.(domain.Param)`). The vertex sits on the
   //               *ssa.TypeAssert result, not on the load, so a raw use of the
   //               same field in the same function keeps its unconstrained slot.
   //   OUT_FIELD:  the CONCRETE type this write stores into the interface field

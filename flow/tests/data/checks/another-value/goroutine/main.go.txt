@@ -1,0 +1,25 @@
+package main
+
+import "github.com/google/uuid"
+
+type Req struct{ Id, Note string }
+
+var req = GetRequest()
+var in, out = make(chan bool), make(chan bool)
+
+func init() {
+	go func() {
+		<-in
+		req.Id = req.Note
+		out <- true
+	}()
+}
+
+func main() {
+	if _, err := uuid.Parse(req.Id); err != nil {
+		return
+	}
+	in <- true
+	<-out
+	Log(req.Id) // 24: text
+}

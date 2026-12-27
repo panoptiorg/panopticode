@@ -1,0 +1,19 @@
+package main
+
+import (
+	"slices"
+
+	"github.com/google/uuid"
+)
+
+type Item struct{ Id string }
+type Req struct{ List []Item }
+
+func main() {
+	list := GetRequest().List
+	if _, err := uuid.Parse(list[0].Id); err != nil {
+		return
+	}
+	slices.Reverse(list)
+	Log(list[0].Id) // 18: text
+}
