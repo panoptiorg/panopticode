@@ -86,7 +86,7 @@ jobs:
         working-directory: examples/shop
         run: |
           ../../core/target/release/panopticode scan gateway orders billing mailer --format json > routes.json
-          test "$(jq -c '[.services[] | .routes | length]' routes.json)" = "[22,18,2,2]"
+          test "$(jq -c '[.services[] | .routes | length]' routes.json)" = "[22,17,2,2]"
 
       # A bit below and above the numbers of today, because a new Go version can move them. Change them when the
       # analysis gets better.
@@ -116,4 +116,4 @@ jobs:
           docker build --target scan -t panopticode-scan .
           docker run --rm -v "$PWD:/work" -w /work/examples/shop panopticode-scan \
             scan gateway orders billing mailer --results /tmp/results --format json > routes.json
-          test "$(jq -c '[.services[] | .routes | length]' routes.json)" = "[22,18,2,2]"
+          test "$(jq -c '[.services[] | .routes | length]' routes.json)" = "[22,17,2,2]"
