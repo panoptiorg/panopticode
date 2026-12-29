@@ -535,6 +535,9 @@ impl Work<'_> {
         let done = tool::output(&mut join, &self.temp, None)?;
         if !done.ok() {
             let why = done.errors.trim();
+            if why.is_empty() {
+                bail!("the program that joins the services {}", done.exit);
+            }
             bail!("{}", why.strip_prefix("Error: ").unwrap_or(why));
         }
         Links::read(&folder, self.name)
@@ -1210,7 +1213,7 @@ pub fn run(a: &ScanArgs) -> Result<i32> {
     let services = services::name_all(&a.folders, a.name.as_deref(), a.how.language)?;
     let languages = services.iter().map(|s| s.language);
     let mut scanner = Scanner::new(&a.at.results, &a.how, languages, a.jobs)?;
-    if services.len() == 1 {
+    if services.len() == 1 || a.join_later {
         // its links are made while it is scanned; the links of many services are made for all together, round by round
         scanner = scanner.joined_with(&a.at.results)?;
     }

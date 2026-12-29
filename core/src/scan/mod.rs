@@ -139,8 +139,8 @@ pub struct ScanArgs {
     /// Services that are scanned at the same time
     #[arg(long, value_name = "N", default_value_t = 1)]
     pub jobs: usize,
-    /// Do not join the other services again after the scan. For many commands with one results folder: run `links`
-    /// after all of them
+    /// Join each scanned service only with the results that are there, and do not join the other services again. For
+    /// many commands with one results folder: run `links` after all of them
     #[arg(long)]
     pub join_later: bool,
     #[command(flatten)]

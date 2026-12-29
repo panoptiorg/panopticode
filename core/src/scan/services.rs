@@ -20,8 +20,8 @@ pub struct Code {
 }
 
 /// Scans the services and joins them with each other and with the results that exist, until the links do not change any
-/// more. With `--join-later`, each service is scanned once, and nothing is joined after it. Gives the outcomes in the
-/// order of the folders.
+/// more. With `--join-later`, each service is scanned once and joined with the results that are there. Gives the
+/// outcomes in the order of the folders.
 pub fn scan(scanner: &Scanner, services: &[Code], a: &ScanArgs) -> Result<Vec<Outcome>> {
     let results = &a.at.results;
     let mut ends = BTreeMap::new();

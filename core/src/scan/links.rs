@@ -41,7 +41,9 @@ const RECEIVED: &str = ".<google.golang.org/grpc.ClientStream#Recv>";
 
 pub fn run(a: &LinksArgs) -> Result<i32> {
     if let (Some(name), Some(methods), Some(into)) = (&a.service, &a.methods, &a.into) {
-        for_service(&a.at.results, name, read_methods(methods)?, into)?;
+        // the file can be the one of a version that `diff` keeps: a new scan does not write it again
+        let own = read_methods(methods, "Remove it and scan again")?;
+        for_service(&a.at.results, name, own, into)?;
         return Ok(0);
     }
     let done = refresh(&a.at.results)?;
@@ -298,7 +300,7 @@ impl World {
         };
         let read = |name: String| -> Result<(String, Methods, Option<Answers>)> {
             let folder = results.join(&name);
-            let methods = read_methods(&folder.join("methods.json"))?;
+            let methods = read_methods(&folder.join("methods.json"), "Scan the service again")?;
             let table = folder.join("answers.json.gz");
             let answers = table.is_file().then(|| read_answers(&table)).transpose()?;
             Ok((name, methods, answers))
@@ -522,8 +524,8 @@ fn grpc_method(call: &Call) -> Option<String> {
 
 type AnswerRows = BTreeMap<(String, String, &'static str), (bool, BTreeSet<String>)>;
 
-fn read_methods(file: &Path) -> Result<Methods> {
-    let again = || format!("cannot read {}. Scan the service again", file.display());
+fn read_methods(file: &Path, advice: &str) -> Result<Methods> {
+    let again = || format!("cannot read {}. {advice}", file.display());
     let bytes = std::fs::read(file).with_context(again)?;
     serde_json::from_slice(&bytes).with_context(again)
 }

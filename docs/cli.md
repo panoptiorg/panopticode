@@ -84,7 +84,7 @@ it starts.
 |---|---|---|
 | `--name <NAME>` | folder name | name of the service (only with one folder) |
 | `--jobs <N>` | 1 | services that are scanned at the same time |
-| `--join-later` | off | do not join the other services again after the scan. For many commands with one results folder: run [`links`](#links) after all of them |
+| `--join-later` | off | join each scanned service only with the results that are there, and do not join the other services again. For many commands with one results folder: run [`links`](#links) after all of them |
 | `--results <DIR>` | `panopti-results` | the results folder |
 | `--language <go\|typescript>` | by the files of the folder | language of the services, for a folder with the files of both languages |
 | `--go-frontend <PROGRAM>` | `pc-fe` | the frontend for Go |
