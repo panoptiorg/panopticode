@@ -7,7 +7,7 @@ name: release
 #   2. Merging that PR tags vX.Y.Z and publishes the GitHub Release; the build
 #      job below then attaches the artifacts to it.
 # A PR that edits this file runs the build job as a dry run: the artifacts are
-# kept on the workflow run and nothing is published.
+# kept on the workflow run and nothing is published. (test build)
 on:
   push:
     branches: [main]
