@@ -24,6 +24,7 @@ use super::wires::fields_on;
 use super::{service, LinksArgs, LINKS};
 use anyhow::{Context, Result};
 use flate2::read::MultiGzDecoder;
+use rayon::prelude::*;
 use regex::Regex;
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -39,6 +40,10 @@ const STEPS: usize = 4;
 const RECEIVED: &str = ".<google.golang.org/grpc.ClientStream#Recv>";
 
 pub fn run(a: &LinksArgs) -> Result<i32> {
+    if let (Some(name), Some(methods), Some(into)) = (&a.service, &a.methods, &a.into) {
+        for_service(&a.at.results, name, read_methods(methods)?, into)?;
+        return Ok(0);
+    }
     let done = refresh(&a.at.results)?;
     let mut text = format!("{} services in {}\n", done.services, a.at.results.display());
     for (kind, count) in Kind::ALL.iter().zip(&done.counts) {
@@ -77,11 +82,13 @@ pub fn update(results: &Path) -> Result<BTreeSet<String>> {
 /// Writes into the folder `links` the links of one version of the service `name`, whose methods are `methods`,
 /// against the results of the other services. The rows name packages of the service, so the rows of another version
 /// can miss calls: a change can move a package.
-pub fn for_service(results: &Path, name: &str, methods: &Methods, links: &Path) -> Result<()> {
+fn for_service(results: &Path, name: &str, methods: Methods, links: &Path) -> Result<()> {
     let mut world = World::load(results)?;
-    world.replace(name, methods.clone());
+    world.replace(name, methods);
     name_the_calls(&mut world.services);
-    for (kind, text) in Kind::ALL.iter().zip(world.links_of(name, &world.servers())) {
+    let servers = world.servers();
+    let files = Index::new(&world, &servers).links_of(name);
+    for (kind, text) in Kind::ALL.iter().zip(files) {
         write_if_changed(&links.join(kind.folder()), name, &text.text)?;
     }
     Ok(())
@@ -164,22 +171,12 @@ fn refresh(results: &Path) -> Result<Done> {
     let mut world = World::load(results)?;
     name_the_calls(&mut world.services);
     let servers = world.servers();
+    let index = Index::new(&world, &servers);
     let links = results.join(LINKS);
-    let mut done = Done {
-        services: world.services.len(),
-        counts: Default::default(),
-        changed: BTreeSet::new(),
-    };
-    for (name, _) in &world.services {
+    let write = |(name, _): &(String, Methods)| -> Result<([Count; 3], bool)> {
+        let files = index.links_of(name);
         let mut new = false;
-        for ((kind, file), count) in Kind::ALL
-            .iter()
-            .zip(world.links_of(name, &servers))
-            .zip(&mut done.counts)
-        {
-            count.services += usize::from(!file.text.is_empty());
-            count.calls += file.calls;
-            count.fields += file.fields;
+        for (kind, file) in Kind::ALL.iter().zip(&files) {
             new |= write_if_changed(&links.join(kind.folder()), name, &file.text)?;
         }
         let changed = match service::used_links(results, name) {
@@ -188,6 +185,29 @@ fn refresh(results: &Path) -> Result<Done> {
             // a service without a result fails with the same links again
             None => new,
         };
+        let count = |file: RuleFile| Count {
+            services: usize::from(!file.text.is_empty()),
+            calls: file.calls,
+            fields: file.fields,
+        };
+        Ok((files.map(count), changed))
+    };
+    let written: Vec<_> = world
+        .services
+        .par_iter()
+        .map(write)
+        .collect::<Result<_>>()?;
+    let mut done = Done {
+        services: world.services.len(),
+        counts: Default::default(),
+        changed: BTreeSet::new(),
+    };
+    for ((name, _), (counts, changed)) in world.services.iter().zip(written) {
+        for (sum, count) in done.counts.iter_mut().zip(counts) {
+            sum.services += count.services;
+            sum.calls += count.calls;
+            sum.fields += count.fields;
+        }
         if changed {
             done.changed.insert(name.clone());
         }
@@ -276,15 +296,17 @@ impl World {
             services: Vec::new(),
             answers: HashMap::new(),
         };
-        for name in names {
+        let read = |name: String| -> Result<(String, Methods, Option<Answers>)> {
             let folder = results.join(&name);
-            let file = folder.join("methods.json");
-            let again = || format!("cannot read {}. Scan the service again", file.display());
-            let bytes = std::fs::read(&file).with_context(again)?;
-            let methods: Methods = serde_json::from_slice(&bytes).with_context(again)?;
+            let methods = read_methods(&folder.join("methods.json"))?;
             let table = folder.join("answers.json.gz");
-            if table.is_file() {
-                world.answers.insert(name.clone(), read_answers(&table)?);
+            let answers = table.is_file().then(|| read_answers(&table)).transpose()?;
+            Ok((name, methods, answers))
+        };
+        let all: Vec<_> = names.into_par_iter().map(read).collect::<Result<_>>()?;
+        for (name, methods, answers) in all {
+            if let Some(answers) = answers {
+                world.answers.insert(name.clone(), answers);
             }
             world.services.push((name, methods));
         }
@@ -298,13 +320,6 @@ impl World {
         }
     }
 
-    fn get(&self, name: &str) -> Option<&Methods> {
-        self.services
-            .iter()
-            .find(|(n, _)| n == name)
-            .map(|(_, m)| m)
-    }
-
     fn servers(&self) -> Servers {
         let mut out = Servers::new();
         for (name, methods) in &self.services {
@@ -316,38 +331,57 @@ impl World {
         }
         out
     }
+}
+
+/// What the links of each service need of all the others. It is the same for all services, and it takes longer to make
+/// than the links of one service.
+struct Index<'w> {
+    servers: &'w Servers,
+    joins: Joins<'w>,
+    world: joins::World<'w>,
+    /// Contract key -> the services with an answer table for it
+    tables: HashMap<&'w str, BTreeSet<&'w str>>,
+}
+
+impl<'w> Index<'w> {
+    fn new(world: &'w World, servers: &'w Servers) -> Index<'w> {
+        let mut tables: HashMap<&str, BTreeSet<&str>> = HashMap::new();
+        for (service, answers) in &world.answers {
+            for key in answers.keys() {
+                tables.entry(key).or_default().insert(service);
+            }
+        }
+        let services = world.services.iter();
+        Index {
+            servers,
+            joins: Joins::new(servers),
+            world: joins::World {
+                methods: services.map(|(name, m)| (name.as_str(), m)).collect(),
+                answers: &world.answers,
+            },
+            tables,
+        }
+    }
 
     /// The three rule files of one service, in the order of `Kind::ALL`.
-    fn links_of(&self, name: &str, servers: &Servers) -> [RuleFile; 3] {
-        let Some(methods) = self.get(name) else {
+    fn links_of(&self, name: &str) -> [RuleFile; 3] {
+        let Some(methods) = self.world.methods.get(name).copied() else {
             return Default::default();
         };
         let mut files = [
-            request_rules(name, methods, servers, false),
-            request_rules(name, methods, servers, true),
+            request_rules(name, methods, self.servers, false),
+            request_rules(name, methods, self.servers, true),
             self.answer_rules(name, methods),
         ];
-        let services = self.services.iter();
-        let world = joins::World {
-            methods: services.map(|(name, m)| (name.as_str(), m)).collect(),
-            answers: &self.answers,
-        };
-        let joins = Joins::new(servers);
         let [calls, _, answers] = &mut files;
-        joins.requests(name, methods, &world, calls);
-        joins.answers(name, methods, &world, answers);
+        self.joins.requests(name, methods, &self.world, calls);
+        self.joins.answers(name, methods, &self.world, answers);
         files
     }
 
     /// The rows "field of the request -> field of the answer" for the calls of the service. A server without a table
     /// keeps the guess of the engine.
     fn answer_rules(&self, name: &str, p: &Methods) -> RuleFile {
-        let mut tables: HashMap<&str, BTreeSet<&str>> = HashMap::new();
-        for (service, answers) in &self.answers {
-            for key in answers.keys() {
-                tables.entry(key).or_default().insert(service);
-            }
-        }
         let mut file = RuleFile::default();
         let mut blocks = Vec::new();
         let mut seen = HashSet::new();
@@ -360,7 +394,8 @@ impl World {
                 continue;
             }
             let key = contract::key(&contract);
-            let others: Vec<&str> = tables
+            let others: Vec<&str> = self
+                .tables
                 .get(key.as_str())
                 .into_iter()
                 .flatten()
@@ -409,7 +444,10 @@ impl World {
         let (in_paths, out_paths) = (paths(request), paths(response));
         let mut rows = AnswerRows::new();
         for &server in servers {
-            let (Some(served), Some(table)) = (self.get(server), self.answers.get(server)) else {
+            let world = &self.world;
+            let (Some(&served), Some(table)) =
+                (world.methods.get(server), world.answers.get(server))
+            else {
                 continue;
             };
             for a in table.get(key).into_iter().flatten() {
@@ -483,6 +521,12 @@ fn grpc_method(call: &Call) -> Option<String> {
 }
 
 type AnswerRows = BTreeMap<(String, String, &'static str), (bool, BTreeSet<String>)>;
+
+fn read_methods(file: &Path) -> Result<Methods> {
+    let again = || format!("cannot read {}. Scan the service again", file.display());
+    let bytes = std::fs::read(file).with_context(again)?;
+    serde_json::from_slice(&bytes).with_context(again)
+}
 
 fn read_answers(file: &Path) -> Result<Answers> {
     let again = || format!("cannot read {}. Scan the service again", file.display());

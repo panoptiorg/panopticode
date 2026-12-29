@@ -20,14 +20,14 @@ pub struct Code {
 }
 
 /// Scans the services and joins them with each other and with the results that exist, until the links do not change any
-/// more. Gives the outcomes in the order of the folders.
+/// more. With `--join-later`, each service is scanned once, and nothing is joined after it. Gives the outcomes in the
+/// order of the folders.
 pub fn scan(scanner: &Scanner, services: &[Code], a: &ScanArgs) -> Result<Vec<Outcome>> {
     let results = &a.at.results;
     let mut ends = BTreeMap::new();
-    if services
-        .iter()
-        .any(|s| service::last_note(results, &s.name).is_some())
-    {
+    let has_result = |s: &Code| service::last_note(results, &s.name).is_some();
+    // the scan of one service makes its own links
+    if services.len() > 1 && !a.join_later && services.iter().any(has_result) {
         // the links of the last results are a better start than none
         update_links(results)?;
     }
@@ -39,6 +39,9 @@ pub fn scan(scanner: &Scanner, services: &[Code], a: &ScanArgs) -> Result<Vec<Ou
     let mut changed = BTreeSet::new();
     for number in 1..=MOST_ROUNDS {
         ends.extend(round(scanner, results, &todo, a.jobs));
+        if a.join_later {
+            break;
+        }
         changed = update_links(results)?;
         // a service without a result would fail again
         todo = services

@@ -82,6 +82,10 @@ Each job scans one service. All jobs use the **same results folder**, for
 example on a shared disk. A job reads the results of the other services there,
 so a copy of `.links` alone is not sufficient.
 
+With `--join-later`, a job joins only its own service. Without it, each job also
+joins all the other services again after its scan, and with hundreds of services
+this can take longer than the scan.
+
 After a round of jobs, run `panopticode links` in one place. It prints the
 services that must be scanned again. This script does the rounds. Replace `job`
 with the command of your job runner:
@@ -91,7 +95,7 @@ with the command of your job runner:
 # usage: scan-all.sh <results folder> <service folder>...
 set -eu
 results=$1; shift
-job() { panopticode scan "$1" --results "$results"; }   # your job runner goes here
+job() { panopticode scan "$1" --results "$results" --join-later; }   # your job runner goes here
 todo="$*"
 for round in 1 2 3 4; do
   for folder in $todo; do job "$folder" & done

@@ -5,7 +5,6 @@
 
 use super::ask::count;
 use super::language::{self, Language, Run};
-use super::methods::Methods;
 use super::print::FailOn;
 use super::results::{self, with_package, ScanNote};
 use super::rules::{self, Links, RuleFile};
@@ -519,13 +518,25 @@ impl Work<'_> {
         if !self.old.as_ref().is_some_and(same) || !methods.is_file() {
             return Ok(Links::default());
         }
-        self.links_to(others, &read_methods(&methods)?)
+        self.links_to(others, &methods)
     }
 
-    /// The links of code with these methods to the services in the folder `others`.
-    fn links_to(&self, others: &Path, found: &Methods) -> Result<Links> {
+    /// The links of code with the methods in this file to the services in the folder `others`.
+    ///
+    /// The results of many services need a lot of memory, and a program keeps the memory that it had once. So another
+    /// program makes the links, and the engine that runs next can have this memory.
+    fn links_to(&self, others: &Path, methods: &Path) -> Result<Links> {
         let folder = self.temp.path().join("links");
-        links::for_service(others, self.name, found, &folder)?;
+        let mut join = tool::command(&self.scanner.engine, ["links"]);
+        join.arg("--results").arg(others);
+        join.arg(format!("--service={}", self.name));
+        join.arg("--methods").arg(methods);
+        join.arg("--into").arg(&folder);
+        let done = tool::output(&mut join, &self.temp, None)?;
+        if !done.ok() {
+            let why = done.errors.trim();
+            bail!("{}", why.strip_prefix("Error: ").unwrap_or(why));
+        }
         Links::read(&folder, self.name)
     }
 
@@ -661,9 +672,10 @@ impl Work<'_> {
         self.run_frontend(&facts)?;
         let found =
             methods::read(self.name, &facts).context("cannot read the facts of the frontend")?;
-        write_json(&new.join(METHODS), &found)?;
+        let file = new.join(METHODS);
+        write_json(&file, &found)?;
         if let Some(others) = &self.scanner.others {
-            self.links = self.links_to(others, &found)?;
+            self.links = self.links_to(others, &file)?;
             if !self.note.key.is_empty() {
                 self.note.key = self.key()?;
             }
@@ -994,12 +1006,6 @@ fn last_lines(log: &Path, most: usize) -> String {
     }
     let last = lines[lines.len().saturating_sub(most)..].join("\n");
     format!("The last lines of {}:\n{last}", log.display())
-}
-
-fn read_methods(file: &Path) -> Result<Methods> {
-    let text = fs::read(file).with_context(|| format!("cannot read {}", file.display()))?;
-    serde_json::from_slice(&text)
-        .with_context(|| format!("cannot read {}. Remove it and scan again", file.display()))
 }
 
 /// The note of the last result.
