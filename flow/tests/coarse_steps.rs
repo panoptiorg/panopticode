@@ -159,7 +159,10 @@ fn solve_with_work(work: u64, loose: bool, name: &str) -> (Vec<Vec<String>>, u64
     s.limits.paths_per_pair = 4096;
     s.limits.rows_per_function = 65536;
     s.limits.facts_per_static = 1_000_000;
-    s.limits.work_per_solve = work;
+    match loose {
+        true => s.limits.work_per_solve = work,
+        false => s.limits.work_per_group = work,
+    }
     s.coarse_steps = true;
     s.solve_all();
     let found = s.findings();
@@ -172,14 +175,15 @@ fn solve_with_work(work: u64, loose: bool, name: &str) -> (Vec<Vec<String>>, u64
 }
 
 /// The work alone never takes the body of a function away: the last step has
-/// no bound for it. A Go program has no such bound at all.
+/// no bound for it. A Go program has another bound, and the same steps.
 #[test]
 fn a_solve_with_too_much_work_gets_smaller_limits() {
-    let (found, coarse, defaulted) = solve_with_work(1, true, "big");
-    assert_eq!((coarse, defaulted, found.len()), (1, 0, 1), "{found:?}");
     let exact = (vec![Vec::<String>::new()], 0, 0);
-    assert_eq!(solve_with_work(0, true, "big"), exact, "no bound");
-    assert_eq!(solve_with_work(1, false, "big"), exact, "a Go program");
+    for loose in [true, false] {
+        let (found, coarse, defaulted) = solve_with_work(1, loose, "big");
+        assert_eq!((coarse, defaulted, found.len()), (1, 0, 1), "{found:?}");
+        assert_eq!(solve_with_work(0, loose, "big"), exact, "no bound");
+    }
 }
 
 /// A function of an installed package has smaller limits from the start: here

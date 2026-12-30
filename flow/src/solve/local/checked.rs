@@ -1673,9 +1673,19 @@ impl<'a, W: Weight> Local<'a, W> {
         if !self.knows_checks() || !matches!(key.out_port, Port::Node(_)) {
             return;
         }
-        let old = known.then(|| self.called_by(key));
-        let new = old.map_or(self.data, |old| old.join(self.data));
-        if self.called.insert(*key, new) != Some(new) && known {
+        let data = self.data;
+        let changed = match self.called.get_mut(key) {
+            Some(old) => {
+                let new = if known { old.join(data) } else { data };
+                std::mem::replace(old, new) != new
+            }
+            None => {
+                let new = if known { Since::ANY } else { data };
+                self.called.insert(*key, new);
+                true
+            }
+        };
+        if changed && known {
             self.push(Work::Fact(*key), cost);
         }
     }

@@ -32,7 +32,7 @@ pub(super) use library::{with_function_values, LibraryWrites};
 pub(super) use objects::{inline_fields, Inline};
 use objects::{Hold, Objects, Write};
 pub(super) use overwrites::{renewed, Renewed};
-use overwrites::{Overwrites, Since};
+use overwrites::{Asked, Overwrites, Since};
 pub(super) use sinks_at_call::ReportedClasses;
 pub(crate) use structs::package_of;
 use structs::Inside;
@@ -155,7 +155,12 @@ struct CalleeRows<W> {
     /// (a catalog row says so). In the rows of a body only the result of the
     /// call is the proof.
     given_is_called: bool,
+    /// The known answers of `from`. Many facts at a node have the same path.
+    taken: std::cell::RefCell<HashMap<(Port, Path), Taken, Fast>>,
 }
+
+/// Rows of a callee: the place of each one, and the number of its input path.
+type Taken = Rc<[(u32, u32)]>;
 
 /// The rows of a callee that start at one port, in their order, each with the
 /// number of its input path in `paths`.
@@ -212,6 +217,7 @@ impl<W: Weight> CalleeRows<W> {
             calls: BTreeMap::new(),
             open: BTreeMap::new(),
             given_is_called,
+            taken: Default::default(),
         };
         for (i, r) in rows.iter().enumerate() {
             out.note(i as u32, r);
@@ -221,6 +227,7 @@ impl<W: Weight> CalleeRows<W> {
     }
 
     fn note(&mut self, i: u32, r: &Row<W>) {
+        self.taken.get_mut().clear();
         let from = self.from.entry(r.in_port).or_default();
         let next = from.paths.len() as u32;
         let path = *from.known.entry(r.in_path).or_insert(next);
@@ -282,8 +289,12 @@ impl<W: Weight> CalleeRows<W> {
     }
 
     /// The rows that start at the port and can take a value that sits at
-    /// `path` below it. The other rows start at another part of the object.
-    fn from(&self, port: Port, path: Path) -> impl Iterator<Item = &Row<W>> {
+    /// `path` below it, each with the number of its input path. The other rows
+    /// start at another part of the object.
+    fn from(&self, port: Port, path: Path) -> Taken {
+        if let Some(known) = self.taken.borrow().get(&(port, path)) {
+            return Rc::clone(known);
+        }
         let from = self.from.get(&port);
         let takes: Vec<bool> = from
             .into_iter()
@@ -291,8 +302,11 @@ impl<W: Weight> CalleeRows<W> {
             .map(|p| p.meets(path))
             .collect();
         let rows = from.into_iter().flat_map(|s| &s.rows);
-        rows.filter(move |(_, p)| takes[*p as usize])
-            .map(|(i, _)| &self.rows[*i as usize])
+        let out: Taken = rows.filter(|(_, p)| takes[*p as usize]).copied().collect();
+        self.taken
+            .borrow_mut()
+            .insert((port, path), Rc::clone(&out));
+        out
     }
 
     /// The rows that start or end at an open call under the port.
@@ -558,6 +572,8 @@ pub(super) struct Local<'a, W: Weight> {
     /// Since when the data of a fact is at its node, when it is not since the
     /// node has its object. Empty for a function that overwrites nothing.
     since: HashMap<RowKey, Since, Fast>,
+    /// How often `since` changed. See `Asked`.
+    since_changes: u64,
     /// For the facts whose output path leaves out places, by the key with the
     /// whole path: the last such path (see `join_left_out`).
     left_out: HashMap<RowKey, Path, Fast>,
@@ -783,6 +799,11 @@ pub(super) struct Local<'a, W: Weight> {
     /// origins (an implicit conversion to an interface holds the value that
     /// was copied into it). Built when the first type barrier asks.
     value_classes: Option<Vec<Vec<TypeClass>>>,
+    /// The known answers of `node_barrier_stamp`, two for each node, each with
+    /// the type that it was given for.
+    stamps: Vec<Option<(u32, Option<Labels>)>>,
+    /// The last answer of `call_moment`, with its site.
+    last_call: std::cell::Cell<Option<(u32, Option<Moment>)>>,
     /// Per-function counters for the progress line, reset at the start of
     /// each solve: the openings this solve made, reused, and defaulted, and
     /// the instances it made.
@@ -923,7 +944,7 @@ impl<'p, W: Weight> Solver<'p, W> {
             self.writes_bound[i] = room;
             self.limits.object_facts = room;
             let (summary, ft, crossed, _, _, memory_stopped) = self.solve_once(f, rounds, false);
-            if !crossed && !memory_stopped {
+            if (!crossed && !memory_stopped) || self.is_stopped {
                 self.fn_times.push(ft);
                 return summary;
             }
@@ -956,6 +977,10 @@ impl<'p, W: Weight> Solver<'p, W> {
         let without0 = self.bound_state[at] == 1;
         let (summary, ft, crossed, wall_ns, facts_crossing, memory_stopped) =
             self.solve_once(f, rounds, without0);
+        if self.is_stopped {
+            self.fn_times.push(ft);
+            return summary;
+        }
         if memory_stopped {
             // The same path as the solve bound: the summary is the bodyless
             // default of the function with the `SolveBound` guess, the
@@ -1012,7 +1037,7 @@ impl<'p, W: Weight> Solver<'p, W> {
         let (summary2, mut ft2, crossed2, _, _, _) = self.solve_once(f, rounds, true);
         ft2.fn_facts_crossing = facts_crossing;
         ft2.fn_wall_ns_first = wall_ns;
-        if crossed2 {
+        if crossed2 && !self.is_stopped {
             ft2.fn_facts_second = ft2.facts;
             return self.bound_crossed_again(f, rounds, ft2);
         }
@@ -1077,6 +1102,10 @@ impl<'p, W: Weight> Solver<'p, W> {
                 l.overflow_rows_per_pair,
                 l.rows_per_function,
             ) = keep;
+            if self.is_stopped {
+                self.fn_times.push(ft);
+                return summary;
+            }
             if !crossed && !memory_stopped {
                 if last.is_some() {
                     self.stats.functions_solved_coarse += 1;
@@ -1206,13 +1235,26 @@ impl<'p, W: Weight> Solver<'p, W> {
         l.fn_static_nodes = l.nodes;
         let last_step = 2 + super::COARSE_STEPS.len();
         let free = prog.funcs[f as usize].language.free_arguments;
-        if free && limits.work_per_solve > 0 && (bound_state[at] as usize) < last_step {
-            l.work_bound = limits.work_per_solve;
+        let left = self.work_left.filter(|_| !free);
+        let most = match free {
+            true => limits.work_per_solve,
+            // one function may need no more than functions that call each other
+            false if self.coarse_steps => self.work_of_one.unwrap_or(limits.work_per_group),
+            false => 0,
+        };
+        if let Some(left) = left {
+            l.work_bound = left;
+        } else if most > 0 && (bound_state[at] as usize) < last_step {
+            l.work_bound = most;
         }
         let setup_ns = t0.elapsed().as_nanos() as u64;
         l.run();
         let over_work = l.work > l.work_bound;
         self.work_done += l.work;
+        self.work_left = self.work_left.map(|left| left.saturating_sub(l.work));
+        self.is_stopped = over_work && left.is_some();
+        let applies = l.stats.local_applies - l.stats0.1;
+        let composed = l.work - applies;
         let work_ns = t0.elapsed().as_nanos() as u64;
         let crossed = l.bound_hit;
         let memory_hit = l.memory_hit;
@@ -1228,7 +1270,11 @@ impl<'p, W: Weight> Solver<'p, W> {
         ft.setup_ns = setup_ns;
         ft.work_ns = work_ns - setup_ns;
         ft.rounds = rounds;
-        if memory_hit || (crossed && limits.object_writes) || callees.is_missing() {
+        if memory_hit
+            || self.is_stopped
+            || (crossed && limits.object_writes)
+            || callees.is_missing()
+        {
             // The memory stop: the summary is the bodyless default the
             // caller builds from the function alone. The export of the
             // stopped state would walk every fact and copy proof chains
@@ -1318,7 +1364,7 @@ impl<'p, W: Weight> Solver<'p, W> {
         if wall_ns > SLOW_SOLVE_NS {
             let ms = |ns: u64| ns / 1_000_000;
             say!(
-                "flow: slow solve of {}: {} ms (state {}, setup {}, work {}, export {}, copy {}), rows {}, frame members {}",
+                "flow: slow solve of {}: {} ms (state {}, setup {}, work {}, export {}, copy {}), rows {}, frame members {}, applies {}, composed {}",
                 prog.funcs[f as usize].name,
                 ms(wall_ns),
                 ms(state_ns),
@@ -1328,6 +1374,8 @@ impl<'p, W: Weight> Solver<'p, W> {
                 ms(wall_ns - b_export),
                 ft.rows,
                 ft.frame_members,
+                applies,
+                composed,
             );
         }
         self.places_done(f, found);
@@ -2027,6 +2075,7 @@ impl<'a, W: Weight> Local<'a, W> {
             called: HashMap::default(),
             data: Since::ANY,
             since: Default::default(),
+            since_changes: 0,
             left_out: Default::default(),
             now: Since::ANY,
             objects: Objects::default(),
@@ -2129,6 +2178,8 @@ impl<'a, W: Weight> Local<'a, W> {
             can_be_text: Default::default(),
             copy_origins: None,
             value_classes: None,
+            stamps: Vec::new(),
+            last_call: Default::default(),
             fn_openings: 0,
             fn_openings_reused: 0,
             fn_instances: 0,
@@ -2217,14 +2268,21 @@ impl<'a, W: Weight> Local<'a, W> {
             Some(n) if n.r#type != 0 => n.r#type,
             _ => self.concrete.get(node as usize).copied().unwrap_or(0),
         };
-        let classes = self.value_classes_of(node).to_vec();
         let path_ok = self.path_in_type(path);
-        let stamp = self.typed_value_stamp(&classes, type_idx, path_ok);
-        if stamp.is_none() {
-            None
-        } else {
-            Some(stamp)
+        let at = 2 * node as usize + path_ok as usize;
+        if let Some(Some((of, known))) = self.stamps.get(at) {
+            if *of == type_idx {
+                return *known;
+            }
         }
+        let classes = self.value_classes_of(node).to_vec();
+        let stamp = self.typed_value_stamp(&classes, type_idx, path_ok);
+        let stamp = (!stamp.is_none()).then_some(stamp);
+        if self.stamps.len() <= at {
+            self.stamps.resize(at + 1, None);
+        }
+        self.stamps[at] = Some((type_idx, stamp));
+        stamp
     }
 
     /// Safe when the prefix text contains `?` or `#` (the part lands in the
@@ -2847,6 +2905,32 @@ impl<'a, W: Weight> Local<'a, W> {
         held.then_some(Known::ByCut(key))
     }
 
+    /// Does the stored fact of the same key hold all that the row brings? Then
+    /// `insert` changes only the moments and the writes of this fact. Not for a
+    /// row that `insert` does not take, or notes in another way.
+    fn held_itself(&mut self, r: &Row<W>) -> Option<Known> {
+        let Port::Node(n) = r.out_port else {
+            return None;
+        };
+        let nowhere =
+            |s: &Self| s.limits.typed_paths && (s.no_such_part(r) || s.of_another_object(r));
+        if matches!(r.in_port, Port::Return(_) | Port::FuncRef(_))
+            || r.groups.iter().any(|g| g.w.is_truncated())
+            || nowhere(self)
+            || self.pair_widened.contains(&(r.in_port, r.out_port))
+        {
+            return None;
+        }
+        let key = r.key();
+        let old = self.facts.get(&key)?;
+        if !old.dominates_weights(&r.groups) {
+            return None;
+        }
+        let labels = old.labels;
+        let new = self.labels_at(n, r);
+        (labels.join(&new) == labels).then_some(Known::By(key))
+    }
+
     /// Where the ways of a function meet, a row can come with another set of
     /// places that its output path leaves out: `if a { x.p = "" }` before
     /// `if b { x.q = "" }`. A fact for each set would double with each `if`. So
@@ -2927,12 +3011,8 @@ impl<'a, W: Weight> Local<'a, W> {
         }
         match held.or_else(|| self.covered_by(&r).map(Known::By)) {
             Some(Known::By(key)) => {
-                let cost = Self::cost(
-                    self.facts
-                        .get(&key)
-                        .filter(|_| key != r.key())
-                        .unwrap_or(&r),
-                );
+                let wide = (key != r.key()).then(|| self.facts.get(&key)).flatten();
+                let cost = Self::cost(wide.unwrap_or(&r));
                 self.note_written(key, cost);
                 self.note_since_of(&key, cost, true);
                 return;
@@ -6329,14 +6409,17 @@ impl<'a, W: Weight> Local<'a, W> {
             self.carry_open_arguments(inst, port, f);
         }
         let mut last = Arc::from([]);
-        for rr in rows.from(port, f.out_path) {
+        let mut asked = Asked::default();
+        for &(i, number) in rows.from(port, f.out_path).iter() {
+            let rr = &rows.rows[i as usize];
             let callee_out = rr.out_port;
             let callee_in = rr.in_port;
             if f.in_port == port && matches!(port, Port::Global(_)) && self.is_complete(callee_out)
             {
                 continue;
             }
-            if self.comes_too_late(&key, inst, rr, at) {
+            self.ask_again(&mut asked, number, &key, at);
+            if asked.can_be_late && self.comes_too_late(&key, inst, rr, at) {
                 continue;
             }
             if self.is_not_for(rr, f.out_port) {
@@ -6344,7 +6427,8 @@ impl<'a, W: Weight> Local<'a, W> {
             }
             let less;
             let copies = self.copied_by(inst, rr);
-            let left = match self.left_of(&key, &rr.in_path, at.as_slice(), (copies, late)) {
+            let how = (copies, late);
+            let left = match self.left_for(&mut asked, &key, &rr.in_path, at, how) {
                 Some(p) if p == (f.in_path, f.out_path) => {
                     self.left_by_callee(inst, port, &key, rr, at)
                 }
@@ -6363,7 +6447,14 @@ impl<'a, W: Weight> Local<'a, W> {
                 }
             };
             let marked;
-            let f = match checked::label_of(&checked, &f.out_path, &rr.in_path) {
+            // what the path leaves out does not count here, so `f` and `less`
+            // have the same label
+            let label = match checked.is_empty() {
+                true => None,
+                false => *(asked.label)
+                    .get_or_insert_with(|| checked::label_of(&checked, &f.out_path, &rr.in_path)),
+            };
+            let f = match label {
                 None => f,
                 Some(l) => {
                     marked = Row {
@@ -6445,7 +6536,12 @@ impl<'a, W: Weight> Local<'a, W> {
             let arrives = self.arrives_at(self.insts[inst].site, r.out_port);
             self.held = held;
             self.data_of_call(self.insts[inst].site, r.out_port, Some((&key, Some(rr))));
-            self.insert_at(r, Write::new(depth, at), arrives, since);
+            let now = match asked.now {
+                Some((to, now)) if to == arrives => now,
+                _ => self.moments_at(arrives, since),
+            };
+            asked.now = Some((arrives, now));
+            self.insert_since(r, Write::new(depth, at), now);
         }
         // function values handed to the callee. The call of the value must
         // be proven: by the open rows of a callee with a body (the body

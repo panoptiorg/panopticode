@@ -10,6 +10,7 @@
 use super::*;
 use std::collections::hash_map::Entry;
 use std::collections::HashSet;
+use std::rc::Rc;
 use std::sync::Arc;
 
 /// The key of a sink frame: the input port, the input path and the class.
@@ -42,6 +43,15 @@ thread_local! {
 impl SinkMember {
     pub(super) fn shared(self) -> Shared<SinkMember> {
         MEMBERS.with(|t| t.get(self))
+    }
+
+    /// The same member, with the whole value at the input of the callee.
+    pub(super) fn without_path(&self) -> SinkMember {
+        let mut member = self.clone();
+        if let SinkMember::Call { key, .. } = &mut member {
+            key.1 = Path::DEEP;
+        }
+        member
     }
 }
 
@@ -120,6 +130,76 @@ pub(super) fn union<W: Weight>(
         }
     }
     frame
+}
+
+/// Joins `before`, the members of the round before, into `frame`: a member that
+/// only the round before had is kept, and the ways of equal members join. Gives
+/// how many members of the frame are new or changed.
+pub(super) fn join_before<W: Weight>(
+    frame: &mut Vec<SinkMemberEntry<W>>,
+    before: &[SinkMemberEntry<W>],
+) -> usize {
+    // equal members have one address, so no member is compared with all others:
+    // a frame can have thousands of them, and each round joins each frame
+    let mut old: HashMap<usize, Vec<&SinkMemberEntry<W>>, Fast> = HashMap::default();
+    for e in before {
+        old.entry(e.member.address()).or_default().push(e);
+    }
+    let mut at: HashMap<usize, Vec<usize>, Fast> = HashMap::default();
+    let mut changed = 0;
+    for (i, e) in frame.iter().enumerate() {
+        let known = old.get(&e.member.address());
+        if !known.is_some_and(|known| known.iter().any(|o| o.same(e))) {
+            changed += 1;
+        }
+        at.entry(e.member.address()).or_default().push(i);
+    }
+    for o in before {
+        let places = at.entry(o.member.address()).or_default();
+        if places.iter().any(|i| frame[*i].same(o)) {
+            continue;
+        }
+        // same member, other weights or labels: keep the
+        // cheapest per kind, join the labels and the guess
+        // weights. The route marks come from the weights:
+        // a marked chain joined with a clean one keeps the
+        // clean set, so the joined member is marked only
+        // when every retained guess set holds the mark.
+        match places.first() {
+            Some(i) => {
+                let e = &mut frame[*i];
+                let was = e.clone();
+                e.groups = join_groups(&e.groups, &o.groups).into();
+                e.labels = e.labels.join(&o.labels);
+                if !was.same(e) {
+                    changed += 1;
+                }
+            }
+            None => {
+                places.push(frame.len());
+                frame.push(o.clone());
+            }
+        }
+    }
+    changed
+}
+
+/// The order of the members in a frame that was joined with the frame of the
+/// round before: by their debug text, which is the same in each run. One value
+/// reaches many sinks and many inputs reach the same sinks, so the text of a
+/// member is made once for all frames of a function.
+#[derive(Default)]
+pub(super) struct Order {
+    texts: HashMap<usize, Rc<str>, Fast>,
+}
+
+impl Order {
+    pub(super) fn sort<W: Weight>(&mut self, frame: &mut [SinkMemberEntry<W>]) {
+        frame.sort_by_cached_key(|e| {
+            let text = || format!("{:?}", e.member).into();
+            Rc::clone(self.texts.entry(e.member.address()).or_insert_with(text))
+        });
+    }
 }
 
 /// Members that follow each other and share the groups and the labels.
@@ -234,6 +314,68 @@ mod tests {
             groups: Arc::new([group]),
             labels: Labels::default(),
         }
+    }
+
+    /// The join of two frames, member against member, as `join_before` says it.
+    fn join_all_pairs(
+        mut frame: Vec<SinkMemberEntry<MinSets>>,
+        before: &[SinkMemberEntry<MinSets>],
+    ) -> (Vec<SinkMemberEntry<MinSets>>, usize) {
+        let is_new = |e: &&SinkMemberEntry<MinSets>| !before.iter().any(|o| o.same(e));
+        let mut changed = frame.iter().filter(is_new).count();
+        for o in before {
+            if frame.iter().any(|e| e.same(o)) {
+                continue;
+            }
+            match frame.iter_mut().find(|e| e.member == o.member) {
+                Some(e) => {
+                    let was = e.clone();
+                    e.groups = join_groups(&e.groups, &o.groups).into();
+                    e.labels = e.labels.join(&o.labels);
+                    changed += !was.same(e) as usize;
+                }
+                None => frame.push(o.clone()),
+            }
+        }
+        frame.sort_by(|a, b| format!("{:?}", a.member).cmp(&format!("{:?}", b.member)));
+        (frame, changed)
+    }
+
+    #[test]
+    fn a_frame_joins_the_round_before_as_all_pairs_do() {
+        // numbers that look random and are the same in each run
+        let mut state = 7u32;
+        let mut next = |below: u32| {
+            state = state.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+            (state >> 16) % below
+        };
+        let weights = [
+            MinSets::one(),
+            MinSets::guess(Guess::Widened),
+            MinSets::guess(Guess::Untyped(3)),
+        ];
+        let mut order = Order::default();
+        let mut joined_ways = 0;
+        for _ in 0..300 {
+            let mut frame = || -> Vec<SinkMemberEntry<MinSets>> {
+                let size = next(24);
+                let one = |_| {
+                    let mut e = entry(next(16), next(1000));
+                    let w = weights[next(3) as usize].clone();
+                    e.groups = Arc::new([Group::new(1 + next(3) as KindSet, w)]);
+                    e.labels.write_depth = next(2) as u8;
+                    e
+                };
+                (0..size).map(one).collect()
+            };
+            let (mut new, before) = (frame(), frame());
+            let (want, want_changed) = join_all_pairs(new.clone(), &before);
+            joined_ways += (want.len() < new.len() + before.len()) as usize;
+            assert_eq!(join_before(&mut new, &before), want_changed);
+            order.sort(&mut new);
+            assert_eq!(new, want);
+        }
+        assert!(joined_ways > 100);
     }
 
     #[test]

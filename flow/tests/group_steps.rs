@@ -46,7 +46,7 @@ fn ring(names: &[&str], free_arguments: bool) -> Program {
 fn solve(mut p: Program, work: u64, coarse_steps: bool) -> (u64, usize) {
     let cat = flow::catalog::Catalog::parse(RULES, &mut p).unwrap();
     let mut s = Solver::<MinSets>::new(&p, &cat);
-    s.limits.scc_applies = work;
+    s.limits.work_per_group = work;
     s.coarse_steps = coarse_steps;
     let limits = (s.limits.paths_per_node, s.limits.rows_per_function);
     s.solve_all();

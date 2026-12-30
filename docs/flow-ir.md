@@ -126,7 +126,7 @@ Some rules are not the same in each language. The frontend states them one time,
 
 | field | true when | what the engine does |
 |---|---|---|
-| `free_arguments` | a call can give more or fewer arguments than the function declares | It compares only the arguments that both sides have, and the first result. It also puts a limit on the work of one function, and of a group of functions that call each other, because one call can reach many functions. Over the limit, it solves them again with shorter paths. |
+| `free_arguments` | a call can give more or fewer arguments than the function declares | It compares only the arguments that both sides have, and the first result. It also gives a smaller limit to the work of one function, and of a group of functions that call each other, because one call can reach many functions. Over the limit, it solves them again with shorter paths. |
 | `types_by_shape` | two types with the same parts are the same type | Another type name does not make a call impossible. It has an effect only together with `free_arguments`. |
 | `named_interface_is_object` | a value whose type is an interface with a name is an object, never a text | Such a value is no text for a rule with `text_only`, and bytes are none too. A text has no fields: a rule for a field of an argument does not count when the argument is a text. |
 | `library_folders` | the file also has the code of installed libraries | The symbols of these functions start with one of the folders. The engine uses smaller limits for them. |

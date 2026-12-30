@@ -218,6 +218,26 @@ enum Shows {
 /// What a reader gets of a fact: its input path and its output path.
 pub(super) type Left = (Path, Path);
 
+/// What the rows of one callee ask of one fact. Many of them read the same
+/// place, and the answer stays while the moments of the fact stay.
+#[derive(Default)]
+pub(super) struct Asked {
+    /// The moments of the fact, and `Local::since_changes` when they were read.
+    since: Option<Since>,
+    changes: Option<u64>,
+    /// `false`: the fact comes too late for no row (see `comes_too_late`).
+    pub(super) can_be_late: bool,
+    /// The number of the input path that `left` and `label` are for: the rows
+    /// of a summary are in the order of their input paths.
+    reads: Option<u32>,
+    /// See `left_of`: for 0, for 1 and for `COPIES` copied items.
+    left: [Option<Option<Left>>; 3],
+    /// See `label_of`.
+    pub(super) label: Option<Option<Labels>>,
+    /// The last answer of `moments_at`, with the moment of the arrival.
+    pub(super) now: Option<(Option<Moment>, Since)>,
+}
+
 /// The data of a fact at a node.
 struct Data {
     /// The place of the data.
@@ -2145,6 +2165,51 @@ impl<'a, W: Weight> Local<'a, W> {
         }
     }
 
+    /// Forget the answers for another input path, and when the moments of a fact
+    /// changed: a row can write into the place that it reads.
+    pub(super) fn ask_again(
+        &self,
+        asked: &mut Asked,
+        number: u32,
+        key: &RowKey,
+        at: Option<Moment>,
+    ) {
+        if asked.reads.replace(number) != Some(number) {
+            (asked.left, asked.label) = ([None; 3], None);
+        }
+        if asked.changes == Some(self.since_changes) {
+            return;
+        }
+        asked.changes = Some(self.since_changes);
+        let since = self.since_of(key);
+        if asked.since.replace(since) != Some(since) {
+            asked.left = [None; 3];
+            // a call that runs one time asks for less than one that can run again
+            asked.can_be_late = at.is_some_and(|at| {
+                self.overwrites.is_active() && self.overwrites.comes_after(&since, at, true)
+            });
+        }
+    }
+
+    /// `left_of` for the input path of `ask_again`. After the last of its work
+    /// each question gets another answer, so no old one counts.
+    pub(super) fn left_for(
+        &mut self,
+        asked: &mut Asked,
+        key: &RowKey,
+        reads: &Path,
+        at: Option<Moment>,
+        how: (usize, bool),
+    ) -> Option<Left> {
+        let i = how.0.min(2);
+        if let Some(known) = asked.left[i].filter(|_| self.overwrites.work <= WORK) {
+            return known;
+        }
+        let left = self.left_of(key, reads, at.as_slice(), how);
+        asked.left[i] = Some(left);
+        left
+    }
+
     /// Does the data of the fact under `key` come too late for the row `row` of
     /// the instance, which runs at `at`? A row that hands an object on is a
     /// second name of the object: it also gives what comes later.
@@ -2246,6 +2311,7 @@ impl<'a, W: Weight> Local<'a, W> {
             return;
         }
         self.since.insert(*key, new);
+        self.since_changes += 1;
         if known {
             self.push(Work::Fact(*key), cost);
         }
@@ -2268,11 +2334,22 @@ impl<'a, W: Weight> Local<'a, W> {
         at: Option<Moment>,
         from: Option<Since>,
     ) {
+        let now = self.moments_at(at, from);
+        self.insert_since(r, write, now);
+    }
+
+    /// The moments of a row that arrives at `at`. `from`: see `insert_at`.
+    pub(super) fn moments_at(&self, at: Option<Moment>, from: Option<Since>) -> Since {
+        match from {
+            Some(since) => self.overwrites.passed_on(since, at),
+            None => Since::at(at.map(|m| self.overwrites.there_since(m))),
+        }
+    }
+
+    /// Insert a row whose data is there since `now`.
+    pub(super) fn insert_since(&mut self, r: Row<W>, write: Write, now: Since) {
         if self.overwrites.is_active() {
-            self.now = match from {
-                Some(since) => self.overwrites.passed_on(since, at),
-                None => Since::at(at.map(|m| self.overwrites.there_since(m))),
-            };
+            self.now = now;
         }
         self.insert_written(r, write);
         self.now = Since::ANY;

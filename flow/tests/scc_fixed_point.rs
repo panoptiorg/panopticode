@@ -121,6 +121,43 @@ fn component(p: &mut Program, order: &[&str], deep: bool) {
     m.finish(p);
 }
 
+/// `f(a, b)` gives back `b`, or what `g(a)` gives. `g(a)` calls `f` with `a`
+/// as the second argument. So `b` reaches the result at once, and `a` only
+/// when `f` runs two times. `of_a` gives a source value to `a` and takes the
+/// result to a sink, and `of_b` does the same for `b`.
+fn two_ways(order: &[&str]) -> Program {
+    let mut p = Program::new();
+    let ids: BTreeMap<&str, u32> = order.iter().map(|n| (*n, p.declare(n))).collect();
+    let to = |name| static_call(Callee::Func(ids[name]));
+    for name in order {
+        let mut b = FuncBuilder::new(ids[name], name);
+        let r = b.ret(0, S);
+        let a = b.param(0, S);
+        let (callees, args) = if *name == "f" {
+            let second = b.param(1, S);
+            b.copy(second, r);
+            (to("g"), vec![a])
+        } else {
+            (to("f"), vec![b.local(S), a])
+        };
+        let (_, res) = b.call(Disp::Static, callees, false, &args, &[S]);
+        b.copy(res[0], r);
+        b.finish(&mut p);
+    }
+    let src = p.extern_callee("src.Get");
+    let sink = p.extern_callee("sink.Do");
+    for (at, name) in ["of_a", "of_b"].into_iter().enumerate() {
+        let mut m = FuncBuilder::new(p.declare(name), name);
+        let v = m.call(Disp::Static, static_call(src), false, &[], &[S]).1[0];
+        let mut args = [m.local(S), m.local(S)];
+        args[at] = v;
+        let (_, res) = m.call(Disp::Static, to("f"), false, &args, &[S]);
+        m.call(Disp::Static, static_call(sink), false, &[res[0]], &[]);
+        m.finish(&mut p);
+    }
+    p
+}
+
 struct Run {
     stats: flow::solve::Stats,
     findings: Vec<flow::cli::JFinding>,
@@ -162,12 +199,24 @@ fn run_in(
     let mut p = Program::new();
     p.set_language(language);
     component(&mut p, order, deep);
+    run_program(p, language, tune, record)
+}
+
+fn run_program(
+    mut p: Program,
+    language: Language,
+    tune: impl FnOnce(&mut flow::solve::Limits),
+    record: bool,
+) -> Run {
     // the limit for library code is the smallest one
     let is_library = language.free_arguments;
     p.funcs.iter_mut().for_each(|f| f.is_library = is_library);
     p.seal();
     let cat = Catalog::parse(CAT, &mut p).expect("catalog");
     let mut s = Solver::<MinSets>::new(&p, &cat);
+    // as in a scan: with exact types, the functions of a closed component are
+    // solved again
+    s.coarse_steps = !language.free_arguments;
     tune(&mut s.limits);
     if record {
         s.record_rounds = true;
@@ -456,52 +505,47 @@ fn order_does_not_matter() {
 }
 
 /// The guard: a component that may not run its rounds to the fixed
-/// point is closed soundly. The shallow program settles in a few rounds and
-/// gives tier 1 with normal limits; with the round limit at 1 (or the work
-/// limit at 1 apply) the guard closes the component: the finding is tier 2,
-/// the guess `widened` names it, and the checker accepts the route.
+/// point is closed soundly. Both ways of the program are exact with normal
+/// limits. With the round limit at 1, or with no work left after the first
+/// function, the guard closes the component. No finding is lost: the one that
+/// needs the recursion is tier 2 and the guess `widened` names it, the other
+/// one stays as it is, and the checker accepts the routes.
 #[test]
 fn the_guard_closes_an_unsettled_component() {
-    let base = run(&["f", "g", "h"], false, |_| {}, false);
-    assert_eq!(base.findings.len(), 1, "{:#?}", base.findings);
-    assert_eq!(
-        base.findings[0].tier, 1,
-        "no limit fired: {:#?}",
-        base.findings
-    );
-    assert_eq!(base.stats.scc_round_limit, 0);
-    assert_eq!(base.stats.scc_work_limit, 0);
+    let go = Language::default();
+    // the tier, and is there the guess `widened`: for `a` and for `b`
+    let tiers = |r: &Run| -> Vec<(u8, bool)> {
+        let fails = r.route_failures();
+        assert!(fails.is_empty(), "{fails:?}");
+        let is_wide = |g: &String| g.contains("widened");
+        let mut all: Vec<_> = r.findings.iter().collect();
+        all.sort_by_key(|f| f.source.function.clone());
+        all.iter()
+            .map(|f| (f.tier, f.guesses.iter().any(is_wide)))
+            .collect()
+    };
+    for order in [["f", "g"], ["g", "f"]] {
+        let base = run_program(two_ways(&order), go, |_| {}, false);
+        assert_eq!(tiers(&base), [(1, false), (1, false)]);
+        assert_eq!(base.stats.scc_round_limit, 0);
+        assert_eq!(base.stats.scc_work_limit, 0);
 
-    let mut limits = |l: &mut flow::solve::Limits| l.scc_rounds = 1;
-    let r = run(&["f", "g", "h"], false, limits, false);
-    assert_eq!(r.stats.scc_round_limit, 1, "{:#?}", r.stats);
-    assert!(r.stats.scc_widened_pairs > 0, "{:#?}", r.stats);
-    assert_eq!(r.stats.scc_widened_components, 1, "{:#?}", r.stats);
-    assert_eq!(r.findings.len(), 1, "{:#?}", r.findings);
-    assert_eq!(
-        r.findings[0].tier, 2,
-        "closed summaries are tier 2: {:#?}",
-        r.findings
-    );
-    assert!(
-        r.findings[0].guesses.iter().any(|g| g.contains("widened")),
-        "the guess names the guard: {:#?}",
-        r.findings[0].guesses
-    );
-    let fails = r.route_failures();
-    assert!(fails.is_empty(), "{fails:?}");
+        let limits = |l: &mut flow::solve::Limits| l.scc_rounds = 1;
+        let r = run_program(two_ways(&order), go, limits, false);
+        assert_eq!(r.stats.scc_round_limit, 1, "{:#?}", r.stats);
+        assert!(r.stats.scc_widened_pairs > 0, "{:#?}", r.stats);
+        assert_eq!(r.stats.scc_widened_components, 1, "{:#?}", r.stats);
+        assert_eq!(tiers(&r), [(2, true), (1, false)], "{:#?}", r.findings);
 
-    let mut limits = |l: &mut flow::solve::Limits| l.scc_applies = 1;
-    let w = run(&["f", "g", "h"], false, limits, false);
-    assert_eq!(w.stats.scc_work_limit, 1, "{:#?}", w.stats);
-    assert_eq!(w.findings.len(), 1, "{:#?}", w.findings);
-    assert_eq!(w.findings[0].tier, 2, "{:#?}", w.findings);
-    let fails = w.route_failures();
-    assert!(fails.is_empty(), "{fails:?}");
+        let limits = |l: &mut flow::solve::Limits| l.work_per_group = 1;
+        let w = run_program(two_ways(&order), go, limits, false);
+        assert_eq!(w.stats.scc_work_limit, 1, "{:#?}", w.stats);
+        assert_eq!(tiers(&w), [(2, true), (1, false)], "{:#?}", w.findings);
+    }
 }
 
-/// In a language with free arguments the work of a component has a limit too:
-/// its last step closes the component. A Go program has no such limit.
+/// In a language with free arguments the work of a component has another limit:
+/// its last step closes the component.
 #[test]
 fn the_work_of_a_component_has_a_limit_in_a_language_with_free_arguments() {
     let free = Language {

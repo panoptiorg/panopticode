@@ -206,7 +206,7 @@ takes a function that gets the message itself, without a `connect.Request`.
 store can get its data from many others, and these from many more. After a limit,
 the engine leaves out the ways with the most guesses, and the output says so.
 
-**Functions that are too large.** See
+**Functions that are too large, and groups of functions.** See
 [limits of a run](how-it-works.md#limits-of-a-run).
 
 ### TypeScript and JavaScript

@@ -27,6 +27,7 @@ use std::cell::Cell;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet};
 use std::fmt;
+use std::sync::Arc;
 
 /// Why a row or a fact holds.
 #[derive(Clone, Eq, PartialEq, Ord, PartialOrd, Hash, Debug)]
@@ -1531,7 +1532,7 @@ pub(crate) const COARSE_STEPS: [(usize, u32, usize, usize, bool); 4] = [
 ];
 
 /// The smaller limits for the functions of a component that needs too much
-/// work ([`Limits::scc_applies`]): paths of a node, paths of a pair, overflow
+/// work ([`Limits::work_per_group`]): paths of a node, paths of a pair, overflow
 /// rows of a pair, rows of a function.
 const GROUP_STEPS: [(usize, u32, usize, usize); 2] = [(16, 32, 8, 1024), (4, 8, 4, 256)];
 
@@ -1539,6 +1540,58 @@ const GROUP_STEPS: [(usize, u32, usize, usize); 2] = [(16, 32, 8, 1024), (4, 8, 
 /// all of `Limits::work_per_solve`: with own code, and with library code only.
 const WORK_OF_GROUP: u64 = 10;
 const WORK_OF_LIBRARY_GROUP: u64 = 2;
+
+/// The passes that a component gets to settle with widened summaries.
+const CLOSE_ROUNDS: usize = 4;
+
+fn kinds_of<W: Weight>(groups: &[Group<W>]) -> KindSet {
+    groups.iter().fold(0, |all, g| all | g.mask)
+}
+
+/// The same ways with the guess `widened`. The proofs get a cut hop.
+fn widened_groups<W: Weight>(
+    arena: &mut Arena,
+    groups: &[Group<W>],
+    func: u32,
+    port: Port,
+    kind: CutKind,
+) -> Arc<[Group<W>]> {
+    let widened = W::guess(crate::algebra::Guess::Widened);
+    let pair = None;
+    let cut = |g: &Group<W>| Group {
+        w: g.w.times(&widened),
+        proof: arena.alloc(
+            How::Cut {
+                func,
+                port,
+                kind,
+                pair,
+            },
+            g.proof,
+        ),
+        via: DerivId::NONE,
+        mask: g.mask,
+    };
+    groups.iter().map(cut).collect()
+}
+
+/// Is the row a function that arrives as it is? Only such a value opens a call.
+fn is_called_value<W: Weight>(r: &Row<W>) -> bool {
+    let is_function = matches!(r.in_port, Port::FuncRef(_));
+    is_function && r.keeps && r.in_path.is_itself() && r.out_path.is_itself()
+}
+
+/// Add the row, or join it with the one that has its key.
+fn join_row<W: Weight>(rows: &mut BTreeMap<RowKey, Row<W>>, row: Row<W>) {
+    match rows.get_mut(&row.key()) {
+        Some(known) => {
+            known.join_in(&row);
+        }
+        None => {
+            rows.insert(row.key(), row);
+        }
+    }
+}
 
 #[derive(Clone)]
 pub struct Limits {
@@ -1677,16 +1730,21 @@ pub struct Limits {
     /// The run stops when the peak resident set size of the process is over
     /// this number of bytes. 0 = no limit.
     pub max_rss_bytes: u64,
-    /// The work (applies) that one component may spend over all its rounds.
-    /// A component over it is solved again with smaller limits (see
-    /// `GROUP_STEPS`), and after the last of them it is closed: its changed
-    /// pairs are widened. The default leaves room for the largest healthy
-    /// component.
-    pub scc_applies: u64,
-    /// The work of one function solve in a language with free arguments: the
-    /// applied constraints and the rows that it put together. There one call can
-    /// reach many functions, and the facts alone do not tell the work. A solve over it stops,
-    /// and the function is solved again with smaller limits (`COARSE_STEPS`).
+    /// The work that one component may spend over all its rounds: the applied
+    /// constraints and the rows that were put together. In a language with
+    /// free arguments, a component over it is solved again with smaller limits
+    /// (see `GROUP_STEPS`), and in the end all its pairs are widened. In a
+    /// language with exact types it stops and is closed at once: its pairs are
+    /// widened, and each function is solved again with the widened summaries
+    /// (`Solver::close_unsettled`). There a function that is in no component has
+    /// this bound for each solve; over it the function is solved again with
+    /// smaller limits (`COARSE_STEPS`). The default leaves room for the
+    /// largest healthy component. 0 = no bound.
+    pub work_per_group: u64,
+    /// The work of one function solve in a language with free arguments, see
+    /// `work_per_group`. There one call can reach many functions, and the
+    /// facts alone do not tell the work. A solve over it stops, and the
+    /// function is solved again with smaller limits (`COARSE_STEPS`).
     /// The last of them has no such bound, so the work alone never takes the
     /// body of a function away. 0 = no bound.
     /// Functions that call each other may need this together for 10 solves, or
@@ -1766,7 +1824,7 @@ impl Default for Limits {
             guess_ways: 4,
             most_guesses: usize::MAX,
             max_rss_bytes: 0,
-            scc_applies: 20_000_000,
+            work_per_group: 10_000_000,
             work_per_solve: 300_000,
             place_passes: 8,
             opening_depth: 32,
@@ -1935,6 +1993,52 @@ impl<W: Weight> Summary<W> {
                 .all(|(a, b)| a.1.same(b))
     }
 
+    /// What each input reaches, and with which kinds: the outputs, and the
+    /// members of the sink frames. The paths do not count, only that a
+    /// function value has none: such a value opens its calls.
+    fn reached(&self) -> HashMap<(Port, Port, bool, Option<SinkMember>), KindSet> {
+        let mut all = HashMap::default();
+        for r in &self.rows {
+            let end = (r.in_port, r.out_port, is_called_value(r), None);
+            *all.entry(end).or_default() |= kinds_of(&r.groups);
+        }
+        for ((port, _, class), frame) in &self.frames {
+            for run in &frame.runs {
+                let kinds = kinds_of(&run.groups);
+                for member in run.members() {
+                    let member = Some(member.without_path());
+                    let end = (*port, Port::SinkClass(*class), false, member);
+                    *all.entry(end).or_default() |= kinds;
+                }
+            }
+        }
+        all
+    }
+
+    /// Does an input reach something here that it does not reach in `old`?
+    fn reaches_more_than(&self, old: &Summary<W>) -> bool {
+        let known = old.reached();
+        let mut all = self.reached().into_iter();
+        all.any(|(end, kinds)| kinds & !known.get(&end).unwrap_or(&0) != 0)
+    }
+
+    /// Take these rows instead of the own ones. An own row stays when its
+    /// input does not reach its output there.
+    fn take_rows(&mut self, rows: Vec<Row<W>>) {
+        let mut known: HashMap<(Port, Port), KindSet> = HashMap::default();
+        for r in &rows {
+            *known.entry((r.in_port, r.out_port)).or_default() |= kinds_of(&r.groups);
+        }
+        let mut all: BTreeMap<RowKey, Row<W>> = rows.into_iter().map(|r| (r.key(), r)).collect();
+        for r in std::mem::take(&mut self.rows) {
+            let known = known.get(&(r.in_port, r.out_port)).unwrap_or(&0);
+            if kinds_of(&r.groups) & !known != 0 {
+                join_row(&mut all, r);
+            }
+        }
+        self.rows = all.into_values().collect();
+    }
+
     /// Join `old` (the summary of the round before) into this one and count
     /// the rows whose meaning changed: rows kept, weights the cheapest of
     /// both, members of a frame merged by meaning. The join makes the
@@ -1968,39 +2072,13 @@ impl<W: Weight> Summary<W> {
         }
         self.rows = rows.into_values().collect();
         let mut lists = frames::Lists::default();
+        let mut order = frames::Order::default();
         for (k, of) in &old.frames {
             let nf = self.frames.entry(*k).or_default();
             let mut merged: Vec<SinkMemberEntry<W>> = nf.entries().collect();
             let before: Vec<SinkMemberEntry<W>> = of.entries().collect();
-            // new members (not in the frame of the round before) count
-            for nm in merged.iter() {
-                if !before.iter().any(|om| om.same(nm)) {
-                    changed += 1;
-                }
-            }
-            for om in &before {
-                if merged.iter().any(|nm| nm.same(om)) {
-                    continue;
-                }
-                // same member, other weights or labels: keep the
-                // cheapest per kind, join the labels and the guess
-                // weights. The route marks come from the weights:
-                // a marked chain joined with a clean one keeps the
-                // clean set, so the joined member is marked only
-                // when every retained guess set holds the mark.
-                match merged.iter_mut().find(|nm| nm.member == om.member) {
-                    Some(nm) => {
-                        let was = nm.clone();
-                        nm.groups = join_groups(&nm.groups, &om.groups).into();
-                        nm.labels = nm.labels.join(&om.labels);
-                        if !was.same(nm) {
-                            changed += 1;
-                        }
-                    }
-                    None => merged.push(om.clone()),
-                }
-            }
-            merged.sort_by(|a, b| member_order(a, b));
+            changed += frames::join_before(&mut merged, &before);
+            order.sort(&mut merged);
             merged.dedup_by(|a, b| a.same(b));
             *nf = SinkFrame::new(&merged, &mut lists);
         }
@@ -2029,13 +2107,6 @@ impl<W: Weight> Summary<W> {
         self.reads.sort();
         (self, changed)
     }
-}
-
-/// Order two members by meaning, for the sort before dedup.
-fn member_order<W: Weight>(a: &SinkMemberEntry<W>, b: &SinkMemberEntry<W>) -> std::cmp::Ordering {
-    // SinkMember derives Ord through its fields? It derives Eq/PartialEq
-    // only; compare by the debug form, which is deterministic.
-    format!("{:?}", a.member).cmp(&format!("{:?}", b.member))
 }
 
 /// One round of a multi-function component, recorded when `record_rounds`
@@ -3109,6 +3180,14 @@ pub struct Solver<'p, W: Weight> {
     /// The work of all solves of this solver, as `Limits::work_per_solve`
     /// counts it.
     work_done: u64,
+    /// What is left of `Limits::work_per_group` for the functions that are
+    /// solved now and call each other. The solve that needs more stops
+    /// (`is_stopped`), and its summary is of no use. None: each function has
+    /// its own bound.
+    work_left: Option<u64>,
+    is_stopped: bool,
+    /// The work of one solve while a component is closed.
+    work_of_one: Option<u64>,
     /// The step of `GROUP_STEPS` that the component of each function has
     /// reached; 0: none.
     pub group_step: Vec<u8>,
@@ -3175,6 +3254,9 @@ impl<'p, W: Weight> Solver<'p, W> {
             trace: None,
             bound_state: vec![0; n],
             work_done: 0,
+            work_left: None,
+            is_stopped: false,
+            work_of_one: None,
             group_step: vec![0; n],
             writes_off: vec![false; n],
             writes_bound: vec![0; n],
@@ -3631,8 +3713,8 @@ impl<'p, W: Weight> Solver<'p, W> {
         );
         let mut step = bodies.first().map_or(0, |f| self.group_step[self.at(*f)]) as usize;
         // Not for a language with exact types, like Go: there a group that goes
-        // over the limit can still settle in the same round, and then its result
-        // is complete.
+        // over the limit is closed, and that keeps the flows that do not need
+        // the calls inside the group.
         let free = |f: &u32| self.prog.funcs[*f as usize].language.free_arguments;
         let smaller = self.coarse_steps && bodies.iter().any(free);
         let last = if smaller { GROUP_STEPS.len() } else { 0 };
@@ -3670,19 +3752,22 @@ impl<'p, W: Weight> Solver<'p, W> {
         ) = full;
     }
 
-    /// The work that functions which call each other may need together. In a
-    /// language with free arguments the applied constraints do not tell it, see
-    /// [`Limits::work_per_solve`].
+    /// The work that functions which call each other may need together.
     fn most_work_of_group(&self, bodies: &[u32]) -> u64 {
         let of = |f: &u32| &self.prog.funcs[*f as usize];
+        let most = match self.limits.work_per_group {
+            0 => u64::MAX,
+            most => most,
+        };
         let each = self.limits.work_per_solve;
         if each == 0 || !bodies.iter().any(|f| of(f).language.free_arguments) {
-            return u64::MAX;
+            return most;
         }
-        match bodies.iter().all(|f| of(f).is_library) {
-            true => each.saturating_mul(WORK_OF_LIBRARY_GROUP),
-            false => each.saturating_mul(WORK_OF_GROUP),
-        }
+        let solves = match bodies.iter().all(|f| of(f).is_library) {
+            true => WORK_OF_LIBRARY_GROUP,
+            false => WORK_OF_GROUP,
+        };
+        most.min(each.saturating_mul(solves))
     }
 
     /// The rounds over a component. False: it needs too much work, and the
@@ -3703,9 +3788,14 @@ impl<'p, W: Weight> Solver<'p, W> {
             .outside_ns
             .set(self.times.outside_ns.get() + tout.elapsed().as_nanos() as u64);
         let mut rounds = 0;
+        let mut is_closed = false;
         let comp_applies0 = self.stats.local_applies;
         let work_before = self.work_done;
         let most_work = self.most_work_of_group(bodies);
+        // With free arguments each solve has its own small bound, and the round
+        // ends in any case.
+        let in_group = bodies.len() > 1 && self.solves_closed(bodies);
+        self.work_left = in_group.then_some(most_work);
         loop {
             rounds += 1;
             self.stats.scc_rounds += 1;
@@ -3722,15 +3812,19 @@ impl<'p, W: Weight> Solver<'p, W> {
             // callees, so with these every second round runs backwards.
             let backwards =
                 rounds % 2 == 0 && self.limits.exact_callbacks && self.limits.object_writes;
+            // One round can need many times more work than the round before.
+            let mut is_cut = false;
             for i in 0..bodies.len() {
                 let f = &bodies[if backwards { bodies.len() - 1 - i } else { i }];
                 let at = self.at(*f);
                 let new = self.solve_function(*f, rounds);
-                let work = self.stats.local_applies - comp_applies0;
-                let is_over =
-                    work >= self.limits.scc_applies || self.work_done - work_before >= most_work;
+                let is_over = self.work_done - work_before >= most_work;
                 if is_over && !is_last && bodies.len() > 1 {
                     return false;
+                }
+                if std::mem::take(&mut self.is_stopped) {
+                    is_cut = true;
+                    break;
                 }
                 if self.others.as_ref().is_some_and(|o| o.is_missing()) {
                     return true;
@@ -3761,6 +3855,10 @@ impl<'p, W: Weight> Solver<'p, W> {
                 self.times
                     .outside_ns
                     .set(self.times.outside_ns.get() + tout.elapsed().as_nanos() as u64);
+                is_cut = in_group && is_over && i + 1 < bodies.len();
+                if is_cut {
+                    break;
+                }
             }
             let tout = std::time::Instant::now();
             let recursive = bodies.len() > 1 || bodies.iter().any(|f| self.deps(*f).contains(f));
@@ -3797,29 +3895,29 @@ impl<'p, W: Weight> Solver<'p, W> {
                     round_t.elapsed().as_secs_f64()
                 );
             }
-            if changed_funcs.is_empty() || !recursive {
+            if !is_cut && (changed_funcs.is_empty() || !recursive) {
                 break;
             }
-            // The guards close a component that does not settle. Every
-            // (input port, output port) pair of the functions that still
-            // changed in the last round is widened, so no finding walks
-            // a summary that did not reach its fixed point as tier 1.
-            if rounds >= self.limits.scc_rounds {
-                self.stats.scc_round_limit += 1;
-                // every summary of the component is behind the last
-                // change: a function that did not change in this round
-                // read the summaries of the round before
-                self.close_unsettled(bodies, CutKind::RoundLimit);
-                break;
-            }
-            if self.stats.local_applies - comp_applies0 >= self.limits.scc_applies
-                || self.work_done - work_before >= most_work
-            {
+            // The limits close a component that does not settle, so no
+            // finding walks a summary that did not reach its fixed point as
+            // tier 1. This is for every function of the component: one that
+            // did not change in this round read the summaries of the round
+            // before.
+            let limit = if self.work_done - work_before >= most_work {
                 self.stats.scc_work_limit += 1;
-                self.close_unsettled(bodies, CutKind::WorkLimit);
-                break;
-            }
+                CutKind::WorkLimit
+            } else if rounds >= self.limits.scc_rounds {
+                self.stats.scc_round_limit += 1;
+                CutKind::RoundLimit
+            } else {
+                continue;
+            };
+            self.work_left = None;
+            self.close_unsettled(bodies, limit, rounds);
+            is_closed = true;
+            break;
         }
+        self.work_left = None;
         if !bodies.is_empty() {
             self.stats.scc_max_rounds = self.stats.scc_max_rounds.max(rounds as u64);
             if rounds > 2 {
@@ -3827,59 +3925,187 @@ impl<'p, W: Weight> Solver<'p, W> {
             }
             if self.progress.is_some() && bodies.len() > 1 {
                 eprintln!(
-                    "progress phase=scc_done component={}/{} rounds={} functions={}",
+                    "progress phase=scc_done component={}/{} rounds={} functions={} applies={} work={} closed={}",
                     ci + 1,
                     total,
                     rounds,
-                    bodies.len()
+                    bodies.len(),
+                    self.stats.local_applies - comp_applies0,
+                    self.work_done - work_before,
+                    is_closed
                 );
             }
         }
         true
     }
 
-    /// Close a component that a limit stopped before its fixed point: every
-    /// (input port, output port) pair of the summaries of `funcs` is widened
-    /// (the paths go deep, the guess `widened` joins the weight, the proofs
-    /// get a cut hop that names the port and the limit). A finding through
-    /// such a summary is of tier 2 and its route shows the cut. Returns the
-    /// number of widened pairs.
-    fn close_unsettled(&mut self, funcs: &[u32], kind: CutKind) -> u64 {
+    /// Are the functions of a closed component solved again? Not with free
+    /// arguments: there one call can reach many functions, and nearly every
+    /// flow of a component goes through the recursion.
+    fn solves_closed(&self, funcs: &[u32]) -> bool {
+        let free = |f: &u32| self.prog.funcs[*f as usize].language.free_arguments;
+        self.coarse_steps && !funcs.iter().any(free)
+    }
+
+    /// Close a component that a limit stopped before its fixed point. The
+    /// summaries are widened. With exact types each function is then solved
+    /// again with the widened summaries of the others. A widened pair stands
+    /// for all the paths that more rounds could find, so this settles as soon
+    /// as no input reaches a new output or a new sink. Then a flow through the
+    /// recursion can have the guess `widened`, and a flow that does not need the
+    /// recursion stays as it is. A widened pair does not say that the output is
+    /// the same object as the input. So a write through another name of the
+    /// object, which the rounds did not find, stays unknown.
+    fn close_unsettled(&mut self, funcs: &[u32], kind: CutKind, rounds: usize) {
         self.stats.scc_widened_components += 1;
+        if !self.solves_closed(funcs) {
+            return self.widen(funcs, kind);
+        }
+        let l = &mut self.limits;
+        let full = (
+            l.paths_per_node,
+            l.paths_per_pair,
+            l.overflow_rows_per_pair,
+            l.rows_per_function,
+        );
+        let (node, pair, overflow, rows) = GROUP_STEPS[0];
+        l.paths_per_node = node.min(full.0);
+        l.paths_per_pair = pair.min(full.1);
+        l.overflow_rows_per_pair = overflow.min(full.2);
+        l.rows_per_function = rows.min(full.3);
+        // no pass over the functions needs much more than the rounds before
+        let parts = funcs.len().max(8) as u64;
+        self.work_of_one = Some(l.work_per_group.div_ceil(parts));
+        self.solve_widened(funcs, kind, rounds);
+        self.work_of_one = None;
+        let l = &mut self.limits;
+        (
+            l.paths_per_node,
+            l.paths_per_pair,
+            l.overflow_rows_per_pair,
+            l.rows_per_function,
+        ) = full;
+    }
+
+    fn solve_widened(&mut self, funcs: &[u32], kind: CutKind, rounds: usize) {
+        for pass in 0..CLOSE_ROUNDS {
+            self.widen(funcs, kind);
+            let mut solved = Vec::new();
+            let mut has_more = false;
+            // Every second pass runs backwards, as the rounds do: then a new
+            // end goes through a chain of calls in one pass, in any order of
+            // its functions.
+            let backwards = (rounds + pass) % 2 == 1;
+            for i in 0..funcs.len() {
+                let f = funcs[if backwards { funcs.len() - 1 - i } else { i }];
+                let at = self.at(f);
+                let new = self.solve_function(f, rounds);
+                if self.others.as_ref().is_some_and(|o| o.is_missing()) {
+                    return;
+                }
+                let old = self.summaries[at].take().unwrap();
+                has_more |= new.reaches_more_than(&old);
+                solved.push((f, new.rows.clone()));
+                // the others know the sinks by the widened paths
+                self.summaries[at] = Some(new.joined(&old).0);
+            }
+            if !has_more {
+                for (f, rows) in solved {
+                    let at = self.at(f);
+                    self.summaries[at].as_mut().unwrap().take_rows(rows);
+                    self.widen_deep_frames(f, kind);
+                }
+                return;
+            }
+        }
+        self.widen(funcs, kind);
+    }
+
+    /// Give the frame of the deep path all the members that the frames of its
+    /// input and class have, with the guess `widened`. A function that was
+    /// solved before `f` knows the sinks of `f` by this path.
+    fn widen_deep_frames(&mut self, f: u32, kind: CutKind) {
+        if !self.limits.exact_sink_rows {
+            return;
+        }
+        let at = self.at(f);
+        let known = &mut self.summaries[at].as_mut().unwrap().frames;
+        let mut deep: BTreeMap<SinkFrameKey, Vec<SinkMemberEntry<W>>> = BTreeMap::new();
+        for ((port, path, class), frame) in known.iter() {
+            let all = deep.entry((*port, Path::DEEP, *class)).or_default();
+            for run in &frame.runs {
+                let groups = match *path == Path::DEEP {
+                    true => Arc::clone(&run.groups),
+                    false => {
+                        let sink = Port::SinkClass(*class);
+                        widened_groups(&mut self.arena, &run.groups, f, sink, kind)
+                    }
+                };
+                all.extend(run.members().iter().map(|m| SinkMemberEntry {
+                    member: *m,
+                    groups: Arc::clone(&groups),
+                    labels: *run.labels(),
+                }));
+            }
+        }
+        let mut lists = frames::Lists::default();
+        for (key, sinks) in deep {
+            let frame = SinkFrame::new(&frames::union(sinks.into_iter()), &mut lists);
+            known.insert(key, frame);
+        }
+    }
+
+    /// Widen every (input port, output port) pair of the summaries of `funcs`:
+    /// the paths go deep, the guess `widened` joins the weight, the proofs
+    /// get a cut hop that names the port and the limit. A finding through
+    /// such a pair is of tier 2 and its route shows the cut.
+    ///
+    /// When the functions are solved again, a row that is already so wide stays
+    /// as it is. It loses its labels: a way that a later round finds can have
+    /// none. A function value without a path stays next to its widened row,
+    /// because only such a value opens its calls.
+    fn widen(&mut self, funcs: &[u32], kind: CutKind) {
+        let widened = W::guess(crate::algebra::Guess::Widened);
+        let again = self.solves_closed(funcs);
+        let is_wide =
+            |groups: &[Group<W>]| again && groups.iter().all(|g| g.w.times(&widened) == g.w);
         let mut pairs = 0u64;
         for f in funcs {
             let at = self.at(*f);
             let Some(s) = &mut self.summaries[at] else {
                 continue;
             };
-            let rows = std::mem::take(&mut s.rows);
-            s.rows = rows
-                .into_iter()
-                .map(|r| {
+            let mut wide: BTreeMap<RowKey, Row<W>> = BTreeMap::new();
+            for r in std::mem::take(&mut s.rows) {
+                if again && is_called_value(&r) {
+                    join_row(&mut wide, r.clone());
+                }
+                let is_deep = r.in_path == Path::DEEP && r.out_path == Path::DEEP && !r.keeps;
+                let r = if is_deep && is_wide(&r.groups) {
+                    Row {
+                        labels: Labels::none(),
+                        ..r
+                    }
+                } else {
                     pairs += 1;
                     let port = r.out_port;
-                    let w = Row::new(
-                        r.in_port,
-                        Path::DEEP,
-                        r.out_port,
-                        Path::DEEP,
-                        false,
-                        r.groups.clone(),
-                    )
-                    .times_weight(&W::guess(crate::algebra::Guess::Widened));
-                    w.map_proofs(|proof, _| {
-                        self.arena.alloc(
-                            How::Cut {
-                                func: *f,
-                                port,
-                                kind,
-                                pair: None,
-                            },
-                            proof,
-                        )
-                    })
-                })
-                .collect();
+                    Row::new(r.in_port, Path::DEEP, port, Path::DEEP, false, r.groups)
+                        .times_weight(&widened)
+                        .map_proofs(|proof, _| {
+                            self.arena.alloc(
+                                How::Cut {
+                                    func: *f,
+                                    port,
+                                    kind,
+                                    pair: None,
+                                },
+                                proof,
+                            )
+                        })
+                };
+                join_row(&mut wide, r);
+            }
+            s.rows = wide.into_values().collect();
             if self.limits.exact_sink_rows {
                 // Each row has now the deep path, and that path gets all the
                 // sinks. The other functions of the component know them by
@@ -3898,28 +4124,10 @@ impl<'p, W: Weight> Solver<'p, W> {
                     );
                 }
             }
-            let frame_funcs = *f;
             for (key, frame) in s.frames.iter_mut() {
                 let port = Port::SinkClass(key.2);
-                for run in frame.runs.iter_mut() {
-                    run.groups = run
-                        .groups
-                        .iter()
-                        .map(|g| Group {
-                            w: g.w.times(&W::guess(crate::algebra::Guess::Widened)),
-                            proof: self.arena.alloc(
-                                How::Cut {
-                                    func: frame_funcs,
-                                    port,
-                                    kind,
-                                    pair: None,
-                                },
-                                g.proof,
-                            ),
-                            via: DerivId::NONE,
-                            mask: g.mask,
-                        })
-                        .collect();
+                for run in frame.runs.iter_mut().filter(|r| !is_wide(&r.groups)) {
+                    run.groups = widened_groups(&mut self.arena, &run.groups, *f, port, kind);
                 }
             }
         }
@@ -3936,7 +4144,6 @@ impl<'p, W: Weight> Solver<'p, W> {
                 pairs
             );
         }
-        pairs
     }
 
     /// The findings of the program, one per (source, sink) pair, best first.

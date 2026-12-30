@@ -362,6 +362,14 @@ limits. If this fails too, the function counts as a function without code, and
 routes through it have the guess `solve-bound`. The field `too_large` in
 `<results>/<service>/scan.json` lists these functions.
 
+A group of functions that call each other can need too much work too. In Go, the
+engine then stops, and solves the functions a few more times with short paths for
+the calls inside the group. A route that needs these calls can get the guess
+`widened`, and the other routes of the group stay strong. In TypeScript, the
+engine first solves the group again with smaller limits. When this is not enough,
+all routes through the group get the guess. In both languages, a very large group
+can miss routes.
+
 The same input gives the same routes, byte for byte. The number of `--threads`
 changes only the time and the memory.
 

@@ -404,7 +404,15 @@ impl<'a, W: Weight> Local<'a, W> {
         let Some((r, cut)) = compose_traced(f, &row) else {
             return;
         };
-        let mut r = self.stamp(r, |_| how.clone());
+        // `insert` can still join a row that leaves out places with another one
+        self.held = match cut.is_none() && !r.out_path.leaves_out_some() {
+            true => self.held_itself(&r),
+            false => None,
+        };
+        let mut r = match self.held {
+            Some(_) => r,
+            None => self.stamp(r, |_| how.clone()),
+        };
         if let Some(port) = cut {
             self.stats.path_cuts += 1;
             self.stats.widened_functions.insert(self.fid);
@@ -421,7 +429,7 @@ impl<'a, W: Weight> Local<'a, W> {
         match library {
             true => self.insert_written(r, write),
             // an element of a list, and the list holds also other objects
-            false if self.is_foreign(&r) => {}
+            false if self.is_foreign(&r) => self.held = None,
             false => {
                 self.takes_data(key, None);
                 self.insert_alias(r, write, key);
@@ -491,9 +499,14 @@ impl<'a, W: Weight> Local<'a, W> {
     /// deferred call and a goroutine run later, and the site can be a call in
     /// another function.
     pub(super) fn call_moment(&self, site: u32) -> Option<Moment> {
+        if let Some((_, known)) = self.last_call.get().filter(|(of, _)| *of == site) {
+            return known;
+        }
         let (f, si) = self.prog.site_of_gid(site);
         let call = f == self.fid && self.func.flow.sites[si as usize].kind() == SiteKind::SiteCall;
-        call.then_some(Moment::Call(si))
+        let at = call.then_some(Moment::Call(si));
+        self.last_call.set(Some((site, at)));
+        at
     }
 
     /// The moment when the called code of the instance runs. A function value
@@ -561,14 +574,15 @@ impl<'a, W: Weight> Local<'a, W> {
         };
         // The function value wrote below its parameter, and this parameter
         // is the object at the output path.
+        if !matches!(input, Port::Fn(..)) || d <= out {
+            return d;
+        }
         let below = key
             .and_then(|k| self.written.get(k))
             .map_or(1, |w| w.depth());
-        match input {
-            Port::Fn(..) if d > out && below as usize > rr.in_path.len() => {
-                out + below - rr.in_path.len() as u8
-            }
-            _ => d,
+        match below as usize > rr.in_path.len() {
+            true => out + below - rr.in_path.len() as u8,
+            false => d,
         }
     }
 
