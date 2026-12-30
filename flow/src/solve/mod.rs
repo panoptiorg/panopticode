@@ -1738,8 +1738,11 @@ pub struct Limits {
     /// widened, and each function is solved again with the widened summaries
     /// (`Solver::close_unsettled`). There a function that is in no component has
     /// this bound for each solve; over it the function is solved again with
-    /// smaller limits (`COARSE_STEPS`). The default leaves room for the
-    /// largest healthy component. 0 = no bound.
+    /// smaller limits (`COARSE_STEPS`). 0 = no bound.
+    ///
+    /// The default is about two times the work of the largest component that
+    /// is known to settle. A smaller bound costs more than it saves: a closed
+    /// component has wider summaries, and each caller pays for them.
     pub work_per_group: u64,
     /// The work of one function solve in a language with free arguments, see
     /// `work_per_group`. There one call can reach many functions, and the
@@ -1824,7 +1827,7 @@ impl Default for Limits {
             guess_ways: 4,
             most_guesses: usize::MAX,
             max_rss_bytes: 0,
-            work_per_group: 10_000_000,
+            work_per_group: 40_000_000,
             work_per_solve: 300_000,
             place_passes: 8,
             opening_depth: 32,
