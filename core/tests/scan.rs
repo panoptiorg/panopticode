@@ -672,6 +672,51 @@ fn a_service_scanned_alone_is_joined_with_the_results_that_exist() {
 }
 
 #[test]
+fn a_scan_can_leave_the_join_of_the_other_services_for_later() {
+    let place = Place::new("join-later");
+    place.service_with("orders", "orders");
+    place.service_with("billing", "billing");
+    place.commit();
+    assert_eq!(place.scan(&["orders"]).status.code(), Some(0));
+    let before = fs::read(place.path("results/.links/outside/orders.toml")).unwrap();
+
+    let o = place.scan(&["billing", "--join-later"]);
+    assert_eq!(o.status.code(), Some(0), "{}", errors(&o));
+    assert!(!errors(&o).contains("scan them again"), "{}", errors(&o));
+    let after = fs::read(place.path("results/.links/outside/orders.toml")).unwrap();
+    assert_eq!(after, before);
+    assert!(place
+        .links()
+        .contains("Scan these 1 services again: orders"));
+
+    // its own links are there, and the join finds them up to date
+    let o = place.scan(&["orders", "--join-later"]);
+    assert_eq!(o.status.code(), Some(0), "{}", errors(&o));
+    let routes = unpacked(&place.result("orders")["routes.json.gz"]);
+    assert!(
+        routes.contains("BillingService"),
+        "no route goes into the other service"
+    );
+    assert!(place.links().contains("No service needs a new scan."));
+}
+
+#[test]
+fn many_services_with_a_later_join_are_joined_with_the_results_that_are_there() {
+    let place = Place::new("join-later-many");
+    place.service_with("orders", "orders");
+    place.service_with("billing", "billing");
+    place.commit();
+    let o = place.scan(&["billing", "orders", "--join-later"]);
+    assert_eq!(o.status.code(), Some(0), "{}", errors(&o));
+    assert_eq!(place.calls(), 2);
+    let routes = unpacked(&place.result("orders")["routes.json.gz"]);
+    assert!(
+        routes.contains("BillingService"),
+        "no route goes into the other service"
+    );
+}
+
+#[test]
 fn a_new_server_names_the_services_that_call_it() {
     let place = Place::new("new-server");
     place.service_with("orders", "orders");

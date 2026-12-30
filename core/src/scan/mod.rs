@@ -139,6 +139,10 @@ pub struct ScanArgs {
     /// Services that are scanned at the same time
     #[arg(long, value_name = "N", default_value_t = 1)]
     pub jobs: usize,
+    /// Join each scanned service only with the results that are there, and do not join the other services again. For
+    /// many commands with one results folder: run `links` after all of them
+    #[arg(long)]
+    pub join_later: bool,
     #[command(flatten)]
     pub at: Results,
     #[command(flatten)]
@@ -152,6 +156,14 @@ pub struct ScanArgs {
 pub struct LinksArgs {
     #[command(flatten)]
     pub at: Results,
+    /// `scan` starts `links` with these three options: make only the links of this service, as if it had the methods
+    /// in the file --methods, and write them into the folder --into
+    #[arg(long, hide = true, requires_all = ["methods", "into"])]
+    pub service: Option<String>,
+    #[arg(long, hide = true, requires = "service")]
+    pub methods: Option<PathBuf>,
+    #[arg(long, hide = true, requires = "service")]
+    pub into: Option<PathBuf>,
 }
 
 /// Ask about the results: where does data go, what reaches a line, and why? No engine runs
