@@ -343,7 +343,8 @@ does not switch off code in the other service. See [many-services.md](many-servi
 Each tool gets a memory limit (`--memory-mb`), and the engine also gets a time
 limit (`--minutes`). When the engine needs more, `scan` tries the next level:
 
-1. all values;
+1. all values. When this does not fit, a Go service gets a second try: all
+   values, but less work for each group of functions that call each other;
 2. only data of requests;
 3. the same, without the calls to services that are not scanned;
 4. the same, with small limits.
