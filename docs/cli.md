@@ -348,7 +348,7 @@ panopticode ask [OPTIONS] <QUESTION> ...
 | `from <service> <method> [field]` | where does the data go, through all services? |
 | `into <service> <file:line>` | which API methods of which services bring data to this line? |
 | `path <service> <method> <to service> <file:line>` | each step from a method to a line of another service |
-| `borders [kind]` | each route that crosses a border and ends at this kind of place (default `log`) |
+| `borders [kind...]` | each route that crosses a border and ends at this kind of place (default `log`). Several kinds give one answer for each, one after the other, and need little more time than one |
 
 `<file:line>` can be the end of a path: `server.go:49`.
 

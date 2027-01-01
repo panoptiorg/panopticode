@@ -567,6 +567,21 @@ fn into_finds_the_methods_of_other_services() {
 }
 
 #[test]
+fn borders_gives_one_answer_for_each_kind() {
+    let shop = Shop::new("border-kinds");
+    for (options, between) in [(&["--json"][..], ""), (&[][..], "\n")] {
+        let answer = |kinds: &[&str]| shop.text(&[&["borders"][..], kinds, options].concat());
+        assert_eq!(
+            answer(&["log", "sql"]),
+            [answer(&["log"]), answer(&["sql"])].join(between)
+        );
+    }
+    // a wrong kind gives no half answer
+    let done = shop.ask(&["borders", "log", "logs"]);
+    assert_eq!((done.status.code(), done.stdout.len()), (Some(2), 0));
+}
+
+#[test]
 fn path_shows_the_steps_of_each_service() {
     let shop = Shop::new("path");
     let text = shop.text(&["path", "orders", "Buy", "billing", "charge.go:8"]);
