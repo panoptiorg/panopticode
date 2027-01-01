@@ -976,13 +976,27 @@ impl World {
     }
 }
 
-/// Each route over a border that ends at a place of this kind.
-pub fn borders(a: &AskArgs, kind: &str) -> Result<BordersAnswer> {
+/// Prints each route over a border that ends at a place of these kinds, one answer for each kind. Gives the exit code.
+pub fn borders(a: &AskArgs, options: &Options, kinds: &[String]) -> Result<i32> {
     let world = World::load(&a.at.results)?;
-    check_kind(kind, &world.kinds()?)?;
-    if kind == "call" {
-        bail!("a call is the border itself: ask for a kind of place where the data ends, for example `log`");
+    let known = world.kinds()?;
+    for kind in kinds {
+        check_kind(kind, &known)?;
+        if kind == "call" {
+            bail!("a call is the border itself: ask for a kind of place where the data ends, for example `log`");
+        }
     }
+    for (number, kind) in kinds.iter().enumerate() {
+        if number > 0 && !options.json {
+            // a reader that has enough is no error, as in `print`
+            let _ = std::io::Write::write_all(&mut std::io::stdout(), b"\n");
+        }
+        borders_to(&world, kind, a.guesses).print(options)?;
+    }
+    Ok(0)
+}
+
+fn borders_to(world: &World, kind: &str, guesses: bool) -> BordersAnswer {
     // (service, place) -> the rows that end there
     let mut ends: BTreeMap<(&str, &Place), Vec<usize>> = BTreeMap::new();
     for (number, row) in world.rows.iter().enumerate() {
@@ -1002,7 +1016,7 @@ pub fn borders(a: &AskArgs, kind: &str) -> Result<BordersAnswer> {
         for other in found {
             end.as_text = end.as_text.max(other.as_text);
         }
-        let origins = world.origins(service, rows, a.guesses).into_iter();
+        let origins = world.origins(service, rows, guesses).into_iter();
         let over_a_border = origins.filter(|o| o.way.len() > 1);
         over_a_border.map(|origin| (origin, end.clone())).collect()
     };
@@ -1010,16 +1024,16 @@ pub fn borders(a: &AskArgs, kind: &str) -> Result<BordersAnswer> {
     let mut routes: Vec<(Origin, EndPlace)> = routes.into_iter().flatten().collect();
     routes.sort_by_cached_key(|(o, _)| (world.rank(&o.way), o.service.clone(), o.method.clone()));
     let mut notes = vec![NO_PROOF.to_string()];
-    notes.extend(no_guesses(a.guesses));
+    notes.extend(no_guesses(guesses));
     let view = |(origin, end)| BorderRoute {
         from: world.origin_view(origin),
         end,
     };
-    Ok(BordersAnswer {
+    BordersAnswer {
         kind: kind.to_string(),
         routes: routes.into_iter().map(view).collect(),
         notes,
-    })
+    }
 }
 
 /// The steps of the best way from a method to a line of another service.
