@@ -165,7 +165,7 @@ data-flows:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   variables:
     GIT_DEPTH: 0
-    PANOPTI_VERSION: "1.0.0"        # x-release-please-version
+    PANOPTI_VERSION: "1.1.0"        # x-release-please-version
     PC_FE_VERSION: "1.0.0"          # the frontend has its own releases
   cache:
     key: panopti-results            # a scheduled full scan can fill it
@@ -214,7 +214,7 @@ jobs:
         with:
           go-version: stable
       - env:
-          PANOPTI_VERSION: "1.0.0" # x-release-please-version
+          PANOPTI_VERSION: "1.1.0" # x-release-please-version
           PC_FE_VERSION: "1.0.0" # the frontend has its own releases
           BASE: ${{ github.base_ref }}
           PR: ${{ github.event.pull_request.number }}

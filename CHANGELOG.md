@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.0](https://github.com/panoptiorg/panopticode/compare/v1.0.0...v1.1.0) (2027-01-01)
+
+
+### Features
+
+* scan --join-later, and a fast join of many services ([#20](https://github.com/panoptiorg/panopticode/issues/20)) ([2ea64da](https://github.com/panoptiorg/panopticode/commit/2ea64da1e0d92fde36cd290e9e932aabb275a3e5))
+
+
+### Performance Improvements
+
+* a faster answer about the borders between services ([#23](https://github.com/panoptiorg/panopticode/issues/23)) ([ea53abc](https://github.com/panoptiorg/panopticode/commit/ea53abc6e6c24c8d5faa5ad79120da105488c202))
+* a limit for the real work of functions that call each other ([#22](https://github.com/panoptiorg/panopticode/issues/22)) ([c0497e0](https://github.com/panoptiorg/panopticode/commit/c0497e03113e0ab54498da2edc80b9c5cf8ba0e5))
+
 ## [1.0.0](https://github.com/panoptiorg/panopticode/compare/v0.5.0...v1.0.0) (2026-12-27)
 
 
