@@ -82,8 +82,9 @@ pub enum Question {
     },
     /// Each route that crosses a border between services and ends at this kind of place
     Borders {
-        #[arg(default_value = "log")]
-        kind: String,
+        /// Several kinds give one answer for each. The results are read only once
+        #[arg(value_name = "KIND", default_value = "log")]
+        ends: Vec<String>,
     },
 }
 
@@ -186,7 +187,7 @@ fn answer(a: &AskArgs) -> Result<i32> {
             to_service,
             line,
         } => world::path(a, service, method, to_service, line)?.print(&options),
-        Question::Borders { kind } => world::borders(a, kind)?.print(&options),
+        Question::Borders { ends } => world::borders(a, &options, ends),
     }
 }
 

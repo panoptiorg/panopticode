@@ -38,6 +38,8 @@ pub struct World {
     rows: Vec<Row>,
     names: Names,
     index: Index,
+    /// Row -> the number of its input. Rows of a service that begin at the same field of a request have the same number.
+    inputs: Vec<usize>,
     of_service: HashMap<String, Vec<usize>>,
     /// Service -> its methods and their names
     methods: HashMap<String, HashMap<Method, String>>,
@@ -130,6 +132,17 @@ fn receivers<'s>(
     }
 }
 
+/// Gives the rows of one service with the same input the same number.
+fn numbers_of_inputs(rows: &[Row]) -> Vec<usize> {
+    let mut numbers: HashMap<(&str, &Input), usize> = HashMap::new();
+    let mut inputs = Vec::with_capacity(rows.len());
+    for row in rows {
+        let next = numbers.len();
+        inputs.push(*numbers.entry((&row.service, &row.input)).or_insert(next));
+    }
+    inputs
+}
+
 impl World {
     fn load(results: &Path) -> Result<World> {
         World::of(results, services(results)?, None)
@@ -182,6 +195,7 @@ impl World {
         let mut world = World {
             results: results.to_path_buf(),
             index: Index::new(&rows),
+            inputs: numbers_of_inputs(&rows),
             of_service: HashMap::new(),
             methods: HashMap::new(),
             servers: HashMap::new(),
@@ -234,10 +248,12 @@ impl World {
     fn arrives(&self, from: usize, to: usize) -> bool {
         let (from, to) = (&self.rows[from], &self.rows[to]);
         match &from.output {
-            Output::Call { contract, only, .. } => self.servers.get(contract).is_some_and(|all| {
-                let receivers = receivers(all, &from.service, contract, only.as_deref());
-                receivers.contains(&to.service.as_str())
-            }),
+            Output::Call { contract, only, .. } => {
+                self.servers.get(contract).is_some_and(|all| match only {
+                    Some(name) => *name == to.service && all.contains(name),
+                    None => joins::is_other(all, &from.service, contract, &to.service),
+                })
+            }
             Output::Sink { .. } => false,
         }
     }
@@ -276,6 +292,7 @@ impl World {
     /// it.
     fn walk(&self, first: &[usize], direction: Direction, allowed: fn(&Row) -> bool) -> Reached {
         let mut reached = Reached::default();
+        let mut done = HashSet::new();
         for &row in first {
             if allowed(&self.rows[row]) {
                 reached.add(row, None);
@@ -284,6 +301,10 @@ impl World {
         let mut next = 0;
         while let Some(&row) = reached.order.get(next) {
             next += 1;
+            // the same rows come before all rows with the same input
+            if direction == Direction::Backward && !done.insert(self.inputs[row]) {
+                continue;
+            }
             let neighbours = match direction {
                 Direction::Forward => self.index.next(&self.rows, row),
                 Direction::Backward => self.index.previous(&self.rows, row),
@@ -955,13 +976,27 @@ impl World {
     }
 }
 
-/// Each route over a border that ends at a place of this kind.
-pub fn borders(a: &AskArgs, kind: &str) -> Result<BordersAnswer> {
+/// Prints each route over a border that ends at a place of these kinds, one answer for each kind. Gives the exit code.
+pub fn borders(a: &AskArgs, options: &Options, kinds: &[String]) -> Result<i32> {
     let world = World::load(&a.at.results)?;
-    check_kind(kind, &world.kinds()?)?;
-    if kind == "call" {
-        bail!("a call is the border itself: ask for a kind of place where the data ends, for example `log`");
+    let known = world.kinds()?;
+    for kind in kinds {
+        check_kind(kind, &known)?;
+        if kind == "call" {
+            bail!("a call is the border itself: ask for a kind of place where the data ends, for example `log`");
+        }
     }
+    for (number, kind) in kinds.iter().enumerate() {
+        if number > 0 && !options.json {
+            // a reader that has enough is no error, as in `print`
+            let _ = std::io::Write::write_all(&mut std::io::stdout(), b"\n");
+        }
+        borders_to(&world, kind, a.guesses).print(options)?;
+    }
+    Ok(0)
+}
+
+fn borders_to(world: &World, kind: &str, guesses: bool) -> BordersAnswer {
     // (service, place) -> the rows that end there
     let mut ends: BTreeMap<(&str, &Place), Vec<usize>> = BTreeMap::new();
     for (number, row) in world.rows.iter().enumerate() {
@@ -973,33 +1008,32 @@ pub fn borders(a: &AskArgs, kind: &str) -> Result<BordersAnswer> {
             _ => {}
         }
     }
-    let mut routes: Vec<(Origin, EndPlace)> = Vec::new();
-    for ((service, _), rows) in ends {
+    let routes_to = |((service, _), rows): (&(&str, &Place), &Vec<usize>)| {
         let mut found = rows.iter().filter_map(|&row| world.end(row));
         let Some(mut end) = found.next() else {
-            continue;
+            return Vec::new();
         };
         for other in found {
             end.as_text = end.as_text.max(other.as_text);
         }
-        let over_a_border = world
-            .origins(service, &rows, a.guesses)
-            .into_iter()
-            .filter(|o| o.way.len() > 1);
-        routes.extend(over_a_border.map(|origin| (origin, end.clone())));
-    }
+        let origins = world.origins(service, rows, guesses).into_iter();
+        let over_a_border = origins.filter(|o| o.way.len() > 1);
+        over_a_border.map(|origin| (origin, end.clone())).collect()
+    };
+    let routes: Vec<Vec<(Origin, EndPlace)>> = ends.par_iter().map(routes_to).collect();
+    let mut routes: Vec<(Origin, EndPlace)> = routes.into_iter().flatten().collect();
     routes.sort_by_cached_key(|(o, _)| (world.rank(&o.way), o.service.clone(), o.method.clone()));
     let mut notes = vec![NO_PROOF.to_string()];
-    notes.extend(no_guesses(a.guesses));
+    notes.extend(no_guesses(guesses));
     let view = |(origin, end)| BorderRoute {
         from: world.origin_view(origin),
         end,
     };
-    Ok(BordersAnswer {
+    BordersAnswer {
         kind: kind.to_string(),
         routes: routes.into_iter().map(view).collect(),
         notes,
-    })
+    }
 }
 
 /// The steps of the best way from a method to a line of another service.

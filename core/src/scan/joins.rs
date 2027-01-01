@@ -36,14 +36,18 @@ struct Target {
     only: Option<String>,
 }
 
-/// Does a call of the service go to these servers? For gRPC a call to the service itself is no join.
+/// Does a call of the service go to the service `to`? For gRPC a call to the service itself is no join.
+pub fn is_other(servers: &BTreeSet<String>, service: &str, contract: &str, to: &str) -> bool {
+    servers.contains(to)
+        && (to != service || servers.len() == 1 && contract::kind(contract).is_some())
+}
+
+/// The servers that a call of the service goes to.
 pub fn others<'s>(servers: &'s BTreeSet<String>, service: &str, contract: &str) -> Vec<&'s str> {
-    let others = servers.iter().map(String::as_str);
-    let others: Vec<&str> = others.filter(|s| *s != service).collect();
-    match others.is_empty() && contract::kind(contract).is_some() {
-        true => servers.iter().map(String::as_str).collect(),
-        false => others,
-    }
+    let servers_of_call = servers.iter().map(String::as_str);
+    servers_of_call
+        .filter(|to| is_other(servers, service, contract, to))
+        .collect()
 }
 
 impl<'w> Joins<'w> {
