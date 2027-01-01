@@ -42,7 +42,7 @@ most_guesses=2
 open_ports_per_function=64
 opening_depth=32
 facts_per_static=256
-scc_applies=20000000
+work_per_group=40000000
 work_per_solve=300000
 place_passes=8
 global_steps=200000
@@ -62,7 +62,7 @@ fn the_product_settings_are_these() {
 fn the_product_keeps_the_other_limits() {
     let (product, library) = (Settings::product().limits, flow::solve::Limits::default());
     assert_eq!(product.scc_rounds, library.scc_rounds);
-    assert_eq!(product.scc_applies, library.scc_applies);
+    assert_eq!(product.work_per_group, library.work_per_group);
     assert_eq!(product.global_facts, library.global_facts);
     assert_eq!(product.finding_cap, library.finding_cap);
 }

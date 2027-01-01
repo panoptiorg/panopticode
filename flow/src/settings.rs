@@ -111,7 +111,7 @@ pub const LIMITS: &[Limit] = &[
     limit!(open_ports_per_function),
     limit!(opening_depth),
     limit!(facts_per_static),
-    limit!(scc_applies),
+    limit!(work_per_group),
     limit!(work_per_solve),
     limit!(place_passes),
     limit!(global_steps),

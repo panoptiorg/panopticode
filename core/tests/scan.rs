@@ -581,6 +581,23 @@ fn a_cheaper_level_says_what_is_missing() {
 }
 
 #[test]
+fn a_service_that_never_fits_tries_all_levels() {
+    let place = Place::new("all-levels");
+    place.service("orders");
+    let o = place.scan(&["orders", "--memory-mb", "1"]);
+    assert_eq!(o.status.code(), Some(4), "{}", errors(&o));
+    let note = place.json("orders/failed.json");
+    let runs = note["engine"].as_array().unwrap();
+    let levels: Vec<&str> = runs.iter().map(|r| r["level"].as_str().unwrap()).collect();
+    assert_eq!(
+        levels[..2],
+        ["all values", "all values, less work"],
+        "{note}"
+    );
+    assert_eq!(levels.last(), Some(&"requests, small limits"), "{note}");
+}
+
+#[test]
 fn one_service_without_a_result_does_not_stop_the_others() {
     let place = Place::new("many");
     place.service("orders");

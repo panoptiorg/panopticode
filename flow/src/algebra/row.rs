@@ -46,15 +46,15 @@ impl<W: Weight> Group<W> {
 /// Merge groups that agree and sort them, so equal rows are equal values.
 fn canon<W: Weight>(mut gs: Vec<Group<W>>) -> Vec<Group<W>> {
     gs.retain(|g| g.mask != 0);
-    if gs.len() < 2 {
+    // cheap first: two weights that are not equal are compared by their sets
+    let same = |a: &Group<W>, b: &Group<W>| a.proof == b.proof && a.via == b.via && a.w == b.w;
+    let is_new = |i: usize| !gs[..i].iter().any(|g| same(g, &gs[i]));
+    if gs.windows(2).all(|g| g[0].mask < g[1].mask) && (1..gs.len()).all(is_new) {
         return gs;
     }
     let mut out: Vec<Group<W>> = Vec::new();
     for g in gs {
-        if let Some(o) = out
-            .iter_mut()
-            .find(|o| o.w == g.w && o.proof == g.proof && o.via == g.via)
-        {
+        if let Some(o) = out.iter_mut().find(|o| same(o, &g)) {
             o.mask |= g.mask;
         } else {
             out.push(g);

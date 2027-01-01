@@ -131,7 +131,8 @@ Each service is scanned alone, so the largest service sets the machine size.
 When the engine needs more than a limit, `scan` tries the next level. Each level
 is cheaper and finds less:
 
-1. all values;
+1. all values. When this does not fit, a Go service gets a second try: all
+   values, but less work for each group of functions that call each other;
 2. only data of requests;
 3. the same, without the calls to services that are not scanned;
 4. the same, with small limits.

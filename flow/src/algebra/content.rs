@@ -568,9 +568,12 @@ impl Path {
         if self.rest() {
             return (*self, false);
         }
-        let mut all: Vec<Content> = self.items().to_vec();
-        all.extend_from_slice(tail.items());
-        let (mut p, cut) = Path::from_items(&all, tail.rest());
+        let (head, below) = (self.items(), tail.items());
+        let mut all = [PAD; 2 * K];
+        all[..head.len()].copy_from_slice(head);
+        all[head.len()..][..below.len()].copy_from_slice(below);
+        let all = &all[..head.len() + below.len()];
+        let (mut p, cut) = Path::from_items(all, tail.rest());
         if !cut {
             p.set_but(tail.but());
             p = p.read_by(self, tail.items());

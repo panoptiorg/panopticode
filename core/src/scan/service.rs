@@ -31,8 +31,13 @@ use std::time::Duration;
 /// Limits for the last level. All other settings are the defaults of the engine.
 const SMALL: &str = "paths_per_node=16,paths_per_pair=64,rows_per_function=4096";
 
+/// A quarter of the work that a group of functions which call each other gets by default. Most groups need less than
+/// this. A group that settles late has long lists of sinks, and then the routes of all callers cost too much.
+const LESS_WORK: &str = "work_per_group=10000000";
+
 /// How much the engine follows. Each level is cheaper than the one before.
 struct Level {
+    /// For the option `--level`. Two tries can have the same number.
     number: u8,
     name: &'static str,
     /// None: the limits that the engine has by itself
@@ -44,7 +49,7 @@ struct Level {
     missing: &'static str,
 }
 
-const LEVELS: [Level; 4] = [
+const LEVELS: [Level; 5] = [
     Level {
         number: 1,
         name: "all values",
@@ -52,6 +57,14 @@ const LEVELS: [Level; 4] = [
         requests_only: false,
         outside: true,
         missing: "",
+    },
+    Level {
+        number: 1,
+        name: "all values, less work",
+        limits: Some(LESS_WORK),
+        requests_only: false,
+        outside: true,
+        missing: "some of the strong routes through functions that call each other",
     },
     Level {
         number: 2,
@@ -78,6 +91,14 @@ const LEVELS: [Level; 4] = [
         missing: "routes that do not start at the data of a request, routes to services that are not scanned, and some of the longest routes",
     },
 ];
+
+/// The levels from this number on. With free arguments a group of functions has a smaller limit for its work already, so
+/// less work is the same try again.
+fn levels_from(number: u8, language: Language) -> Vec<&'static Level> {
+    let is_new = |l: &&Level| l.limits != Some(LESS_WORK) || language == Language::Go;
+    let all = LEVELS.iter().filter(|l| l.number >= number);
+    all.filter(is_new).collect()
+}
 
 /// Exit code of the engine: it stopped at its memory limit.
 const ENGINE_MEMORY: i32 = 3;
@@ -582,8 +603,8 @@ impl Work<'_> {
             .iter()
             .all(|f| self.out.join(f).is_file());
         // a cheaper level gave the result: other limits can give a better one
-        let best =
-            LEVELS[how.level as usize - 1].name == old.level || self.old_tools() == self.tools();
+        let first = levels_from(how.level, self.language)[0].name;
+        let best = first == old.level || self.old_tools() == self.tools();
         let kept = !how.keep || self.out.join("facts").is_dir();
         (same && complete && best && kept && !how.force).then(|| old.clone())
     }
@@ -748,9 +769,7 @@ impl Work<'_> {
     /// Tries the levels until one fits into time and memory.
     fn run_levels(&mut self, facts: &Path, rules: &Path) -> Result<(), Stop> {
         let too_large = self.levels_too_large();
-        let mut levels: Vec<&Level> = LEVELS[self.scanner.how.level as usize - 1..]
-            .iter()
-            .collect();
+        let mut levels = levels_from(self.scanner.how.level, self.language);
         if levels.iter().any(|l| !too_large.contains(l.name)) {
             levels.retain(|l| !too_large.contains(l.name));
         } else {
@@ -932,7 +951,8 @@ impl Work<'_> {
 /// What the result of the service `name` does not have because of the limits, in one sentence for each reason.
 pub fn missing(name: &str, note: &ScanNote) -> Vec<String> {
     let mut all = Vec::new();
-    if let Some(level) = LEVELS.iter().find(|l| l.name == note.level && l.number > 1) {
+    let is_less = |l: &&Level| l.name == note.level && !l.missing.is_empty();
+    if let Some(level) = LEVELS.iter().find(is_less) {
         all.push(format!(
             "{name} is too large for a full scan. This is the result of level {}, without {}.",
             level.number, level.missing
@@ -1283,6 +1303,33 @@ mod tests {
             first_is_done.store(true, Ordering::SeqCst);
             drop(first);
         });
+    }
+
+    #[test]
+    fn less_work_comes_before_a_level_that_leaves_routes_out() {
+        let names = |number, language| -> Vec<&str> {
+            let levels = levels_from(number, language);
+            levels.iter().map(|l| l.name).collect()
+        };
+        let go = names(1, Language::Go);
+        assert_eq!(go[..3], ["all values", "all values, less work", "requests"]);
+        assert_eq!(
+            names(1, Language::TypeScript)[..2],
+            ["all values", "requests"]
+        );
+        for language in [Language::Go, Language::TypeScript] {
+            assert_eq!(names(2, language)[0], "requests");
+            assert_eq!(names(4, language), ["requests, small limits"]);
+        }
+    }
+
+    #[test]
+    fn a_result_with_less_work_says_so() {
+        let mut note = ScanNote::default();
+        for (level, sentences) in [("all values", 0), ("all values, less work", 1)] {
+            note.level = level.to_string();
+            assert_eq!(missing("web", &note).len(), sentences, "{level}");
+        }
     }
 
     #[test]

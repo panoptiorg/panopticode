@@ -343,7 +343,8 @@ does not switch off code in the other service. See [many-services.md](many-servi
 Each tool gets a memory limit (`--memory-mb`), and the engine also gets a time
 limit (`--minutes`). When the engine needs more, `scan` tries the next level:
 
-1. all values;
+1. all values. When this does not fit, a Go service gets a second try: all
+   values, but less work for each group of functions that call each other;
 2. only data of requests;
 3. the same, without the calls to services that are not scanned;
 4. the same, with small limits.
@@ -361,6 +362,14 @@ One function can also be too large. The engine solves it again with smaller
 limits. If this fails too, the function counts as a function without code, and
 routes through it have the guess `solve-bound`. The field `too_large` in
 `<results>/<service>/scan.json` lists these functions.
+
+A group of functions that call each other can need too much work too. In Go, the
+engine then stops, and solves the functions a few more times with short paths for
+the calls inside the group. A route that needs these calls can get the guess
+`widened`, and the other routes of the group stay strong. In TypeScript, the
+engine first solves the group again with smaller limits. When this is not enough,
+all routes through the group get the guess. In both languages, a very large group
+can miss routes.
 
 The same input gives the same routes, byte for byte. The number of `--threads`
 changes only the time and the memory.
