@@ -115,3 +115,4 @@ jobs:
             dist/*.tar.gz
             dist/*.sha256
           retention-days: 3
+# test build
